@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NEON·PLAY — 游戏聚合站</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- 背景网格与光斑 -->
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="glow glow-a" aria-hidden="true"></div>
+  <div class="glow glow-b" aria-hidden="true"></div>
+
+  <!-- 顶栏 -->
+  <header class="nav">
+    <span class="logo">NEON<span class="dot">·</span>PLAY</span>
+    <nav class="links">
+      <a href="#library">游戏库</a>
+      <a href="#top">排行</a>
+      <a href="#news">快讯</a>
+    </nav>
+    <label class="search">
+      <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input type="search" id="search" placeholder="搜索游戏…" autocomplete="off">
+    </label>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <p class="kicker">你的下一款游戏，从这里开始</p>
+    <h1>千款游戏<br><em>一站聚合。</em></h1>
+    <p class="intro">动作、肉鸽、解谜、多人对战 — 按类型筛选，点开即玩。今晚，先来一局 20 秒反应挑战。</p>
+    <div class="cta">
+      <a class="btn primary" href="#library">浏览游戏库</a>
+      <button class="btn ghost" id="hero-play">▶ 立即试玩</button>
+    </div>
+    <div class="stats">
+      <div><strong data-count="1024">0</strong><span>收录游戏</span></div>
+      <div><strong data-count="86">0</strong><span>万在线玩家</span></div>
+      <div><strong data-count="37">0</strong><span>家发行商</span></div>
+    </div>
+  </section>
+
+  <!-- 游戏库 + 热榜 -->
+  <section id="library" class="lib">
+    <div class="lib-head">
+      <h2 class="sec-title">游戏库</h2>
+      <div class="chips" id="chips">
+        <button class="chip active" data-cat="all">全部</button>
+        <button class="chip" data-cat="action">动作</button>
+        <button class="chip" data-cat="rogue">肉鸽</button>
+        <button class="chip" data-cat="puzzle">解谜</button>
+        <button class="chip" data-cat="sports">体育</button>
+        <button class="chip" data-cat="strategy">策略</button>
+      </div>
+    </div>
+
+    <div class="lib-body">
+      <div class="grid" id="game-grid"></div>
+      <aside class="side">
+        <h3 id="top" class="side-title">热门排行</h3>
+        <ol class="rank" id="rank"></ol>
+        <div class="news-card" id="news">
+          <h3 class="side-title">今日快讯</h3>
+          <ul>
+            <li><time>10:24</time>《霓虹骑士》公开测试开启</li>
+            <li><time>09:12</time>「深渊回廊」2.0 版本上线</li>
+            <li><time>08:47</time>周末限免：三款策略游戏 0 元入库</li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+    <p class="empty" id="empty" hidden>没有找到匹配的游戏，换个关键词试试。</p>
+  </section>
+
+  <!-- 页脚 -->
+  <footer class="foot">
+    <p>在碎片时间里，给自己一场冒险。</p>
+    <p class="copy">© 2026 NEON·PLAY · 演示数据仅供展示</p>
+  </footer>
+
+  <!-- 试玩弹窗：霓虹反应小游戏 -->
+  <div class="modal" id="modal" aria-hidden="true" role="dialog" aria-label="小游戏">
+    <div class="panel">
+      <button class="m-close" id="m-close" aria-label="关闭">×</button>
+      <h3 id="m-title">霓虹反应</h3>
+      <p class="m-sub" id="m-sub">20 秒内点击尽可能多的能量球。开始后倒计时。</p>
+      <div class="m-hud">
+        <span>得分 <b id="m-score">0</b></span>
+        <span>剩余 <b id="m-time">20.0</b>s</span>
+      </div>
+      <canvas id="m-canvas" width="640" height="360"></canvas>
+      <button class="btn primary wide" id="m-start">开始游戏</button>
+    </div>
+  </div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

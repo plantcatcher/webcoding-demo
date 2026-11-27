@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>光野 YE·STUDIO — 摄影作品集</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="nav">
+    <span class="mark">YE<span class="dot">·</span>STUDIO</span>
+    <nav>
+      <a href="#series">系列</a>
+      <a href="#gallery">作品</a>
+      <a href="#about">关于</a>
+      <a href="#contact">约拍</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <p class="kicker">Photographer — 陈野 / CHEN YE</p>
+    <h1>把光留住,<br>把瞬间交给时间。</h1>
+    <p class="intro">山野、街头与暗房。十年间我只做一件事：等一个值得按下快门的瞬间。</p>
+    <div class="stats">
+      <div><strong data-count="10">0</strong><span>年拍摄</span></div>
+      <div><strong data-count="32">0</strong><span>座城市</span></div>
+      <div><strong data-count="128">0</strong><span>组作品</span></div>
+    </div>
+  </section>
+
+  <section id="series" class="series">
+    <h2 class="sec-title">摄影系列</h2>
+    <div class="series-row">
+      <article class="card" data-open="0">
+        <img src="https://picsum.photos/seed/ye-mist/1200/800" alt="山间晨雾" loading="lazy">
+        <div class="card-meta"><h3>山间晨雾</h3><p>川西 · 2025</p></div>
+      </article>
+      <article class="card" data-open="1">
+        <img src="https://picsum.photos/seed/ye-city/1200/800" alt="城市夜色" loading="lazy">
+        <div class="card-meta"><h3>城市夜色</h3><p>上海 · 2024</p></div>
+      </article>
+      <article class="card" data-open="2">
+        <img src="https://picsum.photos/seed/ye-sea/1200/800" alt="海的边界" loading="lazy">
+        <div class="card-meta"><h3>海的边界</h3><p>青岛 · 2024</p></div>
+      </article>
+    </div>
+  </section>
+
+  <section id="gallery" class="gallery">
+    <h2 class="sec-title">全部作品</h2>
+    <div class="masonry">
+      <figure data-open="0"><img src="https://picsum.photos/seed/ye-g1/800/1100" alt="雾中孤树" loading="lazy"><figcaption>雾中孤树</figcaption></figure>
+      <figure data-open="1"><img src="https://picsum.photos/seed/ye-g2/800/600" alt="轻轨穿行" loading="lazy"><figcaption>轻轨穿行</figcaption></figure>
+      <figure data-open="2"><img src="https://picsum.photos/seed/ye-g3/800/900" alt="窗边的人" loading="lazy"><figcaption>窗边的人</figcaption></figure>
+      <figure data-open="3"><img src="https://picsum.photos/seed/ye-g4/800/620" alt="冰原" loading="lazy"><figcaption>冰原</figcaption></figure>
+      <figure data-open="4"><img src="https://picsum.photos/seed/ye-g5/800/1050" alt="老街午后" loading="lazy"><figcaption>老街午后</figcaption></figure>
+      <figure data-open="5"><img src="https://picsum.photos/seed/ye-g6/800/640" alt="落日航线" loading="lazy"><figcaption>落日航线</figcaption></figure>
+      <figure data-open="6"><img src="https://picsum.photos/seed/ye-g7/800/1000" alt="雪山剪影" loading="lazy"><figcaption>雪山剪影</figcaption></figure>
+      <figure data-open="7"><img src="https://picsum.photos/seed/ye-g8/800/700" alt="雨夜霓虹" loading="lazy"><figcaption>雨夜霓虹</figcaption></figure>
+      <figure data-open="8"><img src="https://picsum.photos/seed/ye-g9/800/950" alt="旷野" loading="lazy"><figcaption>旷野</figcaption></figure>
+    </div>
+  </section>
+
+  <section id="about" class="about">
+    <h2 class="sec-title">关于陈野</h2>
+    <p class="quote">“照片不是记录世界,<br>而是把时间里最安静的那一秒留下来。”</p>
+    <p class="bio">自由摄影师,常驻成都。作品刊登于《国家地理》中文版与多家独立刊物,擅长自然光影与人文纪实。提供商业约拍与作品授权。</p>
+  </section>
+
+  <footer id="contact" class="contact">
+    <p class="hint">有一个值得被留下的画面？</p>
+    <a href="mailto:ye@studio.example" class="mail">ye@studio.example</a>
+    <p class="copy">© 2026 YE·STUDIO · 图片仅作演示</p>
+  </footer>
+
+  <!-- 灯箱 -->
+  <div class="lightbox" aria-hidden="true" role="dialog" aria-label="图片预览">
+    <button class="lb-close" aria-label="关闭">×</button>
+    <button class="lb-prev" aria-label="上一张">←</button>
+    <figure>
+      <img class="lb-img" src="" alt="">
+      <figcaption class="lb-cap"></figcaption>
+    </figure>
+    <button class="lb-next" aria-label="下一张">→</button>
+  </div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

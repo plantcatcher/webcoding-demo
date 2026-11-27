@@ -6,6 +6,12 @@
       "runtimeExecutable": "/Users/zayn/.local/bin/npm",
       "runtimeArgs": ["run", "dev"],
       "port": 4321
+    },
+    {
+      "name": "astro-dev-4324",
+      "runtimeExecutable": "/Users/zayn/.local/bin/npm",
+      "runtimeArgs": ["run", "dev", "--", "--port", "4324"],
+      "port": 4324
     }
   ]
 }
