@@ -1,0 +1,40 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { copy } from '../content/copy';
+import { GITHUB_REPO } from '../consts';
+---
+
+<BaseLayout title={copy.nav.about}>
+  <section class="mx-auto max-w-3xl px-4 py-16 sm:px-6">
+    <h1 class="text-3xl font-bold text-ink">{copy.about.title}</h1>
+    <p class="mt-5 text-lg leading-relaxed text-ink-soft">{copy.about.mission}</p>
+
+    <h2 class="mt-12 text-xl font-bold text-ink">{copy.about.howTitle}</h2>
+    <ol class="mt-4 space-y-3">
+      {
+        copy.about.howSteps.map((step, i) => (
+          <li class="flex gap-3 rounded-xl border border-slate-200 bg-white p-4">
+            <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-brand-soft text-sm font-medium text-brand">
+              {i + 1}
+            </span>
+            <p class="text-ink-soft">{step}</p>
+          </li>
+        ))
+      }
+    </ol>
+
+    <h2 class="mt-12 text-xl font-bold text-ink">{copy.about.licenseTitle}</h2>
+    <p class="mt-4 leading-relaxed text-ink-soft">{copy.about.licenseBody}</p>
+
+    <div class="mt-12 rounded-xl bg-brand-soft p-6 text-center">
+      <p class="text-ink">{copy.free.body}</p>
+      <a
+        href={GITHUB_REPO}
+        rel="noopener"
+        class="mt-4 inline-flex items-center gap-2 rounded-full bg-ink px-5 py-2 text-sm font-medium text-white hover:opacity-85"
+      >
+        {copy.footer.github} ↗
+      </a>
+    </div>
+  </section>
+</BaseLayout>

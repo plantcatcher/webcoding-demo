@@ -1,0 +1,23 @@
+---
+import TemplateCard from './TemplateCard.astro';
+import type { Template } from '../data/templates';
+import { copy } from '../content/copy';
+
+interface Props {
+  templates: Template[];
+}
+
+const { templates } = Astro.props;
+---
+
+{
+  templates.length === 0 ? (
+    <p class="py-12 text-center text-ink-soft">{copy.empty}</p>
+  ) : (
+    <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      {templates.map((t) => (
+        <TemplateCard template={t} />
+      ))}
+    </div>
+  )
+}

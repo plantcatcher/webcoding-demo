@@ -1,0 +1,40 @@
+# WebCoding
+
+全部免费的网页模板画廊 —— 每个模板都可在线预览、下载 ZIP，并附带 AI 复刻提示词。
+
+域名：<https://webcoding.com.cn>
+
+## 技术栈
+
+- Astro 5（静态生成）+ Tailwind CSS v4（`@tailwindcss/vite`）
+- 模板为纯 HTML/CSS/JS，存放在 `public/preview/<slug>/`，无需构建即可 iframe 预览
+
+## 常用命令
+
+```bash
+npm run dev      # 本地开发
+npm run build    # 构建到 dist/（自动先跑 prebuild 生成 zip）
+npm run zip      # 单独打包所有已发布模板 → public/zips/
+npm run thumbs   # 用 Playwright 自动生成 cover.png 和 og-default.png
+```
+
+## 新增一个模板
+
+1. 复制 `public/preview/_template/` 为 `public/preview/<你的-slug>/`（slug 用小写连字符）
+2. 在里面开发模板：`index.html` / `style.css` / `app.js`，保持零依赖
+3. 填好 `meta.json`（title/description/category/tags/prompt…），把 `status` 改为 `"published"`
+4. `npm run thumbs` 生成封面，`npm run zip` 或 `npm run build` 生成下载包
+5. 模板详情页、分类页、首页卡片会自动出现——无需改代码
+
+## 目录约定
+
+| 路径 | 作用 |
+| --- | --- |
+| `public/preview/<slug>/` | 模板源码（iframe 预览 + zip 打包的唯一来源） |
+| `src/data/templates.ts` | 注册表：glob 所有 meta.json + zod 校验 |
+| `src/content/copy.ts` | 全站中文文案 |
+| `src/consts.ts` | 站点名、分类、GitHub 仓库地址 |
+
+## 环境注意
+
+本机 `~/opt/bin/npm` 是坏 shim，请保证 `~/.local/bin` 在 PATH 前面（`.claude/launch.json` 已用绝对路径）。

@@ -1,0 +1,12 @@
+{
+  "title": "极简排版作品集",
+  "slug": "minimal-portfolio",
+  "description": "米白底色 + 衬线排版 + 大留白的个人作品集单页，作品列表 hover 位移、区块滚动显现。适合设计师、摄影师、写作者的个人主页。",
+  "category": "portfolio",
+  "tags": ["作品集", "极简", "排版", "滚动动画"],
+  "tech": ["HTML", "CSS", "JS"],
+  "prompt": "请用纯 HTML/CSS/JS（不依赖框架和构建工具，三个文件：index.html / style.css / app.js）帮我实现一个「极简排版的个人作品集单页」。风格要求：米白底色（#fafaf7）、深墨文字、Georgia + 宋体系衬线字体、极大留白，整体气质安静克制，像一本杂志内页。结构要求：1）顶部细线分隔的吸顶导航，左侧「STUDIO·A」字标（宽字距），右侧三个锚点链接（作品/关于/联系）；2）Hero 区：小号无衬线全大写 kicker（Design & Developer，字距 4px），然后是超大衬线标题「做出/留白会说话/的设计。」分三行（clamp 44–96px，行高 1.18），下面一段灰色引言；3）作品列表：三条记录，每条是顶部细线分隔的行，左侧序号（01/02/03，小号无衬线灰色）、中间作品名（26px 衬线）+ 类型年份小字、右侧「→」箭头；hover 时整行向右缩进 18px、箭头右移 8px 变黑；4）关于区：一段两行的衬线引言；5）联系区：居中「想一起做点安静的网页？」+ 超大邮箱链接，下划线样式，hover 变灰；6）JS：用 IntersectionObserver 给所有 .reveal 元素在进入视口时加 .visible，做 28px 上移 + 淡入的滚动显现，尊重 prefers-reduced-motion；7）移动端 560px 下作品名缩小、序号隐藏，min-width 375px 不破版。",
+  "createdAt": "2026-11-28",
+  "featured": true,
+  "status": "published"
+}

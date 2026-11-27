@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>玻璃拟态登录页</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div class="blob blob-3"></div>
+
+  <main class="card">
+    <div class="logo">◈</div>
+    <h1>欢迎回来</h1>
+    <p class="sub">登录以继续你的旅程</p>
+
+    <form id="login-form" novalidate>
+      <label class="field">
+        <span>邮箱</span>
+        <input type="email" name="email" placeholder="you@example.com" required>
+      </label>
+      <label class="field">
+        <span>密码</span>
+        <input type="password" name="password" placeholder="••••••••" minlength="6" required>
+      </label>
+      <div class="row">
+        <label class="check"><input type="checkbox" checked> 记住我</label>
+        <a href="#" class="link">忘记密码？</a>
+      </div>
+      <button type="submit" class="submit">登 录</button>
+      <p id="msg" class="msg" role="status"></p>
+    </form>
+
+    <p class="foot">还没有账号？<a href="#" class="link">立即注册</a></p>
+  </main>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

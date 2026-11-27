@@ -1,0 +1,61 @@
+import { z } from 'astro:schema';
+import { CATEGORIES, type Category } from '../consts';
+
+const metaSchema = z.object({
+  title: z.string(),
+  slug: z.string().regex(/^[a-z0-9-]+$/),
+  description: z.string(),
+  category: z.enum(Object.keys(CATEGORIES) as [Category, ...Category[]]),
+  tags: z.array(z.string()).default([]),
+  tech: z.array(z.string()).default([]),
+  prompt: z.string(),
+  createdAt: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+  featured: z.boolean().default(false),
+  status: z.enum(['published', 'draft']).default('published'),
+});
+
+export type TemplateMeta = z.infer<typeof metaSchema>;
+
+export interface Template extends TemplateMeta {
+  previewUrl: string;
+  coverUrl: string;
+  zipUrl: string;
+}
+
+// 模板原始文件即唯一事实来源：public/preview/<slug>/
+const metaModules = import.meta.glob<Record<string, unknown>>(
+  '/public/preview/*/meta.json',
+  { eager: true, import: 'default' },
+);
+
+export function getAllTemplates(): Template[] {
+  const templates: Template[] = [];
+  for (const [path, raw] of Object.entries(metaModules)) {
+    const dir = path.split('/').at(-2) ?? '';
+    if (dir.startsWith('_')) continue; // 脚手架目录
+    const parsed = metaSchema.safeParse(raw);
+    if (!parsed.success) {
+      console.warn(`[templates] 跳过无效 meta: ${path}`, parsed.error.issues);
+      continue;
+    }
+    const meta = parsed.data;
+    if (meta.status !== 'published') continue;
+    templates.push({
+      ...meta,
+      previewUrl: `/preview/${meta.slug}/index.html`,
+      coverUrl: `/preview/${meta.slug}/cover.png`,
+      zipUrl: `/zips/${meta.slug}.zip`,
+    });
+  }
+  return templates.sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+}
+
+export function getTemplate(slug: string): Template | undefined {
+  return getAllTemplates().find((t) => t.slug === slug);
+}
+
+export function getRelated(template: Template, limit = 3): Template[] {
+  return getAllTemplates()
+    .filter((t) => t.slug !== template.slug && t.category === template.category)
+    .slice(0, limit);
+}

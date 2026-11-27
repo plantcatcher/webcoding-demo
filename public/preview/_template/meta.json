@@ -1,0 +1,12 @@
+{
+  "title": "模板标题",
+  "slug": "template-slug",
+  "description": "一句话描述这个模板适合什么场景",
+  "category": "landing",
+  "tags": ["标签1", "标签2"],
+  "tech": ["HTML", "CSS", "JS"],
+  "prompt": "请用纯 HTML/CSS/JS 帮我实现一个……（写一段能让 AI 一键复刻这个模板的提示词，描述清楚风格、结构、配色和交互）",
+  "createdAt": "2026-11-28",
+  "featured": false,
+  "status": "draft"
+}

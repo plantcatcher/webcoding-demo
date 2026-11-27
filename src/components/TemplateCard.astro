@@ -1,0 +1,59 @@
+---
+import { CATEGORIES } from '../consts';
+import type { Template } from '../data/templates';
+
+interface Props {
+  template: Template;
+}
+
+const { template } = Astro.props;
+const categoryLabel = CATEGORIES[template.category];
+---
+
+<article
+  class="group overflow-hidden rounded-xl border border-slate-200 bg-white transition-shadow hover:shadow-lg"
+  data-category={template.category}
+  data-tags={template.tags.join(',')}
+>
+  <a href={`/templates/${template.slug}/`} class="block">
+    <div class="relative aspect-[16/10] overflow-hidden bg-slate-100">
+      <img
+        src={template.coverUrl}
+        alt={`${template.title} 预览图`}
+        loading="lazy"
+        class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+        onerror="this.style.display='none'"
+      />
+      <span class="absolute left-2 top-2 rounded-full bg-emerald-500/90 px-2 py-0.5 text-xs font-medium text-white">
+        免费
+      </span>
+      {
+        template.featured && (
+          <span class="absolute right-2 top-2 rounded-full bg-amber-400/95 px-2 py-0.5 text-xs font-medium text-amber-950">
+            精选
+          </span>
+        )
+      }
+    </div>
+    <div class="p-4">
+      <div class="flex items-center justify-between gap-2">
+        <h3 class="font-semibold text-ink group-hover:text-brand">{template.title}</h3>
+        <span class="shrink-0 rounded bg-slate-100 px-2 py-0.5 text-xs text-ink-soft">
+          {categoryLabel}
+        </span>
+      </div>
+      <p class="mt-1.5 line-clamp-2 text-sm text-ink-soft">{template.description}</p>
+      {
+        template.tags.length > 0 && (
+          <ul class="mt-2.5 flex flex-wrap gap-1.5">
+            {template.tags.slice(0, 4).map((tag) => (
+              <li class="rounded-full bg-slate-50 px-2 py-0.5 text-xs text-slate-500 ring-1 ring-slate-200">
+                {tag}
+              </li>
+            ))}
+          </ul>
+        )
+      }
+    </div>
+  </a>
+</article>

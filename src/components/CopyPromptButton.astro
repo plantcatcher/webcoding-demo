@@ -1,0 +1,41 @@
+---
+import { copy } from '../content/copy';
+
+interface Props {
+  prompt: string;
+}
+
+const { prompt } = Astro.props;
+---
+
+<button
+  type="button"
+  id="copy-prompt-btn"
+  data-prompt={prompt}
+  class="inline-flex items-center gap-1.5 rounded-full bg-brand px-4 py-2 text-sm font-medium text-white shadow-sm transition-colors hover:bg-indigo-700"
+>
+  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <rect x="9" y="9" width="13" height="13" rx="2" />
+    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+  </svg>
+  {copy.detail.copyPrompt}
+</button>
+
+<script>
+  const btn = document.getElementById('copy-prompt-btn');
+  btn?.addEventListener('click', async () => {
+    const text = btn.getAttribute('data-prompt') ?? '';
+    try {
+      await navigator.clipboard.writeText(text);
+    } catch {
+      // 降级：非安全上下文时用 textarea 复制
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      ta.remove();
+    }
+    (window as any).showToast?.('已复制提示词，粘贴到 AI 即可复刻');
+  });
+</script>

@@ -1,0 +1,42 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import TemplateGrid from '../../components/TemplateGrid.astro';
+import { getAllTemplates } from '../../data/templates';
+import { CATEGORIES, type Category } from '../../consts';
+import { copy } from '../../content/copy';
+
+export function getStaticPaths() {
+  const all = getAllTemplates();
+  return (Object.keys(CATEGORIES) as Category[]).map((cat) => ({
+    params: { category: cat },
+    props: {
+      label: CATEGORIES[cat],
+      templates: all.filter((t) => t.category === cat),
+    },
+  }));
+}
+
+interface Props {
+  label: string;
+  templates: ReturnType<typeof getAllTemplates>;
+}
+
+const { label, templates } = Astro.props;
+const { category } = Astro.params;
+---
+
+<BaseLayout title={`${label}模板`} description={`免费${label}网页模板，全部附带 AI 复刻提示词`}>
+  <section class="mx-auto max-w-6xl px-4 py-12 sm:px-6">
+    <nav class="mb-5 text-sm text-ink-soft" aria-label="面包屑">
+      <a href="/templates/" class="hover:text-brand">{copy.nav.templates}</a>
+      <span class="mx-2 text-slate-300">/</span>
+      <span class="text-ink">{label}</span>
+    </nav>
+    <h1 class="text-3xl font-bold text-ink">{label}</h1>
+    <p class="mt-2 text-sm text-ink-soft">{templates.length} 个模板 · 全部免费</p>
+
+    <div class="mt-8">
+      <TemplateGrid templates={templates} />
+    </div>
+  </section>
+</BaseLayout>

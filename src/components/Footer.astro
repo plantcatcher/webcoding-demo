@@ -1,0 +1,42 @@
+---
+import { SITE_TITLE, GITHUB_REPO, CATEGORIES } from '../consts';
+import { copy } from '../content/copy';
+
+const year = new Date().getFullYear();
+const copyright = copy.footer.copyright.replace('{year}', String(year));
+---
+
+<footer class="mt-16 border-t border-slate-200 bg-white">
+  <div class="mx-auto grid max-w-6xl gap-8 px-4 py-10 sm:grid-cols-3 sm:px-6">
+    <div>
+      <div class="font-bold">{SITE_TITLE}</div>
+      <p class="mt-2 text-sm text-ink-soft">{copy.footer.tagline}</p>
+    </div>
+    <nav aria-label={copy.footer.links}>
+      <div class="text-sm font-medium text-ink">{copy.footer.links}</div>
+      <ul class="mt-3 space-y-2 text-sm text-ink-soft">
+        <li><a class="hover:text-brand" href="/templates/">{copy.nav.templates}</a></li>
+        <li><a class="hover:text-brand" href="/about/">{copy.nav.about}</a></li>
+        <li><a class="hover:text-brand" href={GITHUB_REPO} rel="noopener">{copy.footer.github}</a></li>
+        <li><a class="hover:text-brand" href="/sitemap-index.xml">{copy.footer.sitemap}</a></li>
+      </ul>
+    </nav>
+    <nav aria-label={copy.footer.categories}>
+      <div class="text-sm font-medium text-ink">{copy.footer.categories}</div>
+      <ul class="mt-3 grid grid-cols-2 gap-2 text-sm text-ink-soft">
+        {
+          Object.entries(CATEGORIES).map(([key, label]) => (
+            <li>
+              <a class="hover:text-brand" href={`/categories/${key}/`}>
+                {label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+  </div>
+  <div class="border-t border-slate-100 py-4 text-center text-xs text-slate-400">
+    {copyright}
+  </div>
+</footer>

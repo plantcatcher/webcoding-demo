@@ -1,0 +1,70 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import TemplateCard from '../../components/TemplateCard.astro';
+import { getAllTemplates } from '../../data/templates';
+import { CATEGORIES } from '../../consts';
+import { copy } from '../../content/copy';
+
+const templates = getAllTemplates();
+const cats = [...new Set(templates.map((t) => t.category))];
+---
+
+<BaseLayout title={copy.nav.templates}>
+  <section class="mx-auto max-w-6xl px-4 py-12 sm:px-6">
+    <h1 class="text-3xl font-bold text-ink">{copy.sections.allTemplates}</h1>
+    <p class="mt-2 text-sm text-ink-soft">共 {templates.length} 个 · 全部免费</p>
+
+    <!-- 分类筛选 -->
+    <div class="mt-6 flex flex-wrap gap-2" id="filter-bar" role="group" aria-label={copy.filter.hint}>
+      <button
+        type="button"
+        data-filter="all"
+        class="filter-btn rounded-full bg-brand px-4 py-1.5 text-sm text-white"
+      >
+        {copy.filter.all}
+      </button>
+      {
+        cats.map((c) => (
+          <button
+            type="button"
+            data-filter={c}
+            class="filter-btn rounded-full bg-slate-100 px-4 py-1.5 text-sm text-ink-soft transition-colors hover:bg-slate-200"
+          >
+            {CATEGORIES[c]}
+          </button>
+        ))
+      }
+    </div>
+
+    <div class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3" id="template-grid">
+      {templates.map((t) => <TemplateCard template={t} />)}
+    </div>
+    <p id="empty-hint" class="hidden py-12 text-center text-ink-soft">{copy.empty}</p>
+  </section>
+</BaseLayout>
+
+<script>
+  const btns = document.querySelectorAll<HTMLButtonElement>('.filter-btn');
+  const cards = document.querySelectorAll<HTMLElement>('#template-grid article');
+  const emptyHint = document.getElementById('empty-hint');
+
+  btns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const filter = btn.dataset.filter;
+      btns.forEach((b) => {
+        const active = b === btn;
+        b.classList.toggle('bg-brand', active);
+        b.classList.toggle('text-white', active);
+        b.classList.toggle('bg-slate-100', !active);
+        b.classList.toggle('text-ink-soft', !active);
+      });
+      let visible = 0;
+      cards.forEach((card) => {
+        const show = filter === 'all' || card.dataset.category === filter;
+        card.classList.toggle('hidden', !show);
+        if (show) visible++;
+      });
+      emptyHint?.classList.toggle('hidden', visible > 0);
+    });
+  });
+</script>

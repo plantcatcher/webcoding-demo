@@ -1,0 +1,67 @@
+---
+import { copy } from '../content/copy';
+
+interface Props {
+  src: string;
+}
+
+const { src } = Astro.props;
+const sizes = [
+  { key: 'desktop', label: copy.detail.sizes.desktop, width: '100%' },
+  { key: 'tablet', label: copy.detail.sizes.tablet, width: '768px' },
+  { key: 'mobile', label: copy.detail.sizes.mobile, width: '375px' },
+];
+---
+
+<div class="overflow-hidden rounded-xl border border-slate-200 bg-white">
+  <div class="flex items-center justify-between border-b border-slate-100 px-3 py-2">
+    <div class="flex gap-1.5" id="viewport-btns" role="group" aria-label={copy.detail.preview}>
+      {
+        sizes.map((s) => (
+          <button
+            type="button"
+            data-width={s.width}
+            class:list={[
+              'rounded-full px-3 py-1 text-xs transition-colors',
+              s.key === 'desktop'
+                ? 'bg-brand text-white'
+                : 'bg-slate-100 text-ink-soft hover:bg-slate-200',
+            ]}
+          >
+            {s.label}
+          </button>
+        ))
+      }
+    </div>
+    <a
+      href={src}
+      target="_blank"
+      rel="noopener"
+      class="text-xs text-ink-soft underline-offset-2 hover:text-brand hover:underline"
+    >
+      {copy.detail.openNewTab} ↗
+    </a>
+  </div>
+  <div class="preview-viewport flex justify-center bg-slate-50 p-3 sm:p-4">
+    <div id="viewport" class="w-full overflow-hidden rounded-lg bg-white shadow-inner" style="max-width:100%">
+      <iframe src={src} title={copy.detail.preview} loading="lazy" class="h-[560px] w-full"></iframe>
+    </div>
+  </div>
+</div>
+
+<script>
+  const viewport = document.getElementById('viewport');
+  const btns = document.querySelectorAll<HTMLButtonElement>('#viewport-btns [data-width]');
+  btns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      if (viewport) viewport.style.maxWidth = btn.dataset.width ?? '100%';
+      btns.forEach((b) => {
+        const active = b === btn;
+        b.classList.toggle('bg-brand', active);
+        b.classList.toggle('text-white', active);
+        b.classList.toggle('bg-slate-100', !active);
+        b.classList.toggle('text-ink-soft', !active);
+      });
+    });
+  });
+</script>
