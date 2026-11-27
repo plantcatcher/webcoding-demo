@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>纸上 · 一个关于写作的独立博客</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="topnav">
+    <a class="brand" href="#">纸上<span>ZHISHANG</span></a>
+    <nav class="nav-links">
+      <a href="#featured">头版</a>
+      <a href="#latest">最新</a>
+      <a href="#tags">专栏</a>
+      <a href="#newsletter">订阅</a>
+    </nav>
+    <button class="theme-btn" id="themeToggle" aria-label="切换夜间模式">
+      <span class="sun">☀</span><span class="moon">☾</span>
+    </button>
+  </header>
+
+  <!-- 头版：头条 + 侧栏 -->
+  <section id="featured" class="front reveal">
+    <article class="headline" id="headlineArticle"></article>
+    <aside class="front-side">
+      <div class="side-block">
+        <h3 class="side-title">编辑精选</h3>
+        <div id="editorsPicks"></div>
+      </div>
+      <div class="side-block">
+        <h3 class="side-title">关于本站</h3>
+        <p class="side-about">一个人写的独立博客。每周两篇,写写作方法、慢生活和一些值得再看第二遍的旧书。</p>
+        <div class="stats">
+          <div><b id="statPosts">0</b><span>篇随笔</span></div>
+          <div><b id="statReaders">0</b><span>订阅者</span></div>
+        </div>
+      </div>
+    </aside>
+  </section>
+
+  <!-- 头条轮播条 -->
+  <div class="ticker-wrap">
+    <div class="ticker" id="ticker"></div>
+  </div>
+
+  <!-- 最新文章 -->
+  <main class="container">
+    <section id="latest" class="latest reveal">
+      <div class="section-head">
+        <h2>最新随笔</h2>
+        <div class="search-box">
+          <input type="search" id="searchInput" placeholder="搜索标题或摘要…" aria-label="搜索文章">
+          <span class="search-icon">⌕</span>
+        </div>
+      </div>
+      <div class="chips" id="tagChips"></div>
+      <ul class="post-list" id="postList"></ul>
+      <p class="empty" id="emptyState" hidden>没有找到匹配的文章,换个关键词试试。</p>
+      <button class="more-btn" id="loadMore">加载更早的文章</button>
+    </section>
+
+    <!-- 专栏标签云 -->
+    <section id="tags" class="columns-sec reveal">
+      <h2>专栏</h2>
+      <div class="tag-cloud" id="tagCloud"></div>
+    </section>
+
+    <!-- 订阅 -->
+    <section id="newsletter" class="newsletter reveal">
+      <p class="nl-kicker">NEWSLETTER</p>
+      <h2>每周一封信,<br>只谈写作与慢生活。</h2>
+      <p class="nl-sub">周日晚 8 点发出,随时可以退订。不写废话,不卖课。</p>
+      <form class="nl-form" id="nlForm">
+        <input type="email" placeholder="you@example.com" required aria-label="邮箱地址">
+        <button type="submit">订阅</button>
+      </form>
+      <p class="nl-msg" id="nlMsg" hidden>已收到!第一封信将在周日晚抵达。</p>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>© 2026 纸上 ZHISHANG · 用文字抵抗遗忘</p>
+    <p class="foot-links"><a href="#">RSS</a><a href="#">归档</a><a href="#">友邻</a></p>
+  </footer>
+
+  <!-- 阅读弹层 -->
+  <div class="reader" id="reader" hidden>
+    <div class="reader-mask" data-close></div>
+    <article class="reader-panel" role="dialog" aria-modal="true">
+      <button class="reader-close" data-close aria-label="关闭">×</button>
+      <div class="reader-body" id="readerBody"></div>
+      <div class="reader-progress"><i id="readerProgress"></i></div>
+    </article>
+  </div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

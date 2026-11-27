@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pulse 启明 · 让团队的工作有脉搏</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="topnav" id="topnav">
+    <a class="brand" href="#">Pulse<span>启明</span></a>
+    <nav class="nav-links">
+      <a href="#features">功能</a>
+      <a href="#steps">流程</a>
+      <a href="#pricing">定价</a>
+      <a href="#reviews">评价</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="nav-right">
+      <button class="icon-btn" id="themeToggle" aria-label="切换主题">
+        <span class="t-sun">☀</span><span class="t-moon">☾</span>
+      </button>
+      <button class="btn btn-ink btn-sm" id="navTrial">免费试用</button>
+      <button class="icon-btn nav-burger" id="navBurger" aria-label="菜单">☰</button>
+    </div>
+  </header>
+
+  <div class="mnav" id="mnav">
+    <a href="#features">功能</a>
+    <a href="#steps">流程</a>
+    <a href="#pricing">定价</a>
+    <a href="#reviews">评价</a>
+    <a href="#faq">FAQ</a>
+    <button class="btn btn-ink" id="mnavTrial">免费试用 14 天</button>
+  </div>
+
+  <!-- Hero -->
+  <section class="hero">
+    <a class="announce" href="#pricing">
+      <b>NEW</b>
+      <span>Pulse 2.0 已上线 — 自动化引擎全面升级</span>
+      <i>→</i>
+    </a>
+    <h1 class="hero-title">
+      让你的团队工作<br>
+      <span class="rotor"><span class="rotor-list" id="rotorList"><span>一目了然</span><span>自动流转</span><span>有脉搏</span><span>一目了然</span></span></span>
+    </h1>
+    <p class="hero-sub">Pulse 把任务、进度、协作和报告放在同一条脉搏上 — 不用开会，也能知道每件大事小事走到了哪一步。</p>
+    <div class="hero-cta">
+      <button class="btn btn-ink" id="heroTrial">免费试用 14 天</button>
+      <a class="btn btn-ghost" href="#heroShot">看看界面 <i>↓</i></a>
+    </div>
+    <div class="hero-proof">
+      <div class="mini-avs">
+        <span class="av" style="--c:#c9662f">黄</span>
+        <span class="av" style="--c:#4a7a5e">陈</span>
+        <span class="av" style="--c:#5a6ea8">林</span>
+        <span class="av" style="--c:#a85a7a">苏</span>
+      </div>
+      <p><b>★★★★★</b> 4.9 · 来自 2,300+ 团队的评分 · 无需信用卡</p>
+    </div>
+
+    <!-- 产品界面 mockup（纯 CSS） -->
+    <div class="hero-shot" id="heroShot">
+      <div class="float-card fc-left">
+        <span class="fc-k">本周交付</span>
+        <b>+18%</b>
+        <svg viewBox="0 0 80 24" preserveAspectRatio="none"><polyline points="0,18 12,14 24,16 36,10 48,12 60,6 72,8 80,3" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+      </div>
+      <div class="float-card fc-right">
+        <div class="fc-avatars">
+          <span class="av" style="--c:#4a7a5e">陈</span>
+          <span class="av" style="--c:#5a6ea8">林</span>
+          <span class="av" style="--c:#c9662f">黄</span>
+        </div>
+        <p><b>3</b> 人同时在线协作</p>
+      </div>
+
+      <div class="app">
+        <div class="app-bar">
+          <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+          <span class="app-url">pulse.app/dashboard</span>
+          <svg class="app-bell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 17h5l-1.4-1.4A2 2 0 0 1 18 14.2V11a6 6 0 1 0-12 0v3.2a2 2 0 0 1-.6 1.4L4 17h5"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>
+        </div>
+        <div class="app-main">
+          <aside class="app-side">
+            <div class="side-brand"><i></i>Pulse</div>
+            <p class="side-label">工作区</p>
+            <div class="side-item active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg>总览</div>
+            <div class="side-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 11l3 3 8-8"/><path d="M20 12v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/></svg>任务<span class="side-badge">12</span></div>
+            <div class="side-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19h16M4 5h16M4 12h10"/></svg>里程碑</div>
+            <p class="side-label">自动化</p>
+            <div class="side-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8z"/></svg>流程规则</div>
+            <div class="side-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 20h18M7 16v-5m5 5V8m5 8V4"/></svg>报表</div>
+            <div class="side-card">
+              <b>Pro 试用中</b>
+              <span>剩余 9 天</span>
+              <div class="side-prog"><i style="width:64%"></i></div>
+            </div>
+          </aside>
+          <div class="app-body">
+            <div class="app-topbar">
+              <div>
+                <b>Q4 产品冲刺</b>
+                <span class="tb-date">10月27日 — 11月28日</span>
+              </div>
+              <div class="app-avs">
+                <span class="av" style="--c:#c9662f">黄</span>
+                <span class="av" style="--c:#4a7a5e">陈</span>
+                <span class="av" style="--c:#5a6ea8">林</span>
+                <span class="av av-more">+5</span>
+              </div>
+            </div>
+            <div class="tiles">
+              <div class="tile"><span>进行中</span><b id="tileOpen">—</b><i>比上周 -3</i></div>
+              <div class="tile"><span>已完成</span><b id="tileDone">—</b><i>比上周 +9</i></div>
+              <div class="tile"><span>周期均值</span><b id="tileAvg">—</b><i>目标 5 天</i></div>
+            </div>
+            <div class="chart-card">
+              <div class="chart-head">
+                <b>交付吞吐趋势</b>
+                <span class="chart-delta" id="chartDelta">▲ 23%</span>
+                <div class="seg" id="rangeSeg">
+                  <button class="on" data-range="7">7天</button>
+                  <button data-range="30">30天</button>
+                  <button data-range="90">90天</button>
+                </div>
+              </div>
+              <svg id="chartSvg" viewBox="0 0 560 150" preserveAspectRatio="none" aria-hidden="true"></svg>
+              <div class="chart-x" id="chartX"></div>
+            </div>
+            <div class="kanban" id="kanban">
+              <div class="kcol" data-col="todo">
+                <div class="khead"><i class="kd" style="--kc:#c9862f"></i>待办<b class="kcount">2</b><button class="kadd">+</button></div>
+                <div class="klist"></div>
+                <form class="kform"><input type="text" placeholder="添加卡片…" maxlength="24"><button type="submit">添加</button></form>
+              </div>
+              <div class="kcol" data-col="doing">
+                <div class="khead"><i class="kd" style="--kc:#5a6ea8"></i>进行中<b class="kcount">2</b><button class="kadd">+</button></div>
+                <div class="klist"></div>
+                <form class="kform"><input type="text" placeholder="添加卡片…" maxlength="24"><button type="submit">添加</button></form>
+              </div>
+              <div class="kcol" data-col="done">
+                <div class="khead"><i class="kd" style="--kc:#4a7a5e"></i>已完成<b class="kcount">2</b><button class="kadd">+</button></div>
+                <div class="klist"></div>
+                <form class="kform"><input type="text" placeholder="添加卡片…" maxlength="24"><button type="submit">添加</button></form>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Logo 墙 -->
+  <div class="logos">
+    <p class="logos-label">2,300+ 团队的共同选择</p>
+    <div class="logos-track">
+      <div class="logos-inner">
+        <span>山河科技</span><span>NORTH WIND</span><span>拾光文化</span><span>LOOP LAB</span><span>白鲸数据</span><span>霁风工作室</span><span>ORIGIN</span><span>南岸设计</span>
+        <span>山河科技</span><span>NORTH WIND</span><span>拾光文化</span><span>LOOP LAB</span><span>白鲸数据</span><span>霁风工作室</span><span>ORIGIN</span><span>南岸设计</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 功能 Bento -->
+  <section class="section" id="features">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="kicker">功能</p>
+        <h2>一个面板，管好整个团队</h2>
+        <p class="section-sub">不为「管理」增加管理，每个功能都只为了一件事：让进展自己说话。</p>
+      </div>
+      <div class="bento">
+        <div class="bcell b-a reveal">
+          <span class="b-ico">⌘</span>
+          <h3>看板 · 甘特 · 报表，同一批数据</h3>
+          <p>任务在所有视图之间自动同步：看板上拖动的每一步，都实时反映在甘特和吞吐报表里。</p>
+          <div class="view-pills"><span class="on">看板</span><span>甘特</span><span>日历</span><span>报表</span></div>
+        </div>
+        <div class="bcell b-b reveal">
+          <span class="b-ico">⚡</span>
+          <h3>自动化引擎</h3>
+          <p>用一句「当…就…」把重复劳动交给规则。</p>
+          <div class="rule-chip"><i>当</i>PR 合并完成<i>就</i>把任务移到「验收」<span class="rule-on">已启用</span></div>
+          <div class="rule-chip"><i>当</i>任务逾期 2 天<i>就</i>通知负责人<span class="rule-on">已启用</span></div>
+        </div>
+        <div class="bcell reveal">
+          <span class="b-ico">✎</span>
+          <h3>文档与任务联动</h3>
+          <p>文档里 <code>@任务</code> 即嵌入实时状态，方案、会议纪要和工作流不再分家。</p>
+        </div>
+        <div class="bcell reveal">
+          <span class="b-ico">◈</span>
+          <h3>细粒度权限</h3>
+          <p>按工作区 / 项目 / 单条任务控制可见性，外包和甲方也能安全进来。</p>
+        </div>
+        <div class="bcell reveal">
+          <span class="b-ico">✦</span>
+          <h3>全端同步</h3>
+          <p>Web / macOS / iOS / Android，离线改动自动合并，地铁里也能推进工作。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 数据横条 -->
+  <section class="band reveal">
+    <div class="container band-grid">
+      <div class="band-item"><span class="b-num" data-count="2300">0</span><span class="b-label">团队在使用</span></div>
+      <div class="band-item"><span class="b-num" data-count="32" data-suffix="%">0</span><span class="b-label">交付周期平均缩短</span></div>
+      <div class="band-item"><span class="b-num" data-count="99.99" data-decimals="2" data-suffix="%">0</span><span class="b-label">全年服务可用率</span></div>
+      <div class="band-item"><span class="b-num" data-count="48" data-prefix="<" data-suffix="h">0</span><span class="b-label">客服平均响应时长</span></div>
+    </div>
+    <p class="band-note">* 来自 2026 年 6 月 2,146 份有效客户调研</p>
+  </section>
+
+  <!-- 工作方式 -->
+  <section class="section" id="steps">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="kicker">工作方式</p>
+        <h2>四步上手，当天见效</h2>
+      </div>
+      <ol class="steps">
+        <li class="reveal"><span class="step-no">01</span><h3>创建空间</h3><p>用一个邀请链接把团队聚进来，按项目划分工作区。</p></li>
+        <li class="reveal"><span class="step-no">02</span><h3>导入任务</h3><p>支持 CSV / Trello / Jira 一键迁移，历史任务三分钟归位。</p></li>
+        <li class="reveal"><span class="step-no">03</span><h3>配上自动化</h3><p>从 20+ 规则模板里挑几条，重复流程从此自己跑。</p></li>
+        <li class="reveal"><span class="step-no">04</span><h3>看报表迭代</h3><p>每周自动生成的脉搏报告告诉你该调哪里。</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 定价 -->
+  <section class="section" id="pricing">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="kicker">定价</p>
+        <h2>按团队大小算，简单透明</h2>
+        <p class="section-sub">拖动滑杆选择团队规模，每一档价格都实时算给你看。</p>
+      </div>
+
+      <div class="billing reveal">
+        <span>人数 <b id="seatNum">8</b></span>
+        <input type="range" id="seatRange" min="3" max="50" value="8" aria-label="团队人数">
+        <div class="seg seg-lg">
+          <button class="on" data-billing="month">按月付</button>
+          <button data-billing="year">按年付</button>
+        </div>
+        <span class="save-tag">年付省 20%</span>
+      </div>
+
+      <div class="plans reveal" id="planGrid"></div>
+      <p class="pricing-note">所有付费档均含：SSL、每日备份、99.9% SLA、随时导出数据。超过 50 人请联系商务。</p>
+    </div>
+  </section>
+
+  <!-- 评价 -->
+  <section class="section" id="reviews">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="kicker">评价</p>
+        <h2>他们这样说</h2>
+      </div>
+      <div class="quotes" id="quoteGrid"></div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section" id="faq">
+    <div class="container container-narrow">
+      <div class="section-head reveal">
+        <p class="kicker">FAQ</p>
+        <h2>常见问题</h2>
+      </div>
+      <div class="faq" id="faqList"></div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-sec">
+    <div class="container">
+      <div class="cta reveal">
+        <h2>现在就给团队<br>接上一条脉搏。</h2>
+        <p>14 天专业版免费试用，随时取消，数据永远是你的。</p>
+        <form class="cta-form" id="ctaForm" novalidate>
+          <input type="email" id="ctaEmail" placeholder="工作邮箱" aria-label="工作邮箱">
+          <button class="btn btn-lime" type="submit">开始试用</button>
+        </form>
+        <p class="cta-msg" id="ctaMsg"></p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <div class="container foot-grid">
+      <div class="foot-brand">
+        <a class="brand" href="#">Pulse<span>启明</span></a>
+        <p>让团队的工作有脉搏。<br>一款为中小团队打造的实时工作面板。</p>
+      </div>
+      <div class="foot-col"><h4>产品</h4><a href="#features">功能</a><a href="#steps">工作方式</a><a href="#pricing">定价</a><a href="#">更新日志</a></div>
+      <div class="foot-col"><h4>资源</h4><a href="#">帮助中心</a><a href="#">API 文档</a><a href="#">迁移指南</a><a href="#">路线图</a></div>
+      <div class="foot-col"><h4>公司</h4><a href="#">关于我们</a><a href="#">招聘</a><a href="#">隐私</a><a href="#">条款</a></div>
+    </div>
+    <div class="container foot-bar">
+      <span>© 2026 Pulse 启明 · 虚构产品 Demo</span>
+      <span>Made with HTML / CSS / JS</span>
+    </div>
+  </footer>
+
+  <!-- 免费试用弹窗 -->
+  <div class="modal" id="trialModal" hidden>
+    <div class="mask" data-close></div>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="trialTitle">
+      <button class="modal-x" data-close aria-label="关闭">×</button>
+      <h3 id="trialTitle">开始 14 天免费试用</h3>
+      <p class="modal-sub">专业版全部功能 · 最多 20 人 · 无需信用卡</p>
+      <ul class="modal-perks">
+        <li>无限工作区与自动化规则</li>
+        <li>甘特 / 日历 / 报表全视图</li>
+        <li>专属客服，48 小时内响应</li>
+      </ul>
+      <form id="trialForm" novalidate>
+        <input type="email" id="trialEmail" placeholder="工作邮箱，例如 you@company.com" aria-label="工作邮箱">
+        <button class="btn btn-ink btn-block" type="submit">创建工作区</button>
+      </form>
+      <p class="modal-msg" id="trialMsg"></p>
+    </div>
+  </div>
+
+  <button class="backtop" id="backTop" aria-label="回到顶部">↑</button>
+  <div class="toast" id="toast"></div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
