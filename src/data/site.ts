@@ -55,6 +55,18 @@ export interface ChangelogEntry {
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    version: 'v1.5.0',
+    date: '2026-12-02',
+    title: '新增 3 套演示文稿模板',
+    summary: '覆盖季度汇报、毕业答辩、营销方案三大高频场景，PPT 模板数量翻倍至 6 套。',
+    changes: [
+      { type: '新增', text: '季度工作汇报：明亮商务蓝白风，含 KPI 卡、OKR、风险预警等 10 页版式' },
+      { type: '新增', text: '毕业论文答辩：学术墨绿衬线风，含文献综述表、技术路线图、实验图表等 10 页版式' },
+      { type: '新增', text: '品牌营销方案：珊瑚粉+明黄杂志风，含传播节奏、渠道矩阵、预算分配等 10 页版式' },
+      { type: '改进', text: '三套模板均支持在线预览、ZIP 下载、可编辑 PPTX 下载与 AI 复刻提示词' },
+    ],
+  },
+  {
     version: 'v1.4.2',
     date: '2026-12-02',
     title: 'PPTX 支持放映动画',
