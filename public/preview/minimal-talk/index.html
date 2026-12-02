@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>少即是多：我的极简设计实践 — 白叙</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;700;900&family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div class="stage">
+  <div class="deck" id="deck">
+
+    <!-- 1 封面 -->
+    <section class="slide cover" data-title="封面">
+      <div class="cover-grid">
+        <div class="cover-meta-top reveal">
+          <span>设计沙龙 · 第 27 期</span>
+          <span>2026.03.14 · 上海</span>
+        </div>
+        <h1 class="reveal d1">少即是多</h1>
+        <div class="cover-sub reveal d2">
+          <span class="cover-sub-en">LESS IS MORE — MY MINIMALIST DESIGN PRACTICE</span>
+          <span class="cover-sub-cn">我的极简设计实践</span>
+        </div>
+        <div class="cover-foot reveal d3">
+          <div><span>演讲者</span><strong>白叙 / 平面与界面设计师</strong></div>
+          <div><span>时长</span><strong>约 40 分钟</strong></div>
+          <div><span>主办</span><strong>白夜设计沙龙</strong></div>
+        </div>
+      </div>
+      <div class="corner">01 / 10</div>
+    </section>
+
+    <!-- 2 目录 -->
+    <section class="slide" data-title="目录">
+      <div class="slide-head">
+        <span class="eyebrow">CONTENTS — 目录</span>
+        <h2>今天讲四件事</h2>
+      </div>
+      <div class="toc">
+        <div class="toc-row reveal"><b>01</b><span class="toc-title">什么是极简</span><span class="toc-desc">不是风格，是一种决策方式</span><i></i></div>
+        <div class="toc-row reveal d1"><b>02</b><span class="toc-title">四条原则</span><span class="toc-desc">删减 · 网格 · 留白 · 层级</span><i></i></div>
+        <div class="toc-row reveal d2"><b>03</b><span class="toc-title">一个案例</span><span class="toc-desc">某 App 首页的三次简化</span><i></i></div>
+        <div class="toc-row reveal d3"><b>04</b><span class="toc-title">一些警惕</span><span class="toc-desc">极简不是目的本身</span><i></i></div>
+      </div>
+      <div class="corner">02 / 10</div>
+    </section>
+
+    <!-- 3 什么是极简 -->
+    <section class="slide" data-title="什么是极简">
+      <div class="slide-head">
+        <span class="eyebrow">01 / DEFINITION</span>
+      </div>
+      <div class="statement reveal">
+        <p>极简不是把东西<span class="thin">做得好看，</span><br/>而是把一切<span class="heavy">不承担责任的东西</span>拿掉，<br/>直到再拿掉一件，作品就会<span class="heavy">塌陷</span>。</p>
+      </div>
+      <div class="footnote reveal d2">
+        <span class="fn-mark">注 1</span>
+        <p>这句话改写自我导师的工作守则。判断标准从来不是「看起来干净」，而是「每一个留下的元素都在工作」。装饰不工作，所以它先走。</p>
+      </div>
+      <div class="footnote fn2 reveal d3">
+        <span class="fn-mark">注 2</span>
+        <p>「塌陷」是关键测试：如果删掉某个元素之后信息依然完整，说明它本来就该删。</p>
+      </div>
+      <div class="corner">03 / 10</div>
+    </section>
+
+    <!-- 4 原则一：删减 -->
+    <section class="slide" data-title="原则一 · 删减">
+      <div class="slide-head">
+        <span class="eyebrow">02 / PRINCIPLE 01 — REDUCTION</span>
+        <h2>删减：从 12 个元素到 3 个</h2>
+      </div>
+      <div class="ba-wrap">
+        <div class="ba-col reveal">
+          <div class="ba-label"><b>BEFORE</b><span>改版前 · 12 个元素争抢注意力</span></div>
+          <div class="ba-box before">
+            <i class="sq s1"></i><i class="sq s2"></i><i class="sq s3"></i><i class="sq s4"></i>
+            <i class="sq s5"></i><i class="sq s6"></i><i class="sq s7"></i><i class="sq s8"></i>
+            <i class="sq s9"></i><i class="sq s10"></i><i class="sq s11"></i><i class="sq s12"></i>
+          </div>
+        </div>
+        <div class="ba-arrow reveal d1">→</div>
+        <div class="ba-col reveal d2">
+          <div class="ba-label"><b>AFTER</b><span>改版后 · 3 个元素各司其职</span></div>
+          <div class="ba-box after">
+            <i class="sq hero"></i><i class="sq line-a"></i><i class="sq line-b"></i>
+          </div>
+        </div>
+      </div>
+      <div class="principle-note reveal d3">
+        <span class="fn-mark">方法</span>
+        <p>给每个元素写一句「它存在的理由」。写不出来的，删掉。理由重复的，合并。最后留下的每一个，用户都看得见。</p>
+      </div>
+      <div class="corner">04 / 10</div>
+    </section>
+
+    <!-- 5 原则二：网格 -->
+    <section class="slide" data-title="原则二 · 网格">
+      <div class="slide-head">
+        <span class="eyebrow">02 / PRINCIPLE 02 — GRID</span>
+        <h2>网格：把「凭感觉」变成「有依据」</h2>
+      </div>
+      <div class="grid-demo reveal">
+        <div class="grid-12">
+          <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+          <div class="grid-block gb-title"><span>标题区 · 占 8 栏</span></div>
+          <div class="grid-block gb-aside"><span>注 · 4 栏</span></div>
+          <div class="grid-block gb-body"><span>正文区 · 5 栏</span></div>
+          <div class="grid-block gb-img"><span>图片 · 7 栏</span></div>
+        </div>
+      </div>
+      <div class="grid-caption reveal d1">
+        <div><b>12 栏</b><span> modular grid，栏距固定</span></div>
+        <div><b>8pt</b><span> 所有间距都是 8 的倍数</span></div>
+        <div><b>0 次</b><span> 「再挪一点点」的争论</span></div>
+      </div>
+      <div class="corner">05 / 10</div>
+    </section>
+
+    <!-- 6 原则三：留白 -->
+    <section class="slide whiteout" data-title="原则三 · 留白">
+      <p class="whiteout-line reveal">这一页，就是留白本身。</p>
+      <div class="corner">06 / 10</div>
+    </section>
+
+    <!-- 7 原则四：字体层级 -->
+    <section class="slide" data-title="原则四 · 字体层级">
+      <div class="slide-head">
+        <span class="eyebrow">02 / PRINCIPLE 04 — TYPOGRAPHY</span>
+        <h2>层级：同一句话的五种音量</h2>
+      </div>
+      <div class="type-scale">
+        <div class="ts-row reveal"><span class="ts-label">H1 · 48pt</span><b class="ts-1">设计是信息的秩序</b></div>
+        <div class="ts-row reveal d1"><span class="ts-label">H2 · 28pt</span><b class="ts-2">设计是信息的秩序</b></div>
+        <div class="ts-row reveal d2"><span class="ts-label">H3 · 18pt</span><b class="ts-3">设计是信息的秩序</b></div>
+        <div class="ts-row reveal d3"><span class="ts-label">正文 · 12pt</span><span class="ts-4">设计是信息的秩序，是内容的骨架而非皮肤。</span></div>
+        <div class="ts-row reveal d4"><span class="ts-label">注释 · 8pt</span><span class="ts-5">设计是信息的秩序 —— 这句话本身也在演示它所说的秩序。</span></div>
+      </div>
+      <div class="principle-note reveal d4">
+        <span class="fn-mark">方法</span>
+        <p>一套页面只用 5 级字号。想强调，就跳级；跳不动，说明内容本身不够重要 —— 那就别强调。</p>
+      </div>
+      <div class="corner">07 / 10</div>
+    </section>
+
+    <!-- 8 案例：App 简化三步 -->
+    <section class="slide" data-title="案例 · 三步简化">
+      <div class="slide-head">
+        <span class="eyebrow">03 / CASE STUDY</span>
+        <h2>一个记账 App 首页的三次简化</h2>
+      </div>
+      <div class="steps">
+        <div class="step reveal">
+          <div class="phone">
+            <i class="ph-bar"></i>
+            <i class="ph-banner"></i>
+            <i class="ph-chip-row"><u></u><u></u><u></u><u></u></i>
+            <i class="ph-card"></i><i class="ph-card c2"></i>
+            <i class="ph-ad"></i>
+            <i class="ph-list" style="top:66%"></i><i class="ph-list" style="top:74%"></i><i class="ph-list" style="top:82%"></i>
+            <i class="ph-tab"></i>
+          </div>
+          <div class="step-label"><b>V1 · 什么都有</b><span> banner、运营位、广告、11 个入口，首屏跳出率 64%</span></div>
+        </div>
+        <div class="step reveal d1">
+          <div class="phone">
+            <i class="ph-bar"></i>
+            <i class="ph-num"></i>
+            <i class="ph-chip-row two"><u></u><u></u></i>
+            <i class="ph-list" style="top:52%"></i><i class="ph-list" style="top:61%"></i><i class="ph-list" style="top:70%"></i><i class="ph-list" style="top:79%"></i>
+            <i class="ph-tab"></i>
+          </div>
+          <div class="step-label"><b>V2 · 砍掉运营位</b><span> 删掉 banner 与广告，入口合并为 2 个，跳出率降至 41%</span></div>
+        </div>
+        <div class="step reveal d2">
+          <div class="phone">
+            <i class="ph-bar"></i>
+            <i class="ph-num big"></i>
+            <i class="ph-list" style="top:42%"></i><i class="ph-list" style="top:52%"></i><i class="ph-list" style="top:62%"></i><i class="ph-list" style="top:72%"></i>
+            <i class="ph-tab minimal"></i>
+          </div>
+          <div class="step-label"><b>V3 · 只剩一件事</b><span> 一个数字 + 最近账单，跳出率 19%，记一笔的转化 ×2.7</span></div>
+        </div>
+      </div>
+      <div class="corner">08 / 10</div>
+    </section>
+
+    <!-- 9 极简不是目的 -->
+    <section class="slide" data-title="极简不是目的">
+      <div class="slide-head">
+        <span class="eyebrow">04 / A WARNING</span>
+      </div>
+      <div class="statement warn reveal">
+        <p>警惕<span class="heavy">为简而简</span>。<br/>如果删除让理解成本变高，<br/>那不是极简，是<span class="heavy">懒惰</span>。</p>
+      </div>
+      <div class="warn-points reveal d2">
+        <div class="wp"><b>简的是形式，不是思考</b><span>每一刀背后都应该有一次完整的论证。</span></div>
+        <div class="wp"><b>复杂没有消失，只是被转移</b><span>界面越简单，背后的系统必须越周密。</span></div>
+        <div class="wp"><b>先问服务对象，再谈美学</b><span>给老人用的产品，大字比留白更「极简」。</span></div>
+      </div>
+      <div class="corner">09 / 10</div>
+    </section>
+
+    <!-- 10 尾页 -->
+    <section class="slide end" data-title="结尾">
+      <div class="end-inner">
+        <h2 class="reveal">设计是克制</h2>
+        <p class="end-en reveal d1">DESIGN IS RESTRAINT</p>
+        <div class="end-contact reveal d2">
+          <div><span>演讲者</span><strong>白叙</strong></div>
+          <div><span>邮箱</span><strong>hi@baixu.design</strong></div>
+          <div><span>作品集</span><strong>baixu.design</strong></div>
+        </div>
+        <p class="end-thanks reveal d3">谢谢 · 提问环节</p>
+      </div>
+      <div class="corner">10 / 10</div>
+    </section>
+
+  </div>
+</div>
+
+<!-- 控制台 -->
+<div class="controls" id="controls">
+  <button id="prev" aria-label="上一页">‹</button>
+  <span class="page-indicator"><b id="cur">1</b> / <span id="total">10</span></span>
+  <button id="next" aria-label="下一页">›</button>
+  <button id="grid-toggle" class="grid-btn" aria-label="幻灯片总览">☰</button>
+</div>
+<div class="unit-label">白叙 · 少即是多</div>
+<div class="progress" id="progress"></div>
+<div class="overview" id="overview"><div class="ov-grid" id="ov-grid"></div></div>
+<script src="app.js"></script>
+</body>
+</html>

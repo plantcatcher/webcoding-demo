@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>2077 年的互联网 · 雷骁 keynote</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div class="stage">
+  <div class="deck" id="deck">
+    <div class="scanlines"></div>
+
+    <!-- 1 封面 -->
+    <section class="slide cover" data-title="封面">
+      <div class="grid-horizon"></div>
+      <div class="hud-frame"></div>
+      <div class="cover-inner">
+        <div class="sysboot reveal"><span class="sys-tag">SYS.INIT</span><div class="loadbar"><i></i></div><span class="sys-pct">100%</span></div>
+        <div class="cover-brand reveal d1"><span class="bracket">[</span>极客公园 · GEEKPARK X-KEYNOTE 2038<span class="bracket">]</span></div>
+        <h1 class="glitch reveal d2" data-text="2077 年的互联网">2077 年的互联网</h1>
+        <p class="cover-sub reveal d3">Web4 与脑机接口的前夜 —— 主题演讲 / 第 14 次修订版</p>
+        <div class="cover-term reveal d4">
+          <span class="prompt">&gt;_</span> keynote --speaker="雷骁" --role="极客公园首席 futurist" --date="2038.11.07" <span class="cursor">▊</span>
+        </div>
+      </div>
+      <div class="corner">01 / 10</div>
+    </section>
+
+    <!-- 2 目录 -->
+    <section class="slide" data-title="目录">
+      <div class="slide-head"><span class="eyebrow">&lt;FILE_SYSTEM /&gt;</span><h2>索引 · INDEX</h2></div>
+      <div class="fs-index">
+        <div class="fs-row reveal"><span class="fs-path">/usr/keynote/</span><b>01</b><h3>诊断：互联网已死？</h3><span class="fs-size">SIZE: 3_BUGS</span></div>
+        <div class="fs-row reveal d1"><span class="fs-path">/usr/keynote/</span><b>02</b><h3>趋势一：AI 原生应用</h3><span class="fs-size">SIZE: ∞_TOKENS</span></div>
+        <div class="fs-row reveal d1"><span class="fs-path">/usr/keynote/</span><b>03</b><h3>趋势二：空间计算</h3><span class="fs-size">SIZE: 3_DIMENSIONS</span></div>
+        <div class="fs-row reveal d2"><span class="fs-path">/usr/keynote/</span><b>04</b><h3>趋势三：脑机接口</h3><span class="fs-size">SIZE: 1_BRAIN</span></div>
+        <div class="fs-row reveal d2"><span class="fs-path">/usr/keynote/</span><b>05</b><h3>2049 场景推演</h3><span class="fs-size">SIZE: 24_HOURS</span></div>
+        <div class="fs-row reveal d3"><span class="fs-path">/usr/keynote/</span><b>06</b><h3>风险、伦理与行动</h3><span class="fs-size">SIZE: WARNING</span></div>
+      </div>
+      <div class="corner">02 / 10</div>
+    </section>
+
+    <!-- 3 现状诊断 -->
+    <section class="slide" data-title="互联网已死？">
+      <div class="slide-head"><span class="eyebrow">MODULE 01 / DIAGNOSTIC</span><h2>诊断报告：互联网已死？</h2></div>
+      <div class="three-col">
+        <div class="glitch-card reveal"><span class="gc-tag">ERR_01</span><div class="stat-num">61<span>%</span></div><h3>流量来自机器人</h3><p>2037 年全网流量中，非人类会话首次超过人类。你在网上争吵的对象，一半概率是合成体。</p></div>
+        <div class="glitch-card reveal d1"><span class="gc-tag">ERR_02</span><div class="stat-num">0.8<span>秒</span></div><h3>平均注意力窗口</h3><p>短视频驯化之后，人类对单一信息的耐受跌破一秒。深度阅读正在成为小众考古行为。</p></div>
+        <div class="glitch-card reveal d2"><span class="gc-tag">ERR_03</span><div class="stat-num">5<span>家</span></div><h3>平台垄断全球 92% 数据</h3><p>开放网页名存实亡，围墙花园里的数据不出内网。Web2 的理想主义已经编译失败。</p></div>
+      </div>
+      <div class="takeaway reveal d3">&gt;&gt; 结论：旧互联网没有死，它只是<strong>不再为人类服务</strong>。我们要谈的是它的继任者。</div>
+      <div class="corner">03 / 10</div>
+    </section>
+
+    <!-- 4 趋势一 AI 原生 -->
+    <section class="slide" data-title="AI 原生应用">
+      <div class="slide-head"><span class="eyebrow">MODULE 02 / TREND_ALPHA</span><h2>趋势一：AI 原生应用吞噬软件</h2></div>
+      <div class="flow-line">
+        <div class="flow-node reveal"><span class="fn-id">NODE.A</span><b>意图输入</b><span>自然语言 / 脑波草案<br/>替代点击与表单</span></div>
+        <div class="flow-arrow">──▶</div>
+        <div class="flow-node reveal d1"><span class="fn-id">NODE.B</span><b>Agent 编排</b><span>多智能体协商执行<br/>API 是它们的语言</span></div>
+        <div class="flow-arrow">──▶</div>
+        <div class="flow-node reveal d2"><span class="fn-id">NODE.C</span><b>即时生成 UI</b><span>界面按需渲染<br/>用完即焚</span></div>
+        <div class="flow-arrow">──▶</div>
+        <div class="flow-node reveal d3"><span class="fn-id">NODE.D</span><b>结果交付</b><span>任务完成<br/>而非页面浏览</span></div>
+      </div>
+      <div class="two-col">
+        <div class="hud-card reveal"><h3><span class="tag-cyan">[CASE]</span> 案例：幽灵旅行社</h3><ul><li>无官网、无 App、无人工客服，只有一个意图入口</li><li>Agent 网络在 40 秒内完成机酒签证全链路比价签约</li><li>2037 年GMV超过传统 OTA 三巨头之和</li></ul></div>
+        <div class="hud-card accent reveal d1"><h3><span class="tag-green">[DATA]</span> 渗透速度</h3><ul><li>全球新建应用中 74% 不再提供传统图形界面</li><li>「App Store 下载量」这一指标已于 2036 年停止统计</li><li>人均每日托付 Agent 完成的决策：312 次</li></ul></div>
+      </div>
+      <div class="corner">04 / 10</div>
+    </section>
+
+    <!-- 5 趋势二 空间计算 -->
+    <section class="slide" data-title="空间计算">
+      <div class="slide-head"><span class="eyebrow">MODULE 03 / TREND_BETA</span><h2>趋势二：空间计算拆掉屏幕</h2></div>
+      <div class="chart-wrap reveal">
+        <div class="chart">
+          <div class="y-label">DEVICE_PENETRATION // 轻量 AR 眼镜渗透率（%）</div>
+          <div class="bars">
+            <div class="col"><div class="bar-v" style="height:12%"></div><span>2032</span></div>
+            <div class="col"><div class="bar-v" style="height:20%"></div><span>2033</span></div>
+            <div class="col"><div class="bar-v" style="height:31%"></div><span>2034</span></div>
+            <div class="col"><div class="bar-v" style="height:44%"></div><span>2035</span></div>
+            <div class="col hi"><div class="bar-v" style="height:62%"></div><span>2036</span></div>
+            <div class="col hi"><div class="bar-v" style="height:81%"></div><span>2037</span></div>
+            <div class="col hi"><div class="bar-v" style="height:100%"></div><span>2038</span></div>
+          </div>
+        </div>
+        <div class="chart-side">
+          <div><b>43%</b><span>城市人口每日佩戴超 6 小时</span></div>
+          <div><b>1 : 0.3</b><span>实体屏幕与虚拟屏幕之比</span></div>
+          <div><b>¥19 万亿</b><span>空间信息层全球市场</span></div>
+        </div>
+      </div>
+      <div class="takeaway reveal d1">&gt;&gt; 屏幕没有消失，它变成了<strong>空气本身</strong>。世界的每个表面都可被标注、重写、增强。</div>
+      <div class="corner">05 / 10</div>
+    </section>
+
+    <!-- 6 趋势三 脑机接口 -->
+    <section class="slide" data-title="脑机接口">
+      <div class="slide-head"><span class="eyebrow">MODULE 04 / TREND_GAMMA</span><h2>趋势三：脑机接口接入主网</h2></div>
+      <div class="bci-timeline">
+        <div class="bci-node reveal"><span class="bci-year">2024</span><h3>首个人体植入</h3><p>侵入式芯片帮助瘫痪患者用意念控制光标，带宽约 10 bit/s。</p></div>
+        <div class="bci-node reveal d1"><span class="bci-year">2029</span><h3>半侵入式普及</h3><p>血管内电极无需开颅，医疗适应症扩展到抑郁与癫痫，全球植入破 10 万例。</p></div>
+        <div class="bci-node reveal d2"><span class="bci-year">2034</span><h3>消费级头环</h3><p>非侵入式设备带宽突破 100 bit/s，「意念打字」速度首次超过手机键盘。</p></div>
+        <div class="bci-node reveal d3"><span class="bci-year">2038</span><h3>神经直连协议</h3><p>NTP 协议标准化：大脑成为网络的合法终端节点，今夜我们站在前夜。</p></div>
+      </div>
+      <div class="takeaway warn reveal d4">&gt;&gt; 注意：带宽每提升一个数量级，<strong>「自我」的边界就模糊一分</strong>。这是本世纪最后的硬件革命。</div>
+      <div class="corner">06 / 10</div>
+    </section>
+
+    <!-- 7 2049 场景推演 -->
+    <section class="slide" data-title="2049 场景推演">
+      <div class="slide-head"><span class="eyebrow">MODULE 05 / SIMULATION_2049</span><h2>场景推演：2049 年的普通一天</h2></div>
+      <div class="three-col scene">
+        <div class="scene-card reveal"><span class="sc-time">07:00 // 晨间</span><h3>醒来即同步</h3><p>睡眠期 Agent 已处理 214 条信息，神经头环用 90 秒把「昨夜世界」以梦境回放的形式写入记忆。你睁眼，世界已就绪。</p><span class="sc-foot">DATA_SYNC: COMPLETE</span></div>
+        <div class="scene-card reveal d1"><span class="sc-time">14:00 // 工作</span><h3>与三个自己协作</h3><p>你的数字分身同时出席三场会议，本体只做最终裁决。「上班」变成监督一组自己的副本，产出按注意力计费。</p><span class="sc-foot">INSTANCE: 3_ACTIVE</span></div>
+        <div class="scene-card reveal d2"><span class="sc-time">23:30 // 睡眠</span><h3>梦境也要签名</h3><p>睡前你拒绝了两条品牌植入梦境的广告推送。脑数据加密器开始夜间巡检 —— 意识，是最后一块私人领地。</p><span class="sc-foot">FIREWALL: ENGAGED</span></div>
+      </div>
+      <div class="corner">07 / 10</div>
+    </section>
+
+    <!-- 8 风险与伦理 -->
+    <section class="slide" data-title="风险与伦理">
+      <div class="slide-head warn-head"><span class="eyebrow mag">MODULE 06 / RISK_PROTOCOL</span><h2>⚠ 风险与伦理：红色清单</h2></div>
+      <div class="risk-list">
+        <div class="risk-row reveal"><span class="risk-code">WARN_01</span><div><h3>认知鸿沟</h3><p>接入者与未接入者之间的能力差距，将超过识字与不识字。新的不平等以神经带宽计量。</p></div><span class="risk-lv high">CRITICAL</span></div>
+        <div class="risk-row reveal d1"><span class="risk-code">WARN_02</span><div><h3>脑数据主权</h3><p>梦境、记忆与欲望成为可采集资源。立法速度落后采集速度整整一个时代。</p></div><span class="risk-lv high">CRITICAL</span></div>
+        <div class="risk-row reveal d2"><span class="risk-code">WARN_03</span><div><h3>决策外包成瘾</h3><p>当 Agent 每天替你完成 312 次决策，「自由意志」退化成一个需要主动锻炼的肌肉。</p></div><span class="risk-lv mid">SEVERE</span></div>
+        <div class="risk-row reveal d3"><span class="risk-code">WARN_04</span><div><h3>现实层污染</h3><p>空间计算让每个人看到不同的世界。共享现实解体，社会共识的编译成本指数级上升。</p></div><span class="risk-lv mid">SEVERE</span></div>
+      </div>
+      <div class="corner">08 / 10</div>
+    </section>
+
+    <!-- 9 行动清单 -->
+    <section class="slide" data-title="我们能做什么">
+      <div class="slide-head"><span class="eyebrow">MODULE 07 / CALL_TO_ACTION</span><h2>我们能做什么：两条命令行</h2></div>
+      <div class="two-col term-cols">
+        <div class="term-card reveal">
+          <div class="term-bar"><i></i><i></i><i></i><span>dev@future: ~/builder</span></div>
+          <div class="term-body">
+            <p class="t-title">// 如果你写代码</p>
+            <p><span class="t-prompt">$</span> run build_future --open</p><p class="t-cmt">→ 构建开放的协议，而不是新的围墙花园</p>
+            <p><span class="t-prompt">$</span> run audit_agent --ethics</p><p class="t-cmt">→ 给每个 Agent 植入可审计的伦理约束层</p>
+            <p><span class="t-prompt">$</span> run keep_human --in-loop</p><p class="t-cmt">→ 关键决策永远保留人类否决权</p>
+          </div>
+        </div>
+        <div class="term-card reveal d1">
+          <div class="term-bar"><i></i><i></i><i></i><span>user@future: ~/life</span></div>
+          <div class="term-body">
+            <p class="t-title">// 如果你只是普通人</p>
+            <p><span class="t-prompt">$</span> run own_data --encrypt</p><p class="t-cmt">→ 脑数据默认加密，授权一次只给一次</p>
+            <p><span class="t-prompt">$</span> run deep_focus --daily</p><p class="t-cmt">→ 每天留 1 小时无介质的深度思考</p>
+            <p><span class="t-prompt">$</span> run stay_curious --forever</p><p class="t-cmt">→ 保持学习：不被替代的从来不是岗位，而是好奇心</p>
+          </div>
+        </div>
+      </div>
+      <div class="corner">09 / 10</div>
+    </section>
+
+    <!-- 10 尾页 -->
+    <section class="slide end" data-title="结束">
+      <div class="grid-horizon"></div>
+      <div class="hud-frame"></div>
+      <div class="end-inner">
+        <div class="end-kicker reveal">TRANSMISSION_FINAL</div>
+        <h2 class="glitch reveal d1" data-text="未来已来">未来已来</h2>
+        <p class="end-quote reveal d2">只是分布不均 —— 那就由我们来重新分布它。</p>
+        <div class="contact reveal d3">
+          <div><span>演讲者</span><strong>雷骁 · 极客公园首席 futurist</strong></div>
+          <div><span>神经节点</span><strong>leixiao@neural. geekpark.example</strong></div>
+          <div><span>公开频道</span><strong>x-keynote.example/2077</strong></div>
+        </div>
+        <p class="eot reveal d4">▮ END_OF_TRANSMISSION ▮</p>
+      </div>
+      <div class="corner">10 / 10</div>
+    </section>
+
+  </div>
+</div>
+
+<!-- 控制台 -->
+<div class="controls" id="controls">
+  <button id="prev" aria-label="上一页">‹</button>
+  <span class="page-indicator"><b id="cur">1</b> / <span id="total">10</span></span>
+  <button id="next" aria-label="下一页">›</button>
+  <button id="grid-toggle" class="grid-btn" aria-label="幻灯片总览">☰</button>
+</div>
+<div class="unit-label">GEEKPARK X-KEYNOTE // 雷骁 · 2077 年的互联网</div>
+<div class="progress" id="progress"></div>
+<div class="overview" id="overview"><div class="ov-grid" id="ov-grid"></div></div>
+<script src="app.js"></script>
+</body>
+</html>

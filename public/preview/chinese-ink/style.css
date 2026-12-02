@@ -1,0 +1,366 @@
+/* 宋人四雅 · 宣纸水墨风文化讲座幻灯片（原创设计） */
+:root{
+  --paper:#f5f0e6; --paper-deep:#ece4d3; --ink:#2b2b2b; --ink-soft:#6b6b6b;
+  --ink-faint:#a39a89; --cinnabar:#b03a2e; --cinnabar-deep:#8e2c22;
+  --line:rgba(70,62,48,.28); --line-soft:rgba(70,62,48,.16);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:#221f1a}
+body{font-family:"Noto Serif SC","ZCOOL XiaoWei",serif;color:var(--ink)}
+.stage{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:2cqw;container-type:size}
+.deck{position:relative;width:min(100%,calc((100cqh - 4cqh)*16/9));aspect-ratio:16/9;background:var(--paper);box-shadow:0 2.2cqw 6cqw rgba(0,0,0,.65);overflow:hidden;border-radius:.2cqw;container-type:inline-size}
+
+/* —— 宣纸肌理与底纹 —— */
+.slide{
+  position:absolute;inset:0;padding:5.4cqw 6.6cqw;display:flex;flex-direction:column;
+  opacity:0;visibility:hidden;transform:scale(1.015);
+  transition:opacity .45s,transform .45s,visibility .45s;
+  background:
+    radial-gradient(ellipse at 12% 8%,rgba(176,150,100,.10),transparent 50%),
+    radial-gradient(ellipse at 92% 96%,rgba(176,150,100,.14),transparent 55%),
+    linear-gradient(0deg,rgba(120,100,70,.045) 1px,transparent 1px),
+    var(--paper);
+  background-size:auto,auto,100% .62cqw,auto;
+}
+.slide:before{ /* 细窗棂边框 */
+  content:"";position:absolute;inset:2.1cqw;border:1px solid var(--line-soft);pointer-events:none;
+}
+.slide:after{ /* 内层留白双线 */
+  content:"";position:absolute;inset:2.4cqw;border:1px solid rgba(70,62,48,.08);pointer-events:none;
+}
+.slide.active{opacity:1;visibility:visible;transform:none}
+.slide.cover,.slide.end{justify-content:center}
+
+/* —— 圆形墨晕 —— */
+.ink-circle{
+  position:absolute;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle at 42% 38%,rgba(43,43,43,.16),rgba(43,43,43,.05) 46%,transparent 68%);
+  filter:blur(.1cqw);
+}
+.ink-circle:before{
+  content:"";position:absolute;inset:12%;border-radius:50%;
+  background:radial-gradient(circle at 60% 65%,rgba(43,43,43,.10),transparent 60%);
+}
+.ink-circle.ic1{width:34cqw;height:34cqw;right:-9cqw;top:-10cqw;opacity:.8}
+.ink-circle.ic2{width:22cqw;height:22cqw;left:-7cqw;bottom:-6cqw;opacity:.55}
+.ink-circle.ic3{width:20cqw;height:20cqw;right:-5cqw;top:3cqw;opacity:.5}
+.ink-circle.ic4{width:18cqw;height:18cqw;left:30cqw;bottom:-9cqw;opacity:.45}
+.ink-circle.ic5{width:19cqw;height:19cqw;left:-6cqw;top:-4cqw;opacity:.5}
+
+/* —— 纯 CSS 远山 —— */
+.mountains{position:absolute;left:0;right:0;bottom:0;height:16cqw;pointer-events:none;overflow:hidden}
+.peak{position:absolute;bottom:0;clip-path:polygon(50% 0,100% 100%,0 100%)}
+.peak.p1{width:44cqw;height:12.5cqw;left:-6cqw;bottom:-.5cqw;background:linear-gradient(180deg,rgba(58,58,52,.34),rgba(58,58,52,.05))}
+.peak.p2{width:36cqw;height:9.5cqw;left:16cqw;bottom:-.5cqw;background:linear-gradient(180deg,rgba(58,58,52,.24),rgba(58,58,52,.03))}
+.peak.p3{width:50cqw;height:14cqw;right:-8cqw;bottom:-.5cqw;background:linear-gradient(180deg,rgba(58,58,52,.30),rgba(58,58,52,.04))}
+.peak.p4{width:26cqw;height:7cqw;right:22cqw;bottom:-.5cqw;background:linear-gradient(180deg,rgba(58,58,52,.16),transparent)}
+.mist{position:absolute;left:0;right:0;bottom:0;height:6cqw;background:linear-gradient(180deg,transparent,var(--paper) 78%)}
+
+/* —— 印章 —— */
+.seal{
+  display:grid;grid-template-columns:1fr 1fr;gap:.12cqw;
+  width:2.9cqw;height:2.9cqw;padding:.28cqw;border-radius:.28cqw;
+  background:linear-gradient(135deg,var(--cinnabar),var(--cinnabar-deep));
+  box-shadow:inset 0 0 .3cqw rgba(90,20,10,.5),0 .12cqw .4cqw rgba(60,30,20,.25);
+}
+.seal span{
+  display:grid;place-items:center;color:#f8f1e6;font-family:"Ma Shan Zheng",serif;
+  font-size:.95cqw;line-height:1;
+}
+.seal-cover{transform:rotate(3deg)}
+.seal-end{width:3.2cqw;height:3.2cqw;transform:rotate(-2.5deg)}
+.seal-end span{font-size:1.05cqw}
+.brand-seal-mini{
+  display:inline-grid;place-items:center;width:1.7cqw;height:1.7cqw;border-radius:.22cqw;
+  background:linear-gradient(135deg,var(--cinnabar),var(--cinnabar-deep));
+  color:#f8f1e6;font-family:"Ma Shan Zheng",serif;font-size:1.05cqw;margin-right:.7cqw;
+  box-shadow:inset 0 0 .2cqw rgba(90,20,10,.45);
+}
+
+/* —— 竖排工具 —— */
+.vline{writing-mode:vertical-rl;letter-spacing:.42em;line-height:1.9}
+.vline.thin{color:var(--ink-soft);font-weight:400}
+.vline.big{font-size:1.7cqw;font-family:"ZCOOL XiaoWei","Noto Serif SC",serif;letter-spacing:.5em}
+.vline.src{font-size:.85cqw;color:var(--ink-faint);letter-spacing:.3em}
+
+/* —— 封面 —— */
+.cover-inner{position:relative;z-index:2;width:100%;height:100%;display:flex;flex-direction:column}
+.cover-brand{display:flex;align-items:center;font-size:1.05cqw;color:var(--ink-soft);letter-spacing:.28em}
+.cover-main{flex:1;display:flex;align-items:center;justify-content:center;gap:5.5cqw}
+.vtitle{display:flex;align-items:flex-start;gap:2.2cqw}
+.vtitle h1{
+  writing-mode:vertical-rl;font-family:"Ma Shan Zheng",serif;font-weight:400;
+  font-size:clamp(4cqw,7.2cqw,8cqw);letter-spacing:.22em;line-height:1.25;color:var(--ink);
+  text-shadow:.1cqw .1cqw 0 rgba(43,43,43,.08);
+}
+.vtitle .seal{margin-top:.6cqw}
+.vsub{display:flex;gap:1.9cqw;align-items:flex-start;padding-top:2.2cqw}
+.vsub .vline{font-size:1.25cqw}
+.vsub .vline.thin{font-size:1cqw}
+.cover-meta{display:flex;gap:4.5cqw;padding-top:1.5cqw;border-top:1px solid var(--line)}
+.cover-meta div{display:flex;flex-direction:column;gap:.45cqw}
+.cover-meta span{font-size:.85cqw;color:var(--ink-faint);letter-spacing:.2em}
+.cover-meta strong{font-size:1.3cqw;font-weight:600;letter-spacing:.1em}
+.corner{position:absolute;right:4.2%;bottom:4%;font-size:.8cqw;letter-spacing:.24em;color:var(--ink-faint)}
+
+/* —— 页头 —— */
+.slide-head{position:relative;z-index:2;margin-bottom:2.4cqw}
+.eyebrow{display:block;font-size:.95cqw;letter-spacing:.5em;color:var(--cinnabar);font-weight:600;margin-bottom:1cqw}
+.slide-head h2{
+  font-size:clamp(1.9cqw,2.9cqw,3.3cqw);font-weight:900;letter-spacing:.12em;line-height:1.3;
+  font-family:"ZCOOL XiaoWei","Noto Serif SC",serif;
+}
+.slide-head:after{
+  content:"";display:block;width:4.6cqw;height:.18cqw;margin-top:1.1cqw;
+  background:linear-gradient(90deg,var(--cinnabar) 55%,transparent);
+  border-radius:.1cqw;opacity:.85;
+}
+
+/* —— 入场 —— */
+.reveal{opacity:0;transform:translateY(1.3cqw);transition:opacity .55s ease,transform .55s ease}
+.active .reveal{opacity:1;transform:none}
+.active .reveal.d1{transition-delay:.09s}.active .reveal.d2{transition-delay:.18s}
+.active .reveal.d3{transition-delay:.27s}.active .reveal.d4{transition-delay:.36s}
+
+/* —— 目录 —— */
+.lattice-v{
+  position:absolute;top:0;right:8cqw;width:3.4cqw;height:100%;pointer-events:none;
+  background-image:
+    linear-gradient(90deg,var(--line-soft) 1px,transparent 1px),
+    linear-gradient(var(--line-soft) 1px,transparent 1px);
+  background-size:1.7cqw 1.7cqw;opacity:.55;
+  mask-image:linear-gradient(180deg,transparent,#000 18%,#000 82%,transparent);
+  -webkit-mask-image:linear-gradient(180deg,transparent,#000 18%,#000 82%,transparent);
+}
+.catalog{display:flex;flex-direction:column;gap:1.35cqw;flex:1;justify-content:center;max-width:72%;position:relative;z-index:2}
+.cat-item{
+  display:flex;align-items:center;gap:2.2cqw;padding:1.05cqw 2.4cqw 1.05cqw 1.4cqw;
+  border:1px solid var(--line);border-left:.28cqw solid var(--cinnabar);
+  background:linear-gradient(100deg,rgba(255,252,244,.85),rgba(255,252,244,.4));
+}
+.cat-num{
+  font-family:"ZCOOL XiaoWei",serif;font-size:2.5cqw;color:var(--cinnabar);
+  width:2.6cqw;text-align:center;line-height:1;
+}
+.cat-text{flex:1}
+.cat-text h3{font-size:1.5cqw;font-weight:700;letter-spacing:.18em}
+.cat-text p{font-size:.95cqw;color:var(--ink-soft);margin-top:.35cqw;letter-spacing:.12em}
+.cat-glyph{
+  font-family:"Ma Shan Zheng",serif;font-size:2.1cqw;color:rgba(70,62,48,.22);
+  transform:rotate(-6deg);
+}
+
+/* —— 引言 —— */
+.intro-wrap{display:flex;gap:3.6cqw;flex:1;align-items:center;position:relative;z-index:2}
+.quote-block{
+  flex:none;display:flex;align-items:center;justify-content:center;
+  padding:2cqw;border:1px solid var(--line);position:relative;
+  background:rgba(255,252,244,.5);
+}
+.quote-block:before{
+  content:"";position:absolute;inset:.5cqw;border:1px solid var(--line-soft);pointer-events:none;
+}
+.vquote{display:flex;gap:2.4cqw;padding:1.2cqw}
+.vquote .vline.big{font-size:1.55cqw}
+.intro-cards{flex:1;display:flex;flex-direction:column;gap:1.3cqw;max-width:40cqw}
+.intro-card{padding-left:1.5cqw;border-left:.2cqw solid rgba(176,58,46,.45)}
+.intro-card h3{font-size:1.3cqw;font-weight:700;letter-spacing:.16em;margin-bottom:.6cqw}
+.intro-card p{font-size:1cqw;color:var(--ink-soft);line-height:1.95;letter-spacing:.06em}
+
+/* —— 纸卡 —— */
+.paper-card{
+  background:linear-gradient(120deg,rgba(255,252,244,.9),rgba(250,245,232,.55));
+  border:1px solid var(--line);padding:1.7cqw 2cqw;position:relative;
+}
+.paper-card:before{
+  content:"";position:absolute;top:.45cqw;left:.45cqw;right:.45cqw;bottom:.45cqw;
+  border:1px solid rgba(70,62,48,.1);pointer-events:none;
+}
+.paper-card.accent{border-top:.25cqw solid var(--cinnabar)}
+.paper-card h3{font-size:1.25cqw;font-weight:700;letter-spacing:.14em;margin-bottom:1cqw;color:var(--ink)}
+.paper-card ul{list-style:none;display:grid;gap:.8cqw}
+.paper-card li{font-size:.98cqw;color:var(--ink-soft);line-height:1.75;padding-left:1.3cqw;position:relative;letter-spacing:.04em}
+.paper-card li:before{
+  content:"";position:absolute;left:.1cqw;top:.72cqw;width:.5cqw;height:.5cqw;border-radius:50%;
+  border:1.5px solid var(--cinnabar);opacity:.65;
+}
+.paper-card p{font-size:.98cqw;color:var(--ink-soft);line-height:1.9;letter-spacing:.05em}
+.card-note{margin-top:1cqw;color:var(--cinnabar)!important;font-family:"ZCOOL XiaoWei",serif;letter-spacing:.12em}
+
+/* —— 点茶流程 —— */
+.tea-flow{display:flex;align-items:stretch;justify-content:center;gap:.6cqw;margin-bottom:2cqw;position:relative;z-index:2}
+.tea-step{
+  flex:1;max-width:14cqw;text-align:center;padding:1.3cqw 1cqw 1.4cqw;
+  border:1px solid var(--line);background:rgba(255,252,244,.6);position:relative;
+}
+.step-num{
+  width:2.7cqw;height:2.7cqw;margin:0 auto .8cqw;display:grid;place-items:center;
+  border:1.5px solid var(--cinnabar);border-radius:50%;
+  font-family:"ZCOOL XiaoWei",serif;font-size:1.5cqw;color:var(--cinnabar);line-height:1;
+}
+.tea-step h3{font-size:1.35cqw;font-weight:700;letter-spacing:.3em;margin-bottom:.7cqw}
+.tea-step p{font-size:.85cqw;color:var(--ink-soft);line-height:1.85;letter-spacing:.05em}
+.step-arrow{align-self:center;font-size:1.6cqw;color:var(--cinnabar);opacity:.7}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:1.6cqw;flex:1;align-content:start;position:relative;z-index:2}
+.tea-cols{align-content:stretch}
+.tea-cols .paper-card{display:flex;flex-direction:column;justify-content:center}
+
+/* —— 焚香场景 —— */
+.incense-wrap{display:flex;gap:3.6cqw;flex:1;align-items:center;position:relative;z-index:2}
+.burner-scene{
+  flex:none;width:24cqw;height:100%;max-height:23cqw;display:flex;flex-direction:column;
+  align-items:center;justify-content:flex-end;position:relative;
+  border:1px solid var(--line);background:linear-gradient(180deg,rgba(255,252,244,.3),rgba(236,228,211,.5));
+  padding-bottom:1.6cqw;
+}
+.burner{position:relative;display:flex;flex-direction:column;align-items:center;margin-bottom:2.4cqw}
+.burner-lid{
+  width:2.2cqw;height:1.1cqw;border-radius:1.1cqw 1.1cqw 0 0;
+  background:linear-gradient(180deg,#4a4438,#33302a);
+}
+.burner-lid:after{
+  content:"";display:block;width:.55cqw;height:.55cqw;border-radius:50%;
+  background:#33302a;margin:-1.5cqw auto 0;
+}
+.burner-body{
+  width:6.4cqw;height:3.6cqw;margin-top:-.15cqw;
+  border-radius:.6cqw .6cqw 2.6cqw 2.6cqw/ .6cqw .6cqw 2cqw 2cqw;
+  background:linear-gradient(160deg,#5a5346 15%,#37342c 70%);
+  box-shadow:inset -.5cqw -.4cqw 1cqw rgba(0,0,0,.35);
+  position:relative;
+}
+.burner-body:before,.burner-body:after{
+  content:"";position:absolute;top:.5cqw;width:.9cqw;height:1.1cqw;
+  border:.28cqw solid #45413a;border-bottom:none;border-radius:.8cqw .8cqw 0 0;
+}
+.burner-body:before{left:-.85cqw}
+.burner-body:after{right:-.85cqw}
+.burner-foot{
+  width:4.6cqw;height:.65cqw;margin-top:-.1cqw;
+  background:linear-gradient(180deg,#37342c,#2b2922);
+  clip-path:polygon(8% 0,92% 0,100% 100%,0 100%);
+}
+.smoke{
+  position:absolute;bottom:9.5cqw;width:1.1cqw;border-radius:50%;
+  background:linear-gradient(180deg,transparent,rgba(107,107,107,.3),transparent);
+  filter:blur(.18cqw);transform-origin:bottom;opacity:.8;
+}
+.smoke.s1{height:8cqw;left:47%;transform:rotate(4deg)}
+.smoke.s2{height:6.5cqw;left:51%;transform:rotate(-6deg);opacity:.6}
+.smoke.s3{height:5cqw;left:44.5%;transform:rotate(9deg);opacity:.4}
+.burner-note{margin-top:1cqw;font-size:.8cqw;color:var(--ink-faint);letter-spacing:.25em}
+.incense-cols{flex:1;display:flex;flex-direction:column;gap:1.5cqw;max-width:44cqw}
+
+/* —— 插花 —— */
+.flower-wrap{display:grid;grid-template-columns:1.1fr 1.4fr;gap:2.2cqw;flex:1;align-content:center;position:relative;z-index:2}
+.paper-card.wide{display:flex;flex-direction:column;justify-content:center}
+.flower-rules{display:flex;flex-direction:column;gap:1.4cqw;margin-top:.4cqw}
+.flower-rules>div{display:flex;gap:1.2cqw;align-items:baseline}
+.flower-rules b{
+  font-family:"Ma Shan Zheng",serif;font-size:2.1cqw;color:var(--cinnabar);font-weight:400;
+  flex:none;width:2.4cqw;
+}
+.flower-rules p{font-size:.98cqw;color:var(--ink-soft);line-height:1.8}
+.season-table{border:1px solid var(--line);align-self:center;width:100%;background:rgba(255,252,244,.55)}
+.st-row{display:grid;grid-template-columns:.8fr 2fr 1.3fr 1.4fr;align-items:center;padding:.95cqw 1.3cqw;border-top:1px solid var(--line-soft);font-size:.95cqw;letter-spacing:.06em}
+.st-row span{color:var(--ink-soft)}
+.st-row span:first-child{font-family:"ZCOOL XiaoWei",serif;font-size:1.15cqw;color:var(--ink);letter-spacing:.2em}
+.st-head{border-top:none;background:rgba(70,62,48,.06)}
+.st-head span{font-size:.85cqw!important;color:var(--ink-faint)!important;letter-spacing:.25em;font-family:"Noto Serif SC",serif!important}
+.caption{margin-top:auto;padding-top:1.2cqw;font-size:1.05cqw;color:var(--ink-soft);letter-spacing:.08em;position:relative;z-index:2}
+.caption strong{color:var(--cinnabar);font-weight:600}
+
+/* —— 挂画场景 —— */
+.scroll-wrap{display:flex;gap:3.8cqw;flex:1;align-items:center;position:relative;z-index:2}
+.scroll-scene{
+  flex:none;width:21cqw;height:100%;max-height:23cqw;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;border:1px solid var(--line);
+  background:linear-gradient(180deg,rgba(255,252,244,.3),rgba(236,228,211,.5));
+}
+.hanging-scroll{display:flex;flex-direction:column;align-items:center;width:12cqw;filter:drop-shadow(0 .5cqw .8cqw rgba(60,50,35,.25))}
+.hs-top{width:13.4cqw;height:.7cqw;background:linear-gradient(180deg,#4a4438,#33302a);border-radius:.3cqw}
+.hs-paper{
+  width:11cqw;height:14.5cqw;background:linear-gradient(180deg,#faf5ea,#f0e9d8);
+  border-left:.5cqw solid rgba(90,80,60,.35);border-right:.5cqw solid rgba(90,80,60,.35);
+  position:relative;overflow:hidden;
+}
+.hs-mtn{position:absolute;bottom:0;clip-path:polygon(50% 0,100% 100%,0 100%)}
+.hs-mtn.far{width:11cqw;height:5cqw;left:-1cqw;bottom:2.2cqw;background:linear-gradient(180deg,rgba(58,58,52,.30),rgba(58,58,52,.03))}
+.hs-mtn.near{width:8cqw;height:3.6cqw;right:-1.5cqw;bottom:1.2cqw;background:linear-gradient(180deg,rgba(43,43,43,.42),rgba(43,43,43,.06))}
+.hs-seal{
+  position:absolute;right:.9cqw;top:1.1cqw;width:1.15cqw;height:1.15cqw;
+  background:linear-gradient(135deg,var(--cinnabar),var(--cinnabar-deep));
+  display:grid;place-items:center;border-radius:.15cqw;transform:rotate(2deg);
+}
+.hs-seal span{color:#f8f1e6;font-family:"Ma Shan Zheng",serif;font-size:.75cqw}
+.hs-bottom{width:12.6cqw;height:.85cqw;background:linear-gradient(180deg,#5a5346,#3a362d);border-radius:.35cqw}
+.scroll-cols{flex:1;display:flex;flex-direction:column;gap:1.5cqw;max-width:44cqw}
+
+/* —— 简淡雅静 —— */
+.aesthetics{display:grid;grid-template-columns:repeat(4,1fr);gap:1.7cqw;flex:1;align-content:center;position:relative;z-index:2}
+.aes-card{
+  text-align:center;padding:2.2cqw 1.4cqw 1.9cqw;
+  border:1px solid var(--line);background:rgba(255,252,244,.55);position:relative;
+}
+.aes-card:before{
+  content:"";position:absolute;inset:.45cqw;border:1px solid rgba(70,62,48,.1);pointer-events:none;
+}
+.aes-char{
+  width:5.4cqw;height:5.4cqw;margin:0 auto 1.3cqw;display:grid;place-items:center;
+  border-radius:50%;border:1.5px solid rgba(176,58,46,.55);
+  font-family:"Ma Shan Zheng",serif;font-size:2.9cqw;color:var(--ink);
+  background:radial-gradient(circle at 40% 35%,rgba(176,58,46,.08),transparent 70%);
+  line-height:1;
+}
+.aes-card h3{font-size:1.2cqw;font-weight:700;letter-spacing:.3em;margin-bottom:.9cqw}
+.aes-card p{font-size:.9cqw;color:var(--ink-soft);line-height:1.85;text-align:left;letter-spacing:.04em}
+.takeaway{
+  margin-top:1.8cqw;padding:1cqw 1.8cqw;position:relative;z-index:2;
+  border-left:.28cqw solid var(--cinnabar);background:rgba(176,58,46,.06);
+  font-size:1.15cqw;letter-spacing:.1em;color:var(--ink);
+}
+.takeaway strong{color:var(--cinnabar)}
+
+/* —— 实践 —— */
+.practice{display:flex;flex-direction:column;gap:1.15cqw;flex:1;justify-content:center;max-width:78%;position:relative;z-index:2}
+.prac-item{
+  display:flex;gap:1.9cqw;align-items:flex-start;padding:1cqw 2cqw 1cqw 1.2cqw;
+  border:1px solid var(--line);background:rgba(255,252,244,.55);
+}
+.prac-num{
+  flex:none;width:2.7cqw;height:2.7cqw;display:grid;place-items:center;
+  background:linear-gradient(135deg,var(--cinnabar),var(--cinnabar-deep));
+  color:#f8f1e6;font-family:"ZCOOL XiaoWei",serif;font-size:1.4cqw;border-radius:.2cqw;
+  box-shadow:inset 0 0 .25cqw rgba(90,20,10,.4);transform:rotate(-2deg);line-height:1;
+}
+.prac-item h3{font-size:1.25cqw;font-weight:700;letter-spacing:.14em;margin-bottom:.45cqw}
+.prac-item p{font-size:.95cqw;color:var(--ink-soft);line-height:1.8;letter-spacing:.04em}
+
+/* —— 尾页 —— */
+.end{align-items:center;text-align:center}
+.end-inner{position:relative;z-index:2;width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2.4cqw}
+.end-poem{display:flex;gap:3.4cqw;justify-content:center;align-items:flex-start}
+.end-poem .vline.big{font-size:2.1cqw;font-family:"Ma Shan Zheng",serif;letter-spacing:.42em}
+.end-sign{display:flex;flex-direction:column;align-items:center;gap:.6cqw}
+.end-sign p{font-size:1cqw;color:var(--ink-soft);letter-spacing:.3em}
+.end-sign .end-date{font-size:.85cqw;color:var(--ink-faint)}
+.end-sign .seal{margin-top:.8cqw}
+.thanks{font-size:1.15cqw!important;color:var(--cinnabar);letter-spacing:.2em;font-family:"ZCOOL XiaoWei",serif}
+
+/* —— 控制台 / 总览 —— */
+.controls{position:fixed;bottom:1.5cqw;left:50%;transform:translateX(-50%);z-index:20;display:flex;align-items:center;gap:1cqw;padding:.5cqw .83cqw;border-radius:999px;background:rgba(43,40,34,.88);border:1px solid rgba(245,240,230,.18);backdrop-filter:blur(12px)}
+.controls button{width:2.5cqw;height:2.5cqw;border:0;border-radius:50%;background:rgba(245,240,230,.1);color:#f0ead9;font-size:1.6cqw;line-height:1;cursor:pointer}
+.controls button:hover{background:var(--cinnabar);color:#f8f1e6}
+.controls .grid-btn{font-size:1.2cqw}
+.page-indicator{font-size:.92cqw;color:#b8ac93;letter-spacing:.08em;min-width:3.7cqw;text-align:center}
+.page-indicator b{color:#f5f0e6;font-size:1.1cqw}
+.unit-label{position:fixed;left:1.7cqw;bottom:1.7cqw;font-size:.83cqw;color:#8a8171;letter-spacing:.2em;z-index:10}
+.progress{position:fixed;left:0;bottom:0;height:2px;background:linear-gradient(90deg,var(--cinnabar),#7c5c3a);z-index:30;transition:width .35s;width:10%}
+.overview{position:fixed;inset:0;z-index:40;background:rgba(34,31,26,.96);backdrop-filter:blur(10px);display:none;padding:4vh 4vw;overflow:auto}
+.overview.open{display:block}
+.ov-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.3cqw;max-width:100cqw;margin:auto}
+.ov-card{aspect-ratio:16/9;border:1px solid rgba(245,240,230,.2);border-radius:.7cqw;background:#efe8d8;color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.8cqw;cursor:pointer}
+.ov-card b{font-size:2.3cqw;color:var(--cinnabar)}
+.ov-card span{font-size:.92cqw;color:var(--ink-soft)}
+@media(max-width:700px){.ov-grid{grid-template-columns:repeat(2,1fr)}.unit-label{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}

@@ -55,6 +55,17 @@ export interface ChangelogEntry {
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    version: 'v2.0.0',
+    date: '2026-12-03',
+    title: 'PPT 模板突破 20 套，新增风格化系列',
+    summary: '首批按视觉风格而非场景设计的模板：宋式水墨、赛博朋克、极简黑白，同一场景从此有多种审美可选。',
+    changes: [
+      { type: '新增', text: '中国风文化讲座：宣纸底 + 竖排书法 + 朱砂印章 + 纯 CSS 远山博山炉，10 页宋式美学版式' },
+      { type: '新增', text: '赛博朋克科技演讲：glitch 故障字 + 扫描线 + 终端 HUD 元素，10 页硬核未来风版式' },
+      { type: '新增', text: '极简黑白设计分享：瑞士国际主义网格排版，零彩色零圆角零阴影的极端克制，10 页版式' },
+    ],
+  },
+  {
     version: 'v1.9.0',
     date: '2026-12-03',
     title: 'PPT 模板扩充至 18 套',
