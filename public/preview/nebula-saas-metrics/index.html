@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>星云 Nebula · SaaS 产品指标仪表盘</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <span class="brand-mark"><svg width="17" height="17" viewBox="0 0 20 20" fill="none"><path d="M10 1l2.4 6.2L19 10l-6.6 2.8L10 19l-2.4-6.2L1 10l6.6-2.8z" fill="#fff"/></svg></span>
+      <div><b>星云 <i>Nebula</i></b><small>PRODUCT ANALYTICS</small></div>
+    </div>
+    <nav class="side-nav">
+      <span class="nav-caption">指标</span>
+      <a href="#" class="active"><span>◫</span> 收入总览</a>
+      <a href="#funnel"><span>▽</span> 增长漏斗</a>
+      <a href="#customers"><span>♟</span> 客户分层 <em>6</em></a>
+      <span class="nav-caption">运营</span>
+      <a href="#events"><span>◴</span> 事件时间线 <em class="warn">3</em></a>
+      <a href="#"><span>✉</span> 订阅邮件</a>
+      <span class="nav-caption">系统</span>
+      <a href="#"><span>⚙</span> 工作区设置</a>
+    </nav>
+    <div class="side-foot">
+      <div class="plan-card">
+        <div class="plan-row"><b>团队版</b><span>78%</span></div>
+        <div class="plan-bar"><i></i></div>
+        <small>席位 39 / 50 · 续费日 12/28</small>
+      </div>
+      <div class="operator"><span class="op-avatar">程</span><div><b>程亦舟</b><small>增长负责人</small></div></div>
+    </div>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <button class="icon-btn menu-btn" id="menuBtn" aria-label="菜单">☰</button>
+      <div>
+        <h1>收入总览</h1>
+        <p id="clock">— · 数据每 15 分钟同步</p>
+      </div>
+      <div class="top-actions">
+        <div class="range-tabs" id="rangeTabs">
+          <button data-range="30">近 30 天</button>
+          <button class="active" data-range="90">近 90 天</button>
+          <button data-range="365">近 12 个月</button>
+        </div>
+        <button class="primary-btn" id="reportBtn">生成简报</button>
+      </div>
+    </header>
+
+    <div class="content">
+      <section class="kpis">
+        <article class="kpi">
+          <div class="kpi-top"><span>MRR 月度经常性收入</span><span class="badge">USD</span></div>
+          <strong class="mono"><i>$</i><span id="kpiMrr">0</span></strong>
+          <div class="kpi-foot"><span class="delta up">▲ 6.8%</span><small>vs 上月 $78,190</small></div>
+        </article>
+        <article class="kpi">
+          <div class="kpi-top"><span>ARR 年度经常性收入</span><span class="badge">年化</span></div>
+          <strong class="mono"><i>$</i><span id="kpiArr">0</span></strong>
+          <div class="kpi-foot"><span class="delta up">▲ 9.2%</span><small>vs 上季度</small></div>
+        </article>
+        <article class="kpi">
+          <div class="kpi-top"><span>月度流失率</span><span class="badge">Churn</span></div>
+          <strong class="mono"><span id="kpiChurn">0</span><i class="suffix">%</i></strong>
+          <div class="kpi-foot"><span class="delta down-good">▼ 0.4pt</span><small>目标 &lt; 3%</small></div>
+        </article>
+        <article class="kpi">
+          <div class="kpi-top"><span>NPS 净推荐值</span><span class="badge">近 90 天</span></div>
+          <strong class="mono" id="kpiNps">0</strong>
+          <div class="kpi-foot"><span class="delta up">▲ 7 分</span><small>回收问卷 1,204 份</small></div>
+        </article>
+      </section>
+
+      <div class="chart-grid">
+        <section class="panel">
+          <div class="panel-head">
+            <div><h2>MRR 增长趋势</h2><p>月度经常性收入 · 悬停查看单月明细</p></div>
+            <div class="legend"><span><i class="lg-mrr"></i>MRR</span><span><i class="lg-new"></i>新增收入</span></div>
+          </div>
+          <div class="chart-wrap" id="chartWrap">
+            <svg id="mrrSvg" viewBox="0 0 720 280" preserveAspectRatio="none" aria-label="MRR 趋势面积图"></svg>
+            <div class="chart-tip" id="chartTip" hidden></div>
+          </div>
+        </section>
+
+        <section class="panel" id="funnel">
+          <div class="panel-head"><div><h2>用户增长漏斗</h2><p>近 30 天 · 访问到付费转化</p></div></div>
+          <div class="funnel" id="funnelBox"></div>
+          <div class="funnel-foot">整体转化率 <b class="mono">2.9%</b> · 行业基准 2.0% <span class="delta up">优于大盘</span></div>
+        </section>
+      </div>
+
+      <div class="lower-grid">
+        <section class="panel" id="customers">
+          <div class="panel-head">
+            <div><h2>客户分层</h2><p>按账户查看订阅健康度</p></div>
+            <div class="table-tools">
+              <label class="search"><span>⌕</span><input id="search" type="search" placeholder="搜索客户 / 行业" autocomplete="off"></label>
+              <div class="filter-tabs" id="filterTabs">
+                <button class="active" data-filter="all">全部</button>
+                <button data-filter="active">活跃</button>
+                <button data-filter="trial">试用中</button>
+                <button data-filter="risk">流失风险</button>
+              </div>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>客户</th><th>套餐</th><th>席位</th><th>月贡献</th><th>健康度</th><th>状态</th></tr></thead>
+              <tbody id="customerRows"></tbody>
+            </table>
+          </div>
+          <p class="empty" id="empty" hidden>没有匹配的客户</p>
+        </section>
+
+        <section class="panel" id="events">
+          <div class="panel-head"><div><h2>告警与事件</h2><p>收入相关的关键动态</p></div><span class="alert-count">3</span></div>
+          <ul class="timeline" id="timeline"></ul>
+        </section>
+      </div>
+      <footer class="page-foot">数据为演示模拟 · 星云 Nebula 指标仪表盘模板 · <span id="statusText">同步正常</span></footer>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script src="app.js"></script>
+</body>
+</html>

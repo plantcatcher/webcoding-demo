@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>果然鲜 BERRYFRESH · 产地直采水果店</title>
+  <meta name="description" content="果然鲜 — 产地直采、48 小时从枝头到门口。时令鲜果、浆果柑橘、热带风情，满 39 包邮。">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&family=Noto+Sans+SC:wght@400;500;700;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- 顶部公告条 -->
+  <div class="topbar">
+    <p>🚚 满 <strong>¥39</strong> 包邮 · 满 <strong>¥59</strong> 减 10 · 满 <strong>¥99</strong> 减 25 · 产地直采 48 小时送达</p>
+  </div>
+
+  <!-- 吸顶导航 -->
+  <header class="site-header" id="siteHeader">
+    <nav class="nav container">
+      <a class="logo" href="#top">
+        <span class="logo-mark">🫐</span>
+        <span class="logo-text">果然鲜<small>BERRYFRESH</small></span>
+      </a>
+      <div class="nav-search">
+        <input type="search" id="searchInput" placeholder="搜索水果：草莓 / 橙子 / 牛油果…" aria-label="搜索商品">
+        <span class="search-ico">⌕</span>
+      </div>
+      <button class="cart-btn" id="cartBtn" aria-label="打开购物车">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M6 7h12l1.2 12.2a1.6 1.6 0 0 1-1.6 1.8H6.4a1.6 1.6 0 0 1-1.6-1.8L6 7Z"/>
+          <path d="M9 10V6a3 3 0 0 1 6 0v4"/>
+        </svg>
+        <span class="cart-btn-text">购物篮</span>
+        <span class="cart-badge" id="cartBadge" hidden>0</span>
+      </button>
+    </nav>
+  </header>
+
+  <main id="top">
+
+    <!-- Hero -->
+    <section class="hero container">
+      <div class="hero-copy reveal">
+        <p class="kicker"><span class="kicker-dot"></span>今晨刚到 · 云南蓝莓 / 广西沃柑</p>
+        <h1>水果这事儿，<br><em>新鲜说了算。</em></h1>
+        <p class="hero-sub">凌晨采摘、当天分拣、48 小时从枝头到门口。不泡药、不打蜡，坏果拍照秒赔。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary btn-lg" href="#shop">去挑水果</a>
+          <a class="btn btn-line btn-lg" href="#flash">看看秒杀 ⚡</a>
+        </div>
+        <dl class="hero-stats">
+          <div><dt><b data-count="26">0</b></dt><dd>合作产区</dd></div>
+          <div><dt><b data-count="48">0</b>h</dt><dd>枝头到门口</dd></div>
+          <div><dt><b data-count="98">0</b>%</dt><dd>坏果包赔</dd></div>
+        </dl>
+      </div>
+      <div class="hero-stage reveal" aria-hidden="true">
+        <div class="fruit-bowl">
+          <div class="hb-orbit o1"><span class="mini-fruit">🍊</span></div>
+          <div class="hb-orbit o2"><span class="mini-fruit">🍓</span></div>
+          <div class="hb-orbit o3"><span class="mini-fruit">🥝</span></div>
+          <!-- 纯 CSS 大草莓 -->
+          <div class="fruit f-strawberry hero-fruit"><i class="stem"></i><i class="leaf"></i><i class="body"></i></div>
+          <div class="leaf-scatter l1">🍃</div>
+          <div class="leaf-scatter l2">🍃</div>
+        </div>
+        <div class="hero-card">
+          <span class="hc-tag">今日特惠</span>
+          <strong>丹东九九草莓 500g</strong>
+          <span class="hc-price">¥29.9 <s>¥39.9</s></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 限时秒杀 -->
+    <section class="flash" id="flash">
+      <div class="container">
+        <div class="flash-head reveal">
+          <div>
+            <p class="kicker light">FLASH SALE</p>
+            <h2>⚡ 今日秒杀</h2>
+          </div>
+          <div class="countdown" id="countdown" aria-label="秒杀倒计时">
+            <span class="cd-label">距结束</span>
+            <span class="cd-cell" id="cdH">00</span><i>:</i><span class="cd-cell" id="cdM">00</span><i>:</i><span class="cd-cell" id="cdS">00</span>
+          </div>
+        </div>
+        <div class="flash-grid" id="flashGrid"></div>
+      </div>
+    </section>
+
+    <!-- 商品区 -->
+    <section class="shop container" id="shop">
+      <div class="shop-head reveal">
+        <div>
+          <p class="kicker">ALL FRUITS</p>
+          <h2>今日货架</h2>
+        </div>
+        <div class="shop-tools">
+          <div class="chips" id="catChips" role="tablist" aria-label="商品分类">
+            <button class="chip active" data-cat="all">全部</button>
+            <button class="chip" data-cat="season">时令鲜果</button>
+            <button class="chip" data-cat="citrus">柑橘家族</button>
+            <button class="chip" data-cat="berry">浆果莓类</button>
+            <button class="chip" data-cat="tropic">热带风情</button>
+          </div>
+          <select class="sort-select" id="sortSelect" aria-label="排序方式">
+            <option value="featured">默认排序</option>
+            <option value="price-asc">价格从低到高</option>
+            <option value="price-desc">价格从高到低</option>
+            <option value="sales">销量优先</option>
+          </select>
+        </div>
+      </div>
+      <p class="search-hint" id="searchHint" hidden></p>
+      <div class="product-grid" id="productGrid"></div>
+      <p class="empty" id="emptyState" hidden>🍃 没有找到相关水果，换个关键词或分类试试。</p>
+    </section>
+
+    <!-- 服务承诺 -->
+    <section class="perks">
+      <div class="container perks-grid">
+        <div class="perk reveal"><span class="perk-icon">🌅</span><div><strong>凌晨采摘</strong><small>4 点下树 8 点分拣</small></div></div>
+        <div class="perk reveal"><span class="perk-icon">🧊</span><div><strong>冷链直达</strong><small>48 小时枝头到门口</small></div></div>
+        <div class="perk reveal"><span class="perk-icon">📸</span><div><strong>坏果秒赔</strong><small>拍照即赔不扯皮</small></div></div>
+        <div class="perk reveal"><span class="perk-icon">🌱</span><div><strong>不泡药不打蜡</strong><small>检测报告随箱附</small></div></div>
+      </div>
+    </section>
+
+    <!-- 产地故事 -->
+    <section class="origin container">
+      <div class="origin-visual reveal" aria-hidden="true">
+        <div class="ov-sun"></div>
+        <div class="ov-hill h1"></div>
+        <div class="ov-hill h2"></div>
+        <div class="ov-tree t1">🌳</div>
+        <div class="ov-tree t2">🌳</div>
+        <div class="ov-tree t3">🍊</div>
+        <span class="ov-label">云南 · 玉溪蓝莓基地</span>
+      </div>
+      <div class="origin-copy reveal">
+        <p class="kicker">FROM THE FARM</p>
+        <h2>我们只在产地<br>最好的那两周摘果。</h2>
+        <p>每种水果一年里最好吃的时间只有十几天。买手团队常驻 26 个产区，糖度计测到 14 以上才开采 —— 早一天不摘，晚一天不等。</p>
+        <p>箱子里的每张卡片都写着：哪座山、哪片园、哪天凌晨几点摘的。</p>
+        <dl class="origin-nums">
+          <div><dt>14°+</dt><dd>开采糖度线</dd></div>
+          <div><dt>0</dt><dd>冷库囤积天数</dd></div>
+          <div><dt>100%</dt><dd>溯源卡片覆盖</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- 评价 -->
+    <section class="reviews container">
+      <div class="reveal">
+        <p class="kicker">REVIEWS</p>
+        <h2>回头客怎么说</h2>
+      </div>
+      <div class="review-grid">
+        <figure class="review reveal">
+          <div class="stars">★★★★★</div>
+          <blockquote>草莓开箱还有田里的凉气，孩子一口气吃了半盒。比之前超市买的硬邦邦的强太多。</blockquote>
+          <figcaption><span class="avatar a1">桃</span><div><b>桃桃妈妈</b><small>北京 · 复购 14 次</small></div></figcaption>
+        </figure>
+        <figure class="review reveal">
+          <div class="stars">★★★★★</div>
+          <blockquote>沃柑剥皮不粘手，汁水多到要就着水槽吃。办公室拼单第三箱了。</blockquote>
+          <figcaption><span class="avatar a2">陈</span><div><b>陈先生</b><small>上海 · 复购 8 次</small></div></figcaption>
+        </figure>
+        <figure class="review reveal">
+          <div class="stars">★★★★☆</div>
+          <blockquote>牛油果成熟度标得很准，写的「两天后吃」真的两天后刚刚好。坏了一个芒果，拍照五分钟就退款了。</blockquote>
+          <figcaption><span class="avatar a3">林</span><div><b>林小厨</b><small>杭州 · 复购 6 次</small></div></figcaption>
+        </figure>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <a class="logo footer-logo" href="#top"><span class="logo-mark">🫐</span><span class="logo-text">果然鲜<small>BERRYFRESH</small></span></a>
+        <p class="footer-desc">水果这事儿，新鲜说了算。</p>
+      </div>
+      <div><h4>选购</h4><a href="#shop">今日货架</a><a href="#flash">今日秒杀</a><a href="#top">配送说明</a></div>
+      <div><h4>保障</h4><a href="#top">坏果包赔</a><a href="#top">溯源体系</a><a href="#top">检测报告</a></div>
+      <div><h4>联系</h4><a href="#top">客服 9:00-21:00</a><a href="#top">企业团购</a><a href="#top">产地合作</a></div>
+    </div>
+    <p class="copyright">© 2026 果然鲜 BERRYFRESH · 虚构品牌 Demo，仅作演示</p>
+  </footer>
+
+  <!-- 遮罩 -->
+  <div class="overlay" id="overlay" hidden></div>
+
+  <!-- 购物车抽屉 -->
+  <aside class="cart-drawer" id="cartDrawer" aria-label="购物篮" aria-hidden="true">
+    <div class="cart-head">
+      <h3>购物篮 <span id="cartCount"></span></h3>
+      <button class="icon-btn" id="cartClear" title="清空购物篮">🗑</button>
+      <button class="icon-btn" id="cartClose" aria-label="关闭购物篮">✕</button>
+    </div>
+    <div class="cart-progress">
+      <p id="shipMsg"></p>
+      <div class="cp-bar"><div class="cp-fill" id="shipFill"></div></div>
+      <p class="cp-discount" id="discountMsg"></p>
+    </div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-foot" id="cartFoot">
+      <div class="cf-row"><span>商品小计</span><span id="cartSubtotal">¥0.00</span></div>
+      <div class="cf-row discount" id="discountRow" hidden><span>满减优惠</span><span id="cartDiscount">-¥0</span></div>
+      <div class="cf-row total"><span>合计</span><strong id="cartTotal">¥0.00</strong></div>
+      <button class="btn btn-primary btn-block btn-lg" id="checkoutBtn">去结算</button>
+    </div>
+  </aside>
+
+  <!-- 商品详情弹窗 -->
+  <div class="modal" id="quickView" role="dialog" aria-modal="true" hidden>
+    <div class="modal-panel">
+      <button class="icon-btn modal-close" id="qvClose" aria-label="关闭">✕</button>
+      <div class="qv-media" id="qvMedia"></div>
+      <div class="qv-info">
+        <p class="kicker" id="qvCat"></p>
+        <h3 id="qvName"></h3>
+        <p class="qv-meta"><span class="stars" id="qvStars"></span><span id="qvSold"></span></p>
+        <p class="qv-price" id="qvPrice"></p>
+        <p class="qv-desc" id="qvDesc"></p>
+        <div class="qv-spec" id="qvSpec"></div>
+        <div class="qv-actions">
+          <div class="qty">
+            <button id="qvMinus" aria-label="减少数量">−</button>
+            <span id="qvQty">1</span>
+            <button id="qvPlus" aria-label="增加数量">+</button>
+          </div>
+          <button class="btn btn-primary" id="qvAdd">加入购物篮</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 结算流程弹窗 -->
+  <div class="modal" id="checkoutModal" role="dialog" aria-modal="true" hidden>
+    <div class="modal-panel checkout-panel">
+      <button class="icon-btn modal-close" id="coClose" aria-label="关闭">✕</button>
+      <div class="co-steps" id="coSteps">
+        <span class="co-step active" data-step="1"><i>1</i>确认订单</span>
+        <span class="co-step" data-step="2"><i>2</i>配送信息</span>
+        <span class="co-step" data-step="3"><i>3</i>完成</span>
+      </div>
+      <div class="co-body" id="coBody"></div>
+    </div>
+  </div>
+
+  <!-- 轻提示 -->
+  <div class="toast-wrap" id="toastWrap" aria-live="polite"></div>
+  <script src="app.js" defer></script>
+</body>
+</html>

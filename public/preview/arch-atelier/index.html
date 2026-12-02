@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>筑间 ATELIER ZHUJIAN · 建筑与室内设计事务所</title>
+  <meta name="description" content="筑间 — 建筑与室内设计事务所。住宅、商业与公共空间，克制的材料，诚实的结构。">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Noto+Serif+SC:wght@500;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="cursor" id="cursor" aria-hidden="true"><span id="cursorLabel"></span></div>
+
+  <header class="site-header" id="siteHeader">
+    <nav class="nav">
+      <a class="logo" href="#top">筑间<em>ATELIER ZHUJIAN</em></a>
+      <div class="nav-links">
+        <a href="#works">项目</a>
+        <a href="#awards">荣誉</a>
+        <a href="#team">团队</a>
+        <a href="#contact">联系</a>
+      </div>
+      <a class="nav-cta" href="#contact">咨询项目 ↗</a>
+      <button class="burger" id="burger" aria-label="打开菜单"><i></i><i></i></button>
+    </nav>
+    <div class="mobile-nav" id="mobileNav">
+      <a href="#works">项目</a>
+      <a href="#awards">荣誉</a>
+      <a href="#team">团队</a>
+      <a href="#contact">联系</a>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-inner">
+        <p class="hero-kicker reveal">建筑 · 室内 · 景观 — EST. 2014 · 上海 / 杭州</p>
+        <h1 class="hero-title">
+          <span class="ht-line reveal">空间是<em>克制</em>的</span>
+          <span class="ht-line reveal">诗，光是它<em>唯一</em></span>
+          <span class="ht-line reveal">的修辞。</span>
+        </h1>
+        <div class="hero-meta reveal">
+          <p>我们不制造风格。我们只追问：人如何在空间里<br>停留、相遇、独处，以及被光温柔地对待。</p>
+          <div class="hero-nums">
+            <div><b data-count="126">0</b><span>建成项目</span></div>
+            <div><b data-count="31">0</b><span>设计奖项</span></div>
+            <div><b data-count="11">0</b><span>年</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="ha-frame">
+          <div class="ha-arch"></div>
+          <div class="ha-light"></div>
+          <div class="ha-stairs"><i></i><i></i><i></i><i></i></div>
+          <div class="ha-floor"></div>
+        </div>
+      </div>
+      <div class="hero-scrollhint" aria-hidden="true">SCROLL<span></span></div>
+    </section>
+
+    <!-- 项目 -->
+    <section class="works" id="works">
+      <div class="sec-head">
+        <div class="sec-title-row">
+          <h2>建成与在建<em>.</em></h2>
+          <span class="works-count" id="worksCount">06 PROJECTS</span>
+        </div>
+        <div class="filters" id="filters">
+          <button class="active" data-f="all">全部</button>
+          <button data-f="house">住宅</button>
+          <button data-f="commercial">商业</button>
+          <button data-f="public">公共空间</button>
+        </div>
+      </div>
+      <div class="work-grid" id="workGrid"></div>
+    </section>
+
+    <!-- 荣誉与媒体 -->
+    <section class="awards" id="awards">
+      <div class="sec-head narrow">
+        <h2>被看见的<em>.</em></h2>
+        <p class="sec-sub">奖项不是目的，但它证明：克制也能被听见。</p>
+      </div>
+      <div class="award-table">
+        <div class="award-row reveal"><span class="aw-year">2025</span><span class="aw-name">Architizer A+ Awards · 住宅室内 评审团奖</span><span class="aw-proj">四明山书舍</span></div>
+        <div class="award-row reveal"><span class="aw-year">2024</span><span class="aw-name">Dezeen Awards · 小型商业空间 入围</span><span class="aw-proj">半瓦咖啡</span></div>
+        <div class="award-row reveal"><span class="aw-year">2024</span><span class="aw-name">AMP 美国建筑大师奖 · 公共建筑 荣誉提名</span><span class="aw-proj">临浦驿站</span></div>
+        <div class="award-row reveal"><span class="aw-year">2023</span><span class="aw-name">金腾奖 · 年度住宅空间 金奖</span><span class="aw-proj">澄江台地宅</span></div>
+        <div class="award-row reveal"><span class="aw-year">2022</span><span class="aw-name">《安邸 AD》· 年度 100 杰出设计</span><span class="aw-proj">—</span></div>
+      </div>
+      <div class="press-row reveal">
+        <span>媒体报道</span>
+        <div class="press-logos">
+          <b>Dezeen</b><b>ArchDaily</b><b>安邸AD</b><b>ELLE DECO</b><b>domus</b><b>IDEAT</b>
+        </div>
+      </div>
+    </section>
+
+    <!-- 团队 -->
+    <section class="team" id="team">
+      <div class="sec-head narrow">
+        <h2>三个人，和一群工匠<em>.</em></h2>
+        <p class="sec-sub">事务所保持小规模。每个项目都由合伙人亲自主持，从第一张草图到最后一颗螺丝。</p>
+      </div>
+      <div class="team-grid">
+        <div class="member reveal">
+          <div class="m-portrait p1"><span>沈</span></div>
+          <h3>沈聿风</h3>
+          <p class="m-role">主持建筑师 · 创始合伙人</p>
+          <p class="m-bio">同济大学建筑学硕士，曾供职于如恩设计研究室。相信「好的空间自己会说话」，坚持每个项目至少驻场三十天。</p>
+        </div>
+        <div class="member reveal">
+          <div class="m-portrait p2"><span>顾</span></div>
+          <h3>顾清和</h3>
+          <p class="m-role">室内总监 · 合伙人</p>
+          <p class="m-bio">前《ELLE DECO》编辑后转行室内设计，对材料肌理有近乎偏执的敏感。事务所的每一本材料手册都由她亲手编目。</p>
+        </div>
+        <div class="member reveal">
+          <div class="m-portrait p3"><span>陆</span></div>
+          <h3>陆以宁</h3>
+          <p class="m-role">技术总监 · 合伙人</p>
+          <p class="m-bio">结构工程师出身，负责把诗意的草图变成毫米级的施工图。工匠师傅们最怕也最爱他——图纸上没有「差不多」。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 联系 -->
+    <section class="contact" id="contact">
+      <div class="contact-inner">
+        <div class="contact-copy reveal">
+          <h2>有一个地方，<br>想被好好设计<em>?</em></h2>
+          <p>无论是一栋房子、一间店，还是一片公共空地——<br>写信告诉我们你的基地和想象，一周内必有回音。</p>
+          <div class="contact-lines">
+            <p><span>邮箱</span>hello@zhujian.studio</p>
+            <p><span>上海</span>徐汇区五原路 96 弄 2 号</p>
+            <p><span>杭州</span>西湖区天目里 7 号楼 4F</p>
+          </div>
+        </div>
+        <form class="contact-form reveal" id="contactForm" novalidate>
+          <div class="cfield">
+            <label for="cName">怎么称呼你</label>
+            <input type="text" id="cName" placeholder="姓名或称呼">
+            <p class="cerr" id="errCName"></p>
+          </div>
+          <div class="cfield">
+            <label for="cMail">邮箱</label>
+            <input type="email" id="cMail" placeholder="用于接收回复">
+            <p class="cerr" id="errCMail"></p>
+          </div>
+          <div class="cfield">
+            <label for="cMsg">说说你的项目</label>
+            <textarea id="cMsg" rows="4" placeholder="基地在哪里？想成为什么样的空间？预算与时间是？"></textarea>
+            <p class="cerr" id="errCMsg"></p>
+          </div>
+          <button class="csubmit" type="submit" id="cSubmit">寄出这封信 →</button>
+          <p class="csuccess" id="cSuccess" hidden>✉ 信已寄出。我们会在一周内回信，请留意查收。</p>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-top">
+      <a class="logo footer-logo" href="#top">筑间<em>ATELIER ZHUJIAN</em></a>
+      <p class="footer-line">空间是克制的诗。</p>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 筑间建筑与室内设计事务所 · 虚构品牌 Demo</span>
+      <span>沪ICP备·演示编号</span>
+    </div>
+  </footer>
+
+  <!-- 项目详情抽屉 -->
+  <div class="case-mask" id="caseMask" hidden></div>
+  <aside class="case-drawer" id="caseDrawer" aria-hidden="true">
+    <button class="case-close" id="caseClose" aria-label="关闭项目详情">×</button>
+    <div class="case-body" id="caseBody"></div>
+  </aside>
+
+  <div class="toast-wrap" id="toastWrap" aria-live="polite"></div>
+  <script src="app.js" defer></script>
+</body>
+</html>

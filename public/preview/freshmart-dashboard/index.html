@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>鲜丰 FreshMart · 生鲜电商运营看板</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <span class="brand-mark">🍊</span>
+      <div><b>鲜丰 <i>FreshMart</i></b><small>FRESH RETAIL OPS</small></div>
+    </div>
+    <nav class="side-nav">
+      <span class="nav-caption">经营</span>
+      <a href="#" class="active"><span>◫</span> 经营总览</a>
+      <a href="#orders"><span>≡</span> 实时订单 <em id="navOrderCount">—</em></a>
+      <a href="#stock"><span>▤</span> 库存预警 <em class="warn">4</em></a>
+      <span class="nav-caption">分析</span>
+      <a href="#trend"><span>◠</span> 销售趋势</a>
+      <a href="#category"><span>◔</span> 品类分析</a>
+      <a href="#top5"><span>★</span> 热销排行</a>
+      <span class="nav-caption">系统</span>
+      <a href="#"><span>⚙</span> 设置</a>
+    </nav>
+    <div class="side-foot">
+      <div class="store-card">
+        <span class="live-dot"></span>
+        <div><b>12 家门店在线</b><small>华东大区 · 配送正常</small></div>
+      </div>
+      <div class="operator"><span class="op-avatar">苏</span><div><b>苏晚晴</b><small>运营总监</small></div></div>
+    </div>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <button class="icon-btn menu-btn" id="menuBtn" aria-label="菜单">☰</button>
+      <div>
+        <h1>经营总览</h1>
+        <p id="clock">— · 今日实时经营数据</p>
+      </div>
+      <div class="top-actions">
+        <button class="ghost-btn" id="exportBtn">⤓ 导出日报</button>
+        <button class="primary-btn" id="refreshBtn">↻ 刷新数据</button>
+      </div>
+    </header>
+
+    <div class="content">
+      <section class="kpis">
+        <article class="kpi kpi-gmv">
+          <div class="kpi-top"><span>今日 GMV</span><span class="badge live">● LIVE</span></div>
+          <strong class="mono"><i>¥</i><span id="kpiGmv">0</span></strong>
+          <div class="kpi-foot"><span class="spark" data-seed="1" data-color="#2f9e5f"></span><small>较昨日 <b class="up">▲ 12.4%</b></small></div>
+        </article>
+        <article class="kpi">
+          <div class="kpi-top"><span>今日订单量</span><span class="badge">单</span></div>
+          <strong class="mono" id="kpiOrders">0</strong>
+          <div class="kpi-foot"><span class="spark" data-seed="2" data-color="#2f9e5f"></span><small>较昨日 <b class="up">▲ 8.1%</b></small></div>
+        </article>
+        <article class="kpi">
+          <div class="kpi-top"><span>客单价</span><span class="badge">元/单</span></div>
+          <strong class="mono"><i>¥</i><span id="kpiAov">0</span></strong>
+          <div class="kpi-foot"><span class="spark" data-seed="3" data-color="#f59e0b"></span><small>较昨日 <b class="down">▼ 1.8%</b></small></div>
+        </article>
+        <article class="kpi">
+          <div class="kpi-top"><span>30 日复购率</span><span class="badge">会员</span></div>
+          <strong class="mono"><span id="kpiRepurchase">0</span><i>%</i></strong>
+          <div class="kpi-foot"><span class="spark" data-seed="4" data-color="#2f9e5f"></span><small>较上月 <b class="up">▲ 3.6%</b></small></div>
+        </article>
+      </section>
+
+      <div class="mid-grid">
+        <section class="panel" id="trend">
+          <div class="panel-head">
+            <div><h2>近 7 日销售趋势</h2><p>GMV（元）与订单量走势 · 悬停查看单日明细</p></div>
+            <div class="legend"><span><i class="lg-gmv"></i>GMV</span><span><i class="lg-orders"></i>订单量</span></div>
+          </div>
+          <div class="chart-wrap" id="chartWrap">
+            <svg id="trendSvg" viewBox="0 0 720 260" preserveAspectRatio="none" aria-label="七日销售趋势图"></svg>
+            <div class="chart-tip" id="chartTip" hidden></div>
+          </div>
+        </section>
+
+        <section class="panel stream-panel" id="orders">
+          <div class="panel-head">
+            <div><h2>实时订单流</h2><p>新订单自动汇入</p></div>
+            <span class="pulse-badge"><i></i>接单中</span>
+          </div>
+          <ul class="order-stream" id="orderStream"></ul>
+        </section>
+      </div>
+
+      <div class="bottom-grid">
+        <section class="panel" id="category">
+          <div class="panel-head"><div><h2>品类销售占比</h2><p>今日各品类 GMV 构成</p></div></div>
+          <div class="donut-wrap">
+            <div class="donut-box">
+              <svg id="donutSvg" viewBox="0 0 200 200" aria-label="品类占比环形图"></svg>
+              <div class="donut-center"><b id="donutPct">—</b><span id="donutName">总计</span></div>
+            </div>
+            <ul class="donut-legend" id="donutLegend"></ul>
+          </div>
+        </section>
+
+        <section class="panel" id="top5">
+          <div class="panel-head"><div><h2>热销商品 TOP 5</h2><p>今日销量排行</p></div></div>
+          <ul class="top-list" id="topList"></ul>
+        </section>
+
+        <section class="panel" id="stock">
+          <div class="panel-head"><div><h2>库存预警</h2><p>低于安全库存的商品</p></div><span class="alert-count">4</span></div>
+          <ul class="stock-list" id="stockList"></ul>
+        </section>
+      </div>
+
+      <footer class="page-foot">数据为演示模拟 · 鲜丰 FreshMart 运营看板模板 · <span id="statusText">系统正常</span></footer>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script src="app.js"></script>
+</body>
+</html>

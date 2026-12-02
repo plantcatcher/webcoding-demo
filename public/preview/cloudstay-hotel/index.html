@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>云栖 · 山间民宿 · 住在云的深处</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Noto+Serif+SC:wght@500;600;700&family=Noto+Sans+SC:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top" id="top">
+  <a class="brand" href="#">
+    <svg class="brand-mark" width="34" height="34" viewBox="0 0 34 34" fill="none" aria-hidden="true">
+      <circle cx="17" cy="17" r="15.5" stroke="#4a6353" stroke-width="1.4"/>
+      <path d="M7 20c3.5-5.5 7-5.5 10 0M15 20c3.5-7 8-7 12 0" stroke="#4a6353" stroke-width="1.4" stroke-linecap="round"/>
+      <path d="M9 24h16" stroke="#4a6353" stroke-width="1.4" stroke-linecap="round"/>
+    </svg>
+    <span><b>云栖</b><small>CLOUDSTAY</small></span>
+  </a>
+  <nav id="nav">
+    <a href="#rooms">房型</a>
+    <a href="#book">预订</a>
+    <a href="#voices">住客说</a>
+    <a href="#explore">周边</a>
+    <a href="#faq">常见问题</a>
+  </nav>
+  <a class="book-btn" href="#book">预订山居</a>
+  <button class="burger" id="burger" aria-label="菜单">☰</button>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero" id="heroHome">
+    <div class="hero-art" aria-hidden="true">
+      <div class="sun"></div>
+      <div class="mountain m1" data-depth="6"></div>
+      <div class="mountain m2" data-depth="12"></div>
+      <div class="mountain m3" data-depth="20"></div>
+      <div class="cloud cl1"></div>
+      <div class="cloud cl2"></div>
+      <div class="cloud cl3"></div>
+      <div class="mist"></div>
+      <div class="birds">⌒⌒</div>
+    </div>
+    <div class="hero-copy">
+      <p class="kicker">海拔 860 米 · 安吉天荒坪</p>
+      <h1>住在云的深处，<br><em>把日子过慢。</em></h1>
+      <p class="lead">十二间客房散落在竹林与云雾之间。没有闹钟，只有鸟鸣；没有日程，只有山岚来了又去。</p>
+      <div class="hero-btns">
+        <a class="btn solid" href="#book">查询房态</a>
+        <a class="btn line" href="#rooms">看看房间</a>
+      </div>
+    </div>
+    <div class="hero-scroll"><span></span>向下慢慢看</div>
+  </section>
+
+  <!-- 引子 -->
+  <section class="intro">
+    <div class="intro-inner reveal">
+      <span class="intro-mark">「</span>
+      <p class="intro-text">山里的时间是另一种走法。<br>云从谷底升起来要一个钟头，<br>一壶老白茶喝到底，刚好。</p>
+      <div class="intro-stats">
+        <div><b>12</b><span>间客房</span></div>
+        <div><b>860<i>米</i></b><span>海拔</span></div>
+        <div><b>97<i>%</i></b><span>回头住客</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 房型 -->
+  <section class="rooms" id="rooms">
+    <div class="sec-head reveal">
+      <p class="kicker">ROOMS</p>
+      <h2>四种山居的方式</h2>
+      <p class="sec-note">所有房型含双人山野早餐与下午茶<br>淡季（周日至周四）价格下浮 20%</p>
+    </div>
+    <div class="room-grid" id="roomGrid"></div>
+  </section>
+
+  <!-- 预订 -->
+  <section class="book" id="book">
+    <div class="book-inner reveal">
+      <div class="book-copy">
+        <p class="kicker light">RESERVATION</p>
+        <h2>订一间<br>看得见云的房间</h2>
+        <p class="book-desc">选好日期，我们会为你留一壶茶。<br>入住前一天 18:00 前可免费取消。</p>
+        <ul class="book-perks">
+          <li>免费接送 · 安吉高铁站</li>
+          <li>管家一对一 · 山径导览</li>
+          <li>宠物友好 · 需提前告知</li>
+        </ul>
+      </div>
+      <form class="book-form" id="bookForm" novalidate>
+        <div class="f-row">
+          <div class="f-field">
+            <label for="inDate">入住日期</label>
+            <input id="inDate" type="date">
+          </div>
+          <div class="f-field">
+            <label for="outDate">离店日期</label>
+            <input id="outDate" type="date">
+          </div>
+        </div>
+        <div class="f-row">
+          <div class="f-field">
+            <label for="roomType">房型</label>
+            <select id="roomType"></select>
+          </div>
+          <div class="f-field">
+            <label for="guests">入住人数</label>
+            <select id="guests"><option>1 位</option><option selected>2 位</option><option>3 位</option><option>4 位</option></select>
+          </div>
+        </div>
+        <div class="f-field">
+          <label for="phone">联系手机</label>
+          <input id="phone" type="tel" placeholder="用于接收入住指引" maxlength="11" autocomplete="off">
+        </div>
+        <div class="price-est" id="priceEst">
+          <div><span id="nightCount">选择日期后自动计算</span><b id="estPrice"></b></div>
+          <small id="estDetail"></small>
+        </div>
+        <p class="f-error" id="fError" hidden></p>
+        <button class="book-submit" type="submit">提交预订意向</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- 住客说 -->
+  <section class="voices" id="voices">
+    <div class="sec-head reveal"><p class="kicker">GUESTS</p><h2>住客说</h2></div>
+    <div class="voice-track" id="voiceTrack">
+      <blockquote class="voice-card reveal">
+        <div class="stars">★★★★★</div>
+        <p>凌晨五点半被鸟叫醒，拉开窗帘，云海就在脚下翻。那一刻觉得这趟山路，值了。</p>
+        <footer><span class="v-avatar" style="background:#5a7a66">苇</span><div><b>苇杭</b><small>上海 · 住了 3 晚</small></div></footer>
+      </blockquote>
+      <blockquote class="voice-card reveal">
+        <div class="stars">★★★★★</div>
+        <p>带孩子来捉萤火虫，管家姐姐带着走了夜观路线。孩子回城后画了一个星期的山。</p>
+        <footer><span class="v-avatar" style="background:#8a9a5b">苏</span><div><b>苏女士</b><small>杭州 · 亲子出行</small></div></footer>
+      </blockquote>
+      <blockquote class="voice-card reveal">
+        <div class="stars">★★★★★</div>
+        <p>对着竹林写了三天稿子，效率奇高。阿姨的笋干烧肉，是我吃过最温柔的版本。</p>
+        <footer><span class="v-avatar" style="background:#7a6a8a">清</span><div><b>清野</b><small>自由撰稿人</small></div></footer>
+      </blockquote>
+    </div>
+  </section>
+
+  <!-- 周边 -->
+  <section class="explore" id="explore">
+    <div class="sec-head reveal">
+      <p class="kicker">AROUND</p>
+      <h2>山里的玩法</h2>
+      <p class="sec-note">管家可代为安排<br>部分项目视季节开放</p>
+    </div>
+    <div class="explore-grid">
+      <div class="exp-card reveal"><span class="exp-emoji">🎋</span><h3>竹海徒步</h3><p>从后院出发的野径，四十分钟走到观景台，清晨常有云海。</p><small>步行 0 分钟 · 免费</small></div>
+      <div class="exp-card reveal"><span class="exp-emoji">🍵</span><h3>白茶采摘</h3><p>清明前后的限定体验，采完跟着师傅学制茶，带走一罐自己炒的茶。</p><small>车程 15 分钟 · ¥128/人</small></div>
+      <div class="exp-card reveal"><span class="exp-emoji">💦</span><h3>峡谷溯溪</h3><p>夏天的保留节目。溪水凉得刚好，潭底鹅卵石看得清清楚楚。</p><small>车程 25 分钟 · ¥88/人</small></div>
+      <div class="exp-card reveal"><span class="exp-emoji">✨</span><h3>萤火虫夜观</h3><p>六到八月的夜晚，山谷里亮起整条星河。管家带队，轻声慢行。</p><small>步行 10 分钟 · 免费</small></div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="faq" id="faq">
+    <div class="sec-head reveal"><p class="kicker">FAQ</p><h2>常见问题</h2></div>
+    <div class="faq-list reveal" id="faqList"></div>
+  </section>
+</main>
+
+<footer>
+  <div class="foot-inner">
+    <div class="foot-brand"><b>云栖</b><p>浙江省湖州市安吉县天荒坪镇大溪村<br>杭州出发约 1.5 小时 · 上海约 3 小时</p></div>
+    <div class="foot-col"><h4>联系</h4><p>0572-5xx-8866<br>hello@cloudstay.example<br>微信客服 9:00 – 21:00</p></div>
+    <div class="foot-col"><h4>入住</h4><p>入住 14:00 起<br>退房 12:00 前<br>早餐 7:30 – 10:00</p></div>
+  </div>
+  <div class="foot-line">© 2026 云栖 Cloudstay · 山间民宿单页模板演示</div>
+</footer>
+
+<div class="toast" id="toast" role="status"></div>
+<script src="app.js"></script>
+</body>
+</html>

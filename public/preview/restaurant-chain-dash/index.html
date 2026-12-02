@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>山房 · 连锁餐饮门店经营看板</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Noto+Serif+SC:wght@600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <span class="brand-mark">山</span>
+      <div><b>山房 <i>ShanFang</i></b><small>RESTAURANT OPS</small></div>
+    </div>
+    <nav class="side-nav">
+      <span class="nav-caption">经营</span>
+      <a href="#" class="active"><span>◫</span> 门店总览</a>
+      <a href="#dishes"><span>♨</span> 菜品销量</a>
+      <a href="#review"><span>☁</span> 口碑分析 <em class="warn">!</em></a>
+      <span class="nav-caption">门店</span>
+      <a href="#flow"><span>◴</span> 客流分析</a>
+      <a href="#channel"><span>◔</span> 渠道结构</a>
+      <span class="nav-caption">系统</span>
+      <a href="#"><span>⚙</span> 设置</a>
+    </nav>
+    <div class="side-foot">
+      <div class="shift-card">
+        <span class="live-dot"></span>
+        <div><b>晚市营业中</b><small id="shiftInfo">翻台高峰 18:30 – 20:00</small></div>
+      </div>
+      <div class="operator"><span class="op-avatar">祁</span><div><b>祁远山</b><small>区域运营经理</small></div></div>
+    </div>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <button class="icon-btn menu-btn" id="menuBtn" aria-label="菜单">☰</button>
+      <div class="store-picker" id="storePicker">
+        <button class="picker-btn" id="pickerBtn" aria-haspopup="listbox" aria-expanded="false">
+          <span class="picker-flame">◈</span>
+          <span id="pickerName">山房 · 武林总店</span>
+          <span class="picker-caret">▾</span>
+        </button>
+        <ul class="picker-menu" id="pickerMenu" role="listbox" hidden></ul>
+      </div>
+      <div class="top-actions">
+        <span class="date-chip" id="clock">—</span>
+        <button class="primary-btn" id="refreshBtn">↻ 同步 POS</button>
+      </div>
+    </header>
+
+    <div class="content">
+      <section class="kpis">
+        <article class="kpi">
+          <div class="kpi-top"><span>翻台率</span><span class="badge">次/桌</span></div>
+          <strong class="mono"><span id="kpiTurn">0</span></strong>
+          <div class="kpi-foot"><span class="delta up">▲ 0.4</span><small>目标 4.0 · 晚市承压</small></div>
+        </article>
+        <article class="kpi">
+          <div class="kpi-top"><span>上座率</span><span class="badge">峰值</span></div>
+          <strong class="mono"><span id="kpiSeat">0</span><i>%</i></strong>
+          <div class="kpi-foot"><span class="delta up">▲ 6pt</span><small>18:30 – 19:30 峰值时段</small></div>
+        </article>
+        <article class="kpi">
+          <div class="kpi-top"><span>平均出餐时长</span><span class="badge">分钟</span></div>
+          <strong class="mono"><span id="kpiServe">0</span></strong>
+          <div class="kpi-foot"><span class="delta down-good">▼ 2.1min</span><small>目标 ≤ 15min <b class="ok">✓ 达标</b></small></div>
+        </article>
+        <article class="kpi">
+          <div class="kpi-top"><span>今日营业额</span><span class="badge live">● LIVE</span></div>
+          <strong class="mono"><i>¥</i><span id="kpiRevenue">0</span></strong>
+          <div class="kpi-foot"><span class="delta up">▲ 9.6%</span><small>较上周同日</small></div>
+        </article>
+      </section>
+
+      <div class="main-grid">
+        <section class="panel" id="flow">
+          <div class="panel-head">
+            <div><h2>午晚市客流热力</h2><p>按小时统计进店桌数 · 点击色块查看详情</p></div>
+            <div class="heat-legend"><span>淡</span><i class="hl1"></i><i class="hl2"></i><i class="hl3"></i><i class="hl4"></i><span>旺</span></div>
+          </div>
+          <div class="heat-wrap" id="heatWrap"></div>
+          <p class="heat-detail" id="heatDetail">点击任意时段查看该小时的客流明细</p>
+        </section>
+
+        <div class="side-col">
+          <section class="panel" id="channel">
+            <div class="panel-head"><div><h2>堂食 / 外卖结构</h2><p>今日订单渠道占比</p></div></div>
+            <div class="donut-wrap">
+              <div class="donut-box">
+                <svg id="channelSvg" viewBox="0 0 200 200" aria-label="渠道占比图"></svg>
+                <div class="donut-center"><b id="donutPct">—</b><span id="donutName">堂食</span></div>
+              </div>
+              <ul class="channel-legend" id="channelLegend"></ul>
+            </div>
+          </section>
+          <section class="panel" id="review">
+            <div class="panel-head"><div><h2>差评关键词</h2><p>近 7 天评价文本聚合</p></div><span class="alert-count">!</span></div>
+            <div class="cloud" id="cloud"></div>
+            <p class="cloud-note">字号越大提及越多 · 点击关键词查看典型差评</p>
+          </section>
+        </div>
+
+        <section class="panel" id="dishes">
+          <div class="panel-head">
+            <div><h2>菜品销量排行</h2><p>今日在售菜品 · 按销量排序</p></div>
+            <div class="filter-tabs" id="mealTabs">
+              <button class="active" data-meal="all">全天</button>
+              <button data-meal="lunch">午市</button>
+              <button data-meal="dinner">晚市</button>
+            </div>
+          </div>
+          <div class="dish-grid" id="dishGrid"></div>
+        </section>
+      </div>
+      <footer class="page-foot">数据为演示模拟 · 山房连锁餐饮经营看板模板 · <span id="statusText">POS 同步正常</span></footer>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script src="app.js"></script>
+</body>
+</html>

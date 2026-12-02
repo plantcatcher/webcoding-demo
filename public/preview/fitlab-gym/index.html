@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>铁馆 FITLAB · 力量训练中心</title>
+  <meta name="description" content="铁馆 FITLAB — 不卖课、不推销，只提供专业的力量训练场地与课程。BMI 自测、课表、会籍价格一目了然。">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Noto+Sans+SC:wght@400;500;700;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="site-header" id="siteHeader">
+    <nav class="nav container">
+      <a class="logo" href="#top"><span class="logo-mark">🏋</span><span class="logo-text">铁馆<em>FITLAB</em></span></a>
+      <div class="nav-links" id="navLinks">
+        <a href="#schedule">课程表</a>
+        <a href="#coaches">教练团队</a>
+        <a href="#pricing">会籍价格</a>
+        <a href="#bmi">BMI 自测</a>
+        <a href="#locations">门店</a>
+      </div>
+      <a class="btn btn-neon nav-cta" href="#pricing">领取体验周卡</a>
+      <button class="burger" id="burger" aria-label="打开菜单"><i></i><i></i><i></i></button>
+    </nav>
+    <div class="mobile-nav" id="mobileNav">
+      <a href="#schedule">课程表</a>
+      <a href="#coaches">教练团队</a>
+      <a href="#pricing">会籍价格</a>
+      <a href="#bmi">BMI 自测</a>
+      <a href="#locations">门店</a>
+      <a class="btn btn-neon" href="#pricing">领取体验周卡</a>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-noise" aria-hidden="true"></div>
+      <div class="container hero-grid">
+        <div class="hero-copy reveal">
+          <p class="kicker">EST. 2019 · 不推销的健身房</p>
+          <h1>把铁举起来，<br><em>把自己放下。</em></h1>
+          <p class="hero-sub">800 平自由力量区、全套悍马器械、24 小时扫码进出。没有销售追着你卖课，只有护掌、 chalk 和一群认真训练的人。</p>
+          <div class="hero-actions">
+            <a class="btn btn-neon btn-lg" href="#pricing">9.9 元体验一周</a>
+            <a class="btn btn-ghost btn-lg" href="#schedule">看本周课表</a>
+          </div>
+          <dl class="hero-stats">
+            <div><dt><b data-count="3200">0</b>+</dt><dd>在册会员</dd></div>
+            <div><dt><b data-count="24">0</b>H</dt><dd>全年无休</dd></div>
+            <div><dt><b data-count="18">0</b></dt><dd>持证教练</dd></div>
+          </dl>
+        </div>
+        <div class="hero-stage reveal" aria-hidden="true">
+          <div class="barbell-scene">
+            <div class="plate-stack left"><i></i><i></i><i></i></div>
+            <div class="bar"></div>
+            <div class="plate-stack right"><i></i><i></i><i></i></div>
+            <div class="bar-shadow"></div>
+            <div class="chalk-dust c1"></div><div class="chalk-dust c2"></div><div class="chalk-dust c3"></div>
+          </div>
+          <div class="pulse-tag"><span class="pulse-dot"></span>NOW · 馆内 86 人训练</div>
+          <div class="kilo-tag">20 KG × 2</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 跑马灯 -->
+    <div class="ticker" aria-hidden="true"><div class="ticker-in" id="tickerIn">TRAIN HARD · 深蹲 · 硬拉 · 卧推 · 划船 · 推举 · NO PAIN NO GAIN · 力量举 · 体能 · 团课 ·&nbsp;</div></div>
+
+    <!-- 课程表 -->
+    <section class="schedule container" id="schedule">
+      <div class="sec-head reveal">
+        <p class="kicker">WEEKLY SCHEDULE</p>
+        <h2>本周课表<em>.</em></h2>
+        <p class="sec-sub">团课全部包含在会籍内，不用额外付费。满 12 人开班，扫码签到。</p>
+      </div>
+      <div class="day-tabs reveal" id="dayTabs" role="tablist" aria-label="按星期切换课表"></div>
+      <div class="class-list" id="classList"></div>
+    </section>
+
+    <!-- 教练 -->
+    <section class="coaches" id="coaches">
+      <div class="container">
+        <div class="sec-head reveal">
+          <p class="kicker">COACHES</p>
+          <h2>带你训练的人<em>.</em></h2>
+          <p class="sec-sub">全部持证上岗（NSCA / ACE / 国职），平均执教 7 年。买不买课，他们都愿意帮你看看动作。</p>
+        </div>
+        <div class="coach-grid" id="coachGrid"></div>
+      </div>
+    </section>
+
+    <!-- 价格 -->
+    <section class="pricing container" id="pricing">
+      <div class="sec-head reveal">
+        <p class="kicker">MEMBERSHIP</p>
+        <h2>价格写死在墙上<em>.</em></h2>
+        <p class="sec-sub">没有「到店详谈」，没有限时折扣话术。所有会籍随时可退，按天折算。</p>
+      </div>
+      <div class="billing-toggle reveal">
+        <button class="bt-opt active" data-billing="monthly">按月付</button>
+        <button class="bt-opt" data-billing="yearly">按年付<span class="save-badge">省 20%</span></button>
+        <span class="bt-ink" id="btInk"></span>
+      </div>
+      <div class="plan-grid" id="planGrid"></div>
+    </section>
+
+    <!-- BMI 计算器 -->
+    <section class="bmi" id="bmi">
+      <div class="container bmi-grid">
+        <div class="bmi-copy reveal">
+          <p class="kicker">BMI CHECK</p>
+          <h2>先了解自己，<br>再开始训练。</h2>
+          <p class="sec-sub">输入身高体重，实时算出 BMI 与训练建议。这只是入门参考 —— 体脂率、围度和力量水平，欢迎到店免费测。</p>
+          <form class="bmi-form" id="bmiForm">
+            <div class="bmi-field">
+              <label for="bmiHeight">身高 <small>cm</small></label>
+              <input type="number" id="bmiHeight" placeholder="175" min="100" max="230" step="0.5" inputmode="decimal">
+            </div>
+            <div class="bmi-field">
+              <label for="bmiWeight">体重 <small>kg</small></label>
+              <input type="number" id="bmiWeight" placeholder="70" min="25" max="250" step="0.1" inputmode="decimal">
+            </div>
+          </form>
+          <p class="bmi-verdict" id="bmiVerdict">输入身高体重，仪表实时出结果 →</p>
+        </div>
+        <div class="bmi-gauge-card reveal">
+          <svg class="bmi-gauge" viewBox="0 0 200 118" aria-hidden="true">
+            <path class="gauge-bg" d="M 20 108 A 80 80 0 0 1 180 108" fill="none" stroke-width="14"/>
+            <path class="gauge-val" id="gaugeArc" d="M 20 108 A 80 80 0 0 1 180 108" fill="none" stroke-width="14" stroke-linecap="round"/>
+            <line class="gauge-needle" id="gaugeNeedle" x1="100" y1="108" x2="100" y2="38" stroke-width="3.5"/>
+            <circle cx="100" cy="108" r="7" class="gauge-hub"/>
+            <text x="26" y="118" class="gauge-min">15</text>
+            <text x="166" y="118" class="gauge-max">35</text>
+          </svg>
+          <div class="bmi-read">
+            <b id="bmiNumber">--.-</b>
+            <span id="bmiLabel">等待输入</span>
+          </div>
+          <div class="bmi-scale">
+            <span data-range="thin">偏低 &lt;18.5</span><span data-range="fit">标准 18.5-24</span><span data-range="over">超重 24-28</span><span data-range="fat">肥胖 ≥28</span>
+          </div>
+          <div class="bmi-advice" id="bmiAdvice">BMI = 体重(kg) ÷ 身高²(m)，是WHO 推荐的初筛指标。</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 打卡热力图 -->
+    <section class="heat container" id="heat">
+      <div class="sec-head reveal">
+        <p class="kicker">TRAINING LOG</p>
+        <h2>会员「阿铁」的 16 周打卡<em>.</em></h2>
+        <p class="sec-sub">每一位会员的 APP 里都有这张热力图。坚持 8 周以上的人，86% 续了下一年。</p>
+      </div>
+      <div class="heat-card reveal">
+        <div class="heat-head">
+          <div class="heat-legend-stats">
+            <div><b id="heatTotal">0</b><span>总训练次数</span></div>
+            <div><b id="heatStreak">0</b><span>最长连续周</span></div>
+            <div><b id="heatRate">0%</b><span>周出勤率</span></div>
+          </div>
+          <div class="heat-legend"><span>少</span><i class="l0"></i><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l4"></i><span>多</span></div>
+        </div>
+        <div class="heat-wrap">
+          <div class="heat-days"><span>一</span><span>三</span><span>五</span><span>日</span></div>
+          <div class="heat-grid" id="heatGrid"></div>
+        </div>
+        <div class="heat-tip" id="heatTip" hidden></div>
+      </div>
+    </section>
+
+    <!-- 门店 -->
+    <section class="locations" id="locations">
+      <div class="container">
+        <div class="sec-head reveal">
+          <p class="kicker">LOCATIONS</p>
+          <h2>三家店，都是 24 小时<em>.</em></h2>
+        </div>
+        <div class="loc-grid">
+          <div class="loc-card reveal">
+            <div class="loc-visual lv1"><span class="loc-floor">B1</span></div>
+            <h3>国贸旗舰店</h3>
+            <p>朝阳区建国路 88 号 SOHO 现代城 B1<br>800 平 · 力量区 × 2 · 普拉提室</p>
+            <div class="loc-meta"><span>🕐 24H</span><span>🚇 1/10 号线国贸站</span><span>🏸 免费停车 2H</span></div>
+          </div>
+          <div class="loc-card reveal">
+            <div class="loc-visual lv2"><span class="loc-floor">3F</span></div>
+            <h3>望京店</h3>
+            <p>朝阳区望京街 10 号望京大厦 3 层<br>620 平 · 体能草坪 · 团课教室 × 2</p>
+            <div class="loc-meta"><span>🕐 24H</span><span>🚇 14/15 号线望京站</span><span>🚿 独立淋浴间</span></div>
+          </div>
+          <div class="loc-card reveal">
+            <div class="loc-visual lv3"><span class="loc-floor">1F</span></div>
+            <h3>五道口店</h3>
+            <p>海淀区成府路 28 号华清嘉园底商<br>500 平 · 力量举专项台 × 4 · 学生 8 折</p>
+            <div class="loc-meta"><span>🕐 24H</span><span>🚇 13 号线五道口站</span><span>🎓 学生认证优惠</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta">
+      <div class="container cta-inner reveal">
+        <h2>第一周，<br>只要 <em>9.9</em> 元。</h2>
+        <p>体验卡包含全部团课 + 自由力量区 + 一次体态评估。<br>练完不续也没关系，铁馆的门永远开着。</p>
+        <a class="btn btn-neon btn-lg" href="#pricing">选一档开始 →</a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <a class="logo footer-logo" href="#top"><span class="logo-mark">🏋</span><span class="logo-text">铁馆<em>FITLAB</em></span></a>
+        <p class="footer-desc">不推销的健身房。<br>把铁举起来，把自己放下。</p>
+      </div>
+      <div><h4>训练</h4><a href="#schedule">本周课表</a><a href="#coaches">教练团队</a><a href="#heat">打卡日志</a></div>
+      <div><h4>会籍</h4><a href="#pricing">价格方案</a><a href="#bmi">BMI 自测</a><a href="#locations">门店位置</a></div>
+      <div><h4>联系</h4><a href="#top">400-666-1024</a><a href="#top">商务合作</a><a href="#top">加入我们</a></div>
+    </div>
+    <p class="copyright">© 2026 铁馆 FITLAB · 虚构品牌 Demo，仅作演示</p>
+  </footer>
+
+  <div class="toast-wrap" id="toastWrap" aria-live="polite"></div>
+  <script src="app.js" defer></script>
+</body>
+</html>

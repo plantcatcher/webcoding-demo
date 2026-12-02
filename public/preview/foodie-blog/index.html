@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>巷子深 · 城市美食探店志</title>
+  <meta name="description" content="巷子深 — 认真吃饭，老实写字。一周只探三家店，不好吃的不写，难吃的一定写。">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;600;700;900&family=Noto+Sans+SC:wght@400;500;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- 顶部细条 -->
+  <div class="topline"><p>认真吃饭，老实写字 — 每周四更新 · 不接餐厅软文 · 所有消费自掏腰包</p></div>
+
+  <header class="site-header" id="siteHeader">
+    <nav class="nav container">
+      <a class="logo" href="#top">巷子深<small>XIANGZI SHEN · EST. 2021</small></a>
+      <div class="nav-links">
+        <a href="#articles">探店记</a>
+        <a href="#collections">合集</a>
+        <a href="#map">美食地图</a>
+        <a href="#subscribe">订阅</a>
+      </div>
+      <div class="nav-search">
+        <input type="search" id="searchInput" placeholder="搜店名 / 菜 / 商圈…" aria-label="搜索文章">
+      </div>
+      <button class="burger" id="burger" aria-label="打开菜单"><i></i><i></i></button>
+    </nav>
+    <div class="mobile-nav" id="mobileNav">
+      <a href="#articles">探店记</a>
+      <a href="#collections">合集</a>
+      <a href="#map">美食地图</a>
+      <a href="#subscribe">订阅</a>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- Hero -->
+    <section class="hero container">
+      <div class="hero-copy reveal">
+        <p class="kicker">第 214 期 · 本周已更新</p>
+        <h1>好味道都藏在<br><em>巷子深处</em>，<br>我们也是。</h1>
+        <p class="hero-sub">不写米其林，不追网红店。我们钻进老城区的小巷子，找那些灶台比店面大、老板比招牌响的馆子。</p>
+        <div class="hero-actions">
+          <a class="btn btn-ink" href="#articles">读本周探店</a>
+          <a class="btn btn-line" href="#map">看美食地图 →</a>
+        </div>
+        <dl class="hero-stats">
+          <div><dt><b data-count="214">0</b></dt><dd>期探店记</dd></div>
+          <div><dt><b data-count="487">0</b></dt><dd>家实测门店</dd></div>
+          <div><dt><b data-count="0">0</b></dt><dd>篇付费软文</dd></div>
+        </dl>
+      </div>
+      <div class="hero-art reveal" aria-hidden="true">
+        <div class="bowl-scene">
+          <div class="steam s1"></div><div class="steam s2"></div><div class="steam s3"></div>
+          <div class="bowl">
+            <div class="noodles"></div>
+            <div class="bowl-body"></div>
+            <div class="chopsticks"></div>
+          </div>
+          <div class="table-shadow"></div>
+        </div>
+        <div class="hero-note">
+          <b>本周探店</b>
+          <span>老陈记牛肉面 · 开了 27 年的深夜食堂</span>
+          <i>口味 ★★★★★</i>
+        </div>
+      </div>
+    </section>
+
+    <!-- 文章网格 -->
+    <section class="articles container" id="articles">
+      <div class="sec-head reveal">
+        <div>
+          <p class="kicker">FIELD NOTES</p>
+          <h2>探店记</h2>
+        </div>
+        <div class="tag-filter" id="tagFilter" role="tablist" aria-label="按标签筛选">
+          <button class="active" data-tag="all">全部</button>
+          <button data-tag="noodle">粉面</button>
+          <button data-tag="hotpot">火锅</button>
+          <button data-tag="snack">小吃</button>
+          <button data-tag="dessert">糖水甜品</button>
+          <button data-tag="bbq">烧烤夜宵</button>
+        </div>
+      </div>
+      <p class="search-hint" id="searchHint" hidden></p>
+      <div class="article-grid" id="articleGrid"></div>
+      <p class="empty" id="emptyState" hidden>🥢 没找到相关探店记，换个关键词试试。</p>
+    </section>
+
+    <!-- 精选合集 -->
+    <section class="collections" id="collections">
+      <div class="container">
+        <div class="sec-head-row reveal">
+          <div>
+            <p class="kicker light">COLLECTIONS</p>
+            <h2>按主题吃</h2>
+          </div>
+          <div class="col-arrows">
+            <button id="colPrev" aria-label="向左滑">←</button>
+            <button id="colNext" aria-label="向右滑">→</button>
+          </div>
+        </div>
+      </div>
+      <div class="col-track-wrap">
+        <div class="col-track" id="colTrack"></div>
+      </div>
+    </section>
+
+    <!-- 美食地图 -->
+    <section class="mapsec container" id="map">
+      <div class="sec-head reveal">
+        <p class="kicker">FOOD MAP</p>
+        <h2>老城西美食地图</h2>
+        <p class="sec-sub">近三年探过的店都在这张图上。点图钉，看它在榜单上的位置。</p>
+      </div>
+      <div class="map-layout">
+        <div class="citymap reveal" id="citymap" aria-label="城市美食地图示意">
+          <div class="river"></div>
+          <div class="street st-h1"></div><div class="street st-h2"></div><div class="street st-h3"></div>
+          <div class="street st-v1"></div><div class="street st-v2"></div><div class="street st-v3"></div>
+          <span class="area-label al1">宽窄巷片区</span>
+          <span class="area-label al2">老码头片区</span>
+          <span class="area-label al3">学府路片区</span>
+          <div class="map-tip" id="mapTip" hidden></div>
+          <span class="compass">北 ↑</span>
+        </div>
+        <div class="map-rank reveal">
+          <h3>本周评分榜</h3>
+          <div class="rank-list" id="rankList"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 写作原则 -->
+    <section class="principles">
+      <div class="container principles-grid">
+        <div class="prin reveal"><span>壹</span><b>不好吃的不写</b><p>一期只写三家，篇幅留给真正值得的店。凑数的内容，一期都不发。</p></div>
+        <div class="prin reveal"><span>贰</span><b>难吃的一定写</b><p>踩雷也是情报。名不副实的网红店，我们会给出明明白白的差评。</p></div>
+        <div class="prin reveal"><span>叁</span><b>账单随文附上</b><p>每篇文章末尾贴出当天真实账单。软文和免单，从第一天起就不存在。</p></div>
+      </div>
+    </section>
+
+    <!-- 订阅 -->
+    <section class="subscribe" id="subscribe">
+      <div class="container sub-inner reveal">
+        <div class="sub-copy">
+          <h2>每周四晚八点，<br>一封有锅气的信。</h2>
+          <p>一篇探店长文 + 三张美食地图更新 + 本周最值得吃的一口。<br>已有 12,000+ 个馋猫订阅。随时可退，绝不打扰。</p>
+        </div>
+        <form class="sub-form" id="subForm" novalidate>
+          <input type="email" id="subMail" placeholder="输入你的邮箱" autocomplete="email">
+          <button class="btn btn-ink" type="submit" id="subBtn">订阅周刊</button>
+          <p class="sub-msg" id="subMsg"></p>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <a class="logo footer-logo" href="#top">巷子深<small>XIANGZI SHEN</small></a>
+        <p class="footer-desc">好味道都藏在巷子深处，我们也是。</p>
+      </div>
+      <div><h4>内容</h4><a href="#articles">探店记</a><a href="#collections">主题合集</a><a href="#map">美食地图</a></div>
+      <div><h4>原则</h4><a href="#top">不写软文</a><a href="#top">自掏腰包</a><a href="#top">账单公开</a></div>
+      <div><h4>联系</h4><a href="#subscribe">订阅周刊</a><a href="#top">爆料好店</a><a href="#top">投稿合作</a></div>
+    </div>
+    <p class="copyright">© 2026 巷子深 · 虚构品牌 Demo，仅作演示</p>
+  </footer>
+
+  <!-- 文章详情弹窗 -->
+  <div class="modal" id="articleModal" role="dialog" aria-modal="true" hidden>
+    <div class="modal-panel">
+      <button class="modal-close" id="amClose" aria-label="关闭">×</button>
+      <div class="am-body" id="amBody"></div>
+    </div>
+  </div>
+
+  <div class="toast-wrap" id="toastWrap" aria-live="polite"></div>
+  <script src="app.js" defer></script>
+</body>
+</html>

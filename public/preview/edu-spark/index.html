@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>星火编程 SPARK·CODE · 少儿编程培训</title>
+  <meta name="description" content="星火编程 — 6-15 岁少儿编程培训：Scratch 启蒙、Python 进阶、信奥竞赛一站式成长路径。">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&family=Noto+Sans+SC:wght@400;500;700;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="site-header" id="siteHeader">
+    <nav class="nav container">
+      <a class="logo" href="#top" aria-label="星火编程首页">
+        <span class="logo-mark">✦</span>
+        <span class="logo-text">星火编程<small>SPARK·CODE</small></span>
+      </a>
+      <div class="nav-links" id="navLinks">
+        <a href="#courses">课程体系</a>
+        <a href="#teachers">明星师资</a>
+        <a href="#works">学员作品</a>
+        <a href="#voices">家长评价</a>
+        <a href="#campus">校区分布</a>
+      </div>
+      <a class="btn btn-primary nav-cta" href="#trial">预约免费试听</a>
+      <button class="burger" id="burger" aria-label="打开菜单"><i></i><i></i><i></i></button>
+    </nav>
+    <div class="mobile-nav" id="mobileNav">
+      <a href="#courses">课程体系</a>
+      <a href="#teachers">明星师资</a>
+      <a href="#works">学员作品</a>
+      <a href="#voices">家长评价</a>
+      <a href="#campus">校区分布</a>
+      <a class="btn btn-primary" href="#trial">预约免费试听</a>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-bg" aria-hidden="true">
+        <span class="float-shape fs1" data-depth="30">○</span>
+        <span class="float-shape fs2" data-depth="55">△</span>
+        <span class="float-shape fs3" data-depth="20">✦</span>
+        <span class="float-shape fs4" data-depth="45">⌘</span>
+        <span class="float-shape fs5" data-depth="35">◆</span>
+        <span class="float-shape fs6" data-depth="60">｛｝</span>
+      </div>
+      <div class="container hero-grid">
+        <div class="hero-copy reveal">
+          <p class="kicker"><span class="kicker-dot"></span>2026 春季班 · 正在招生</p>
+          <h1>会编程的孩子，<br><em>先一步看见未来。</em></h1>
+          <p class="hero-sub">6-15 岁分龄进阶课程体系，从 Scratch 积木到 Python 再到信奥竞赛。小班面授 + 项目制教学，让每个作品都能跑起来。</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary btn-lg" href="#trial">免费预约试听课</a>
+            <a class="btn btn-line btn-lg" href="#courses">看看课程体系 ↓</a>
+          </div>
+          <dl class="hero-stats">
+            <div><dt><b data-count="12800">0</b>+</dt><dd>在读学员</dd></div>
+            <div><dt><b data-count="96">0</b>%</dt><dd>家长续费率</dd></div>
+            <div><dt><b data-count="214">0</b></dt><dd>信奥获奖人次</dd></div>
+          </dl>
+        </div>
+        <div class="hero-stage reveal">
+          <div class="code-window">
+            <div class="cw-bar"><i class="cw-dot r"></i><i class="cw-dot y"></i><i class="cw-dot g"></i><span class="cw-title">我的第一个程序.py</span><span class="cw-live">LIVE</span></div>
+            <pre class="cw-body"><code id="typeTarget"></code><span class="caret" id="typeCaret"></span></pre>
+          </div>
+          <div class="rocket" aria-hidden="true">🚀</div>
+          <div class="hero-badge">
+            <b>4.9</b>
+            <span>家长综合评分<br>来自 3,200+ 条评价</span>
+          </div>
+          <div class="hero-chip">⭐ 作品可分享 · 每课有产出</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 跑马灯 -->
+    <div class="ticker" aria-hidden="true"><div class="ticker-in" id="tickerIn">Scratch 图形化启蒙 · Python 人工智能 · C++ 信奥竞赛 · 小班面授 8 人满班 · 每节课都有作品带回家 · 免费试听 90 分钟 ·&nbsp;</div></div>
+
+    <!-- 课程体系 -->
+    <section class="courses container" id="courses">
+      <div class="sec-head reveal">
+        <p class="kicker">CURRICULUM</p>
+        <h2>按年龄选课程，<em>路径清清楚楚。</em></h2>
+        <p class="sec-sub">不是一锅端的大班课。每个年龄段有专属的认知设计，逐级进阶不重复、不断档。</p>
+      </div>
+      <div class="age-tabs reveal" id="ageTabs" role="tablist" aria-label="按年龄段切换课程">
+        <button class="age-tab active" data-age="scratch" role="tab" aria-selected="true">
+          <span class="age-range">6-8 岁</span><span class="age-name">Scratch 启蒙</span>
+        </button>
+        <button class="age-tab" data-age="python" role="tab" aria-selected="false">
+          <span class="age-range">9-12 岁</span><span class="age-name">Python 进阶</span>
+        </button>
+        <button class="age-tab" data-age="oi" role="tab" aria-selected="false">
+          <span class="age-range">13 岁+</span><span class="age-name">信奥竞赛</span>
+        </button>
+        <span class="tab-ink" id="tabInk"></span>
+      </div>
+      <div class="course-panel" id="coursePanel"></div>
+    </section>
+
+    <!-- 师资 -->
+    <section class="teachers" id="teachers">
+      <div class="container">
+        <div class="sec-head reveal">
+          <p class="kicker">MENTORS</p>
+          <h2>老师不光会写代码，<em>更会蹲下来讲话。</em></h2>
+          <p class="sec-sub">录取率 4.7%：计算机科班 + 儿童心理培训双考核，全职教研，不用兼职大学生。</p>
+        </div>
+        <div class="teacher-grid" id="teacherGrid"></div>
+      </div>
+    </section>
+
+    <!-- 学员作品 -->
+    <section class="works container" id="works">
+      <div class="sec-head reveal">
+        <p class="kicker">STUDENT WORKS</p>
+        <h2>学完不是一张证书，<em>是一堆能跑的作品。</em></h2>
+        <p class="sec-sub">以下封面均由本模板用纯 CSS 绘制 —— 而学员作品本身，都是可以扫码真玩的小程序。</p>
+      </div>
+      <div class="work-grid" id="workGrid"></div>
+    </section>
+
+    <!-- 试听预约 -->
+    <section class="trial" id="trial">
+      <div class="container trial-grid">
+        <div class="trial-copy reveal">
+          <p class="kicker light">FREE TRIAL</p>
+          <h2>90 分钟免费试听，<br>让孩子自己做决定。</h2>
+          <ul class="trial-perks">
+            <li><b>01</b><span>一节课完成一个小游戏，作品当场带回家</span></li>
+            <li><b>02</b><span>课后 1 对 1 学习路径规划，不强行推销</span></li>
+            <li><b>03</b><span>不满意随时退，剩余课时按比例原路返还</span></li>
+          </ul>
+          <div class="trial-note">⏰ 本周六 / 日各开 3 场，每场限 8 人</div>
+        </div>
+        <form class="trial-form reveal" id="trialForm" novalidate>
+          <h3>预约免费试听</h3>
+          <div class="field">
+            <label for="fName">家长称呼</label>
+            <input type="text" id="fName" placeholder="如：乐乐妈妈" autocomplete="name">
+            <p class="err" id="errName"></p>
+          </div>
+          <div class="field">
+            <label for="fPhone">手机号</label>
+            <input type="tel" id="fPhone" placeholder="用于确认试听场次" autocomplete="tel" maxlength="11">
+            <p class="err" id="errPhone"></p>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="fAge">孩子年龄</label>
+              <select id="fAge">
+                <option value="">请选择</option>
+                <option>6-8 岁</option>
+                <option>9-12 岁</option>
+                <option>13 岁以上</option>
+              </select>
+              <p class="err" id="errAge"></p>
+            </div>
+            <div class="field">
+              <label for="fCampus">意向校区</label>
+              <select id="fCampus">
+                <option value="">请选择</option>
+                <option>望京 SOHO 校区</option>
+                <option>中关村创业大街校区</option>
+                <option>徐汇滨江校区</option>
+                <option>线上直播小班</option>
+              </select>
+              <p class="err" id="errCampus"></p>
+            </div>
+          </div>
+          <button class="btn btn-primary btn-block btn-lg" type="submit" id="trialSubmit">立即预约 · 免费</button>
+          <p class="trial-success" id="trialSuccess" hidden>🎉 预约成功！课程顾问将在 24 小时内电话确认场次，请留意接听。</p>
+        </form>
+      </div>
+    </section>
+
+    <!-- 家长评价 -->
+    <section class="voices container" id="voices">
+      <div class="sec-head reveal">
+        <p class="kicker">VOICES</p>
+        <h2>家长说好，<em>才是真的好。</em></h2>
+      </div>
+      <div class="voice-grid">
+        <figure class="voice reveal">
+          <div class="stars">★★★★★</div>
+          <blockquote>上了一学期 Scratch，孩子自己做了个「打地鼠」送给妹妹当生日礼物。那种得意劲儿，比考一百分还开心。</blockquote>
+          <figcaption><span class="avatar v1">乐</span><div><b>乐乐妈妈</b><small>学员家长 · 二年级 · 望京校区</small></div></figcaption>
+        </figure>
+        <figure class="voice reveal">
+          <div class="stars">★★★★★</div>
+          <blockquote>本来担心编程课是智商税，试听完看到老师带着孩子逐行改 bug，就放心了。现在每周最期待的就是周六上午。</blockquote>
+          <figcaption><span class="avatar v2">一</span><div><b>一诺爸爸</b><small>学员家长 · 五年级 · 中关村校区</small></div></figcaption>
+        </figure>
+        <figure class="voice reveal">
+          <div class="stars">★★★★★</div>
+          <blockquote>孩子今年 CSP-J 拿了二等奖。感谢竞赛班的周老师，赛前两个月每周加练到晚上九点，比我们家长还上心。</blockquote>
+          <figcaption><span class="avatar v3">辰</span><div><b>辰辰妈妈</b><small>学员家长 · 初二 · 徐汇滨江校区</small></div></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 校区 -->
+    <section class="campus" id="campus">
+      <div class="container campus-grid">
+        <div class="reveal">
+          <p class="kicker">CAMPUSES</p>
+          <h2>三个校区，<br>一个在云上。</h2>
+          <div class="campus-list" id="campusList"></div>
+        </div>
+        <div class="map-card reveal" aria-label="校区分布示意图">
+          <div class="map-grid-lines"></div>
+          <span class="map-road r1"></span><span class="map-road r2"></span><span class="map-road r3"></span>
+          <button class="map-pin p1" data-campus="0"><i>📍</i><span>望京 SOHO</span></button>
+          <button class="map-pin p2" data-campus="1"><i>📍</i><span>中关村</span></button>
+          <button class="map-pin p3" data-campus="2"><i>📍</i><span>徐汇滨江</span></button>
+          <div class="map-tip" id="mapTip" hidden></div>
+          <span class="map-compass">N ↑</span>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <a class="logo footer-logo" href="#top"><span class="logo-mark">✦</span><span class="logo-text">星火编程<small>SPARK·CODE</small></span></a>
+        <p class="footer-desc">让每个孩子都有把自己的想法<br>变成现实的能力。</p>
+      </div>
+      <div><h4>课程</h4><a href="#courses">Scratch 启蒙</a><a href="#courses">Python 进阶</a><a href="#courses">信奥竞赛</a></div>
+      <div><h4>了解</h4><a href="#teachers">师资团队</a><a href="#works">学员作品</a><a href="#voices">家长评价</a></div>
+      <div><h4>联系</h4><a href="#trial">预约试听</a><a href="#campus">校区分布</a><a href="#top">400-888-0666</a></div>
+    </div>
+    <p class="copyright">© 2026 星火编程 SPARK·CODE · 虚构品牌 Demo，仅作演示</p>
+  </footer>
+
+  <div class="toast-wrap" id="toastWrap" aria-live="polite"></div>
+  <script src="app.js" defer></script>
+</body>
+</html>

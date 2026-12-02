@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>蜀味堂 · 川湘菜馆 · 一口入魂的麻辣江湖</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;700;900&family=Noto+Sans+SC:wght@400;500;700&family=ZCOOL+XiaoWei&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+<header class="top" id="top">
+  <a class="brand" href="#">
+    <span class="brand-seal">蜀</span>
+    <span class="brand-text"><b>蜀味堂</b><small>SHU WEI TANG</small></span>
+  </a>
+  <nav id="nav">
+    <a href="#dishes">招牌菜</a>
+    <a href="#menu">菜单</a>
+    <a href="#scene">门店</a>
+    <a href="#voices">口碑</a>
+    <a href="#visit">到店</a>
+  </nav>
+  <a class="reserve-btn" href="#book">在线订座 <span>→</span></a>
+  <button class="burger" id="burger" aria-label="菜单">☰</button>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="kicker">源自成都宽窄巷子 · 2009</p>
+      <h1>一口入魂的<br><em>麻辣江湖</em></h1>
+      <p class="lead">三代人守着一口老灶，汉源花椒、二荆条、满天星，三十一味香料炒足四个钟头。辣要辣得通透，麻要麻得回甘。</p>
+      <div class="hero-btns">
+        <a class="btn fire" href="#book">订个座，来吃饭</a>
+        <a class="btn line" href="#dishes">先看招牌菜</a>
+      </div>
+      <div class="hero-stats">
+        <div><b>16</b><span>年老灶</span></div>
+        <div><b>4.8</b><span>大众点评</span></div>
+        <div><b>31</b><span>味香料</span></div>
+      </div>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <div class="steam-col"><i></i><i></i><i></i></div>
+      <div class="hotpot">
+        <div class="broth">
+          <span class="bubble b1"></span><span class="bubble b2"></span><span class="bubble b3"></span><span class="bubble b4"></span><span class="bubble b5"></span>
+          <span class="chili c1"></span><span class="chili c2"></span><span class="chili c3"></span>
+          <span class="pepper p1"></span><span class="pepper p2"></span><span class="pepper p3"></span><span class="pepper p4"></span>
+        </div>
+        <div class="pot-rim"></div>
+        <div class="pot-body"></div>
+        <div class="pot-ear left"></div>
+        <div class="pot-ear right"></div>
+      </div>
+      <div class="pot-shadow"></div>
+      <div class="flame"><i></i><i></i><i></i></div>
+      <div class="chili-deco d1">🌶</div>
+      <div class="chili-deco d2">🌶</div>
+      <div class="float-badge"><b>非遗炒制</b><span>牛油锅底 · 每日现炒</span></div>
+    </div>
+  </section>
+
+  <div class="ticker"><div class="ticker-in">今日新鲜到店 · 汉源贡椒 &nbsp;·&nbsp; 牛油锅底每日现炒 绝不用隔夜油 &nbsp;·&nbsp; 晚市 17:30 开市 建议提前订座 &nbsp;·&nbsp; 微辣是最后的妥协 &nbsp;·&nbsp; </div></div>
+
+  <!-- 招牌菜 -->
+  <section class="dishes" id="dishes">
+    <div class="sec-head">
+      <div><p class="kicker">SIGNATURE</p><h2>六道镇店招牌</h2></div>
+      <p class="sec-note">每一道都是灶上功夫<br>辣度可备注微辣 / 中辣 / 特辣</p>
+    </div>
+    <div class="dish-grid" id="dishGrid"></div>
+  </section>
+
+  <!-- 菜单 -->
+  <section class="menu" id="menu">
+    <div class="sec-head">
+      <div><p class="kicker">THE MENU</p><h2>菜单价格表</h2></div>
+      <p class="sec-note">价格含茶位<br>米饭 ¥3/位 免费续</p>
+    </div>
+    <div class="menu-tabs" id="menuTabs">
+      <button class="active" data-cat="hot">热菜</button>
+      <button data-cat="cold">凉菜</button>
+      <button data-cat="soup">汤羹</button>
+      <button data-cat="staple">主食</button>
+    </div>
+    <div class="menu-list" id="menuList"></div>
+  </section>
+
+  <!-- 门店场景 -->
+  <section class="scene" id="scene">
+    <div class="scene-copy">
+      <p class="kicker light">THE PLACE</p>
+      <h2>竹椅方桌，<br>一坐下来就是江湖。</h2>
+      <p>川西民居的老木料、手绘的川剧脸谱、红灯笼下热气腾腾。大堂人声鼎沸，包间安静雅致——请客吃饭，还是老友小聚，都有你的位置。</p>
+      <ul class="scene-feats">
+        <li><b>大堂散座</b><span>42 桌 · 红灯笼与竹椅</span></li>
+        <li><b>雅致包间</b><span>6 间 · 可容纳 8–16 人</span></li>
+        <li><b>坝坝茶座</b><span>临街外摆 · 盖碗茶 ¥12 起</span></li>
+      </ul>
+    </div>
+    <div class="scene-art" aria-hidden="true">
+      <div class="sky"></div>
+      <div class="lantern l1"><i></i></div>
+      <div class="lantern l2"><i></i></div>
+      <div class="lantern l3"><i></i></div>
+      <div class="awning"></div>
+      <div class="facade">
+        <div class="door"><span class="couplet cl">麻辣鲜香</span><span class="couplet cr">巴适得板</span></div>
+        <div class="window w1"></div>
+        <div class="window w2"></div>
+        <div class="signboard">蜀味堂</div>
+      </div>
+      <div class="table-scene"><span class="bowl-sm"></span><span class="bowl-sm b2"></span></div>
+      <div class="scene-label">傍晚六点的门口 · 手绘场景</div>
+    </div>
+  </section>
+
+  <!-- 订座 -->
+  <section class="book" id="book">
+    <div class="book-inner">
+      <div class="book-copy">
+        <p class="kicker light">RESERVATION</p>
+        <h2>订个座</h2>
+        <p>留下时间人数，到店直接入座。<br>高峰时段保留座位 15 分钟。</p>
+        <div class="book-note"><span>☎</span> 电话订座 028-8666-2009</div>
+      </div>
+      <form class="book-form" id="bookForm" novalidate>
+        <div class="f-row">
+          <div class="f-field">
+            <label for="fName">称呼</label>
+            <input id="fName" type="text" placeholder="怎么称呼您" autocomplete="off">
+          </div>
+          <div class="f-field">
+            <label for="fPhone">手机号</label>
+            <input id="fPhone" type="tel" placeholder="11 位手机号" maxlength="11" autocomplete="off">
+          </div>
+        </div>
+        <div class="f-row">
+          <div class="f-field">
+            <label for="fDate">到店日期</label>
+            <input id="fDate" type="date">
+          </div>
+          <div class="f-field">
+            <label for="fTime">到店时间</label>
+            <select id="fTime">
+              <option value="">选择时段</option>
+              <option>11:30 午市</option><option>12:30 午市</option>
+              <option>17:30 晚市</option><option>18:30 晚市</option><option>19:30 晚市</option><option>20:30 晚市</option>
+            </select>
+          </div>
+        </div>
+        <div class="f-field">
+          <label>用餐人数</label>
+          <div class="guest-picker" id="guestPicker">
+            <button type="button" data-n="2">2 人</button>
+            <button type="button" data-n="4" class="active">4 人</button>
+            <button type="button" data-n="6">6 人</button>
+            <button type="button" data-n="8">8 人</button>
+            <button type="button" data-n="10">10+ 人</button>
+          </div>
+        </div>
+        <div class="f-field">
+          <label for="fNote">备注（选填）</label>
+          <input id="fNote" type="text" placeholder="辣度偏好 / 包间需求 / 生日布置…" autocomplete="off">
+        </div>
+        <p class="f-error" id="fError" hidden></p>
+        <button class="book-submit" type="submit" id="bookSubmit">提交订座</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- 评价 -->
+  <section class="voices" id="voices">
+    <div class="sec-head center"><div><p class="kicker">WORD OF MOUTH</p><h2>吃过的人都说</h2></div></div>
+    <div class="voice-grid">
+      <blockquote class="voice-card">
+        <div class="stars">★★★★★</div>
+        <p>水煮牛肉端上来还在滋滋作响，花椒的麻劲一层一层往上涌，配三碗米饭毫不夸张。</p>
+        <footer><span class="v-avatar" style="background:#c8202e">唐</span><div><b>唐小姐</b><small>回头客 · 来了 23 次</small></div></footer>
+      </blockquote>
+      <blockquote class="voice-card">
+        <div class="stars">★★★★★</div>
+        <p>带成都朋友来验货，他吃完毛血旺沉默了三秒，说「是这个味」。这大概就是最高评价了。</p>
+        <footer><span class="v-avatar" style="background:#e8853d">阿</span><div><b>阿豪</b><small>美食博主 · 12 万粉丝</small></div></footer>
+      </blockquote>
+      <blockquote class="voice-card">
+        <div class="stars">★★★★☆</div>
+        <p>微辣对本广东人依然很有挑战性，但完全停不下来。服务员阿姨会主动帮忙涮毛肚，很贴心。</p>
+        <footer><span class="v-avatar" style="background:#8a5a2a">陈</span><div><b>陈太</b><small>家庭聚餐</small></div></footer>
+      </blockquote>
+    </div>
+  </section>
+
+  <!-- 到店信息 -->
+  <section class="visit" id="visit">
+    <div class="visit-info">
+      <p class="kicker">FIND US</p>
+      <h2>来店里坐坐</h2>
+      <div class="info-block">
+        <h3>营业时间</h3>
+        <p class="hours-line"><span>午市</span><b class="mono">11:00 – 14:00</b></p>
+        <p class="hours-line"><span>晚市</span><b class="mono">17:00 – 22:30</b></p>
+        <p class="hours-tip">全年无休 · 春节期间提前电话确认</p>
+      </div>
+      <div class="info-block">
+        <h3>地址交通</h3>
+        <p class="addr">成都市青羊区宽巷子 12 号院<br>地铁 4 号线宽窄巷子站 B 口步行 300 米</p>
+      </div>
+      <div class="visit-actions"><a class="btn fire" href="#book">在线订座</a><a class="btn line" href="#book">电话订座</a></div>
+    </div>
+    <div class="map-card" aria-hidden="true">
+      <div class="map-roads"></div>
+      <div class="map-river"></div>
+      <div class="map-park"></div>
+      <div class="map-station"><i>M</i>宽窄巷子站</div>
+      <div class="map-route"></div>
+      <div class="map-pin">🌶<span>蜀味堂</span></div>
+      <div class="map-north">N ↑</div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="foot-brand"><span class="brand-seal sm">蜀</span><b>蜀味堂</b></div>
+  <p>麻辣鲜香 · 巴适得板</p>
+  <span>© 2026 蜀味堂川湘菜馆 · 单页模板演示</span>
+</footer>
+
+<div class="toast" id="toast" role="status"></div>
+<div class="success-mask" id="successMask" hidden>
+  <div class="success-card">
+    <div class="success-seal">订</div>
+    <h2>订座成功！</h2>
+    <p id="successText"></p>
+    <p class="success-code">订座编号 <b class="mono" id="successCode"></b></p>
+    <p class="success-tip">到店报手机号即可入座 · 座位保留 15 分钟</p>
+    <button class="btn fire" id="successClose">好的，到时见</button>
+  </div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
