@@ -55,6 +55,17 @@ export interface ChangelogEntry {
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    version: 'v1.9.0',
+    date: '2026-12-03',
+    title: 'PPT 模板扩充至 18 套',
+    summary: '新增医疗护理、K12 课件、创业大赛三套演示文稿，行业场景覆盖更全面。',
+    changes: [
+      { type: '新增', text: '医疗护理质量汇报：医疗洁净风，含不良事件鱼骨图、满意度趋势、PDCA 计划等 10 页版式' },
+      { type: '新增', text: 'K12 教学课件：童趣课堂风，含米字格生字卡、课文解析、课堂互动任务卡等 10 页版式' },
+      { type: '新增', text: '创业大赛路演：青春活力撞色风，含循环模式图、试运营数据、融资规划等 10 页版式' },
+    ],
+  },
+  {
     version: 'v1.8.0',
     date: '2026-12-03',
     title: 'PPT 模板扩充至 15 套',
