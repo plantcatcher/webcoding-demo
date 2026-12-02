@@ -115,7 +115,8 @@ export async function build() {
   projects.forEach((p, idx) => {
     const s = slide();
     s.addShape(pptx.ShapeType.rect, { x: 0, y: 0, w: 6.4, h: 7.5, fill: { color: p.bg } });
-    if (idx === 0) s.addShape(pptx.ShapeType.ellipse, { x: 3.8, y: 0.8, w: 4, h: 4, fill: { color: p.fg } });
+    // 圆形装饰完整收进左侧面板（网页版用 overflow:hidden 裁切，PPTX 无法裁切，越界会压住右栏文字）
+    if (idx === 0) s.addShape(pptx.ShapeType.ellipse, { x: 2.1, y: 0.9, w: 4.2, h: 4.2, fill: { color: p.fg } });
     txt(s, p.visual, 0.8, 2.4, 4.8, 2.0, { fontSize: 76, bold: true, color: idx === 0 ? C.paper : p.fg, valign: 'mid' });
     txt(s, p.sub, 0.8, 4.6, 4.8, 0.5, { fontSize: 11, color: p.fg, charSpacing: 3 });
     txt(s, p.label, 6.9, 0.9, 5.8, 0.35, { fontSize: 10, color: C.accent, charSpacing: 3, bold: true });

@@ -136,10 +136,10 @@ export async function build() {
     txt(s, '已定位主因：物流延迟导致 3 个重点 SKU 缺货，影响销售额约 ¥186 万（占总降幅 72%）。', 2.25, 3.8, 9.0, 0.6, { fontSize: 14, breakLine: false });
     const bars = [64, 82, 45, 93, 71, 36, 55];
     bars.forEach((v, i) => s.addShape(pptx.ShapeType.rect, {
-      x: 2.4 + i * 1.15, y: 5.5 - v / 100, w: 0.7, h: v / 100,
+      x: 2.4 + i * 1.15, y: 5.3 - v / 130, w: 0.7, h: v / 130,
       fill: { color: i === 3 ? C.cyan : C.blue },
     }));
-    txt(s, '建议：优先补货 SKU-A，预计 3 天内恢复 →', 2.25, 5.25, 8.5, 0.35, { fontSize: 12, color: C.cyan });
+    txt(s, '建议：优先补货 SKU-A，预计 3 天内恢复 →', 2.25, 5.36, 8.5, 0.32, { fontSize: 12, color: C.cyan });
     txt(s, '分析耗时 8 秒 · 传统人工分析平均 6.4 天', 0.75, 6.7, 11.8, 0.4, { fontSize: 14, color: C.muted, align: 'center' });
     num(s, 5);
   }
