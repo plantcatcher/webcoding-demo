@@ -55,6 +55,17 @@ export interface ChangelogEntry {
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    version: 'v1.6.0',
+    date: '2026-12-02',
+    title: 'PPT 模板扩充至 9 套',
+    summary: '新增产品发布会、年终总结、企业培训三套演示文稿，覆盖更多高频办公场景。',
+    changes: [
+      { type: '新增', text: '产品发布会：纯黑极简大字科技风，含产品亮相、参数对比、价格公布等 10 页版式' },
+      { type: '新增', text: '年终总结：暖色 editorial 杂志风个人述职，含年度概览、项目深读、技能成长等 10 页版式' },
+      { type: '新增', text: '企业培训：清新教学卡片风内训课件，含沟通模型、场景演练、课堂练习等 10 页版式' },
+    ],
+  },
+  {
     version: 'v1.5.0',
     date: '2026-12-02',
     title: '新增 3 套演示文稿模板',

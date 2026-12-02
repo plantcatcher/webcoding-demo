@@ -1,0 +1,186 @@
+/* 沈一苇 · 2026 个人年终总结 · 暖色 editorial 杂志风幻灯片 */
+:root{
+  --paper:#f7f3ec;
+  --ink:#1d1a16;
+  --muted:#7a6f5e;
+  --terra:#c8502e;
+  --terra-deep:#a83e21;
+  --oat:#e8ddca;
+  --hair:rgba(29,26,22,.16);
+  --hair-soft:rgba(29,26,22,.09);
+  --card:#fcfaf4;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:#d8d1c2}
+body{font-family:"Cormorant Garamond","Noto Serif SC",serif;color:var(--ink)}
+.stage{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:2cqw;container-type:size}
+.deck{position:relative;width:min(100%,calc((100cqh - 4cqh)*16/9));aspect-ratio:16/9;background:var(--paper);box-shadow:0 30px 90px rgba(74,60,38,.4);overflow:hidden;border-radius:.2cqw;container-type:inline-size}
+.slide{position:absolute;inset:0;padding:4.6cqw 6.2cqw 5.2cqw;display:flex;flex-direction:column;opacity:0;visibility:hidden;transform:scale(1.015);transition:opacity .45s,transform .45s,visibility .45s;background:var(--paper)}
+.slide.active{opacity:1;visibility:visible;transform:none}
+
+/* ---------- 纸面纹理与公共装饰 ---------- */
+.paper-grain{position:absolute;inset:0;pointer-events:none;opacity:.5;z-index:0;
+  background-image:radial-gradient(circle,rgba(29,26,22,.05) .06cqw,transparent .07cqw);
+  background-size:1.1cqw 1.1cqw;
+  mask-image:radial-gradient(ellipse at 50% 50%,transparent 20%,#000 95%)}
+.slide>*{position:relative;z-index:1}
+.paper-grain{z-index:0}
+.vtext{position:absolute;z-index:0;writing-mode:vertical-rl;font-family:"Noto Serif SC",serif;letter-spacing:.42em;font-size:1.05cqw;color:rgba(29,26,22,.3)}
+.vt-cover{right:2.6cqw;top:12cqw;height:26cqw}
+.vt-case{right:1.9cqw;top:9cqw;height:22cqw;font-size:.85cqw;color:rgba(200,80,46,.45)}
+.vt-end{left:1.1cqw;top:13cqw;height:22cqw;font-size:.85cqw;color:rgba(29,26,22,.22)}
+.corner{position:absolute;right:4.6%;bottom:4.2%;font-size:.8cqw;letter-spacing:.2em;color:rgba(122,111,94,.8);z-index:2}
+.scribble{width:9.5cqw;height:.5cqw;border-bottom:.13cqw solid var(--terra);border-radius:50%;transform:rotate(-1.2deg)}
+
+/* ---------- 入场 ---------- */
+.reveal{opacity:0;transform:translateY(1.3cqw);transition:opacity .55s ease,transform .55s ease}
+.active .reveal{opacity:1;transform:none}
+.active .reveal.d1{transition-delay:.09s}.active .reveal.d2{transition-delay:.18s}
+.active .reveal.d3{transition-delay:.27s}.active .reveal.d4{transition-delay:.36s}
+
+/* ---------- 页头 ---------- */
+.slide-head{position:relative;z-index:2;margin-bottom:clamp(1.2cqw,2.2cqw,2.6cqw);padding-bottom:1cqw;border-bottom:.09cqw solid var(--ink)}
+.eyebrow{display:block;font-family:"Noto Sans SC",sans-serif;font-size:.8cqw;letter-spacing:.3em;color:var(--terra);font-weight:700;margin-bottom:.7cqw}
+.slide-head h2{font-family:"Noto Serif SC",serif;font-size:clamp(1.5cqw,2.4cqw,2.8cqw);font-weight:900;letter-spacing:.01em;line-height:1.25}
+.chap-num{position:absolute;right:0;bottom:1cqw;font-size:.8cqw;letter-spacing:.18em;color:var(--muted)}
+
+/* ---------- 封面 ---------- */
+.cover{justify-content:flex-start;padding-top:3.2cqw}
+.masthead{display:flex;align-items:center;justify-content:space-between;width:100%;font-family:"Noto Sans SC",sans-serif;font-size:.82cqw;letter-spacing:.24em;font-weight:700;color:var(--ink);border-top:.13cqw solid var(--ink);border-bottom:.04cqw solid var(--ink);padding:.75cqw 0}
+.masthead .dot{font-size:.45cqw;color:var(--terra)}
+.cover-inner{flex:1;display:flex;flex-direction:column;margin-top:2cqw}
+.cover-top{display:flex;align-items:flex-start;justify-content:space-between}
+.cover-year .yr-en{font-size:.95cqw;letter-spacing:.34em;color:var(--muted);font-weight:600}
+.cover h1{font-family:"Noto Serif SC",serif;font-size:clamp(4.4cqw,6.6cqw,7.4cqw);font-weight:900;line-height:1.06;letter-spacing:.02em;margin-top:.6cqw}
+.seal{width:4.6cqw;height:4.6cqw;background:var(--terra);color:var(--paper);display:grid;place-items:center;font-family:"Noto Serif SC",serif;font-size:2.6cqw;font-weight:900;transform:rotate(5deg);border-radius:.3cqw;box-shadow:0 .4cqw 1.2cqw rgba(200,80,46,.35);margin-top:2cqw}
+.cover .scribble{margin-top:2.2cqw}
+.cover-kw{margin-top:1.5cqw;font-family:"Noto Serif SC",serif;font-size:clamp(1.4cqw,2cqw,2.3cqw);font-weight:700}
+.cover-kw em{font-style:normal;color:var(--terra);font-size:1.35em;padding:0 .2em;border-bottom:.09cqw solid var(--terra)}
+.cover-kw .kw-en{margin-left:1.4cqw;font-family:"Cormorant Garamond",serif;font-style:italic;font-size:.62em;letter-spacing:.14em;color:var(--muted);font-weight:500}
+.cover-lead{margin-top:.8cqw;font-size:clamp(.9cqw,1.1cqw,1.25cqw);color:var(--muted);font-family:"Noto Sans SC",sans-serif}
+.cover-meta{display:flex;gap:clamp(2cqw,4cqw,5cqw);margin-top:auto;padding-top:1.4cqw;border-top:1px solid var(--hair)}
+.cover-meta div{display:flex;flex-direction:column;gap:.45cqw}
+.cover-meta span{font-family:"Noto Sans SC",sans-serif;font-size:.85cqw;color:var(--muted);letter-spacing:.1em}
+.cover-meta strong{font-family:"Noto Serif SC",serif;font-size:clamp(1.05cqw,1.4cqw,1.6cqw);font-weight:700}
+
+/* ---------- 目录 ---------- */
+.agenda{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1cqw,1.8cqw,2cqw);flex:1;align-content:center;padding-right:6cqw}
+.ag-item{display:flex;gap:1.6cqw;align-items:center;padding:clamp(1.2cqw,1.9cqw,2.1cqw) clamp(1.2cqw,1.8cqw,2cqw);border-top:.13cqw solid var(--ink);border-bottom:.05cqw solid var(--hair);background:linear-gradient(120deg,rgba(232,221,202,.5),rgba(232,221,202,0) 70%)}
+.ag-item b{font-family:"Cormorant Garamond",serif;font-size:clamp(2.2cqw,3.4cqw,3.8cqw);font-weight:600;color:var(--terra);font-style:italic;line-height:1}
+.ag-item h3{font-family:"Noto Serif SC",serif;font-size:clamp(1.25cqw,1.8cqw,2cqw);font-weight:900}
+.ag-item p{font-family:"Noto Sans SC",sans-serif;font-size:clamp(.78cqw,1cqw,1.1cqw);color:var(--muted);margin-top:.45cqw}
+
+/* ---------- 年度概览 ---------- */
+.stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(1cqw,1.7cqw,1.9cqw)}
+.stat{border-top:.16cqw solid var(--terra);padding-top:1.1cqw}
+.stat-num{font-family:"Noto Serif SC",serif;font-size:clamp(2.6cqw,4cqw,4.5cqw);font-weight:900;line-height:1;color:var(--ink)}
+.stat-num em{font-style:normal;font-size:.35em;color:var(--terra);margin-left:.2cqw}
+.stat h3{font-family:"Noto Serif SC",serif;font-size:clamp(1cqw,1.35cqw,1.5cqw);font-weight:700;margin:.9cqw 0 .5cqw}
+.stat p{font-family:"Noto Sans SC",sans-serif;font-size:clamp(.72cqw,.95cqw,1.05cqw);color:var(--muted);line-height:1.7}
+.qt-line{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(1cqw,1.7cqw,1.9cqw);margin-top:clamp(1.4cqw,2.2cqw,2.5cqw);border-top:1px solid var(--hair);padding-top:1.2cqw}
+.qt{position:relative;padding-left:1cqw;border-left:.18cqw solid var(--oat)}
+.qt b{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:clamp(1.1cqw,1.5cqw,1.7cqw);color:var(--terra)}
+.qt span{display:block;font-family:"Noto Sans SC",sans-serif;font-size:clamp(.72cqw,.95cqw,1.05cqw);color:var(--muted);margin-top:.4cqw;line-height:1.55}
+.pullquote{position:relative;margin-top:auto;font-family:"Noto Serif SC",serif;font-size:clamp(1.3cqw,1.9cqw,2.1cqw);font-weight:700;line-height:1.5;padding-left:3.4cqw;max-width:60cqw}
+.pullquote .pq-mark{position:absolute;left:0;top:-.9cqw;font-family:"Cormorant Garamond",serif;font-size:4.2cqw;color:var(--terra);line-height:1}
+
+/* ---------- 案例页 ---------- */
+.case-grid{display:grid;grid-template-columns:1.05fr 2fr;gap:clamp(1.4cqw,2.4cqw,2.8cqw);flex:1;align-content:start}
+.case-lead{border-right:1px solid var(--hair);padding-right:clamp(1.2cqw,2cqw,2.4cqw)}
+.big-no{display:block;font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:500;font-size:clamp(2.4cqw,3.6cqw,4cqw);color:var(--terra);line-height:1}
+.case-lead h3{font-family:"Noto Serif SC",serif;font-size:clamp(1.5cqw,2.1cqw,2.3cqw);font-weight:900;line-height:1.35;margin-top:.7cqw}
+.case-kpi{margin:clamp(1.2cqw,1.9cqw,2.1cqw) 0 1.1cqw;padding:1cqw 0;border-top:.13cqw solid var(--ink);border-bottom:.05cqw solid var(--ink)}
+.case-kpi b{display:block;font-family:"Noto Serif SC",serif;font-size:clamp(2.2cqw,3.4cqw,3.8cqw);font-weight:900;color:var(--terra);line-height:1.05}
+.case-kpi span{font-family:"Noto Sans SC",sans-serif;font-size:clamp(.78cqw,1cqw,1.1cqw);color:var(--muted);letter-spacing:.06em}
+.case-tag{font-family:"Noto Sans SC",sans-serif;font-size:clamp(.72cqw,.92cqw,1cqw);color:var(--ink);background:var(--oat);display:inline-block;padding:.45cqw .8cqw;border-radius:.2cqw}
+.case-cols{display:grid;grid-template-rows:repeat(3,auto);gap:clamp(.9cqw,1.4cqw,1.6cqw);align-content:start}
+.case-col{display:flex;gap:1.3cqw;padding:clamp(.9cqw,1.3cqw,1.5cqw) clamp(1cqw,1.5cqw,1.7cqw);background:var(--card);border:1px solid var(--hair-soft);border-left:.22cqw solid var(--terra);border-radius:.3cqw;box-shadow:0 .3cqw .9cqw rgba(74,60,38,.07)}
+.case-col h4{flex:none;width:2em;font-family:"Noto Serif SC",serif;font-size:clamp(1cqw,1.35cqw,1.5cqw);font-weight:900;color:var(--terra);border-right:1px dashed var(--hair);padding-right:1.1cqw;margin-right:-.2cqw}
+.case-col p{font-family:"Noto Sans SC",sans-serif;font-size:clamp(.78cqw,1.02cqw,1.12cqw);color:#4a4235;line-height:1.75}
+
+/* ---------- 数据成果 ---------- */
+.hchart-wrap{display:grid;grid-template-columns:1.75fr 1fr;gap:clamp(1.5cqw,2.6cqw,3cqw);flex:1;align-items:center}
+.hchart{display:flex;flex-direction:column;gap:clamp(1cqw,1.5cqw,1.7cqw)}
+.hc-row{display:grid;grid-template-columns:6.5em 1fr 11em;align-items:center;gap:1.2cqw}
+.hc-label{font-family:"Noto Serif SC",serif;font-size:clamp(.95cqw,1.25cqw,1.4cqw);font-weight:700;text-align:right}
+.hc-track{height:clamp(1.3cqw,1.9cqw,2.1cqw);background:var(--oat);border-radius:.15cqw;position:relative}
+.hc-track i{position:absolute;left:0;top:0;bottom:0;background:var(--terra);border-radius:.15cqw;display:flex;align-items:center;justify-content:flex-end;transform-origin:left;animation:slidein .9s ease backwards}
+.hc-row:nth-child(2) .hc-track i{background:var(--ink)}
+.hc-track b{font-family:"Noto Serif SC",serif;font-size:clamp(.85cqw,1.15cqw,1.3cqw);color:var(--paper);padding-right:.7cqw;font-weight:700}
+@keyframes slidein{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.hc-note{font-family:"Noto Sans SC",sans-serif;font-size:clamp(.68cqw,.85cqw,.95cqw);color:var(--muted)}
+.hc-side{border-left:1px dashed var(--hair);padding-left:clamp(1.2cqw,2cqw,2.2cqw);display:flex;flex-direction:column;gap:1.2cqw}
+.hc-quote{font-family:"Noto Serif SC",serif;font-size:clamp(1.4cqw,2cqw,2.2cqw);font-weight:900;line-height:1.45}
+.hc-legend span{display:flex;align-items:center;gap:.6cqw;font-family:"Noto Sans SC",sans-serif;font-size:clamp(.72cqw,.9cqw,1cqw);color:var(--ink)}
+.hc-legend .sw{flex:none;width:1.4cqw;height:.8cqw;background:var(--terra);border-radius:.15cqw}
+.hc-foot{font-family:"Noto Sans SC",sans-serif;font-size:clamp(.68cqw,.85cqw,.95cqw);color:var(--muted);line-height:1.7}
+
+/* ---------- 能力矩阵 ---------- */
+.skill-wrap{display:grid;grid-template-columns:1.5fr 1fr;gap:clamp(1.5cqw,2.6cqw,3cqw);flex:1;align-items:center}
+.skill-matrix{background:var(--card);border:1px solid var(--hair-soft);border-radius:.4cqw;padding:clamp(1.4cqw,2.2cqw,2.5cqw);display:flex;flex-direction:column;gap:clamp(.9cqw,1.3cqw,1.5cqw);box-shadow:0 .4cqw 1.1cqw rgba(74,60,38,.07)}
+.sk-row{display:grid;grid-template-columns:5em 1fr 2.2em;align-items:center;gap:1.1cqw}
+.sk-name{font-family:"Noto Serif SC",serif;font-size:clamp(.9cqw,1.2cqw,1.35cqw);font-weight:700;text-align:right}
+.sk-track{height:1cqw;background:var(--oat);border-radius:1cqw;position:relative}
+.sk-track i{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,var(--terra),var(--terra-deep));border-radius:1cqw;transform-origin:left;animation:slidein .9s ease backwards}
+.sk-row b{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:clamp(1.1cqw,1.5cqw,1.7cqw);color:var(--terra);font-weight:700}
+.sk-cap{font-family:"Noto Sans SC",sans-serif;font-size:clamp(.68cqw,.85cqw,.95cqw);color:var(--muted);border-top:1px dashed var(--hair);padding-top:1cqw;line-height:1.6}
+.growth-col{display:flex;flex-direction:column;gap:clamp(.9cqw,1.3cqw,1.5cqw)}
+.grow-card{border-top:.13cqw solid var(--ink);padding:clamp(.8cqw,1.1cqw,1.2cqw) 0 .2cqw}
+.grow-card h4{font-family:"Noto Serif SC",serif;font-size:clamp(1cqw,1.35cqw,1.5cqw);font-weight:900;color:var(--terra);margin-bottom:.5cqw}
+.grow-card p{font-family:"Noto Sans SC",sans-serif;font-size:clamp(.75cqw,.98cqw,1.08cqw);color:#4a4235;line-height:1.7}
+
+/* ---------- 不足与反思 ---------- */
+.flaws{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(1cqw,1.8cqw,2cqw);flex:1;align-content:center}
+.flaw-card{background:var(--oat);border:1px solid rgba(29,26,22,.08);border-radius:.35cqw;padding:clamp(1.2cqw,1.9cqw,2.1cqw);position:relative;box-shadow:.25cqw .3cqw 0 rgba(200,80,46,.16)}
+.flaw-no{position:absolute;top:-.95cqw;left:1.4cqw;font-family:"Noto Serif SC",serif;font-size:clamp(.85cqw,1.1cqw,1.2cqw);font-weight:700;color:var(--paper);background:var(--terra);padding:.35cqw .9cqw;border-radius:.2cqw;letter-spacing:.15em}
+.flaw-card h3{font-family:"Noto Serif SC",serif;font-size:clamp(1.3cqw,1.8cqw,2cqw);font-weight:900;margin:.6cqw 0 .8cqw}
+.flaw-card>p{font-family:"Noto Sans SC",sans-serif;font-size:clamp(.78cqw,1cqw,1.1cqw);color:#4a4235;line-height:1.75}
+.flaw-fix{margin-top:1cqw;border-top:1px dashed rgba(29,26,22,.25);padding-top:.9cqw;font-family:"Noto Sans SC",sans-serif;font-size:clamp(.72cqw,.94cqw,1.04cqw);color:var(--terra-deep);line-height:1.7}
+.flaw-fix b{font-family:"Noto Serif SC",serif;margin-right:.5cqw;letter-spacing:.1em}
+
+/* ---------- 2027 规划 ---------- */
+.plan-wrap{display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(1.6cqw,2.8cqw,3.2cqw);flex:1;align-items:center}
+.block-title{font-family:"Noto Serif SC",serif;font-size:clamp(1.1cqw,1.5cqw,1.7cqw);font-weight:900;margin-bottom:clamp(1cqw,1.5cqw,1.7cqw);padding-bottom:.8cqw;border-bottom:.13cqw solid var(--ink)}
+.goals{display:flex;flex-direction:column;gap:clamp(.9cqw,1.4cqw,1.6cqw)}
+.goal{display:flex;gap:1.2cqw;align-items:flex-start}
+.goal b{flex:none;font-family:"Cormorant Garamond",serif;font-style:italic;font-size:clamp(1.3cqw,1.8cqw,2cqw);color:var(--terra);width:2.2em;border-bottom:.09cqw solid var(--terra);padding-bottom:.2cqw}
+.goal h4{font-family:"Noto Serif SC",serif;font-size:clamp(1.05cqw,1.4cqw,1.55cqw);font-weight:900}
+.goal p{font-family:"Noto Sans SC",sans-serif;font-size:clamp(.75cqw,.98cqw,1.08cqw);color:var(--muted);margin-top:.35cqw;line-height:1.6}
+.qmap{border-left:1px dashed var(--hair);padding-left:clamp(1.4cqw,2.2cqw,2.5cqw)}
+.qm-track{display:flex;flex-direction:column;gap:clamp(.9cqw,1.3cqw,1.5cqw)}
+.qm{display:flex;align-items:center;gap:1cqw;background:var(--card);border:1px solid var(--hair-soft);border-radius:.3cqw;padding:clamp(.7cqw,1cqw,1.1cqw) clamp(.9cqw,1.3cqw,1.5cqw);box-shadow:0 .25cqw .7cqw rgba(74,60,38,.06)}
+.qm b{flex:none;font-family:"Cormorant Garamond",serif;font-style:italic;font-size:clamp(1.1cqw,1.5cqw,1.7cqw);color:var(--paper);background:var(--terra);padding:.3cqw .7cqw;border-radius:.2cqw}
+.qm span{font-family:"Noto Sans SC",sans-serif;font-size:clamp(.8cqw,1.05cqw,1.15cqw);color:var(--ink)}
+.scribble.s2{margin-top:1.3cqw}
+.qm-foot{margin-top:.9cqw;font-family:"Noto Serif SC",serif;font-size:clamp(.85cqw,1.1cqw,1.2cqw);font-weight:700;color:var(--terra-deep)}
+
+/* ---------- 尾页 ---------- */
+.end{justify-content:flex-start;padding-top:3.2cqw}
+.end-ring{position:absolute;z-index:0;width:26cqw;height:26cqw;border:.13cqw dashed rgba(200,80,46,.4);border-radius:50%;right:-8cqw;bottom:-9cqw}
+.end-inner{flex:1;display:flex;flex-direction:column;margin-top:3cqw}
+.kicker{font-family:"Noto Sans SC",sans-serif;font-size:.9cqw;letter-spacing:.34em;color:var(--terra);font-weight:700}
+.end h2{font-family:"Noto Serif SC",serif;font-size:clamp(3.4cqw,5.2cqw,5.8cqw);font-weight:900;line-height:1.2;margin-top:1.2cqw}
+.end h2 em{font-style:normal;color:var(--terra);border-bottom:.13cqw solid var(--terra)}
+.end-meta{display:flex;gap:clamp(2cqw,4cqw,5cqw);margin-top:auto;padding-top:1.4cqw;border-top:1px solid var(--hair)}
+.end-meta div{display:flex;flex-direction:column;gap:.45cqw}
+.end-meta span{font-family:"Noto Sans SC",sans-serif;font-size:.85cqw;color:var(--muted);letter-spacing:.1em}
+.end-meta strong{font-family:"Noto Serif SC",serif;font-size:clamp(1cqw,1.3cqw,1.45cqw);font-weight:700}
+.end-note{margin-top:1.6cqw;font-family:"Noto Serif SC",serif;font-size:clamp(1.1cqw,1.5cqw,1.7cqw);font-weight:700;color:var(--terra)}
+
+/* ---------- 控制台 ---------- */
+.controls{position:fixed;bottom:1.5cqw;left:50%;transform:translateX(-50%);z-index:20;display:flex;align-items:center;gap:1cqw;padding:.5cqw .83cqw;border-radius:999px;background:rgba(29,26,22,.88);border:1px solid rgba(29,26,22,.2);backdrop-filter:blur(12px)}
+.controls button{width:2.5cqw;height:2.5cqw;border:0;border-radius:50%;background:rgba(247,243,236,.12);color:var(--paper);font-size:1.6cqw;line-height:1;cursor:pointer}
+.controls button:hover{background:var(--terra);color:var(--paper)}
+.controls .grid-btn{font-size:1.2cqw}
+.page-indicator{font-size:.92cqw;color:#b9ac93;letter-spacing:.08em;min-width:3.7cqw;text-align:center}
+.page-indicator b{color:#fff;font-size:1.1cqw}
+.unit-label{position:fixed;left:1.7cqw;bottom:1.7cqw;font-family:"Noto Sans SC",sans-serif;font-size:.83cqw;color:#8d8267;letter-spacing:.12em;z-index:10}
+.progress{position:fixed;left:0;bottom:0;height:2px;background:var(--terra);z-index:30;transition:width .35s;width:10%}
+.overview{position:fixed;inset:0;z-index:40;background:rgba(29,26,22,.93);backdrop-filter:blur(10px);display:none;padding:4vh 4vw;overflow:auto}
+.overview.open{display:block}
+.ov-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.3cqw;max-width:100cqw;margin:auto}
+.ov-card{aspect-ratio:16/9;border:1px solid rgba(232,221,202,.25);border-radius:.7cqw;background:var(--paper);color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.8cqw;cursor:pointer;font-family:"Noto Serif SC",serif}
+.ov-card b{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:2.3cqw;color:var(--terra)}
+.ov-card span{font-size:.92cqw;color:var(--muted);font-family:"Noto Sans SC",sans-serif}
+@media(max-width:700px){.ov-grid{grid-template-columns:repeat(2,1fr)}.unit-label{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
