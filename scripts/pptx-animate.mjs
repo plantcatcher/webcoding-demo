@@ -1,48 +1,99 @@
-// 为生成的 PPTX 注入放映动画，弥补「网页版有动效、PPTX 是纯静态」的差距：
-//   1. 页面切换：每页之间淡入过渡（<p:transition>）
-//   2. 元素入场：每页元素按绘制顺序级联淡入（<p:timing>，淡入 entrance，presetID 10）
-//      首个元素点击触发，其余元素以 80ms 递进自动跟随，接近网页版的 cascaded reveal 效果。
-// PptxGenJS 不写动画 XML，这里直接对 zip 内的 slide XML 做标准 OOXML 注入。
-// 该结构是 PowerPoint 原生输出的子集，PowerPoint / WPS 均可识别，且元素仍完全可编辑。
+// 为生成的 PPTX 注入放映动画，尽量还原网页版的「上浮淡入 + 错落延迟」体验：
+//   1. 页面切换：横向推入（<p:transition><p:push/>），接近网页版的左右翻页
+//   2. 普通元素：浮入入场 —— ppt_y 位移 + 透明度缓出（PowerPoint 原生「浮入」的标准 OOXML 写法）
+//   3. 瘦高元素（图表柱等）：从底部生长的擦除动画（wipe(up)）
+//   首个元素点击触发，其余元素以 80ms 递进自动跟随。
+// PptxGenJS 不写动画 XML，这里直接对 zip 内的 slide XML 做 OOXML 注入。
+// 全部为 PowerPoint 原生输出的标准子集，PowerPoint / WPS 均可识别，元素仍完全可编辑。
 import JSZip from 'jszip';
 
-const FADE_DUR = 450; // 单个元素淡入时长 ms
+const FLOAT_DUR = 550; // 浮入时长 ms
+const WIPE_DUR = 500; // 擦除生长时长 ms
+const FLOAT_OFFSET = 0.05; // 起始下移量（占页高比例，≈网页版的 24px）
 const STAGGER = 80; // 相邻元素入场间隔 ms
 const SLIDE_CX = 12192000; // 16:9 宽页 EMU 尺寸
 const SLIDE_CY = 6858000;
 
-// 单个元素的入场动画：set（先置 visibility，OOXML 动画的固定前置）+ 淡入
-function effectPar(tnId, spid, delay, nodeType) {
+// 元素分类与坐标提取：瘦高矩形视为图表柱，用「生长」；其余用「浮入」
+function classifyShape(tail) {
+  const ext = tail.match(/<a:ext cx="(\d+)" cy="(\d+)"/);
+  const off = tail.match(/<a:off x="(-?\d+)" y="(-?\d+)"/);
+  if (!ext) return { cx: 0, cy: 0, kind: 'float', yFrac: 0 };
+  const cx = +ext[1], cy = +ext[2];
+  const bar = cy > 2 * cx && cx < 1100000 && cy > 250000; // 瘦且高、柱子宽度量级
+  const yFrac = off ? +off[2] / SLIDE_CY : 0; // ppt_y 为页高归一化坐标
+  return { cx, cy, kind: bar ? 'wipe' : 'float', yFrac };
+}
+
+// 浮入：visibility 置位 + ppt_y 上移 + 透明度缓出淡入（PowerPoint「浮入」的标准结构）
+// ppt_y 是页高归一化坐标，用绝对数值而非公式，兼容严格解析器（WPS / LibreOffice）
+function floatEffectPar(tnId, spid, delay, nodeType, yFrac) {
+  const startY = (yFrac + FLOAT_OFFSET).toFixed(5);
+  const endY = yFrac.toFixed(5);
   return (
-    `<p:par><p:cTn id="${tnId}" presetID="10" presetClass="entr" presetSubtype="0" fill="hold" grpId="0" nodeType="${nodeType}">` +
+    `<p:par><p:cTn id="${tnId}" presetID="42" presetClass="entr" presetSubtype="0" fill="hold" grpId="0" nodeType="${nodeType}">` +
     `<p:stCondLst><p:cond delay="${delay}"/></p:stCondLst><p:childTnLst>` +
     `<p:set><p:cBhvr><p:cTn id="${tnId + 1}" dur="1" fill="hold">` +
     `<p:stCondLst><p:cond delay="0"/></p:stCondLst></p:cTn>` +
     `<p:tgtEl><p:spTgt spid="${spid}"/></p:tgtEl>` +
     `<p:attrNameLst><p:attrName>style.visibility</p:attrName></p:attrNameLst></p:cBhvr>` +
     `<p:to><p:strVal val="visible"/></p:to></p:set>` +
-    `<p:animEffect transition="in" filter="fade"><p:cBhvr>` +
-    `<p:cTn id="${tnId + 2}" dur="${FADE_DUR}" fill="hold"/>` +
+    `<p:anim calcmode="lin" valueType="num"><p:cBhvr override="childStyle">` +
+    `<p:cTn id="${tnId + 2}" dur="${FLOAT_DUR}" fill="hold" decel="45000"/>` +
+    `<p:tgtEl><p:spTgt spid="${spid}"/></p:tgtEl>` +
+    `<p:attrNameLst><p:attrName>ppt_y</p:attrName></p:attrNameLst></p:cBhvr>` +
+    `<p:tavLst>` +
+    `<p:tav tm="0"><p:val><p:fltVal val="${startY}"/></p:val></p:tav>` +
+    `<p:tav tm="100000"><p:val><p:fltVal val="${endY}"/></p:val></p:tav>` +
+    `</p:tavLst></p:anim>` +
+    `<p:anim calcmode="lin" valueType="num"><p:cBhvr>` +
+    `<p:cTn id="${tnId + 3}" dur="${FLOAT_DUR}" fill="hold" decel="30000"/>` +
+    `<p:tgtEl><p:spTgt spid="${spid}"/></p:tgtEl>` +
+    `<p:attrNameLst><p:attrName>ppt_opacity</p:attrName></p:attrNameLst></p:cBhvr>` +
+    `<p:tavLst>` +
+    `<p:tav tm="0"><p:val><p:fltVal val="0"/></p:val></p:tav>` +
+    `<p:tav tm="100000"><p:val><p:fltVal val="1"/></p:val></p:tav>` +
+    `</p:tavLst></p:anim>` +
+    `</p:childTnLst></p:cTn></p:par>`
+  );
+}
+
+// 擦除生长：visibility 置位 + 从底部向上擦除（图表柱的「生长」感）
+function wipeEffectPar(tnId, spid, delay, nodeType) {
+  return (
+    `<p:par><p:cTn id="${tnId}" presetID="22" presetClass="entr" presetSubtype="0" fill="hold" grpId="0" nodeType="${nodeType}">` +
+    `<p:stCondLst><p:cond delay="${delay}"/></p:stCondLst><p:childTnLst>` +
+    `<p:set><p:cBhvr><p:cTn id="${tnId + 1}" dur="1" fill="hold">` +
+    `<p:stCondLst><p:cond delay="0"/></p:stCondLst></p:cTn>` +
+    `<p:tgtEl><p:spTgt spid="${spid}"/></p:tgtEl>` +
+    `<p:attrNameLst><p:attrName>style.visibility</p:attrName></p:attrNameLst></p:cBhvr>` +
+    `<p:to><p:strVal val="visible"/></p:to></p:set>` +
+    `<p:animEffect transition="in" filter="wipe(up)"><p:cBhvr>` +
+    `<p:cTn id="${tnId + 2}" dur="${WIPE_DUR}" fill="hold" decel="30000"/>` +
     `<p:tgtEl><p:spTgt spid="${spid}"/></p:tgtEl></p:cBhvr></p:animEffect>` +
     `</p:childTnLst></p:cTn></p:par>`
   );
 }
 
 // 完整 <p:timing> 树：tmRoot → mainSeq（点击触发）→ 元素效果组
-function buildTimingXml(spids) {
+function buildTimingXml(shapes) {
   let tnId = 5;
-  const effects = spids
-    .map((spid, i) => {
+  const effects = shapes
+    .map(({ spid, kind, yFrac }, i) => {
       const nodeType = i === 0 ? 'clickEffect' : 'withEffect';
       // 超过 10 个元素后不再继续拉长间隔，避免末尾元素迟迟不出现
       const delay = i === 0 ? 0 : Math.min(i, 10) * STAGGER;
-      const xml = effectPar(tnId, spid, delay, nodeType);
-      tnId += 3;
+      const step = kind === 'float' ? 4 : 3; // 每个效果占用的 tnId 数
+      const xml =
+        kind === 'float'
+          ? floatEffectPar(tnId, spid, delay, nodeType, yFrac)
+          : wipeEffectPar(tnId, spid, delay, nodeType);
+      tnId += step;
       return xml;
     })
     .join('');
-  const blds = spids
-    .map((spid) => `<p:bldP spid="${spid}" grpId="0"/>`)
+  const blds = shapes
+    .map(({ spid }) => `<p:bldP spid="${spid}" grpId="0"/>`)
     .join('');
 
   return (
@@ -63,22 +114,21 @@ function buildTimingXml(spids) {
   );
 }
 
-// 解析一页中的形状 id（文档顺序 = 绘制顺序），并排除整页背景矩形
-function parseShapeIds(xml) {
+// 解析一页中的形状（文档顺序 = 绘制顺序），并排除整页背景矩形
+function parseShapes(xml) {
   const out = [];
   const re = /<p:(?:nvSpPr|nvCxnSpPr|nvPicPr)><p:cNvPr id="(\d+)"/g;
   let m;
   while ((m = re.exec(xml)) !== null) {
     const spid = +m[1];
-    // 在该形状标签后的一段内找 xfrm 尺寸，判断是否为整页背景
-    const tail = xml.slice(m.index, m.index + 600);
-    const ext = tail.match(/<a:ext cx="(\d+)" cy="(\d+)"/);
-    const fullBleed = ext && +ext[1] > SLIDE_CX * 0.94 && +ext[2] > SLIDE_CY * 0.94;
-    out.push({ spid, fullBleed });
+    const tail = xml.slice(m.index, m.index + 700);
+    const info = classifyShape(tail);
+    const fullBleed = info.cx > SLIDE_CX * 0.94 && info.cy > SLIDE_CY * 0.94;
+    out.push({ spid, fullBleed, kind: info.kind, yFrac: info.yFrac });
   }
-  // 仅当整页矩形是首个元素时视为背景，跳过（它铺在底下，淡入与否不可见）
+  // 仅当整页矩形是首个元素时视为背景，跳过（它铺在底下，动画与否不可见）
   if (out.length && out[0].fullBleed) out.shift();
-  return out.map((o) => o.spid);
+  return out.map(({ spid, kind, yFrac }) => ({ spid, kind, yFrac }));
 }
 
 /**
@@ -90,25 +140,31 @@ export async function injectAnimations(buf) {
   const zip = await JSZip.loadAsync(buf);
   const names = Object.keys(zip.files)
     .filter((n) => /^ppt\/slides\/slide\d+\.xml$/.test(n))
-    .sort((a, b) => +a.match(/slide(\d+)/)[1] - +b.match(/slide(\d+)/)[1]);
+    .sort((a, b) => parseInt(a.match(/\d+/)[0]) - parseInt(b.match(/\d+/)[0]));
 
   let animated = 0;
   for (const name of names) {
-    let xml = await zip.file(name).async('string');
-    if (xml.includes('<p:timing>')) continue; // 已有动画，不重复注入
-    const spids = parseShapeIds(xml);
-    const transition = `<p:transition spd="med"><p:fade/></p:transition>`;
-    const timing = spids.length ? buildTimingXml(spids) : '';
-    const insert = transition + timing;
+    const xml = await zip.file(name).async('string');
+    const shapes = parseShapes(xml);
+    // 页面切换：横向推入（网页版的翻页方向感）
+    const transition = `<p:transition spd="med"><p:push dir="l"/></p:transition>`;
+    const timing = shapes.length ? buildTimingXml(shapes) : '';
+    animated += shapes.length;
+
+    const inject = transition + timing;
+    let out;
     if (xml.includes('</p:clrMapOvr>')) {
-      xml = xml.replace('</p:clrMapOvr>', `</p:clrMapOvr>${insert}`);
+      out = xml.replace('</p:clrMapOvr>', '</p:clrMapOvr>' + inject);
     } else {
-      xml = xml.replace('</p:cSld>', `</p:cSld>${insert}`);
+      out = xml.replace('</p:cSld>', '</p:cSld>' + inject);
     }
-    animated += spids.length;
-    zip.file(name, xml);
+    zip.file(name, out);
   }
 
-  const out = await zip.generateAsync({ type: 'nodebuffer', compression: 'DEFLATE' });
+  const out = await zip.generateAsync({
+    type: 'nodebuffer',
+    compression: 'DEFLATE',
+    compressionOptions: { level: 9 },
+  });
   return { buf: out, slides: names.length, animated };
 }
