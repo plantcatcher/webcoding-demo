@@ -7,20 +7,44 @@ const copyright = copy.footer.copyright.replace('{year}', String(year));
 ---
 
 <footer class="mt-16 border-t border-slate-200 bg-white">
-  <div class="mx-auto grid max-w-6xl gap-8 px-4 py-10 sm:grid-cols-3 sm:px-6">
+  <div class="mx-auto grid max-w-6xl gap-8 px-4 py-12 sm:grid-cols-2 sm:px-6 lg:grid-cols-4">
     <div>
-      <div class="font-bold">{SITE_TITLE}</div>
-      <p class="mt-2 text-sm text-ink-soft">{copy.footer.tagline}</p>
+      <div class="flex items-center gap-2 font-bold text-ink">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <rect x="2" y="4" width="20" height="16" rx="3" class="fill-brand" />
+          <path d="M7 9l-2.5 3L7 15M17 9l2.5 3L17 15" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M13 7l-2 10" stroke="white" stroke-width="1.6" stroke-linecap="round" />
+        </svg>
+        {SITE_TITLE}
+      </div>
+      <p class="mt-3 text-sm leading-relaxed text-ink-soft">{copy.footer.tagline}</p>
+      <p class="mt-4 inline-flex items-center gap-1.5 rounded-full bg-slate-50 px-2.5 py-1 text-xs text-slate-500 ring-1 ring-slate-200">
+        <span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>
+        {copy.footer.maintained}
+      </p>
     </div>
+
     <nav aria-label={copy.footer.links}>
       <div class="text-sm font-medium text-ink">{copy.footer.links}</div>
       <ul class="mt-3 space-y-2 text-sm text-ink-soft">
-        <li><a class="hover:text-brand" href="/templates/">{copy.nav.templates}</a></li>
-        <li><a class="hover:text-brand" href="/about/">{copy.nav.about}</a></li>
-        <li><a class="hover:text-brand" href={GITHUB_REPO} rel="noopener">{copy.footer.github}</a></li>
-        <li><a class="hover:text-brand" href="/sitemap-index.xml">{copy.footer.sitemap}</a></li>
+        <li><a class="hover:text-brand" href="/templates/">全部模板</a></li>
+        <li><a class="hover:text-brand" href="/templates/#filter-bar">PPT 模板</a></li>
+        <li><a class="hover:text-brand" href="/docs/">使用文档</a></li>
+        <li><a class="hover:text-brand" href="/changelog/">更新日志</a></li>
       </ul>
     </nav>
+
+    <nav aria-label="资源">
+      <div class="text-sm font-medium text-ink">资源</div>
+      <ul class="mt-3 space-y-2 text-sm text-ink-soft">
+        <li><a class="hover:text-brand" href="/team/">维护团队</a></li>
+        <li><a class="hover:text-brand" href="/quality/">质量承诺</a></li>
+        <li><a class="hover:text-brand" href="/status/">服务状态</a></li>
+        <li><a class="hover:text-brand" href="/feedback/">反馈建议</a></li>
+        <li><a class="hover:text-brand" href={GITHUB_REPO} rel="noopener">GitHub ↗</a></li>
+      </ul>
+    </nav>
+
     <nav aria-label={copy.footer.categories}>
       <div class="text-sm font-medium text-ink">{copy.footer.categories}</div>
       <ul class="mt-3 grid grid-cols-2 gap-2 text-sm text-ink-soft">
@@ -34,6 +58,9 @@ const copyright = copy.footer.copyright.replace('{year}', String(year));
           ))
         }
       </ul>
+      <a class="mt-4 inline-block text-xs text-slate-400 hover:text-brand" href="/sitemap-index.xml">
+        {copy.footer.sitemap}
+      </a>
     </nav>
   </div>
   <div class="border-t border-slate-100 py-4 text-center text-xs text-slate-400">

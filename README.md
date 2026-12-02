@@ -1,8 +1,21 @@
 # WebCoding
 
-全部免费的网页模板画廊 —— 每个模板都可在线预览、下载 ZIP，并附带 AI 复刻提示词。
+全部免费的网页与演示文稿模板画廊 —— 每个模板都可在线预览、下载 ZIP，并附带 AI 复刻提示词。
 
 域名：<https://webcoding.com.cn>
+
+## 站点模块
+
+| 路径 | 作用 |
+| --- | --- |
+| `/templates/` | 全部模板，支持网页 / PPT 类型与分类双重筛选 |
+| `/categories/slides/` | 演示文稿（PPT）分类 |
+| `/docs/` | 使用文档 + FAQ（含幻灯片键盘操作说明） |
+| `/team/` · `/about/` | 团队介绍与关于我们 |
+| `/changelog/` | 版本更新日志 |
+| `/quality/` | 质量承诺与公开路线图 |
+| `/status/` | 服务运行状态与历史事件 |
+| `/feedback/` | 反馈表单，生成摘要并可直达 GitHub Issue |
 
 ## 技术栈
 
@@ -23,8 +36,12 @@ npm run thumbs   # 用 Playwright 自动生成 cover.png 和 og-default.png
 1. 复制 `public/preview/_template/` 为 `public/preview/<你的-slug>/`（slug 用小写连字符）
 2. 在里面开发模板：`index.html` / `style.css` / `app.js`，保持零依赖
 3. 填好 `meta.json`（title/description/category/tags/prompt…），把 `status` 改为 `"published"`
+   - 演示文稿模板设 `"kind": "slides"`、`"category": "slides"`、`"slides": <页数>`
+   - 可复制 `pitch-deck/` 的 `app.js` 复用翻页 / 总览交互
 4. `npm run thumbs` 生成封面，`npm run zip` 或 `npm run build` 生成下载包
 5. 模板详情页、分类页、首页卡片会自动出现——无需改代码
+
+运营信息（团队、更新日志、FAQ、质量标准、路线图、服务状态）集中在 `src/data/site.ts`。
 
 ## 目录约定
 

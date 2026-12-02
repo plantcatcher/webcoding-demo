@@ -1,0 +1,131 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { FAQ } from '../data/site';
+import { GITHUB_REPO } from '../consts';
+import { copy } from '../content/copy';
+
+const toc = [
+  { id: 'start', label: '快速开始' },
+  { id: 'templates', label: '使用模板' },
+  { id: 'slides', label: '演示文稿' },
+  { id: 'prompt', label: 'AI 提示词' },
+  { id: 'contribute', label: '提交模板' },
+  { id: 'faq', label: '常见问题' },
+];
+---
+
+<BaseLayout
+  title="使用文档"
+  description="WebCoding 使用文档：3 分钟上手，了解如何下载模板、使用浏览器版 PPT、复制 AI 提示词与提交自己的模板。"
+>
+  <div class="mx-auto grid max-w-6xl gap-10 px-4 py-12 sm:px-6 lg:grid-cols-[200px_1fr]">
+    <!-- 侧边目录 -->
+    <aside class="hidden lg:block">
+      <nav class="sticky top-24 space-y-1" aria-label="文档目录">
+        <div class="mb-3 text-xs font-semibold uppercase tracking-widest text-slate-400">文档目录</div>
+        {toc.map((t) => (
+          <a href={`#${t.id}`} class="block rounded-lg px-3 py-2 text-sm text-ink-soft transition-colors hover:bg-brand-soft hover:text-brand">
+            {t.label}
+          </a>
+        ))}
+      </nav>
+    </aside>
+
+    <div class="min-w-0 max-w-3xl">
+      <span class="text-xs font-semibold uppercase tracking-[.2em] text-brand">Documentation</span>
+      <h1 class="mt-3 text-4xl font-bold tracking-tight text-ink">使用文档</h1>
+      <p class="mt-4 text-lg text-ink-soft">从下载到定制，3 分钟上手 WebCoding。</p>
+
+      <section id="start" class="mt-12 scroll-mt-24">
+        <h2 class="text-2xl font-bold text-ink">快速开始</h2>
+        <p class="mt-3 leading-relaxed text-ink-soft">不需要注册账号，也不需要安装任何工具。</p>
+        <ol class="mt-5 space-y-3">
+          {[
+            '打开任意模板详情页，在预览框里先看看实际效果。',
+            '点击「下载 ZIP」，解压得到一个文件夹。',
+            '双击文件夹里的 index.html，浏览器就会打开这个模板。',
+          ].map((step, i) => (
+            <li class="flex gap-3 rounded-xl border border-slate-200 bg-white p-4">
+              <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-brand text-sm font-medium text-white">{i + 1}</span>
+              <span class="text-sm text-ink-soft">{step}</span>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section id="templates" class="mt-12 scroll-mt-24">
+        <h2 class="text-2xl font-bold text-ink">使用网页模板</h2>
+        <div class="mt-4 space-y-4 leading-relaxed text-ink-soft">
+          <p>模板是纯 HTML / CSS / JavaScript 写的，没有构建步骤。你可以直接用编辑器打开修改：</p>
+          <ul class="ml-5 list-disc space-y-2">
+            <li>改文字：搜索 HTML 里的中文文案，替换成你自己的内容。</li>
+            <li>换颜色：打开 style.css，修改开头的 CSS 变量（如 <code class="rounded bg-slate-100 px-1">--color-brand</code>）。</li>
+            <li>加页面：复制一份 HTML，或在现有页面里增加 section。</li>
+          </ul>
+          <p>详情页的预览框支持桌面 / 平板 / 手机三种宽度切换，改完后可以直接对照检查响应式效果。</p>
+        </div>
+      </section>
+
+      <section id="slides" class="mt-12 scroll-mt-24">
+        <h2 class="text-2xl font-bold text-ink">演示文稿（PPT）模板</h2>
+        <div class="mt-4 rounded-xl border border-indigo-200 bg-indigo-50/60 p-5">
+          <p class="text-sm leading-relaxed text-ink">浏览器版幻灯片可以直接在详情页演示，也可以下载后在本地打开。</p>
+          <ul class="mt-3 space-y-2 text-sm text-ink-soft">
+            <li>↔ 或空格：翻到下一页 / 上一页</li>
+            <li>点击画面左半区 / 右半区：上一页 / 下一页</li>
+            <li>Home / End：跳到第一页 / 最后一页</li>
+            <li>G：打开幻灯片总览，点选任意页跳转；Esc 关闭</li>
+          </ul>
+        </div>
+        <p class="mt-4 leading-relaxed text-ink-soft">
+          这类模板适合网页演示、线上课件的分发与 AI 复刻。如果需要可编辑的 .pptx 文件，
+          请在<a href="/feedback/" class="text-brand hover:underline">反馈页</a>告诉我们，我们会按需求优先级补充。
+        </p>
+      </section>
+
+      <section id="prompt" class="mt-12 scroll-mt-24">
+        <h2 class="text-2xl font-bold text-ink">AI 复刻提示词</h2>
+        <p class="mt-3 leading-relaxed text-ink-soft">
+          每个模板都附一段写给 AI 的提示词，描述了布局、配色、动效和交互细节。用法：
+        </p>
+        <ol class="mt-4 space-y-2 text-ink-soft">
+          <li>1. 在详情页点「复制提示词」。</li>
+          <li>2. 粘贴到 Claude 或 ChatGPT，附上你的具体需求，例如「把主色改成我们品牌的绿色，文案换成医疗行业」。</li>
+          <li>3. 让 AI 生成代码，保存为三个文件后用浏览器打开。</li>
+        </ol>
+      </section>
+
+      <section id="contribute" class="mt-12 scroll-mt-24">
+        <h2 class="text-2xl font-bold text-ink">提交自己的模板</h2>
+        <div class="mt-4 rounded-xl border border-slate-200 bg-white p-6">
+          <ol class="space-y-3 text-sm text-ink-soft">
+            <li>1. Fork <a href={GITHUB_REPO} rel="noopener" class="text-brand hover:underline">GitHub 仓库</a>，复制 <code class="rounded bg-slate-100 px-1">public/preview/_template/</code> 为新目录。</li>
+            <li>2. 用零依赖的 HTML / CSS / JS 完成模板，填写 meta.json（标题、描述、分类、提示词等）。</li>
+            <li>3. 本地运行 npm run thumbs 生成封面，npm run build 确认构建通过。</li>
+            <li>4. 提交 Pull Request，我们会按<a href="/quality/" class="text-brand hover:underline">质量清单</a>审核。</li>
+          </ol>
+        </div>
+      </section>
+
+      <section id="faq" class="mt-12 scroll-mt-24">
+        <h2 class="text-2xl font-bold text-ink">常见问题</h2>
+        <div class="mt-5 space-y-3">
+          {FAQ.map((item) => (
+            <details class="group rounded-xl border border-slate-200 bg-white">
+              <summary class="flex cursor-pointer items-center justify-between gap-4 p-4 text-sm font-medium text-ink marker:hidden">
+                {item.q}
+                <span class="text-slate-400 transition-transform group-open:rotate-45">+</span>
+              </summary>
+              <p class="border-t border-slate-100 px-4 py-4 text-sm leading-relaxed text-ink-soft">{item.a}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+
+      <div class="mt-12 rounded-xl bg-brand-soft p-6 text-center">
+        <p class="text-sm text-ink">没找到答案？</p>
+        <a href="/feedback/" class="mt-2 inline-block text-sm font-medium text-brand hover:underline">去反馈页告诉我们 →</a>
+      </div>
+    </div>
+  </div>
+</BaseLayout>

@@ -1,5 +1,5 @@
 ---
-import { CATEGORIES } from '../consts';
+import { CATEGORIES, KIND_LABELS } from '../consts';
 import type { Template } from '../data/templates';
 
 interface Props {
@@ -13,6 +13,7 @@ const categoryLabel = CATEGORIES[template.category];
 <article
   class="group overflow-hidden rounded-xl border border-slate-200 bg-white transition-shadow hover:shadow-lg"
   data-category={template.category}
+  data-kind={template.kind}
   data-tags={template.tags.join(',')}
 >
   <a href={`/templates/${template.slug}/`} class="block">
@@ -28,6 +29,13 @@ const categoryLabel = CATEGORIES[template.category];
         免费
       </span>
       {
+        template.kind === 'slides' && (
+          <span class="absolute bottom-2 left-2 rounded-full bg-ink/80 px-2 py-0.5 text-xs font-medium text-white backdrop-blur">
+            {template.slides ?? ''} 页幻灯片
+          </span>
+        )
+      }
+      {
         template.featured && (
           <span class="absolute right-2 top-2 rounded-full bg-amber-400/95 px-2 py-0.5 text-xs font-medium text-amber-950">
             精选
@@ -39,7 +47,7 @@ const categoryLabel = CATEGORIES[template.category];
       <div class="flex items-center justify-between gap-2">
         <h3 class="font-semibold text-ink group-hover:text-brand">{template.title}</h3>
         <span class="shrink-0 rounded bg-slate-100 px-2 py-0.5 text-xs text-ink-soft">
-          {categoryLabel}
+          {KIND_LABELS[template.kind]}
         </span>
       </div>
       <p class="mt-1.5 line-clamp-2 text-sm text-ink-soft">{template.description}</p>

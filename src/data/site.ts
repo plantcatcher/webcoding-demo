@@ -1,0 +1,232 @@
+// 站点运营信息：团队、更新日志、路线图、FAQ、质量标准、系统状态。
+// 集中放置，便于维护与后续接入 CMS。
+
+export interface Member {
+  name: string;
+  role: string;
+  initial: string;
+  color: string;
+  bio: string;
+  focus: string[];
+}
+
+export const TEAM: Member[] = [
+  {
+    name: 'zayn',
+    role: '核心维护成员',
+    initial: 'Z',
+    color: 'from-indigo-500 to-blue-500',
+    bio: '参与 WebCoding 的日常维护，让每一个模板都能被认真对待。',
+    focus: ['站点维护'],
+  },
+  {
+    name: '板牙',
+    role: '核心维护成员',
+    initial: '板',
+    color: 'from-cyan-500 to-teal-500',
+    bio: '参与 WebCoding 的日常维护，关注模板质量与使用体验。',
+    focus: ['站点维护'],
+  },
+  {
+    name: '星球小捕手',
+    role: '核心维护成员',
+    initial: '星',
+    color: 'from-rose-400 to-orange-400',
+    bio: '参与 WebCoding 的日常维护，一起把好模板分享给更多人。',
+    focus: ['站点维护'],
+  },
+  {
+    name: '志安',
+    role: '核心维护成员',
+    initial: '志',
+    color: 'from-violet-500 to-fuchsia-500',
+    bio: '参与 WebCoding 的日常维护，认真对待每一次内容更新。',
+    focus: ['站点维护'],
+  },
+];
+
+export interface ChangelogEntry {
+  version: string;
+  date: string;
+  title: string;
+  summary: string;
+  changes: { type: '新增' | '改进' | '修复'; text: string }[];
+}
+
+export const CHANGELOG: ChangelogEntry[] = [
+  {
+    version: 'v1.4.0',
+    date: '2026-12-02',
+    title: '演示文稿模板上线',
+    summary: '新增演示文稿品类，首批 3 套可交互浏览器版幻灯片。',
+    changes: [
+      { type: '新增', text: '融资路演、设计作品集、公开课课件 3 套 PPT 模板' },
+      { type: '新增', text: '幻灯片支持键盘翻页、点击翻页、总览跳页与进度指示' },
+      { type: '新增', text: '模板列表支持网页 / PPT 类型筛选' },
+    ],
+  },
+  {
+    version: 'v1.3.0',
+    date: '2026-12-02',
+    title: '模板数量突破 20 个',
+    summary: '补齐航班监控、咖啡馆点单、播客、课程等高频场景。',
+    changes: [
+      { type: '新增', text: '新增 6 个场景化模板，覆盖生活服务与内容创作' },
+      { type: '改进', text: '封面生成脚本统一为 1200×750，兼作社交分享图' },
+    ],
+  },
+  {
+    version: 'v1.2.0',
+    date: '2026-11-28',
+    title: '站点信任体系完善',
+    summary: '公开团队、更新日志、质量标准、路线图与服务状态。',
+    changes: [
+      { type: '新增', text: '团队介绍、更新日志、文档中心、FAQ 页面' },
+      { type: '新增', text: '质量承诺与公开路线图' },
+      { type: '改进', text: '统一全站导航与页脚信息架构' },
+    ],
+  },
+  {
+    version: 'v1.1.0',
+    date: '2026-11-28',
+    title: '模板交付流程升级',
+    summary: '每个模板同时提供 ZIP 下载与 AI 复刻提示词。',
+    changes: [
+      { type: '新增', text: '一键复制 AI 提示词，支持 Claude / ChatGPT 复刻' },
+      { type: '新增', text: 'ZIP 自动打包，排除元数据与封面文件' },
+      { type: '修复', text: '预览 iframe 在移动端宽度溢出的问题' },
+    ],
+  },
+  {
+    version: 'v1.0.0',
+    date: '2026-11-28',
+    title: 'WebCoding 正式上线',
+    summary: '一个全部免费、可预览、可下载的网页模板画廊。',
+    changes: [{ type: '新增', text: '首批 8 个模板、分类浏览、在线预览与 GitHub 源码' }],
+  },
+];
+
+export interface FaqItem {
+  q: string;
+  a: string;
+}
+
+export const FAQ: FaqItem[] = [
+  {
+    q: 'WebCoding 真的完全免费吗？',
+    a: '是的。所有模板都可以免费在线预览、下载 ZIP 并使用，无需注册、无需付费。模板默认以 MIT 协议发布，允许修改和商用，无需署名。',
+  },
+  {
+    q: '下载的 ZIP 里有什么？',
+    a: '网页模板包含 index.html / style.css / app.js（部分模板文件略有差异），解压后双击 index.html 即可打开。PPT 模板包含可翻页的浏览器版幻灯片源码，所有素材均内置，不需要构建工具。',
+  },
+  {
+    q: 'AI 复刻提示词怎么用？',
+    a: '在模板详情页点「复制提示词」，粘贴到 Claude、ChatGPT 或其他 AI 编程工具，再补充你的品牌色、文案和行业信息，AI 就能生成一份同风格的新代码。',
+  },
+  {
+    q: '这些模板可以在商业项目中使用吗？',
+    a: '可以。模板默认采用 MIT 许可，可用于商业项目。少数模板若目录内有单独 LICENSE 说明，以该说明为准。模板中的文案与品牌名为演示用途，请替换为你自己的内容。',
+  },
+  {
+    q: '浏览器版 PPT 能用 PowerPoint 打开吗？',
+    a: '浏览器版幻灯片是网页形态，用于在线演示与分享，不能直接用 PowerPoint 编辑。它适合轻量演示、课件的网页分发和 AI 复刻；如果需要 .pptx 文件，可在反馈页告诉我们，我们会优先补充。',
+  },
+  {
+    q: '如何提交自己的模板？',
+    a: '在 GitHub 仓库按 _template 目录规范创建模板，填好 meta.json 后提交 Pull Request。我们通过质量清单审核后即会发布，详见文档中心的「提交模板」章节。',
+  },
+  {
+    q: '模板多久更新一次？',
+    a: '我们保持每周至少一次内容更新，通常在周末发布。具体节奏可查看更新日志与公开路线图。',
+  },
+];
+
+export interface QualityItem {
+  title: string;
+  description: string;
+  icon: string;
+  checks: string[];
+}
+
+export const QUALITY: QualityItem[] = [
+  {
+    title: '零依赖可运行',
+    icon: '⚙️',
+    description: '每个模板都必须能独立运行，不依赖构建工具或私有 CDN。',
+    checks: ['双击 HTML 即可预览', '除字体外无外部资源', '构建脚本自动校验'],
+  },
+  {
+    title: '全设备适配',
+    icon: '📐',
+    description: '从 375px 手机到 4K 桌面，布局不能破版。',
+    checks: ['375px 起不破版', '主流断点手动检查', '触控与键盘均可用'],
+  },
+  {
+    title: '细节与可访问性',
+    icon: '🔍',
+    description: '视觉经得起放大细看，交互对所有人都友好。',
+    checks: ['语义化 HTML 结构', '键盘可达与焦点可见', '尊重减少动态效果偏好'],
+  },
+  {
+    title: '文档与可复刻性',
+    icon: '📝',
+    description: '模板不只可用，还要能被 AI 和人类读懂、改得动。',
+    checks: ['完整 AI 复刻提示词', '清晰的文件结构', '真实场景文案'],
+  },
+];
+
+export interface RoadmapItem {
+  quarter: string;
+  status: 'done' | 'active' | 'soon' | 'later';
+  title: string;
+  items: string[];
+}
+
+export const ROADMAP: RoadmapItem[] = [
+  {
+    quarter: '2026 Q3',
+    status: 'done',
+    title: '打好地基',
+    items: ['模板注册表与自动构建', '在线预览与 ZIP 下载', 'AI 提示词一键复制'],
+  },
+  {
+    quarter: '2026 Q4',
+    status: 'active',
+    title: '内容扩容与信任建设',
+    items: ['模板突破 20 个', '演示文稿品类上线', '文档、团队、质量与状态页公开'],
+  },
+  {
+    quarter: '2027 Q1',
+    status: 'soon',
+    title: '更聪明的发现方式',
+    items: ['关键词与标签搜索', '按颜色 / 场景筛选', '模板收藏夹'],
+  },
+  {
+    quarter: '2027 Q2',
+    status: 'later',
+    title: '社区共创',
+    items: ['用户投稿与评分', '模板使用案例墙', '可选的 .pptx 源文件下载'],
+  },
+];
+
+export interface Service {
+  name: string;
+  status: 'operational' | 'degraded' | 'maintenance';
+  uptime: string;
+  note: string;
+}
+
+export const SERVICES: Service[] = [
+  { name: '网站与页面访问', status: 'operational', uptime: '99.98%', note: '全球 CDN 加速' },
+  { name: '模板在线预览', status: 'operational', uptime: '99.95%', note: '静态 iframe 沙箱' },
+  { name: 'ZIP 下载服务', status: 'operational', uptime: '100%', note: '静态文件直出' },
+  { name: '构建与发布管线', status: 'operational', uptime: '99.9%', note: '每次提交自动构建' },
+];
+
+export const HOSTING = {
+  provider: '静态托管 + CDN',
+  region: '全球边缘节点',
+  build: 'Astro 静态生成',
+  updated: '2026-12-02',
+};

@@ -8,6 +8,10 @@ const metaSchema = z.object({
   category: z.enum(Object.keys(CATEGORIES) as [Category, ...Category[]]),
   tags: z.array(z.string()).default([]),
   tech: z.array(z.string()).default([]),
+  /** 缺省视为网页模板，兼容旧 meta.json */
+  kind: z.enum(['web', 'slides']).default('web'),
+  /** 幻灯片张数，仅 slides 使用 */
+  slides: z.number().int().min(1).optional(),
   prompt: z.string(),
   createdAt: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
   featured: z.boolean().default(false),
@@ -56,6 +60,15 @@ export function getTemplate(slug: string): Template | undefined {
 
 export function getRelated(template: Template, limit = 3): Template[] {
   return getAllTemplates()
-    .filter((t) => t.slug !== template.slug && t.category === template.category)
+    .filter(
+      (t) =>
+        t.slug !== template.slug &&
+        t.kind === template.kind &&
+        (t.category === template.category || t.tags.some((tag) => template.tags.includes(tag))),
+    )
     .slice(0, limit);
+}
+
+export function getTemplatesByKind(kind: Template['kind']): Template[] {
+  return getAllTemplates().filter((t) => t.kind === kind);
 }

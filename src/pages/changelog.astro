@@ -1,0 +1,69 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { CHANGELOG } from '../data/site';
+import { GITHUB_REPO } from '../consts';
+
+const typeStyle: Record<string, string> = {
+  新增: 'bg-emerald-50 text-emerald-700 ring-emerald-200',
+  改进: 'bg-blue-50 text-blue-700 ring-blue-200',
+  修复: 'bg-amber-50 text-amber-700 ring-amber-200',
+};
+---
+
+<BaseLayout
+  title="更新日志"
+  description="WebCoding 更新日志：查看每次版本发布新增了哪些模板、改进了哪些功能。"
+>
+  <section class="border-b border-slate-200 bg-white">
+    <div class="mx-auto max-w-4xl px-4 py-14 sm:px-6">
+      <span class="text-xs font-semibold uppercase tracking-[.2em] text-brand">Changelog</span>
+      <h1 class="mt-3 text-4xl font-bold tracking-tight text-ink">更新日志</h1>
+      <p class="mt-4 max-w-2xl text-ink-soft">
+        我们保持每周至少一次更新。每一次发布都记录在这里，包括新增模板、功能改进和问题修复。
+      </p>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-4xl px-4 py-12 sm:px-6">
+    <div class="relative border-l-2 border-slate-200 pl-8">
+      {
+        CHANGELOG.map((entry, i) => (
+          <article class:list={['relative pb-12', i === 0 && 'last:pb-0']}>
+            <span class="absolute -left-[41px] top-1 flex h-5 w-5 items-center justify-center rounded-full border-2 border-white ring-2 ring-brand bg-brand">
+              <span class="h-1.5 w-1.5 rounded-full bg-white" />
+            </span>
+            <div class="flex flex-wrap items-center gap-3">
+              <span class="rounded-full bg-brand-soft px-3 py-1 text-xs font-semibold text-brand">{entry.version}</span>
+              <time class="text-xs text-slate-400" datetime={entry.date}>{entry.date}</time>
+              {i === 0 && <span class="rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-medium text-emerald-700">最新</span>}
+            </div>
+            <h2 class="mt-3 text-xl font-bold text-ink">{entry.title}</h2>
+            <p class="mt-1.5 text-sm text-ink-soft">{entry.summary}</p>
+            <ul class="mt-4 space-y-2">
+              {entry.changes.map((c) => (
+                <li class="flex items-start gap-2.5 text-sm text-ink-soft">
+                  <span class:list={[
+                    'mt-0.5 shrink-0 rounded px-1.5 py-0.5 text-xs font-medium ring-1',
+                    typeStyle[c.type],
+                  ]}>{c.type}</span>
+                  <span>{c.text}</span>
+                </li>
+              ))}
+            </ul>
+          </article>
+        ))
+      }
+    </div>
+
+    <div class="mt-4 rounded-xl border border-slate-200 bg-white p-6 text-center">
+      <p class="text-sm text-ink-soft">想看逐行代码变更？</p>
+      <a
+        href={`${GITHUB_REPO}/commits/main`}
+        rel="noopener"
+        class="mt-3 inline-block text-sm font-medium text-brand hover:underline"
+      >
+        查看 GitHub 提交记录 ↗
+      </a>
+    </div>
+  </section>
+</BaseLayout>

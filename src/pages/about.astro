@@ -2,12 +2,21 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { copy } from '../content/copy';
 import { GITHUB_REPO } from '../consts';
+import { TEAM } from '../data/site';
+
+const links = [
+  { href: '/team/', icon: '👥', title: '维护团队', desc: '认识做这件事的人' },
+  { href: '/changelog/', icon: '📋', title: '更新日志', desc: '每一次发布都有记录' },
+  { href: '/quality/', icon: '🎯', title: '质量承诺', desc: '模板上线的四项标准' },
+  { href: '/status/', icon: '📡', title: '服务状态', desc: '运行数据与历史事件' },
+];
 ---
 
 <BaseLayout title={copy.nav.about}>
   <section class="mx-auto max-w-3xl px-4 py-16 sm:px-6">
-    <h1 class="text-3xl font-bold text-ink">{copy.about.title}</h1>
-    <p class="mt-5 text-lg leading-relaxed text-ink-soft">{copy.about.mission}</p>
+    <span class="text-xs font-semibold uppercase tracking-[.2em] text-brand">About us</span>
+    <h1 class="mt-3 text-4xl font-bold tracking-tight text-ink">{copy.about.title}</h1>
+    <p class="mt-6 text-lg leading-relaxed text-ink-soft">{copy.about.mission}</p>
 
     <h2 class="mt-12 text-xl font-bold text-ink">{copy.about.howTitle}</h2>
     <ol class="mt-4 space-y-3">
@@ -23,10 +32,38 @@ import { GITHUB_REPO } from '../consts';
       }
     </ol>
 
+    <h2 class="mt-12 text-xl font-bold text-ink">一个小而认真的团队</h2>
+    <div class="mt-4 flex flex-wrap gap-3">
+      {TEAM.map((m) => (
+        <div class="flex items-center gap-2.5 rounded-full border border-slate-200 bg-white py-1.5 pl-1.5 pr-4">
+          <span class:list={[
+            'flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-br text-xs font-bold text-white',
+            m.color,
+          ]}>{m.initial}</span>
+          <span class="text-sm text-ink">{m.name}</span>
+          <span class="text-xs text-slate-400">{m.role}</span>
+        </div>
+      ))}
+    </div>
+    <a href="/team/" class="mt-4 inline-block text-sm font-medium text-brand hover:underline">了解团队分工 →</a>
+
+    <h2 class="mt-12 text-xl font-bold text-ink">透明运营</h2>
+    <div class="mt-4 grid gap-3 sm:grid-cols-2">
+      {links.map((l) => (
+        <a href={l.href} class="flex items-start gap-3 rounded-xl border border-slate-200 bg-white p-4 transition-colors hover:border-brand">
+          <span class="text-xl">{l.icon}</span>
+          <span>
+            <span class="block font-medium text-ink">{l.title}</span>
+            <span class="mt-0.5 block text-xs text-ink-soft">{l.desc}</span>
+          </span>
+        </a>
+      ))}
+    </div>
+
     <h2 class="mt-12 text-xl font-bold text-ink">{copy.about.licenseTitle}</h2>
     <p class="mt-4 leading-relaxed text-ink-soft">{copy.about.licenseBody}</p>
 
-    <div class="mt-12 rounded-xl bg-brand-soft p-6 text-center">
+    <div class="mt-12 rounded-2xl bg-brand-soft p-6 text-center">
       <p class="text-ink">{copy.free.body}</p>
       <a
         href={GITHUB_REPO}

@@ -9,7 +9,7 @@
 <script>
   // 全局 showToast(msg) 供其他内联脚本调用
   let timer: ReturnType<typeof setTimeout> | undefined;
-  (window as any).showToast = (msg: string) => {
+  const show = (msg: string) => {
     const el = document.getElementById('toast');
     if (!el) return;
     el.textContent = msg;
@@ -17,4 +17,6 @@
     clearTimeout(timer);
     timer = setTimeout(() => el.classList.add('opacity-0', 'translate-y-4'), 2200);
   };
+  (window as any).showToast = show;
+  window.addEventListener('webcoding-toast', (e: any) => show(e.detail));
 </script>

@@ -2,7 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import TemplateCard from '../../components/TemplateCard.astro';
 import { getAllTemplates } from '../../data/templates';
-import { CATEGORIES } from '../../consts';
+import { CATEGORIES, FILTERS } from '../../consts';
 import { copy } from '../../content/copy';
 
 const templates = getAllTemplates();
@@ -12,10 +12,32 @@ const cats = [...new Set(templates.map((t) => t.category))];
 <BaseLayout title={copy.nav.templates}>
   <section class="mx-auto max-w-6xl px-4 py-12 sm:px-6">
     <h1 class="text-3xl font-bold text-ink">{copy.sections.allTemplates}</h1>
-    <p class="mt-2 text-sm text-ink-soft">共 {templates.length} 个 · 全部免费</p>
+    <p class="mt-2 text-sm text-ink-soft">共 {templates.length} 个 · 全部免费 · 持续更新</p>
+
+    <!-- 类型切换 -->
+    <div class="mt-6 flex flex-wrap items-center gap-2" role="group" aria-label="按类型筛选">
+      {
+        FILTERS.map((f, i) => (
+          <button
+            type="button"
+            data-kind={f.key}
+            class:list={[
+              'kind-btn rounded-full px-4 py-1.5 text-sm transition-colors',
+              i === 0 ? 'bg-ink text-white' : 'bg-slate-100 text-ink-soft hover:bg-slate-200',
+            ]}
+          >
+            {f.label}
+            <span class="ml-1 opacity-60">
+              {f.key === 'all' ? templates.length : templates.filter((t) => t.kind === f.key).length}
+            </span>
+          </button>
+        ))
+      }
+    </div>
 
     <!-- 分类筛选 -->
-    <div class="mt-6 flex flex-wrap gap-2" id="filter-bar" role="group" aria-label={copy.filter.hint}>
+    <div class="mt-3 flex flex-wrap items-center gap-2" id="filter-bar" role="group" aria-label={copy.filter.hint}>
+      <span class="mr-1 text-xs text-slate-400">{copy.filter.hint}：</span>
       <button
         type="button"
         data-filter="all"
@@ -45,8 +67,37 @@ const cats = [...new Set(templates.map((t) => t.category))];
 
 <script>
   const btns = document.querySelectorAll<HTMLButtonElement>('.filter-btn');
+  const kindBtns = document.querySelectorAll<HTMLButtonElement>('.kind-btn');
   const cards = document.querySelectorAll<HTMLElement>('#template-grid article');
   const emptyHint = document.getElementById('empty-hint');
+  let currentKind = 'all';
+
+  function apply() {
+    const filter = document.querySelector('.filter-btn.bg-brand')?.getAttribute('data-filter') ?? 'all';
+    let visible = 0;
+    cards.forEach((card) => {
+      const show =
+        (currentKind === 'all' || card.dataset.kind === currentKind) &&
+        (filter === 'all' || card.dataset.category === filter);
+      card.classList.toggle('hidden', !show);
+      if (show) visible++;
+    });
+    emptyHint?.classList.toggle('hidden', visible > 0);
+  }
+
+  kindBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      currentKind = btn.dataset.kind ?? 'all';
+      kindBtns.forEach((b) => {
+        const active = b === btn;
+        b.classList.toggle('bg-ink', active);
+        b.classList.toggle('text-white', active);
+        b.classList.toggle('bg-slate-100', !active);
+        b.classList.toggle('text-ink-soft', !active);
+      });
+      apply();
+    });
+  });
 
   btns.forEach((btn) => {
     btn.addEventListener('click', () => {
@@ -58,13 +109,7 @@ const cats = [...new Set(templates.map((t) => t.category))];
         b.classList.toggle('bg-slate-100', !active);
         b.classList.toggle('text-ink-soft', !active);
       });
-      let visible = 0;
-      cards.forEach((card) => {
-        const show = filter === 'all' || card.dataset.category === filter;
-        card.classList.toggle('hidden', !show);
-        if (show) visible++;
-      });
-      emptyHint?.classList.toggle('hidden', visible > 0);
+      apply();
     });
   });
 </script>

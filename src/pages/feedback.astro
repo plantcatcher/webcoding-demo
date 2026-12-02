@@ -1,0 +1,168 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { GITHUB_REPO } from '../consts';
+import Toast from '../components/Toast.astro';
+
+const topics = ['模板建议', '问题反馈', '内容 corrections', '合作咨询', '其他'];
+---
+
+<BaseLayout
+  title="反馈与建议"
+  description="告诉我们你希望新增的模板、遇到的问题或改进建议。每一条反馈都会被认真阅读。"
+>
+  <div class="mx-auto grid max-w-6xl gap-10 px-4 py-12 sm:px-6 lg:grid-cols-[1fr_320px]">
+    <section>
+      <span class="text-xs font-semibold uppercase tracking-[.2em] text-brand">Feedback</span>
+      <h1 class="mt-3 text-4xl font-bold tracking-tight text-ink">你的意见，会变成下一个改进</h1>
+      <p class="mt-4 max-w-2xl text-ink-soft">
+        告诉我们你想要的模板、遇到的问题，或者任何让 WebCoding 更好的想法。
+        反馈会直接同步到团队的待办清单，我们通常在一周内回复。
+      </p>
+
+      <form id="feedback-form" class="mt-8 space-y-5 rounded-2xl border border-slate-200 bg-white p-6 sm:p-8" novalidate>
+        <div>
+          <label for="topic" class="block text-sm font-medium text-ink">反馈类型 <span class="text-rose-500">*</span></label>
+          <div class="mt-2 flex flex-wrap gap-2" id="topic-group">
+            {topics.map((t, i) => (
+              <button
+                type="button"
+                data-topic={t}
+                class:list={[
+                  'rounded-full border px-4 py-1.5 text-sm transition-colors',
+                  i === 0 ? 'border-brand bg-brand-soft font-medium text-brand' : 'border-slate-200 text-ink-soft hover:border-brand',
+                ]}
+              >{t}</button>
+            ))}
+          </div>
+        </div>
+
+        <div class="grid gap-5 sm:grid-cols-2">
+          <div>
+            <label for="name" class="block text-sm font-medium text-ink">怎么称呼你</label>
+            <input id="name" type="text" placeholder="选填" class="mt-2 w-full rounded-xl border border-slate-200 bg-paper/50 px-4 py-2.5 text-sm outline-none transition-colors focus:border-brand focus:bg-white focus:ring-2 focus:ring-brand/15" />
+          </div>
+          <div>
+            <label for="contact" class="block text-sm font-medium text-ink">联系方式</label>
+            <input id="contact" type="text" placeholder="邮箱 / 社交账号，选填" class="mt-2 w-full rounded-xl border border-slate-200 bg-paper/50 px-4 py-2.5 text-sm outline-none transition-colors focus:border-brand focus:bg-white focus:ring-2 focus:ring-brand/15" />
+          </div>
+        </div>
+
+        <div>
+          <label for="message" class="block text-sm font-medium text-ink">具体内容 <span class="text-rose-500">*</span></label>
+          <textarea id="message" rows="6" placeholder="例如：希望增加一个心理咨询预约页面模板 / 某个模板在手机上按钮错位……" class="mt-2 w-full resize-y rounded-xl border border-slate-200 bg-paper/50 px-4 py-3 text-sm outline-none transition-colors focus:border-brand focus:bg-white focus:ring-2 focus:ring-brand/15"></textarea>
+          <div class="mt-1 flex justify-between text-xs text-slate-400">
+            <span id="form-error" class="text-rose-500"></span>
+            <span id="char-count">0 / 1000</span>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <button type="submit" class="rounded-full bg-brand px-6 py-2.5 text-sm font-medium text-white transition-colors hover:bg-indigo-700">
+            生成反馈摘要
+          </button>
+          <span class="text-xs text-ink-soft">你可以复制摘要发到 GitHub Issue，也可以直接发邮件给我们。</span>
+        </div>
+      </form>
+
+      <div id="result" class="mt-6 hidden rounded-2xl border border-emerald-200 bg-emerald-50/60 p-6">
+        <h2 class="font-semibold text-emerald-900">反馈摘要已生成 ✓</h2>
+        <p class="mt-1 text-sm text-emerald-800">复制下面的内容，粘贴到 GitHub Issue 或邮件即可。</p>
+        <pre id="result-text" class="mt-4 max-h-72 overflow-auto whitespace-pre-wrap rounded-xl border border-emerald-200 bg-white p-4 text-sm leading-relaxed text-ink-soft"></pre>
+        <div class="mt-4 flex flex-wrap gap-3">
+          <button id="copy-summary" type="button" class="rounded-full bg-ink px-5 py-2 text-sm font-medium text-white hover:opacity-85">复制摘要</button>
+          <a id="github-issue" href="#" target="_blank" rel="noopener" class="rounded-full border border-slate-300 px-5 py-2 text-sm font-medium text-ink hover:border-brand hover:text-brand">在 GitHub 提 Issue ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <aside class="space-y-5">
+      <div class="rounded-2xl border border-slate-200 bg-white p-6">
+        <h2 class="font-semibold text-ink">直接联系</h2>
+        <dl class="mt-4 space-y-3 text-sm">
+          <div>
+            <dt class="text-xs text-slate-400">GitHub Issues</dt>
+            <dd class="mt-0.5"><a href={`${GITHUB_REPO}/issues`} rel="noopener" class="text-brand hover:underline">提交问题 ↗</a></dd>
+          </div>
+          <div>
+            <dt class="text-xs text-slate-400">邮箱</dt>
+            <dd class="mt-0.5 text-ink-soft">hello@webcoding.com.cn</dd>
+          </div>
+          <div>
+            <dt class="text-xs text-slate-400">响应时间</dt>
+            <dd class="mt-0.5 text-ink-soft">通常 3–7 个工作日</dd>
+          </div>
+        </dl>
+      </div>
+      <div class="rounded-2xl bg-brand-soft p-6">
+        <h2 class="font-semibold text-ink">反馈会怎么处理？</h2>
+        <ol class="mt-4 space-y-3 text-sm text-ink-soft">
+          <li><b class="text-brand">1.</b> 团队每周集中阅读一次反馈</li>
+          <li><b class="text-brand">2.</b> 按影响范围与实现成本排优先级</li>
+          <li><b class="text-brand">3.</b> 在更新日志里公布进展</li>
+        </ol>
+      </div>
+    </aside>
+  </div>
+  <Toast />
+</BaseLayout>
+
+<script>
+  const form = document.getElementById('feedback-form') as HTMLFormElement;
+  const message = document.getElementById('message') as HTMLTextAreaElement;
+  const count = document.getElementById('char-count')!;
+  const error = document.getElementById('form-error')!;
+  const result = document.getElementById('result')!;
+  const resultText = document.getElementById('result-text')!;
+  const issueLink = document.getElementById('github-issue') as HTMLAnchorElement;
+  let topic = '模板建议';
+
+  const topicBtns = document.querySelectorAll<HTMLButtonElement>('#topic-group [data-topic]');
+  topicBtns.forEach((btn) => btn.addEventListener('click', () => {
+    topic = btn.dataset.topic ?? '模板建议';
+    topicBtns.forEach((b) => {
+      const active = b === btn;
+      b.classList.toggle('border-brand', active);
+      b.classList.toggle('bg-brand-soft', active);
+      b.classList.toggle('font-medium', active);
+      b.classList.toggle('text-brand', active);
+      b.classList.toggle('border-slate-200', !active);
+    });
+  }));
+
+  message.addEventListener('input', () => {
+    count.textContent = `${message.value.length} / 1000`;
+    error.textContent = '';
+  });
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (message.value.trim().length < 10) {
+      error.textContent = '请至少写 10 个字，让我们知道你的具体想法。';
+      message.focus();
+      return;
+    }
+    const name = (document.getElementById('name') as HTMLInputElement).value.trim();
+    const contact = (document.getElementById('contact') as HTMLInputElement).value.trim();
+    const summary = [
+      `【${topic}】WebCoding 反馈`,
+      '',
+      message.value.trim(),
+      '',
+      `—— ${name || '匿名'}${contact ? `（${contact}）` : ''}`,
+      `提交时间：${new Date().toLocaleString('zh-CN')}`,
+    ].join('\n');
+    resultText.textContent = summary;
+    issueLink.href = `https://github.com/plantcatcher/webcoding-demo/issues/new?title=${encodeURIComponent(`[${topic}] 用户反馈`)}&body=${encodeURIComponent(summary)}`;
+    result.classList.remove('hidden');
+    result.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
+
+  document.getElementById('copy-summary')?.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(resultText.textContent ?? '');
+      window.dispatchEvent(new CustomEvent('webcoding-toast', { detail: '反馈摘要已复制' }));
+    } catch {
+      window.dispatchEvent(new CustomEvent('webcoding-toast', { detail: '复制失败，请手动选择文本' }));
+    }
+  });
+</script>

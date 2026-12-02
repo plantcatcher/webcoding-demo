@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>读懂气候变化 · 公开课课件</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div class="stage">
+  <div class="deck" id="deck">
+
+    <!-- 1 封面 -->
+    <section class="slide cover active" data-title="封面">
+      <div class="cover-deco">
+        <div class="earth"><div class="land l1"></div><div class="land l2"></div><div class="land l3"></div><div class="orbit"></div></div>
+        <div class="bubble b1"></div><div class="bubble b2"></div><div class="bubble b3"></div>
+      </div>
+      <div class="cover-content">
+        <div class="pill">通识公开课 · 第 04 讲</div>
+        <h1>读懂<br/><span>气候变化</span></h1>
+        <p>从数据到行动，理解我们共同的未来</p>
+        <div class="cover-info"><span>时长 45 分钟</span><span>适合 12 岁以上</span><span>无需基础</span></div>
+      </div>
+      <div class="corner">01 / 10</div>
+    </section>
+
+    <!-- 2 学习目标 -->
+    <section class="slide" data-title="学习目标">
+      <div class="slide-head"><span class="tag">本课目标</span><h2>学完这节课，你将能够…</h2></div>
+      <div class="goals">
+        <div class="goal reveal"><div class="g-icon">01</div><div><h3>区分天气与气候</h3><p>用时间尺度解释两者的根本差异</p></div></div>
+        <div class="goal reveal d1"><div class="g-icon">02</div><div><h3>读懂关键数据</h3><p>理解温度曲线与碳排放图表在说什么</p></div></div>
+        <div class="goal reveal d2"><div class="g-icon">03</div><div><h3>识别影响与应对</h3><p>说出气候变化的三大影响与两类行动</p></div></div>
+      </div>
+      <div class="note reveal d3">💡 课中设有 2 道互动小题，边学边练效果更好。</div>
+      <div class="corner">02 / 10</div>
+    </section>
+
+    <!-- 3 概念辨析 -->
+    <section class="slide" data-title="概念辨析">
+      <div class="slide-head"><span class="tag">核心概念</span><h2>天气 ≠ 气候</h2></div>
+      <div class="compare">
+        <div class="cmp-card weather reveal"><div class="cmp-head">🌦️ 天气 WEATHER</div><div class="cmp-body"><b>今天</b><p>今天下午有雷阵雨，气温 26℃</p><ul><li>时间尺度：分钟到天</li><li>变化快，难以预测长期</li><li>例子：一场暴雨、一个晴天</li></ul></div></div>
+        <div class="vs">VS</div>
+        <div class="cmp-card climate reveal d1"><div class="cmp-head">🌍 气候 CLIMATE</div><div class="cmp-body"><b>三十年平均</b><p>上海 7 月平均气温约 29℃，常年多雨</p><ul><li>时间尺度：30 年及以上</li><li>稳定但有长期趋势</li><li>例子：地中海气候、季风气候</li></ul></div></div>
+      </div>
+      <div class="key-point reveal d2">🔑 一句话记忆：<strong>天气是今天的衣服，气候是衣柜里的四季。</strong></div>
+      <div class="corner">03 / 10</div>
+    </section>
+
+    <!-- 4 互动题一 -->
+    <section class="slide quiz-slide" data-title="互动题 1">
+      <div class="slide-head"><span class="tag quiz-tag">✏️ 互动时间</span><h2>哪句话在说「气候」？</h2></div>
+      <div class="quiz-options" id="quiz1">
+        <button class="opt reveal" data-correct="false"><span>A</span>今天北京最高气温 35℃</button>
+        <button class="opt reveal d1" data-correct="true"><span>B</span>撒哈拉沙漠常年炎热干燥</button>
+        <button class="opt reveal d2" data-correct="false"><span>C</span>明天下午有阵雨</button>
+        <button class="opt reveal d3" data-correct="false"><span>D</span>昨晚下了一场大雪</button>
+      </div>
+      <div class="feedback" id="fb1"></div>
+      <div class="corner">04 / 10</div>
+    </section>
+
+    <!-- 5 温度曲线 -->
+    <section class="slide" data-title="温度趋势">
+      <div class="slide-head"><span class="tag">关键数据</span><h2>地球正在变暖，而且速度在加快</h2></div>
+      <div class="chart-panel reveal">
+        <div class="chart-title">全球平均气温变化（相对 1951–1980 年平均，℃）</div>
+        <div class="chart-area">
+          <div class="ylabels"><span>+1.5</span><span>+1.0</span><span>+0.5</span><span>0</span><span>-0.5</span></div>
+          <div class="plot">
+            <div class="grid-line" style="bottom:0%"></div><div class="grid-line" style="bottom:25%"></div><div class="grid-line" style="bottom:50%"></div><div class="grid-line" style="bottom:75%"></div><div class="grid-line" style="bottom:100%"></div>
+            <svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0 62 L6 60 L12 58 L18 63 L24 57 L30 59 L36 55 L42 60 L48 52 L54 56 L60 48 L66 44 L72 40 L78 33 L84 28 L90 20 L96 15 L100 11" fill="none" stroke="#e2604f" stroke-width="2.4" vector-effect="non-scaling-stroke"/></svg>
+            <div class="xlabels"><span>1880</span><span>1920</span><span>1960</span><span>2000</span><span>2024</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="data-cards"><div class="dc reveal"><b>+1.2℃</b><span>2024 年较工业化前升温</span></div><div class="dc reveal d1"><b>10 年</b><span>有记录以来最热的十年</span></div><div class="dc reveal d2"><b>2015</b><span>《巴黎协定》签署年份</span></div></div>
+      <div class="corner">05 / 10</div>
+    </section>
+
+    <!-- 6 原因 -->
+    <section class="slide" data-title="主要原因">
+      <div class="slide-head"><span class="tag">为什么会这样</span><h2>人类活动是主因</h2></div>
+      <div class="causes">
+        <div class="cause reveal"><div class="c-emoji">🏭</div><h3>化石燃料燃烧</h3><p>煤、石油、天然气用于发电、交通与工业，释放大量 CO₂。</p><div class="share">约占排放 <b>73%</b></div></div>
+        <div class="cause reveal d1"><div class="c-emoji">🌳</div><h3>森林砍伐</h3><p>树木吸收 CO₂ 的能力下降，储存的碳重新进入大气。</p><div class="share">约占排放 <b>11%</b></div></div>
+        <div class="cause reveal d2"><div class="c-emoji">🐄</div><h3>农业与畜牧</h3><p>水稻田和反刍动物排放甲烷，其增温效应比 CO₂ 更强。</p><div class="share">约占排放 <b>10%</b></div></div>
+      </div>
+      <div class="footnote reveal d3">数据来源：IPCC 第六次评估报告（示意化呈现）</div>
+      <div class="corner">06 / 10</div>
+    </section>
+
+    <!-- 7 影响 -->
+    <section class="slide" data-title="现实影响">
+      <div class="slide-head"><span class="tag">真实世界</span><h2>气候变化离我们并不远</h2></div>
+      <div class="impacts">
+        <div class="impact reveal"><span class="i-num">01</span><div class="i-emoji">🌡️</div><h3>极端高温</h3><p>热浪更频繁、更持久，威胁健康与城市电网。</p></div>
+        <div class="impact reveal d1"><span class="i-num">02</span><div class="i-emoji">🌊</div><h3>海平面上升</h3><p>冰川融化与海水膨胀，沿海城市面临淹没风险。</p></div>
+        <div class="impact reveal d2"><span class="i-num">03</span><div class="i-emoji">🌾</div><h3>粮食与生态</h3><p>降雨模式改变，作物减产，物种栖息地被打破。</p></div>
+      </div>
+      <div class="chain reveal d3">排放增加 → 温室效应加剧 → 全球升温 → 极端天气频发 → 影响人类与生态</div>
+      <div class="corner">07 / 10</div>
+    </section>
+
+    <!-- 8 互动题二 -->
+    <section class="slide quiz-slide" data-title="互动题 2">
+      <div class="slide-head"><span class="tag quiz-tag">✏️ 再想一想</span><h2>下面哪项属于「适应」气候变化的行动？</h2></div>
+      <div class="quiz-options" id="quiz2">
+        <button class="opt reveal" data-correct="false"><span>A</span>改用可再生能源发电</button>
+        <button class="opt reveal d1" data-correct="false"><span>B</span>植树造林增加碳汇</button>
+        <button class="opt reveal d2" data-correct="true"><span>C</span>城市修建海绵设施应对暴雨</button>
+        <button class="opt reveal d3" data-correct="false"><span>D</span>工厂升级设备减少排放</button>
+      </div>
+      <div class="feedback" id="fb2"></div>
+      <div class="hint-line reveal d4">提示：「减缓」是减少原因，「适应」是应对已经发生的影响。</div>
+      <div class="corner">08 / 10</div>
+    </section>
+
+    <!-- 9 行动 -->
+    <section class="slide" data-title="我们可以做什么">
+      <div class="slide-head"><span class="tag">从我做起</span><h2>每个人都能参与的改变</h2></div>
+      <div class="actions">
+        <div class="col reveal"><h3><span class="ico">🚲</span> 个人行动</h3><ul><li>绿色出行：步行、骑行、公共交通</li><li>节约用电，空调调高 1℃</li><li>减少一次性用品与食物浪费</li><li>理性消费，延长物品使用寿命</li></ul></div>
+        <div class="col reveal d1"><h3><span class="ico">🏙️</span> 社会行动</h3><ul><li>支持可再生能源与低碳政策</li><li>参与社区植树与节能改造</li><li>关注气候信息，传播可靠知识</li><li>把气候议题带进工作和学校</li></ul></div>
+      </div>
+      <div class="big-quote reveal d2">「我们不是第一代面对气候问题的人，但我们是最后一代能改变它的人。」</div>
+      <div class="corner">09 / 10</div>
+    </section>
+
+    <!-- 10 总结 -->
+    <section class="slide end" data-title="课堂小结">
+      <div class="summary">
+        <div class="sum-head"><span class="tag">课堂小结</span><h2>三句话，记住这节课</h2></div>
+        <div class="sum-items">
+          <div class="sum reveal"><b>1</b><p>天气是短期的，气候是长期的。</p></div>
+          <div class="sum reveal d1"><b>2</b><p>人类活动导致的温室气体排放是变暖主因。</p></div>
+          <div class="sum reveal d2"><b>3</b><p>减缓排放 + 适应影响，个人与社会都有一份责任。</p></div>
+        </div>
+        <div class="end-cta reveal d3">课后任务：记录自己一周的碳足迹，找出一个可以减少的环节。</div>
+        <div class="thanks">谢谢聆听 · Q & A</div>
+      </div>
+      <div class="corner">10 / 10</div>
+    </section>
+
+  </div>
+</div>
+<div class="controls">
+  <button id="prev" aria-label="上一页">‹</button>
+  <span class="page-indicator"><b id="cur">1</b> / <span id="total">10</span></span>
+  <button id="next" aria-label="下一页">›</button>
+  <button id="grid-toggle" class="grid-btn" aria-label="总览">☰</button>
+</div>
+<div class="unit-label">通识公开课 · 气候变化</div>
+<div class="progress" id="progress"></div>
+<div class="overview" id="overview"><div class="ov-grid" id="ov-grid"></div></div>
+<script src="app.js"></script>
+<script>
+  // 互动小题：点击选项即时反馈，不锁死重试
+  document.querySelectorAll('.quiz-options').forEach((quiz) => {
+    const fb = document.getElementById(quiz.id === 'quiz1' ? 'fb1' : 'fb2');
+    quiz.querySelectorAll('.opt').forEach((btn) => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation(); // 避免触发翻页
+        const ok = btn.dataset.correct === 'true';
+        quiz.querySelectorAll('.opt').forEach((b) => b.classList.remove('correct', 'wrong'));
+        btn.classList.add(ok ? 'correct' : 'wrong');
+        fb.textContent = ok ? '✓ 答对了！' : '再想想看，注意时间尺度的区别。';
+        fb.className = 'feedback ' + (ok ? 'ok' : 'no');
+      });
+    });
+  });
+</script>
+</body>
+</html>

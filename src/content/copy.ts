@@ -4,24 +4,33 @@ export const copy = {
     home: '首页',
     templates: '模板',
     categories: '分类',
+    docs: '文档',
+    changelog: '更新日志',
     about: '关于',
+    team: '团队',
+    quality: '质量承诺',
+    feedback: '反馈',
+    status: '服务状态',
   },
   hero: {
-    badge: '全部免费 · 附 AI 提示词',
-    title: '免费网页模板画廊',
-    subtitle: '每一个模板都可预览、免费下载，并附带精心调好的 AI 提示词——粘贴给 Claude 或 ChatGPT，一键复刻同款网站。',
+    badge: '全部免费 · 附 AI 提示词 · 每周更新',
+    title: '好模板，应该拿来就能用',
+    subtitle: '网页与演示文稿模板画廊：每一个模板都可在线预览、免费下载，并附带精心调好的 AI 提示词。由一支关注细节的团队持续维护。',
     ctaBrowse: '浏览全部模板',
-    ctaAbout: '了解免费承诺',
+    ctaDocs: '3 分钟上手',
   },
   sections: {
     featured: '精选模板',
     allTemplates: '全部模板',
     categories: '按分类浏览',
     related: '同类推荐',
+    trust: '为什么可以放心用',
+    latest: '最近更新',
   },
   filter: {
     all: '全部',
     hint: '按分类筛选',
+    kind: '按类型筛选',
   },
   detail: {
     preview: '在线预览',
@@ -40,12 +49,12 @@ export const copy = {
     },
   },
   free: {
-    title: '为什么全站免费？',
-    body: 'WebCoding 是一个开源的灵感画廊。所有模板以免费协议发布，可自由下载、修改、商用。觉得有用的话，欢迎去 GitHub 点个 Star，或分享给更多人。',
+    title: '免费，是我们对这件事的长期承诺',
+    body: '所有模板以 MIT 协议发布，可自由下载、修改、商用，无需注册，也不设隐藏付费墙。我们把这个项目当作一件认真做的公共产品：有版本记录、有质量标准、有公开的维护节奏。',
   },
   about: {
     title: '关于 WebCoding',
-    mission: 'WebCoding 是我开发的网页模板画廊：每放一个模板，都附带写好的 AI 提示词。你可以在线预览、下载源码、或直接让 AI 帮你重做一个属于自己的版本。',
+    mission: 'WebCoding 是一个由小团队认真维护的免费模板画廊。我们做这件事的出发点很简单：好的网页与演示文稿不应该被重复造轮子，也不应该被付费墙挡住。每一个收录的模板都经过实际运行验证，并附带写好的 AI 提示词。',
     howTitle: '怎么使用',
     howSteps: [
       '在画廊里找到喜欢的模板，点进详情页实时预览。',
@@ -56,12 +65,14 @@ export const copy = {
     licenseBody: '所有模板默认以 MIT 协议发布（除非模板目录内另有说明）：可自由使用、修改和商用，无需署名。',
   },
   footer: {
-    tagline: '全部免费的网页模板，附 AI 复刻提示词',
-    links: '链接',
+    tagline: '免费网页与演示文稿模板，附 AI 复刻提示词',
+    links: '产品',
+    resources: '资源',
     categories: '分类',
     github: 'GitHub',
     sitemap: '站点地图',
     copyright: '© {year} WebCoding · 以 MIT 协议免费发布',
+    maintained: '由 WebCoding 团队认真维护',
   },
   notFound: {
     title: '页面走丢了',
@@ -69,4 +80,4 @@ export const copy = {
     back: '回到首页',
   },
   empty: '暂无该分类的模板，先看看别的吧',
-};
+} as const;

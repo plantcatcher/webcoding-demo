@@ -5,14 +5,16 @@ import { copy } from '../content/copy';
 const nav = [
   { href: '/', label: copy.nav.home },
   { href: '/templates/', label: copy.nav.templates },
+  { href: '/docs/', label: copy.nav.docs },
+  { href: '/changelog/', label: copy.nav.changelog },
   { href: '/about/', label: copy.nav.about },
 ];
 const path = Astro.url.pathname;
 ---
 
-<header class="sticky top-0 z-40 border-b border-slate-200/80 bg-white/80 backdrop-blur">
-  <div class="mx-auto flex h-14 max-w-6xl items-center justify-between px-4 sm:px-6">
-    <a href="/" class="flex items-center gap-2 font-bold text-lg tracking-tight text-ink">
+<header class="sticky top-0 z-40 border-b border-slate-200/80 bg-white/85 backdrop-blur">
+  <div class="mx-auto flex h-14 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
+    <a href="/" class="flex shrink-0 items-center gap-2 font-bold text-lg tracking-tight text-ink">
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
         <rect x="2" y="4" width="20" height="16" rx="3" class="fill-brand" />
         <path d="M7 9l-2.5 3L7 15M17 9l2.5 3L17 15" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
@@ -20,7 +22,8 @@ const path = Astro.url.pathname;
       </svg>
       {SITE_TITLE}
     </a>
-    <nav class="flex items-center gap-1 sm:gap-2" aria-label="主导航">
+
+    <nav class="hidden items-center gap-0.5 md:flex" aria-label="主导航">
       {
         nav.map((item) => {
           const active = item.href === '/' ? path === '/' : path.startsWith(item.href);
@@ -31,7 +34,7 @@ const path = Astro.url.pathname;
                 'rounded-full px-3 py-1.5 text-sm transition-colors',
                 active
                   ? 'bg-brand-soft font-medium text-brand'
-                  : 'text-ink-soft hover:text-ink hover:bg-slate-100',
+                  : 'text-ink-soft hover:bg-slate-100 hover:text-ink',
               ]}
             >
               {item.label}
@@ -39,9 +42,27 @@ const path = Astro.url.pathname;
           );
         })
       }
-      <span class="ml-1 hidden sm:inline-flex items-center rounded-full bg-emerald-50 px-2.5 py-1 text-xs font-medium text-emerald-700 ring-1 ring-emerald-200">
+    </nav>
+
+    <div class="flex items-center gap-2">
+      <span class="hidden items-center gap-1.5 rounded-full bg-emerald-50 px-2.5 py-1 text-xs font-medium text-emerald-700 ring-1 ring-emerald-200 lg:inline-flex">
+        <span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>
         全部免费
       </span>
-    </nav>
+      <details class="relative md:hidden">
+        <summary class="cursor-pointer list-none rounded-full border border-slate-200 px-3 py-1.5 text-sm text-ink-soft marker:hidden">
+          菜单 ▾
+        </summary>
+        <div class="absolute right-0 top-10 w-44 rounded-xl border border-slate-200 bg-white p-2 shadow-lg">
+          {
+            nav.map((item) => (
+              <a href={item.href} class="block rounded-lg px-3 py-2 text-sm text-ink-soft hover:bg-slate-100 hover:text-ink">
+                {item.label}
+              </a>
+            ))
+          }
+        </div>
+      </details>
+    </div>
   </div>
 </header>

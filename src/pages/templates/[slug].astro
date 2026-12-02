@@ -5,7 +5,7 @@ import CopyPromptButton from '../../components/CopyPromptButton.astro';
 import Toast from '../../components/Toast.astro';
 import TemplateCard from '../../components/TemplateCard.astro';
 import { getAllTemplates, getRelated, type Template } from '../../data/templates';
-import { CATEGORIES, GITHUB_REPO, SITE_TITLE } from '../../consts';
+import { CATEGORIES, GITHUB_REPO, KIND_LABELS, SITE_TITLE } from '../../consts';
 import { copy } from '../../content/copy';
 
 export function getStaticPaths() {
@@ -19,6 +19,9 @@ interface Props {
 const { template } = Astro.props;
 const related = getRelated(template);
 const githubSrc = `${GITHUB_REPO}/tree/main/public/preview/${template.slug}`;
+const previewHint = template.kind === 'slides'
+  ? '用键盘 ← → 翻页，或点击画面左右两侧；按 G 查看全部幻灯片。'
+  : null;
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -64,6 +67,9 @@ const jsonLd = {
           >
             {CATEGORIES[template.category]}
           </a>
+          <span class="rounded-full bg-indigo-50 px-2.5 py-1 font-medium text-brand ring-1 ring-indigo-200">
+            {KIND_LABELS[template.kind]}{template.kind === 'slides' && template.slides ? ` · ${template.slides} 页` : ''}
+          </span>
           {template.tags.map((tag) => (
             <span class="rounded-full bg-slate-50 px-2.5 py-1 text-slate-500 ring-1 ring-slate-200">
               {tag}
@@ -91,6 +97,11 @@ const jsonLd = {
 
     <!-- 预览 -->
     <div class="mt-8">
+      {previewHint && (
+        <p class="mb-2 flex items-center gap-2 text-xs text-brand">
+          <span class="inline-block h-1.5 w-1.5 rounded-full bg-brand"></span>{previewHint}
+        </p>
+      )}
       <PreviewFrame src={template.previewUrl} />
     </div>
 
