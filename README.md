@@ -50,6 +50,7 @@ npm run thumbs   # 用 Playwright 自动生成 cover.png 和 og-default.png
 | --- | --- |
 | `public/preview/<slug>/` | 模板源码（iframe 预览 + zip 打包的唯一来源） |
 | `scripts/pptx/<slug>.mjs` | PPTX 生成脚本（PptxGenJS），构建时输出 `public/pptx/<slug>.pptx` |
+| `scripts/pptx-animate.mjs` | 向 PPTX 注入放映动画（淡入切换 + 元素级联入场）的 OOXML 后处理 |
 | `src/data/templates.ts` | 注册表：glob 所有 meta.json + zod 校验 |
 | `src/content/copy.ts` | 全站中文文案 |
 | `src/consts.ts` | 站点名、分类、GitHub 仓库地址 |

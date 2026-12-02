@@ -55,6 +55,17 @@ export interface ChangelogEntry {
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    version: 'v1.4.2',
+    date: '2026-12-02',
+    title: 'PPTX 支持放映动画',
+    summary: '下载的 PPTX 内置页面淡入切换与元素级联入场动画，放映体验向网页版看齐。',
+    changes: [
+      { type: '新增', text: 'PPTX 每页之间自动淡入切换（PowerPoint / WPS 均支持）' },
+      { type: '新增', text: '元素按绘制顺序级联淡入，点击一次即可自动播放整页' },
+      { type: '改进', text: '所有动画为标准 PowerPoint 格式，元素仍可在 WPS 中自由编辑' },
+    ],
+  },
+  {
     version: 'v1.4.1',
     date: '2026-12-02',
     title: 'PPT 模板支持 PPTX 下载',
@@ -141,7 +152,7 @@ export const FAQ: FaqItem[] = [
   },
   {
     q: 'PPT 模板能在 PowerPoint / WPS 里编辑吗？',
-    a: '可以。每套 PPT 模板的详情页都提供「下载 PPTX」按钮，下载的文件是标准 PowerPoint 格式，可直接用 PowerPoint、WPS 打开并修改文字、形状和配色。排版和配色与网页预览一致，但网页版的翻页动效、互动答题和光效属于网页专属，PPTX 中不包含。如果需要保留这些效果，请下载网页版 ZIP。',
+    a: '可以。每套 PPT 模板的详情页都提供「下载 PPTX」按钮，下载的文件是标准 PowerPoint 格式，可直接用 PowerPoint、WPS 打开并修改文字、形状和配色。排版和配色与网页预览一致，并内置页面淡入切换与元素级联入场动画——放映时点击一次，全页元素自动依次淡入。网页版的互动答题和光效属于网页专属，如需这些效果请下载网页版 ZIP。',
   },
   {
     q: '如何提交自己的模板？',
