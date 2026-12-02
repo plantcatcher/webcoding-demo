@@ -4,6 +4,7 @@ dist/
 # generated files
 .astro/
 public/zips/
+public/pptx/
 
 # dependencies
 node_modules/

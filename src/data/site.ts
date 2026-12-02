@@ -55,6 +55,17 @@ export interface ChangelogEntry {
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    version: 'v1.4.1',
+    date: '2026-12-02',
+    title: 'PPT 模板支持 PPTX 下载',
+    summary: '三套演示文稿新增可编辑的 PowerPoint 文件，可直接用 WPS / PowerPoint 修改。',
+    changes: [
+      { type: '新增', text: '每套 PPT 模板提供「下载 PPTX」按钮，文件为原生可编辑格式' },
+      { type: '改进', text: 'PPT 详情页同时保留网页版 ZIP 下载，满足不同使用场景' },
+      { type: '改进', text: '文档与 FAQ 补充说明 PPTX 与网页版的区别' },
+    ],
+  },
+  {
     version: 'v1.4.0',
     date: '2026-12-02',
     title: '演示文稿模板上线',
@@ -129,8 +140,8 @@ export const FAQ: FaqItem[] = [
     a: '可以。模板默认采用 MIT 许可，可用于商业项目。少数模板若目录内有单独 LICENSE 说明，以该说明为准。模板中的文案与品牌名为演示用途，请替换为你自己的内容。',
   },
   {
-    q: '浏览器版 PPT 能用 PowerPoint 打开吗？',
-    a: '浏览器版幻灯片是网页形态，用于在线演示与分享，不能直接用 PowerPoint 编辑。它适合轻量演示、课件的网页分发和 AI 复刻；如果需要 .pptx 文件，可在反馈页告诉我们，我们会优先补充。',
+    q: 'PPT 模板能在 PowerPoint / WPS 里编辑吗？',
+    a: '可以。每套 PPT 模板的详情页都提供「下载 PPTX」按钮，下载的文件是标准 PowerPoint 格式，可直接用 PowerPoint、WPS 打开并修改文字、形状和配色。排版和配色与网页预览一致，但网页版的翻页动效、互动答题和光效属于网页专属，PPTX 中不包含。如果需要保留这些效果，请下载网页版 ZIP。',
   },
   {
     q: '如何提交自己的模板？',
@@ -206,7 +217,7 @@ export const ROADMAP: RoadmapItem[] = [
     quarter: '2027 Q2',
     status: 'later',
     title: '社区共创',
-    items: ['用户投稿与评分', '模板使用案例墙', '可选的 .pptx 源文件下载'],
+    items: ['用户投稿与评分', '模板使用案例墙', '社区模板的 PPTX 打包支持'],
   },
 ];
 

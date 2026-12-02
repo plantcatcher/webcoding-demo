@@ -38,8 +38,9 @@ npm run thumbs   # 用 Playwright 自动生成 cover.png 和 og-default.png
 3. 填好 `meta.json`（title/description/category/tags/prompt…），把 `status` 改为 `"published"`
    - 演示文稿模板设 `"kind": "slides"`、`"category": "slides"`、`"slides": <页数>`
    - 可复制 `pitch-deck/` 的 `app.js` 复用翻页 / 总览交互
-4. `npm run thumbs` 生成封面，`npm run zip` 或 `npm run build` 生成下载包
-5. 模板详情页、分类页、首页卡片会自动出现——无需改代码
+4. 如果是演示文稿模板，在 `scripts/pptx/<slug>.mjs` 写 PPTX 生成逻辑（导出 `build()`）
+5. `npm run thumbs` 生成封面，`npm run zip` / `npm run pptx`，或直接 `npm run build`（prebuild 自动跑前两者）
+6. 模板详情页、分类页、首页卡片会自动出现——无需改代码
 
 运营信息（团队、更新日志、FAQ、质量标准、路线图、服务状态）集中在 `src/data/site.ts`。
 
@@ -48,6 +49,7 @@ npm run thumbs   # 用 Playwright 自动生成 cover.png 和 og-default.png
 | 路径 | 作用 |
 | --- | --- |
 | `public/preview/<slug>/` | 模板源码（iframe 预览 + zip 打包的唯一来源） |
+| `scripts/pptx/<slug>.mjs` | PPTX 生成脚本（PptxGenJS），构建时输出 `public/pptx/<slug>.pptx` |
 | `src/data/templates.ts` | 注册表：glob 所有 meta.json + zod 校验 |
 | `src/content/copy.ts` | 全站中文文案 |
 | `src/consts.ts` | 站点名、分类、GitHub 仓库地址 |

@@ -24,6 +24,8 @@ export interface Template extends TemplateMeta {
   previewUrl: string;
   coverUrl: string;
   zipUrl: string;
+  /** 演示文稿模板专属：可在 PowerPoint / WPS 中编辑的 .pptx 文件 */
+  pptxUrl?: string;
 }
 
 // 模板原始文件即唯一事实来源：public/preview/<slug>/
@@ -49,6 +51,7 @@ export function getAllTemplates(): Template[] {
       previewUrl: `/preview/${meta.slug}/index.html`,
       coverUrl: `/preview/${meta.slug}/cover.png`,
       zipUrl: `/zips/${meta.slug}.zip`,
+      ...(meta.kind === 'slides' ? { pptxUrl: `/pptx/${meta.slug}.pptx` } : {}),
     });
   }
   return templates.sort((a, b) => b.createdAt.localeCompare(a.createdAt));

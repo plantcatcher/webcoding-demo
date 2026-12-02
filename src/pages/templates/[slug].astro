@@ -78,12 +78,28 @@ const jsonLd = {
         </div>
       </div>
       <div class="flex flex-wrap gap-2.5">
+        {
+          template.pptxUrl && (
+            <a
+              href={template.pptxUrl}
+              download
+              class="inline-flex items-center gap-1.5 rounded-full bg-emerald-600 px-4 py-2 text-sm font-medium text-white shadow-sm transition-colors hover:bg-emerald-700"
+            >
+              ↓ 下载 PPTX <span class="text-xs opacity-80">WPS 可编辑</span>
+            </a>
+          )
+        }
         <a
           href={template.zipUrl}
           download
-          class="inline-flex items-center gap-1.5 rounded-full bg-ink px-4 py-2 text-sm font-medium text-white transition-opacity hover:opacity-85"
+          class:list={[
+            'inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-sm font-medium transition-opacity hover:opacity-85',
+            template.pptxUrl
+              ? 'border border-slate-300 bg-white text-ink hover:border-ink'
+              : 'bg-ink text-white',
+          ]}
         >
-          ↓ {copy.detail.download}
+          ↓ {template.pptxUrl ? '下载网页版 ZIP' : copy.detail.download}
         </a>
         <a
           href={githubSrc}
@@ -94,6 +110,18 @@ const jsonLd = {
         </a>
       </div>
     </div>
+
+    {
+      template.pptxUrl && (
+        <div class="mt-5 flex flex-wrap items-start gap-3 rounded-xl border border-emerald-200 bg-emerald-50/60 p-4 text-sm text-emerald-900">
+          <span class="text-lg">📄</span>
+          <p class="flex-1 leading-relaxed">
+            <strong>PPTX 版本</strong>可在 PowerPoint / WPS 中直接编辑文字与形状，排版和配色与网页版一致；
+            网页版的动画、互动答题与光效不适用于 PPTX，如需这些效果请下载网页版 ZIP。
+          </p>
+        </div>
+      )
+    }
 
     <!-- 预览 -->
     <div class="mt-8">
