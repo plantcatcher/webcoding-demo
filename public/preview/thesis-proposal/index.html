@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>面向边缘计算的轻量级视频目标检测算法研究 · 开题报告</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div class="stage">
+  <div class="deck" id="deck">
+
+    <!-- 1 封面 -->
+    <section class="slide cover" data-title="封面">
+      <div class="cover-bars"><i></i><i></i><i></i></div>
+      <div class="cover-inner">
+        <div class="school-row">
+          <span class="school-mark">临</span>
+          <div class="school-text"><b>临澜理工大学</b><span>信息工程学院</span></div>
+        </div>
+        <div class="kicker reveal">本科毕业设计（论文）开题报告 · 2026 届</div>
+        <h1 class="reveal d1">面向边缘计算的<br/><em>轻量级视频目标检测</em>算法研究</h1>
+        <p class="sub reveal d2">Research on Lightweight Video Object Detection Algorithms for Edge Computing</p>
+        <div class="cover-meta reveal d3">
+          <div><span>学生姓名</span><strong>沈亦舟</strong></div>
+          <div><span>学号</span><strong>2022410638</strong></div>
+          <div><span>专业班级</span><strong>计算机 2204 班</strong></div>
+          <div><span>指导教师</span><strong>陆明远 副教授</strong></div>
+        </div>
+      </div>
+      <div class="corner">01 / 10</div>
+    </section>
+
+    <!-- 2 目录 -->
+    <section class="slide toc-slide" data-title="目录">
+      <div class="nav-strip"><b>目 录</b><span>CONTENTS</span></div>
+      <div class="slide-head"><span class="eyebrow">CONTENTS</span><h2>汇报提纲</h2></div>
+      <div class="toc">
+        <div class="toc-item reveal"><b>01</b><h3>选题背景与意义</h3><p>边缘计算 · 视频检测 · 应用需求</p></div>
+        <div class="toc-item reveal d1"><b>02</b><h3>国内外研究现状</h3><p>发展脉络 · 代表工作 · 研究空白</p></div>
+        <div class="toc-item reveal d2"><b>03</b><h3>研究目标与内容</h3><p>总体目标 · 三项研究内容</p></div>
+        <div class="toc-item reveal d3"><b>04</b><h3>关键科学问题与难点</h3><p>精度–时延权衡 · 时序利用 · 资源受限</p></div>
+        <div class="toc-item reveal d4"><b>05</b><h3>研究方法与技术路线</h3><p>实验流程 · 消融验证 · 对比分析</p></div>
+        <div class="toc-item reveal d4"><b>06</b><h3>实验条件与进度安排</h3><p>数据集 · 软硬件 · 周计划</p></div>
+      </div>
+      <div class="corner">02 / 10</div>
+    </section>
+
+    <!-- 3 选题背景与意义 -->
+    <section class="slide" data-title="选题背景" data-chap="01" data-chapname="选题背景">
+      <div class="slide-head"><span class="eyebrow">01 / BACKGROUND</span><h2>选题背景与意义</h2></div>
+      <div class="bg-layout">
+        <div class="scene-cards">
+          <div class="scene-card reveal">
+            <div class="scene-no">A</div>
+            <h3>智慧交通</h3>
+            <p>路侧摄像头实时检测车流、行人闯红灯，云端回传带宽成本高、时延难满足毫秒级告警。</p>
+          </div>
+          <div class="scene-card reveal d1">
+            <div class="scene-no">B</div>
+            <h3>工业质检</h3>
+            <p>流水线缺陷检测需在产线终端就地完成，避免视频数据出厂，兼顾隐私与实时性。</p>
+          </div>
+          <div class="scene-card reveal d2">
+            <div class="scene-no">C</div>
+            <h3>社区安防</h3>
+            <p>高空抛物、电动车进电梯等场景要求边缘盒子离线运行，断网仍需保持检测能力。</p>
+          </div>
+        </div>
+        <div class="bg-right">
+          <div class="fig-box reveal d3">
+            <div class="fig-body">
+              <div class="edge-row"><div class="arch-chip cam">摄像头 ×N</div><div class="arch-arrow">→</div><div class="arch-chip edge hi">边缘节点<br/><small>本课题重点</small></div><div class="arch-arrow dashed">⤴</div><div class="arch-chip cloud">云端<br/><small>仅汇总告警</small></div></div>
+            </div>
+            <div class="fig-cap">图 1 &nbsp;端–边–云协同检测架构示意</div>
+          </div>
+          <div class="stat-row reveal d4">
+            <div class="st"><b>61<i>%</i></b><span>视频流量占比</span></div>
+            <div class="st"><b>&lt;100<i>ms</i></b><span>告警时延要求</span></div>
+            <div class="st"><b>15<i>W</i></b><span>边缘盒子功耗上限</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="takeaway reveal d4">视频理解需求下沉到边缘侧已成趋势，而主流检测模型难以在 15W 级设备上实时运行 —— <strong>「轻量化视频目标检测」正是本课题的切入点</strong>。</div>
+      <div class="corner">03 / 10</div>
+    </section>
+
+    <!-- 4 国内外研究现状 -->
+    <section class="slide" data-title="研究现状" data-chap="02" data-chapname="研究现状">
+      <div class="slide-head"><span class="eyebrow">02 / RELATED WORK</span><h2>国内外研究现状</h2></div>
+      <div class="timeline reveal">
+        <div class="tl-line"></div>
+        <div class="tl-item"><span class="yr">2020</span><b>单帧检测轻量化</b><p>以 YOLO 系列为代表，通过剪枝与量化压缩模型，但逐帧独立检测、忽略时序信息。</p></div>
+        <div class="tl-item"><span class="yr">2022</span><b>时序特征聚合</b><p>利用相邻帧特征提升小目标与遮挡场景精度，计算量随之上升，难以部署到边缘侧。</p></div>
+        <div class="tl-item"><span class="yr">2024</span><b>动态计算与早退</b><p>按帧难度动态分配算力初见成效，但触发策略多为启发式，缺乏理论指导。</p></div>
+        <div class="tl-item ours"><span class="yr">2026</span><b>本课题方向</b><p>面向边缘功耗约束，研究稀疏关键帧 + 轻量时序融合的一体化检测框架。</p></div>
+      </div>
+      <div class="lit-wrap reveal d2">
+        <table class="lit-table">
+          <thead><tr><th>代表工作</th><th>方法思路</th><th>边缘端不足</th></tr></thead>
+          <tbody>
+            <tr><td>文献 [1]（国外）</td><td>重参数化骨干网络，单帧精度高</td><td>INT8 量化后小目标掉点明显</td></tr>
+            <tr><td>文献 [3]（国内）</td><td>光流引导的跨帧特征对齐</td><td>光流分支占 40% 计算量，边缘端不可行</td></tr>
+            <tr><td>文献 [5]（国内）</td><td>关键帧选择 + 特征传播</td><td>关键帧判定依赖额外判别网络，开销大</td></tr>
+          </tbody>
+        </table>
+        <div class="tab-cap">表 1 &nbsp;代表性工作及其在边缘场景下的局限（节选）</div>
+      </div>
+      <div class="corner">04 / 10</div>
+    </section>
+
+    <!-- 5 研究目标与内容 -->
+    <section class="slide" data-title="研究目标" data-chap="03" data-chapname="研究内容">
+      <div class="slide-head"><span class="eyebrow">03 / OBJECTIVES</span><h2>研究目标与内容</h2></div>
+      <div class="goal-tree reveal">
+        <div class="goal-root">总目标：在 15W 边缘设备上实现 ≥25 FPS、精度损失 ≤1.5% 的视频目标检测系统</div>
+        <div class="goal-conn"><i></i><i></i><i></i></div>
+        <div class="goal-branches">
+          <div class="goal-branch">
+            <div class="gb-no">内容一</div>
+            <h3>轻量骨干网络设计</h3>
+            <ul><li>通道剪枝敏感层分析</li><li>INT8 量化感知训练</li><li>小目标检测头增强</li></ul>
+          </div>
+          <div class="goal-branch">
+            <div class="gb-no">内容二</div>
+            <h3>稀疏关键帧机制</h3>
+            <ul><li>帧间差异度量指标</li><li>无参关键帧触发策略</li><li>非关键帧特征复用</li></ul>
+          </div>
+          <div class="goal-branch">
+            <div class="gb-no">内容三</div>
+            <h3>轻量时序融合模块</h3>
+            <ul><li>低成本跨帧对齐算子</li><li>检测置信度时域平滑</li><li>端到端联合优化</li></ul>
+          </div>
+        </div>
+      </div>
+      <div class="kpi-row reveal d3">
+        <div class="kpi"><span>验收指标 ①</span><b>mAP ≥ 52.0</b><em>VisDrone 验证集</em></div>
+        <div class="kpi"><span>验收指标 ②</span><b>≥ 25 FPS</b><em>Jetson Orin Nano</em></div>
+        <div class="kpi"><span>验收指标 ③</span><b>模型 ≤ 6 MB</b><em>INT8 量化后</em></div>
+      </div>
+      <div class="corner">05 / 10</div>
+    </section>
+
+    <!-- 6 关键科学问题与技术难点 -->
+    <section class="slide" data-title="关键问题" data-chap="04" data-chapname="关键问题">
+      <div class="slide-head"><span class="eyebrow">04 / KEY CHALLENGES</span><h2>关键科学问题与技术难点</h2></div>
+      <div class="q-cards">
+        <div class="q-card reveal">
+          <div class="q-head"><span class="q-no">问题 1</span><h3>精度与时延的量化权衡</h3></div>
+          <p class="q-desc">压缩到什么程度精度开始「塌方」？需要建立剪枝率–量化位宽–检测精度的定量关系，而非盲目堆叠压缩手段。</p>
+          <div class="q-approach"><b>拟采用：</b>分组灵敏度分析 + 逐层消融，绘制精度–时延帕累托前沿，选取拐点配置。</div>
+        </div>
+        <div class="q-card reveal d1">
+          <div class="q-head"><span class="q-no">问题 2</span><h3>时序信息的低成本利用</h3></div>
+          <p class="q-desc">跨帧对齐普遍依赖光流或注意力，二者在边缘端代价过高。如何用近乎零开销的方式借用相邻帧信息？</p>
+          <div class="q-approach"><b>拟采用：</b>基于检测框运动场先验的对齐算子，辅以可学习的小核卷积残差修正。</div>
+        </div>
+        <div class="q-card reveal d2">
+          <div class="q-head"><span class="q-no">问题 3</span><h3>资源受限下的稳定运行</h3></div>
+          <p class="q-desc">边缘设备算力波动、多路视频并发接入，模型需要自适应调节计算量而不崩溃、不丢帧。</p>
+          <div class="q-approach"><b>拟采用：</b>运行时负载监视 + 关键帧密度反馈调节，保障最坏情况下的实时性。</div>
+        </div>
+      </div>
+      <div class="caption reveal d3">三个问题层层递进：问题 1 定边界，问题 2 出方法，问题 3 保落地 —— 共同支撑总目标的达成。</div>
+      <div class="corner">06 / 10</div>
+    </section>
+
+    <!-- 7 研究方法与技术路线 -->
+    <section class="slide" data-title="技术路线" data-chap="05" data-chapname="技术路线">
+      <div class="slide-head"><span class="eyebrow">05 / METHODOLOGY</span><h2>研究方法与技术路线</h2></div>
+      <div class="route reveal">
+        <div class="route-row">
+          <div class="route-node"><span class="step-no">STEP 1</span><b>文献调研与基线复现</b><span>复现 2 个主流轻量检测器，在边缘设备上测得真实时延与精度基线</span></div>
+          <div class="route-arrow">→</div>
+          <div class="route-node"><span class="step-no">STEP 2</span><b>骨干轻量化</b><span>剪枝 + 量化感知训练，建立精度–时延帕累托前沿并选定拐点配置</span></div>
+          <div class="route-arrow">→</div>
+          <div class="route-node"><span class="step-no">STEP 3</span><b>关键帧与时序融合</b><span>设计无参关键帧触发策略，接入轻量跨帧对齐模块并联合训练</span></div>
+        </div>
+        <div class="route-down">↓</div>
+        <div class="route-row">
+          <div class="route-node"><span class="step-no">STEP 4</span><b>消融与对比实验</b><span>逐模块消融验证有效性，与 4 个代表工作在统一平台横向对比</span></div>
+          <div class="route-arrow">→</div>
+          <div class="route-node"><span class="step-no">STEP 5</span><b>边缘部署调优</b><span>TensorRT 部署至 Jetson，压力测试并发与算力波动下的稳定性</span></div>
+          <div class="route-arrow">→</div>
+          <div class="route-node"><span class="step-no">STEP 6</span><b>论文撰写与总结</b><span>整理实验数据，完成学位论文撰写并准备答辩材料</span></div>
+        </div>
+      </div>
+      <div class="fig-cap-line reveal d2">图 2 &nbsp;研究技术路线：先降本体开销、再借时序增益、最后验证落地，每步均可独立考核</div>
+      <div class="corner">07 / 10</div>
+    </section>
+
+    <!-- 8 实验条件与数据 -->
+    <section class="slide" data-title="实验条件" data-chap="06" data-chapname="实验条件">
+      <div class="slide-head"><span class="eyebrow">06 / EXPERIMENTAL SETUP</span><h2>实验条件与数据</h2></div>
+      <div class="ds-grid">
+        <div class="ds-card reveal"><b>VisDrone2019</b><span>无人机视角视频/图像 · 10 类目标 · 小目标密集，作为主评测基准</span></div>
+        <div class="ds-card reveal d1"><b>UA-DETRAC</b><span>道路交通监控视频 · 车辆检测 · 用于验证时序融合模块增益</span></div>
+        <div class="ds-card reveal d2"><b>自采数据集</b><span>校内道路摄像头采集 3 小时视频 · 人工标注 1.2 万帧 · 检验真实场景泛化</span></div>
+      </div>
+      <div class="hw-wrap reveal d3">
+        <table class="lit-table hw">
+          <thead><tr><th>类别</th><th>配置详情</th><th>用途说明</th></tr></thead>
+          <tbody>
+            <tr><td>训练服务器</td><td>实验室共享 · RTX 4090 × 2 · 128GB 内存</td><td>模型训练与消融实验</td></tr>
+            <tr><td>边缘设备</td><td>Jetson Orin Nano 8GB（15W 模式）</td><td>部署评测的目标平台</td></tr>
+            <tr><td>软件框架</td><td>PyTorch 2.x · TensorRT 8 · ONNX</td><td>训练、导出与推理加速</td></tr>
+            <tr><td>代码管理</td><td>Git 私有仓库 + 实验日志表</td><td>版本控制与结果可复现</td></tr>
+          </tbody>
+        </table>
+        <div class="tab-cap">表 2 &nbsp;实验软硬件条件一览</div>
+      </div>
+      <div class="corner">08 / 10</div>
+    </section>
+
+    <!-- 9 进度安排 -->
+    <section class="slide" data-title="进度安排" data-chap="07" data-chapname="进度安排">
+      <div class="slide-head"><span class="eyebrow">07 / SCHEDULE</span><h2>进度安排（共 16 周）</h2></div>
+      <div class="gantt reveal">
+        <div class="g-head"><span class="g-task">阶段任务</span><div class="g-weeks">
+          <i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i><i>10</i><i>11</i><i>12</i><i>13</i><i>14</i><i>15</i><i>16</i>
+        </div></div>
+        <div class="g-row"><span class="g-task">文献调研与基线复现</span><div class="g-track"><i class="g-bar" style="--s:0;--len:4"></i></div></div>
+        <div class="g-row"><span class="g-task">骨干剪枝与量化实验</span><div class="g-track"><i class="g-bar" style="--s:3;--len:4"></i></div></div>
+        <div class="g-row"><span class="g-task">关键帧机制与时序融合</span><div class="g-track"><i class="g-bar" style="--s:6;--len:4"></i></div></div>
+        <div class="g-row"><span class="g-task">消融实验与边缘部署调优</span><div class="g-track"><i class="g-bar hi" style="--s:9;--len:3"></i></div></div>
+        <div class="g-row"><span class="g-task">论文撰写与修改</span><div class="g-track"><i class="g-bar" style="--s:11;--len:4"></i></div></div>
+        <div class="g-row"><span class="g-task">答辩准备</span><div class="g-track"><i class="g-bar hi" style="--s:14;--len:2"></i></div></div>
+        <div class="g-milestones">
+          <div class="g-ms" style="--p:25%"><b>▲ 第 4 周</b><span>中期检查 · 基线达标</span></div>
+          <div class="g-ms" style="--p:75%"><b>▲ 第 12 周</b><span>实验收尾 · 论文初稿</span></div>
+        </div>
+      </div>
+      <div class="caption reveal d2">关键节点已对齐学院中期检查与答辩时间表，预留 <strong>2 周机动缓冲</strong>应对实验返工。</div>
+      <div class="corner">09 / 10</div>
+    </section>
+
+    <!-- 10 尾页 -->
+    <section class="slide end" data-title="致谢">
+      <div class="cover-bars end-bars"><i></i><i></i><i></i></div>
+      <div class="end-inner">
+        <div class="kicker reveal">THANKS FOR LISTENING</div>
+        <h2 class="reveal d1">恳请各位老师<em>批评指正</em></h2>
+        <p class="end-sub reveal d2">开题汇报人：沈亦舟 &nbsp;·&nbsp; 指导教师：陆明远 副教授 &nbsp;·&nbsp; 2026 年 3 月</p>
+        <div class="ref-box reveal d3">
+          <div class="ref-title">主要参考文献</div>
+          <ol class="refs">
+            <li>Wang C, et al. RepLightNet: A reparameterized lightweight network for real-time detection. IEEE TIP, 2024.</li>
+            <li>李瀚, 赵启明. 面向无人机视频的目标检测时序特征对齐方法. 计算机学报, 2024, 47(3): 512-528.</li>
+            <li>Zhang Y, et al. Keyframe propagation with motion prior for efficient video detection. CVPR, 2025.</li>
+            <li>陈思远, 王拓. 边缘计算场景下深度模型压缩综述. 软件学报, 2025, 36(1): 1-24.</li>
+          </ol>
+        </div>
+      </div>
+      <div class="corner">10 / 10</div>
+    </section>
+
+  </div>
+</div>
+
+<!-- 控制台 -->
+<div class="controls" id="controls">
+  <button id="prev" aria-label="上一页">‹</button>
+  <span class="page-indicator"><b id="cur">1</b> / <span id="total">10</span></span>
+  <button id="next" aria-label="下一页">›</button>
+  <button id="grid-toggle" class="grid-btn" aria-label="幻灯片总览">☰</button>
+</div>
+<div class="unit-label">临澜理工大学 · 毕业设计开题报告</div>
+<div class="progress" id="progress"></div>
+<div class="overview" id="overview"><div class="ov-grid" id="ov-grid"></div></div>
+<script src="app.js"></script>
+</body>
+</html>

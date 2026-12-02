@@ -55,6 +55,17 @@ export interface ChangelogEntry {
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    version: 'v1.8.0',
+    date: '2026-12-03',
+    title: 'PPT 模板扩充至 15 套',
+    summary: '新增开题报告、活动策划、竞标提案三套演示文稿，学术与商务场景进一步补全。',
+    changes: [
+      { type: '新增', text: '开题报告：清爽学术蓝白风，含研究现状时间线、技术路线图、16 周甘特图等 10 页版式' },
+      { type: '新增', text: '活动策划：夜幕霓虹音乐节风，含场地俯视图、三日阵容、招商权益对比等 10 页版式' },
+      { type: '新增', text: '竞标提案：高端咨询公司风，含需求洞察、核心策略、案例背书、分阶段报价等 10 页版式' },
+    ],
+  },
+  {
     version: 'v1.7.0',
     date: '2026-12-03',
     title: 'PPT 模板扩充至 12 套',
