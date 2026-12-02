@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>混凝土之声 CONCRETE · 独立刺耳不迎合</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===== 导航条 ===== -->
+  <header class="topnav">
+    <a class="brand" href="#top">混凝土之声<span class="brand-en">CONCRETE</span></a>
+    <nav class="nav-links">
+      <a href="#articles">文章</a>
+      <a href="#hot">今日锐评</a>
+      <a href="#about">关于</a>
+      <a href="#subscribe">订阅</a>
+    </nav>
+    <a class="nav-cta" href="#subscribe">订阅 →</a>
+    <button class="burger" id="burger" aria-label="菜单">☰</button>
+  </header>
+  <div class="mnav" id="mnav">
+    <a href="#articles">文章</a>
+    <a href="#hot">今日锐评</a>
+    <a href="#about">关于</a>
+    <a href="#subscribe">订阅</a>
+  </div>
+
+  <!-- ===== Hero 大色块 ===== -->
+  <section class="hero" id="top">
+    <!-- 贴纸装饰 -->
+    <span class="sticker sticker-arrow" aria-hidden="true">→</span>
+    <span class="sticker sticker-star" aria-hidden="true">✳</span>
+    <span class="sticker-tape" aria-hidden="true"></span>
+    <span class="sticker-note" aria-hidden="true">不接软文!!</span>
+
+    <!-- 旋转锯齿徽章（锯齿与环形文字由 JS 生成） -->
+    <div class="hero-badge" aria-hidden="true">
+      <svg viewBox="0 0 200 200">
+        <path id="gearPath" fill="#ff3b30" stroke="#000" stroke-width="4"></path>
+        <path id="textCircle" fill="none" d="M100,100 m-56,0 a56,56 0 1,1 112,0 a56,56 0 1,1 -112,0"></path>
+        <text class="badge-ring"><textPath href="#textCircle" id="badgeText"></textPath></text>
+        <text x="100" y="96" text-anchor="middle" class="badge-center">混凝土</text>
+        <text x="100" y="120" text-anchor="middle" class="badge-center badge-center-2">之声</text>
+      </svg>
+    </div>
+
+    <p class="hero-kicker mono">✳ 一个还在说真话的技术文化评论博客 — EST.2021 ✳</p>
+    <h1 class="hero-title">
+      <span class="ht-line ht-solid">混凝土</span>
+      <span class="ht-line ht-hollow">之声</span>
+    </h1>
+    <p class="hero-en mono" aria-hidden="true">CONCRETE&nbsp;VOICE&nbsp;·&nbsp;LOUD&nbsp;&amp;&nbsp;UNPAID</p>
+    <p class="hero-sub">
+      这里没有算法推荐，没有软文植入，没有「正确的废话」。<br>
+      只有一个人、一台电脑、和一堆憋不住的观点。
+    </p>
+    <div class="hero-cta">
+      <a class="btn btn-black" href="#articles">开始阅读 →</a>
+      <a class="btn btn-white" href="#about">这是什么地方？</a>
+    </div>
+  </section>
+
+  <!-- ===== 跑马灯 ===== -->
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-inner" id="tickerInner">
+      <span>独立 · 刺耳 · 不迎合 ✳ 不接软文 ✳ 没有算法 ✳ 只有观点 ✳ 每周三更 ✳ 读完取关是你的自由 ✳ 写手不睡 ✳ 混凝土之声 ✳&nbsp;</span>
+      <span>独立 · 刺耳 · 不迎合 ✳ 不接软文 ✳ 没有算法 ✳ 只有观点 ✳ 每周三更 ✳ 读完取关是你的自由 ✳ 写手不睡 ✳ 混凝土之声 ✳&nbsp;</span>
+    </div>
+  </div>
+
+  <!-- ===== 文章列表 ===== -->
+  <section class="section" id="articles">
+    <div class="wrap">
+      <div class="sec-head slam">
+        <h2 class="sec-title">全部文章<span class="sec-count" id="postCount">6</span></h2>
+        <p class="sec-sub mono">NO ALGORITHM · JUST CHRONOLOGICAL TRUTH →</p>
+      </div>
+      <div class="filters slam" id="filters" role="group" aria-label="按标签筛选">
+        <button class="fbtn on" data-tag="all">全部</button>
+        <button class="fbtn" data-tag="技术">技术</button>
+        <button class="fbtn" data-tag="文化">文化</button>
+        <button class="fbtn" data-tag="锐评">锐评</button>
+      </div>
+      <div class="grid" id="postGrid"></div>
+    </div>
+  </section>
+
+  <!-- ===== 今日锐评 ===== -->
+  <section class="section-hot" id="hot">
+    <div class="wrap">
+      <div class="hot slam">
+        <div class="hot-head">
+          <span class="hot-badge">今日锐评</span>
+          <span class="hot-date mono" id="hotDate"></span>
+        </div>
+        <h2 class="hot-title" id="hotTitle"></h2>
+        <blockquote class="hot-quote" id="hotQuote"></blockquote>
+        <button class="btn btn-black hot-btn" id="hotBtn">读全文 →</button>
+        <span class="hot-star" aria-hidden="true">✳</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 关于 ===== -->
+  <section class="section" id="about">
+    <div class="wrap">
+      <div class="sec-head slam">
+        <h2 class="sec-title">关于本站</h2>
+        <p class="sec-sub mono">WHO THE HELL IS WRITING THIS →</p>
+      </div>
+      <div class="about-box slam">
+        <div class="about-text">
+          <p>「混凝土之声」是一个一人运营的独立评论博客。作者在互联网大厂搬过砖、在创业公司踩过坑，现在专职写字 — 专写那些让甲方不舒服、让平台不高兴、让读者直呼过瘾的文字。</p>
+          <p>这里没有编辑部，没有广告部，没有增长黑客。每篇文章只有一个标准：<b>我自己信不信。</b></p>
+        </div>
+        <div class="about-stats">
+          <div class="astat"><b class="mono">0</b><span>软文篇数</span></div>
+          <div class="astat"><b class="mono">∞</b><span>得罪的厂商</span></div>
+          <div class="astat"><b class="mono">100<i>%</i></b><span>自己的观点</span></div>
+        </div>
+      </div>
+      <div class="principles">
+        <div class="prin slam"><span class="prin-no mono">01</span><h3>不接软文</h3><p>一分钱不收。厂商的充值入口在别处，慢走不送。</p></div>
+        <div class="prin slam"><span class="prin-no mono">02</span><h3>不做算法</h3><p>文章按时间排列，最新置顶。你的注意力由你做主。</p></div>
+        <div class="prin slam"><span class="prin-no mono">03</span><h3>欢迎来骂</h3><p>不同意？写信来辩。好的批评我会原文照登。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 订阅 ===== -->
+  <section class="section-sub" id="subscribe">
+    <div class="wrap">
+      <div class="sub-panel slam">
+        <h2 class="sub-title">别靠算法喂你。</h2>
+        <p class="sub-sub">订阅混凝土之声，每周三篇，直送邮箱。没有追踪，没有个性化推荐，随时退订 — 虽然我赌你不会。</p>
+        <form class="sub-form" id="subForm" novalidate>
+          <input type="email" id="subEmail" placeholder="your@email.com" aria-label="邮箱地址">
+          <button type="submit" class="sub-btn">订阅</button>
+        </form>
+        <p class="sub-msg" id="subMsg"></p>
+        <span class="sub-star" aria-hidden="true">✳</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 页脚 ===== -->
+  <footer class="foot">
+    <div class="wrap foot-grid">
+      <div class="foot-brand">
+        <p class="foot-logo">混凝土之声<span class="mono">CONCRETE VOICE</span></p>
+        <p class="foot-desc">独立 · 刺耳 · 不迎合。<br>一个还在说真话的技术文化评论博客。</p>
+      </div>
+      <div class="foot-col">
+        <h4>分类</h4>
+        <a href="#articles">技术</a>
+        <a href="#articles">文化</a>
+        <a href="#articles">锐评</a>
+      </div>
+      <div class="foot-col">
+        <h4>本站</h4>
+        <a href="#about">关于</a>
+        <a href="#subscribe">订阅</a>
+        <a href="#hot">今日锐评</a>
+      </div>
+    </div>
+    <div class="wrap foot-bar">
+      <span>© 2026 混凝土之声 CONCRETE · 虚构博客 Demo · 用 HTML / CSS / JS 手搓</span>
+      <span class="mono">NO TRACKING · NO COOKIES · NO MERCY ✳</span>
+    </div>
+  </footer>
+
+  <!-- ===== 阅读弹层 ===== -->
+  <div class="reader" id="reader" hidden>
+    <div class="reader-mask" data-close></div>
+    <article class="reader-panel" role="dialog" aria-modal="true" aria-labelledby="readerTitle">
+      <div class="reader-band" id="readerBand">
+        <span class="tag-sticker" id="readerTag"></span>
+        <span class="reader-meta mono" id="readerMeta"></span>
+      </div>
+      <div class="reader-body">
+        <h2 class="reader-title" id="readerTitle"></h2>
+        <div class="reader-content" id="readerContent"></div>
+        <div class="reader-end">
+          <span class="mono">— 完 —</span>
+          <p>✳ 觉得说得不对？写信来辩 ✳</p>
+        </div>
+      </div>
+    </article>
+    <button class="reader-x" data-close aria-label="关闭">×</button>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

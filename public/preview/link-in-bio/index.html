@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>轻链 · @xiaoyu 的个人主页</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- 背景弥散光斑 -->
+  <div class="blob-field" aria-hidden="true">
+    <div class="blob b1"></div>
+    <div class="blob b2"></div>
+    <div class="blob b3"></div>
+  </div>
+
+  <!-- 顶栏：主题圆点 + 分享 -->
+  <div class="topbar">
+    <div class="theme-dots" id="themeDots" role="group" aria-label="切换配色主题">
+      <button class="tdot" data-theme="aurora" style="--sw1:#7c5cff;--sw2:#22d3ee" aria-label="极光紫" title="极光紫"></button>
+      <button class="tdot" data-theme="sunset" style="--sw1:#f97316;--sw2:#ec4899" aria-label="落日橙" title="落日橙"></button>
+      <button class="tdot" data-theme="mint"   style="--sw1:#10b981;--sw2:#06b6d4" aria-label="薄荷绿" title="薄荷绿"></button>
+      <button class="tdot" data-theme="night"  style="--sw1:#0b1020;--sw2:#8b7cf6" aria-label="暗夜" title="暗夜"></button>
+      <button class="tdot" data-theme="sakura" style="--sw1:#f472b6;--sw2:#fda4af" aria-label="樱花粉" title="樱花粉"></button>
+    </div>
+    <button class="share-btn" id="shareBtn">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>
+      分享
+    </button>
+  </div>
+
+  <main class="card-col">
+
+    <!-- 个人资料 -->
+    <header class="profile">
+      <div class="avatar-wrap anim" style="--i:0">
+        <div class="avatar-ring"></div>
+        <div class="avatar" id="avatar" title="双击有彩蛋">🦈</div>
+      </div>
+      <h1 class="nickname anim" style="--i:1">
+        @xiaoyu
+        <span class="vbadge" title="认证创作者">
+          <svg viewBox="0 0 24 24"><path d="M12 1.8 14.5 4l3.3-.3.7 3.2 2.9 1.6-1.5 3 1.5 3-2.9 1.6-.7 3.2-3.3-.3L12 22.2 9.5 20l-3.3.3-.7-3.2-2.9-1.6 1.5-3-1.5-3 2.9-1.6.7-3.2 3.3.3z" fill="currentColor"/><path d="m8.6 12.2 2.3 2.3 4.5-4.6" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+      </h1>
+      <p class="bio anim" style="--i:2">白天写代码 · 晚上剪视频<br>在这里收集我散落在互联网各处的角落 ✨</p>
+    </header>
+
+    <!-- 置顶内容 -->
+    <section class="pinned anim" style="--i:3" aria-label="最新动态">
+      <a class="pin-card" href="#" data-title="置顶视频">
+        <div class="pin-thumb">
+          <svg class="pin-play" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="rgba(0,0,0,.35)"/><path d="M9.5 7.8v8.4l7-4.2z" fill="#fff"/></svg>
+          <span class="pin-dur">12:46</span>
+          <span class="pin-badge">📌 置顶</span>
+        </div>
+        <div class="pin-info">
+          <p class="pin-kicker">最新视频 · 3 天前</p>
+          <h3 class="pin-title">我用 AI 一周做完了独立开发三个月的活</h3>
+          <p class="pin-meta">▶ 12.8 万播放 · 💬 2,341 条评论</p>
+        </div>
+      </a>
+    </section>
+
+    <!-- 链接按钮 -->
+    <nav class="links" aria-label="全部链接">
+      <a class="link-btn anim" style="--i:4" href="#" data-key="blog" data-title="个人博客">
+        <span class="l-ico" style="--tint:#ffd98a">📝</span>
+        <span class="l-text"><b>个人博客</b><i>每周一篇长文 · 技术与生活</i></span>
+        <svg class="l-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+      </a>
+      <a class="link-btn anim" style="--i:5" href="#" data-key="xhs" data-title="小红书">
+        <span class="l-ico" style="--tint:#ffb3c1">📕</span>
+        <span class="l-text"><b>小红书</b><i>数码好物 & 书桌日常 · 8.2 万粉</i></span>
+        <svg class="l-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+      </a>
+      <a class="link-btn anim" style="--i:6" href="#" data-key="bili" data-title="B站">
+        <span class="l-ico" style="--tint:#a8dcff">📺</span>
+        <span class="l-text"><b>B站频道</b><i>独立开发 Vlog · 月更但保质量</i></span>
+        <svg class="l-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+      </a>
+      <a class="link-btn anim" style="--i:7" href="#" data-key="shop" data-title="淘宝小店">
+        <span class="l-ico" style="--tint:#ffc9a3">🛍️</span>
+        <span class="l-text"><b>淘宝小店</b><i>原创贴纸 / 键帽 / 桌面小物</i></span>
+        <svg class="l-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+      </a>
+      <a class="link-btn anim" style="--i:8" href="#" data-key="podcast" data-title="播客">
+        <span class="l-ico" style="--tint:#c9c2ff">🎙️</span>
+        <span class="l-text"><b>播客「晚点聊」</b><i>和有趣的人聊创作与自由职业</i></span>
+        <svg class="l-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+      </a>
+      <a class="link-btn anim" style="--i:9" href="#" data-key="biz" data-title="商务合作">
+        <span class="l-ico" style="--tint:#b3ecc9">💼</span>
+        <span class="l-text"><b>商务合作</b><i>品牌联名 / 约稿 / 咨询 → 邮件联系</i></span>
+        <svg class="l-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+      </a>
+    </nav>
+
+    <!-- 社交图标行 -->
+    <div class="socials anim" style="--i:10" aria-label="社交平台">
+      <a href="#" class="soc" data-title="微信" aria-label="微信" title="微信">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8.5 8.5 0 0 1-8.5 8.5c-1.4 0-2.8-.3-4-.9L3.5 21l1.5-4.3A8.5 8.5 0 1 1 21 12z"/><path d="M8.8 10.2h.01M12.4 10.2h.01" stroke-width="2.6"/></svg>
+      </a>
+      <a href="#" class="soc" data-title="微博" aria-label="微博" title="微博">
+        <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="10.5" cy="14" r="3.2"/><circle cx="17.6" cy="8.4" r="1.3"/><path d="M17.2 4.2a4.7 4.7 0 0 1 4.4 4.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+      </a>
+      <a href="#" class="soc" data-title="哔哩哔哩" aria-label="哔哩哔哩" title="哔哩哔哩">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6.5" width="18" height="12.5" rx="3.5"/><path d="m8 3 2.2 3M16 3l-2.2 3"/><path d="M9.2 12.2v2.6M14.8 12.2v2.6" stroke-width="2.2"/></svg>
+      </a>
+      <a href="#" class="soc" data-title="小红书" aria-label="小红书" title="小红书">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 21s-7.5-4.6-9.3-9A5.2 5.2 0 0 1 12 7a5.2 5.2 0 0 1 9.3 5c-1.8 4.4-9.3 9-9.3 9z"/></svg>
+      </a>
+      <a href="#" class="soc" data-title="邮箱" aria-label="邮箱" title="邮箱">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="m4 7.5 8 6 8-6"/></svg>
+      </a>
+    </div>
+
+    <!-- 页脚 -->
+    <footer class="foot anim" style="--i:11">
+      <p class="foot-sign">用 ❤️ 与 CSS 制作</p>
+      <p class="foot-copy">© 2026 小鱼 xiaoyu · 轻链 Link-in-bio 模板演示</p>
+    </footer>
+
+  </main>
+
+  <!-- 分享弹窗 -->
+  <div class="modal" id="shareModal" hidden>
+    <div class="mask" data-close></div>
+    <div class="qr-card" role="dialog" aria-modal="true" aria-labelledby="qrTitle">
+      <button class="modal-x" data-close aria-label="关闭">×</button>
+      <h3 id="qrTitle">分享我的主页</h3>
+      <p class="qr-sub">扫码或复制链接，把这个页面分享给朋友</p>
+      <div class="qr-box">
+        <svg id="qrSvg" viewBox="0 0 29 29" aria-label="主页二维码"></svg>
+      </div>
+      <div class="qr-url">
+        <input type="text" id="shareUrl" readonly value="https://link.xiaoyu.me" aria-label="主页链接">
+        <button class="copy-btn" id="copyBtn">复制</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

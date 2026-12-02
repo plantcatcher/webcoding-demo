@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>年轮 · 阿伟的 2025 年度回顾</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=ZCOOL+QingKe+HuangYou&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- 顶栏 -->
+  <header class="topbar" id="topbar">
+    <span class="mark">阿伟<i>·</i>YEAR&nbsp;WRAPPED</span>
+    <span class="year-badge">2025 年度回顾</span>
+  </header>
+
+  <!-- 进度指示点 -->
+  <nav class="dots" id="dots" aria-label="阅读进度"></nav>
+
+  <main>
+    <!-- Hero -->
+    <section class="screen hero" id="hero">
+      <div class="hero-inner">
+        <span class="hero-pill up">阿伟 · 互联网从业者 · 又活了一年</span>
+        <h1 class="hero-year up" aria-label="2025">
+          <span>2</span><span>0</span><span>2</span><span>5</span>
+        </h1>
+        <p class="hero-title up">我的年度回顾</p>
+        <p class="hero-sub up">一个普通互联网民工的一年<br>浓缩成 10 个数字和 1 个关键词</p>
+        <div class="scroll-hint up" aria-hidden="true">
+          <span class="hint-text">下滑开启</span>
+          <span class="hint-arrow"><i></i></span>
+        </div>
+      </div>
+      <span class="hero-orb orb-a" aria-hidden="true"></span>
+      <span class="hero-orb orb-b" aria-hidden="true"></span>
+      <span class="hero-orb orb-c" aria-hidden="true"></span>
+    </section>
+
+    <!-- 数据卡片（JS 渲染） -->
+    <div id="story"></div>
+
+    <!-- 年度分享卡 -->
+    <section class="screen share-sec" id="share">
+      <div class="share-wrap">
+        <p class="share-eyebrow up">尾声 · 第 11 页</p>
+        <h2 class="share-heading up">你的年度分享卡已生成</h2>
+
+        <div class="share-card up" id="shareCard">
+          <div class="sc-glow" aria-hidden="true"></div>
+          <div class="sc-head">
+            <span class="sc-avatar">伟</span>
+            <div class="sc-who">
+              <b>阿伟的 2025</b>
+              <span>互联网从业者 · 年度回顾</span>
+            </div>
+            <span class="sc-badge">2025</span>
+          </div>
+          <p class="sc-keyword-label">年度关键词</p>
+          <p class="sc-keyword">苟住</p>
+          <div class="sc-grid" id="scGrid"></div>
+          <div class="sc-foot">
+            <svg class="sc-qr" id="scQr" viewBox="0 0 25 25" aria-hidden="true"></svg>
+            <p class="sc-foot-note">YEAR WRAPPED · 2025<br>数据有夸张，情感全真实</p>
+          </div>
+        </div>
+
+        <div class="share-actions up">
+          <button class="btn-copy" id="btnCopy">复制分享文案</button>
+          <button class="btn-again" id="btnAgain">再看一遍 ↑</button>
+        </div>
+        <p class="share-note">* 本页所有人物与数据纯属虚构，如有雷同，说明我们都是互联网民工。</p>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

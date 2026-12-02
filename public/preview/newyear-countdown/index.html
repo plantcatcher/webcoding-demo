@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>跨年盛典 · 距离 2027 还有多久</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Noto+Serif+SC:wght@500;700;900&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-target="2027-01-01T00:00:00">
+
+  <!-- SVG 符号定义：孔明灯 -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <radialGradient id="lanternGlow" cx="50%" cy="62%" r="65%">
+        <stop offset="0%" stop-color="#fff3c4"/>
+        <stop offset="38%" stop-color="#ffcf6e"/>
+        <stop offset="72%" stop-color="#f79b3d"/>
+        <stop offset="100%" stop-color="#d96a25"/>
+      </radialGradient>
+      <symbol id="lanternShape" viewBox="0 0 60 88">
+        <path d="M14 12 Q30 2 46 12 Q57 34 52 60 Q49 74 30 76 Q11 74 8 60 Q3 34 14 12 Z" fill="url(#lanternGlow)"/>
+        <path d="M14 12 Q30 2 46 12" fill="none" stroke="#a3441c" stroke-width="1.6" opacity=".5"/>
+        <path d="M20 74 h20 l-3 6 h-14 Z" fill="#8a3b16"/>
+        <ellipse cx="30" cy="70" rx="5" ry="7" fill="#fff0b3" opacity=".9"/>
+        <path d="M8 60 Q11 74 30 76 Q49 74 52 60" fill="none" stroke="#a3441c" stroke-width="1.4" opacity=".4"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <!-- 星空 + 烟花 Canvas -->
+  <canvas id="sky" aria-hidden="true"></canvas>
+
+  <!-- 天灯层 -->
+  <div class="lantern-layer" id="lanternLayer" aria-hidden="true"></div>
+
+  <!-- 城市天际线剪影 -->
+  <svg class="skyline" viewBox="0 0 1440 320" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <path id="skylinePath" fill="#04060f" d=""></path>
+    <g id="skylineWindows"></g>
+  </svg>
+
+  <main class="stage">
+
+    <!-- 顶部开关 -->
+    <div class="controls">
+      <button class="ctl-btn" id="fxToggle" aria-label="切换特效强度" aria-pressed="false" title="特效：强 / 弱">
+        <span class="ctl-on">✦</span><span class="ctl-off">◇</span><em class="ctl-text">弱特效</em>
+      </button>
+      <button class="ctl-btn" id="soundToggle" aria-label="切换音效" aria-pressed="false" title="音效：开 / 关">
+        <span class="ctl-on">♪</span><span class="ctl-off">∅</span><em class="ctl-text">静音</em>
+      </button>
+    </div>
+
+    <!-- 倒计时态 -->
+    <section class="counting" id="countingSec">
+      <p class="kicker">距离 <b>2027</b> 还有</p>
+      <div class="flipclock" id="flipclock" role="timer" aria-label="跨年倒计时">
+        <div class="unit" data-unit="days">
+          <div class="cards" data-cards><div class="card" data-digit="0"></div><div class="card" data-digit="0"></div></div>
+          <span class="unit-label">天</span>
+        </div>
+        <i class="colon">:</i>
+        <div class="unit" data-unit="hours">
+          <div class="cards" data-cards><div class="card" data-digit="0"></div><div class="card" data-digit="0"></div></div>
+          <span class="unit-label">时</span>
+        </div>
+        <i class="colon">:</i>
+        <div class="unit" data-unit="minutes">
+          <div class="cards" data-cards><div class="card" data-digit="0"></div><div class="card" data-digit="0"></div></div>
+          <span class="unit-label">分</span>
+        </div>
+        <i class="colon">:</i>
+        <div class="unit" data-unit="seconds">
+          <div class="cards" data-cards><div class="card" data-digit="0"></div><div class="card" data-digit="0"></div></div>
+          <span class="unit-label">秒</span>
+        </div>
+      </div>
+      <p class="hint">点击夜空任意处，为跨年夜放一发烟花 ✦</p>
+    </section>
+
+    <!-- 庆祝态 -->
+    <section class="celebrating" id="celebrateSec" hidden>
+      <p class="cel-kicker">零点钟声已敲响</p>
+      <h1 class="cel-title">2027<span>新年快乐</span></h1>
+      <p class="blessing" id="blessing">愿新的一年，万事顺遂</p>
+    </section>
+
+    <!-- 许愿墙 -->
+    <section class="wishes" id="wishSec">
+      <h2 class="wish-title">写下你的新年愿望</h2>
+      <p class="wish-sub">愿望会化作一盏天灯，升上 2027 的夜空</p>
+      <form class="wish-form" id="wishForm" novalidate>
+        <input type="text" id="wishInput" maxlength="24" placeholder="比如：上岸、暴富、去看一次极光…" aria-label="新年愿望" autocomplete="off">
+        <button type="submit" class="wish-btn">放飞天灯</button>
+      </form>
+      <p class="wish-count" id="wishCount"></p>
+    </section>
+
+    <footer class="foot">
+      <p>用 <span class="heart">❤</span> 迎接 2027 · 烟火向星辰，所愿皆成真</p>
+    </footer>
+
+  </main>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
