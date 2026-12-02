@@ -55,6 +55,17 @@ export interface ChangelogEntry {
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    version: 'v2.1.0',
+    date: '2026-12-03',
+    title: 'PPT 模板达 24 套，风格化系列再扩三套',
+    summary: '复古报纸、像素游戏、蒸汽波三种全新视觉语言，覆盖复古怀旧与亚文化审美。',
+    changes: [
+      { type: '新增', text: '复古报纸风年度回顾：做旧纸底 + 多栏排版 + 首字下沉，10 页老报纸印刷感版式' },
+      { type: '新增', text: '像素游戏风立项汇报：box-shadow 像素画 + HP 条 + FC 菜单，10 页 8-bit 红白机版式' },
+      { type: '新增', text: '蒸汽波风音乐企划：条纹落日 + 网格地平线 + Win95 弹窗，10 页复古未来主义版式' },
+    ],
+  },
+  {
     version: 'v2.0.0',
     date: '2026-12-03',
     title: 'PPT 模板突破 20 套，新增风格化系列',
