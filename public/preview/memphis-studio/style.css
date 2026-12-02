@@ -1,0 +1,272 @@
+/* 砰！设计 BANG! DESIGN · 1980s 孟菲斯原教旨风幻灯片 */
+:root{
+  --paper:#fdfbf4;--ink:#141414;
+  --pink:#ff6b9d;--blue:#4361ee;--yellow:#ffd23f;--mint:#06d6a0;--orange:#ff8c42;
+  --bd:.2cqw solid var(--ink);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:#1c1a17}
+body{font-family:"Archivo Black","ZCOOL QingKe HuangYou","Noto Sans SC",sans-serif;color:var(--ink)}
+.stage{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:2cqw;container-type:size}
+.deck{position:relative;width:min(100%,calc((100cqh - 4cqh)*16/9));aspect-ratio:16/9;background:var(--paper);box-shadow:0 30px 90px rgba(0,0,0,.6);overflow:hidden;border-radius:.2cqw;container-type:inline-size}
+.slide{position:absolute;inset:0;padding:4.2cqw 5.5cqw;display:flex;flex-direction:column;opacity:0;visibility:hidden;transform:scale(1.015);transition:opacity .45s,transform .45s,visibility .45s;background:var(--paper)}
+.slide.active{opacity:1;visibility:visible;transform:none}
+.slide.cover,.slide.end{justify-content:center}
+.corner{position:absolute;right:4.5%;bottom:4.5%;font-size:.8cqw;letter-spacing:.2em;color:rgba(20,20,20,.5);font-weight:700;z-index:3}
+
+/* ============ 孟菲斯几何散点（通用件） ============ */
+.mem{position:absolute;pointer-events:none;z-index:1;transform:rotate(var(--r,0deg))}
+/* 空心三角 */
+.tri{width:0;height:0;border-left:1.1cqw solid transparent;border-right:1.1cqw solid transparent;border-bottom:1.9cqw solid var(--yellow)}
+/* 粗边实心三角（用 clip-path） */
+.tri-c{width:2.4cqw;height:2.1cqw;background:var(--mint);clip-path:polygon(50% 0,100% 100%,0 100%)}
+.tri-c.c-pink{background:var(--pink)}
+.tri-c.tri-orange{background:var(--orange)}
+.tri-c.tri-yellow{background:var(--yellow)}
+/* 圆环 */
+.ring{width:2cqw;height:2cqw;border:.4cqw solid var(--pink);border-radius:50%}
+.ring.ring-blue{border-color:var(--blue)}
+.ring.ring-mint{border-color:var(--mint)}
+/* 半圆 */
+.semi{width:2.6cqw;height:1.3cqw;background:var(--blue);border:var(--bd);border-radius:2.6cqw 2.6cqw 0 0}
+.semi.semi-yellow{background:var(--yellow)}
+.semi.semi-blue{background:var(--blue)}
+/* 波点阵 */
+.dotgrid{width:4.6cqw;height:3.2cqw;background-image:radial-gradient(circle,var(--ink) .24cqw,transparent .27cqw);background-size:1.12cqw 1.12cqw;opacity:.85}
+.dotgrid.dot-blue{background-image:radial-gradient(circle,var(--blue) .24cqw,transparent .27cqw)}
+.dotgrid.dot-pink{background-image:radial-gradient(circle,var(--pink) .24cqw,transparent .27cqw)}
+/* 十字 */
+.plus{width:1.8cqw;height:1.8cqw}
+.plus:before,.plus:after{content:"";position:absolute;background:var(--ink);border-radius:.2cqw}
+.plus:before{left:50%;top:0;width:.45cqw;height:100%;transform:translateX(-50%)}
+.plus:after{top:50%;left:0;height:.45cqw;width:100%;transform:translateY(-50%)}
+.plus.plus-pink:before,.plus.plus-pink:after{background:var(--pink)}
+/* 香蕉：圆环遮出来的弯月牙 */
+.banana{width:3.2cqw;height:3.2cqw;border-radius:50%;border:.55cqw solid transparent;border-bottom-color:var(--yellow);border-right-color:var(--yellow);transform:rotate(var(--r,-30deg))}
+.banana.banana-blue{border-bottom-color:var(--blue);border-right-color:var(--blue)}
+/* 爆米花形：四瓣云朵 */
+.popcorn{width:2.6cqw;height:1.9cqw;background:var(--orange);border:var(--bd);border-radius:1.4cqw 1.9cqw 1.5cqw 1.9cqw/1.4cqw 1.4cqw 1.5cqw 1.2cqw}
+.popcorn.popcorn-mint{background:var(--mint)}
+/* 波浪线（管状弯曲） */
+.squig{width:5cqw;height:1.1cqw;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='50' height='11'%3E%3Cpath d='M1 5.5 Q7.2 1 12.5 5.5 T24 5.5 T35.5 5.5 T47 5.5' fill='none' stroke='%23ff6b9d' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:repeat-x;background-size:contain}
+.squig.squig-blue{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='50' height='11'%3E%3Cpath d='M1 5.5 Q7.2 1 12.5 5.5 T24 5.5 T35.5 5.5 T47 5.5' fill='none' stroke='%234361ee' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E")}
+/* 锯齿线 */
+.zig-c{width:6cqw;height:1.2cqw;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='12'%3E%3Cpath d='M0 9 L6 3 L12 9 L18 3 L24 9' fill='none' stroke='%23141414' stroke-width='2.6' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:repeat-x;background-size:auto 100%}
+.zig-v{width:1.2cqw;height:6cqw;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='24'%3E%3Cpath d='M3 0 L9 6 L3 12 L9 18 L3 24' fill='none' stroke='%23ff8c42' stroke-width='2.6' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:repeat-y;background-size:100% auto}
+/* 条纹块 */
+.stripes{width:3cqw;height:1.8cqw;background:repeating-linear-gradient(45deg,var(--blue) 0 .3cqw,transparent .3cqw .6cqw)}
+/* 管状半丸 */
+.half-pill{width:3cqw;height:1.4cqw;border:.45cqw solid var(--ink);border-radius:2cqw;background:var(--paper)}
+
+/* ============ 页头 ============ */
+.slide-head{position:relative;z-index:2;margin-bottom:clamp(1.2cqw,2.1cqw,2.4cqw)}
+.eyebrow{display:inline-block;font-size:.8cqw;font-weight:700;letter-spacing:.16em;padding:.42cqw 1cqw;background:var(--ink);color:var(--yellow);border-radius:.4cqw;transform:rotate(-1.5deg);box-shadow:.28cqw .28cqw 0 var(--pink);margin-bottom:1cqw}
+.slide-head h2{font-size:clamp(1.9cqw,3.1cqw,3.6cqw);font-weight:400;letter-spacing:.01em;line-height:1.2;font-family:"ZCOOL QingKe HuangYou","Noto Sans SC",sans-serif}
+.slide-head em,.mk-pink,.mk-yellow{font-style:normal;position:relative;padding:0 .3cqw;display:inline-block}
+.slide-head em.hl:after{content:"";position:absolute;left:0;right:0;bottom:.02em;height:.5em;background:var(--yellow);z-index:-1;transform:skewX(-10deg);border-radius:.15cqw}
+.mk-pink:after{content:"";position:absolute;left:0;right:0;bottom:.02em;height:.5em;background:var(--pink);z-index:-1;transform:skewX(-12deg);border-radius:.15cqw}
+.mk-yellow:after{content:"";position:absolute;left:0;right:0;bottom:.02em;height:.5em;background:var(--yellow);z-index:-1;transform:skewX(-12deg);border-radius:.15cqw}
+
+/* ============ 入场动画 ============ */
+.reveal{opacity:0;transform:translateY(1.3cqw);transition:opacity .55s ease,transform .55s ease}
+.active .reveal{opacity:1;transform:none}
+.active .reveal.d1{transition-delay:.09s}.active .reveal.d2{transition-delay:.18s}
+.active .reveal.d3{transition-delay:.27s}.active .reveal.d4{transition-delay:.36s}
+
+/* ============ 1 封面 ============ */
+.cover-inner{position:relative;z-index:2;width:100%;max-width:60cqw}
+.brand{display:flex;align-items:center;gap:1cqw;white-space:nowrap}
+.logo-mark{display:grid;place-items:center;min-width:2.6cqw;height:2.6cqw;padding:0 .5cqw;background:var(--pink);color:#fff;font-size:1.3cqw;border:var(--bd);border-radius:.5cqw;box-shadow:.3cqw .3cqw 0 var(--ink);transform:rotate(-4deg)}
+.brand-cn{font-family:"ZCOOL QingKe HuangYou",sans-serif;font-size:1.5cqw}
+.brand-en{font-size:.82cqw;font-weight:700;letter-spacing:.24em;color:rgba(20,20,20,.55);border-left:.18cqw solid var(--ink);padding-left:1cqw}
+.bang-wrap{position:relative;width:15cqw;height:15cqw;margin-top:3cqw;margin-left:3.5cqw}
+.burst{position:absolute;inset:0;background:repeating-conic-gradient(var(--yellow) 0 12deg,rgba(0,0,0,0) 12deg 24deg);border-radius:50%;animation:spinburst 24s linear infinite}
+@keyframes spinburst{to{transform:rotate(360deg)}}
+.bubble{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-6deg);width:10.5cqw;height:8cqw;background:var(--paper);border:.28cqw solid var(--ink);border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.2cqw;box-shadow:.45cqw .45cqw 0 var(--pink)}
+.bubble:after{content:"";position:absolute;right:-1.6cqw;bottom:.4cqw;width:2.2cqw;height:2.2cqw;background:var(--paper);border:.28cqw solid var(--ink);clip-path:polygon(0 0,0 100%,100% 100%);border-radius:0 0 0 .3cqw}
+.bubble b{font-family:"ZCOOL QingKe HuangYou",sans-serif;font-size:3.4cqw;line-height:1;color:var(--pink);text-shadow:.12cqw .12cqw 0 var(--ink)}
+.bubble span{font-size:.62cqw;font-weight:700;letter-spacing:.22em;color:rgba(20,20,20,.6)}
+.cover h1{margin-top:1cqw;font-family:"ZCOOL QingKe HuangYou",sans-serif;font-size:clamp(3cqw,5.6cqw,6.6cqw);line-height:1.15;font-weight:400;letter-spacing:.01em}
+.cover .sub{margin-top:1.3cqw;font-size:clamp(.95cqw,1.3cqw,1.5cqw);color:rgba(20,20,20,.7);font-weight:500;font-family:"Noto Sans SC",sans-serif}
+.cover-meta{display:flex;gap:clamp(1.5cqw,3.5cqw,4cqw);margin-top:clamp(1.6cqw,2.8cqw,3.4cqw);padding-top:1.5cqw;border-top:.2cqw solid var(--ink)}
+.cover-meta div{display:flex;flex-direction:column;gap:.45cqw}
+.cover-meta span{font-size:.82cqw;color:rgba(20,20,20,.55);letter-spacing:.1em;font-family:"Noto Sans SC",sans-serif}
+.cover-meta strong{font-size:clamp(.95cqw,1.25cqw,1.45cqw)}
+
+/* ============ 2 我们是谁 ============ */
+.who-grid{position:relative;z-index:2;display:grid;grid-template-columns:1.4fr 1fr;gap:clamp(1.2cqw,2.5cqw,3cqw);flex:1;min-height:0;align-content:center}
+.who-main .lead{font-family:"ZCOOL QingKe HuangYou",sans-serif;font-size:clamp(1.2cqw,1.7cqw,1.95cqw);line-height:1.55}
+.who-main .lead strong{color:var(--pink)}
+.who-main>p:not(.lead){margin-top:1.1cqw;font-size:clamp(.85cqw,1.1cqw,1.2cqw);line-height:1.8;color:rgba(20,20,20,.72);font-family:"Noto Sans SC",sans-serif;font-weight:500}
+.wall-quote{margin-top:1.4cqw;display:inline-block;padding:1cqw 1.6cqw;background:var(--yellow);border:var(--bd);border-radius:.7cqw;box-shadow:.4cqw .4cqw 0 var(--ink);transform:rotate(-1deg);font-family:"ZCOOL QingKe HuangYou",sans-serif;font-size:clamp(1.05cqw,1.5cqw,1.7cqw);line-height:1.5}
+.who-facts{display:grid;grid-template-columns:1fr 1fr;gap:1.1cqw;align-content:center}
+.fact{background:#fff;border:var(--bd);border-radius:.8cqw;box-shadow:.38cqw .38cqw 0 var(--fc,var(--pink));padding:1.1cqw 1.2cqw;transform:rotate(var(--fr,-1deg));transition:transform .2s}
+.fact:hover{transform:rotate(0) scale(1.04)}
+.fact b{display:block;font-family:"ZCOOL QingKe HuangYou",sans-serif;font-size:clamp(1.5cqw,2.3cqw,2.7cqw);color:var(--fc,var(--pink));-webkit-text-stroke:.04cqw var(--ink)}
+.fact span{display:block;margin-top:.4cqw;font-size:clamp(.7cqw,.9cqw,1cqw);color:rgba(20,20,20,.65);line-height:1.55;font-family:"Noto Sans SC",sans-serif;font-weight:500}
+.accord{position:relative;z-index:1;height:1.6cqw;margin-top:1.6cqw;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='16'%3E%3Cpath d='M0 12 Q5 2 10 12 T20 12 T30 12 T40 12' fill='none' stroke='%23141414' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:repeat-x;background-size:auto 100%}
+
+/* ============ 3 信条 ============ */
+.creed-lines{position:relative;z-index:2;flex:1;display:flex;flex-direction:column;justify-content:center;gap:clamp(.7cqw,1.3cqw,1.6cqw)}
+.c-line{display:flex;align-items:center;gap:1.6cqw;padding:clamp(.7cqw,1.1cqw,1.3cqw) 1.6cqw;background:#fff;border:var(--bd);border-radius:1cqw;box-shadow:.4cqw .4cqw 0 var(--cn,var(--pink))}
+.c-line:nth-child(odd){transform:rotate(-.7deg);align-self:flex-start;width:92%}
+.c-line:nth-child(even){transform:rotate(.6deg);align-self:flex-end;width:92%}
+.c-no{font-family:"ZCOOL QingKe HuangYou",sans-serif;font-size:clamp(1.5cqw,2.4cqw,2.8cqw);color:var(--cn);-webkit-text-stroke:.05cqw var(--ink);flex:none}
+.c-line p{font-family:"ZCOOL QingKe HuangYou",sans-serif;font-size:clamp(1.2cqw,1.9cqw,2.3cqw);line-height:1.3}
+.c-line em{font-style:normal;position:relative;padding:0 .2cqw;display:inline-block}
+.c-line em:after{content:"";position:absolute;inset:.05em -.1em;z-index:-1;border-radius:.3cqw;transform:skewX(-8deg)}
+.c-line em.w-pink:after{background:var(--pink)}
+.c-line em.w-blue:after{background:var(--blue)}
+.c-line em.w-orange:after{background:var(--orange)}
+.c-line em.w-mint:after{background:var(--mint)}
+.c-line em.w-blue:after,.c-line em.w-mint:after{opacity:.9}
+
+/* ============ 4 服务项目 ============ */
+.svc-grid{position:relative;z-index:2;flex:1;display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(.8cqw,1.4cqw,1.6cqw);align-content:center}
+.svc-card{position:relative;background:#fff;border:var(--bd);border-radius:.9cqw;padding:1.4cqw 1.1cqw 1.2cqw;box-shadow:.45cqw .45cqw 0 var(--sc);transform:rotate(var(--sr));transition:transform .25s,box-shadow .25s}
+.svc-card:hover{transform:rotate(0) translateY(-.5cqw);box-shadow:.7cqw .7cqw 0 var(--sc)}
+.svc-no{display:inline-block;font-size:.68cqw;font-weight:700;letter-spacing:.14em;background:var(--ink);color:#fff;padding:.28cqw .7cqw;border-radius:.3cqw;transform:rotate(-2deg)}
+.svc-shape{width:3.4cqw;height:3.4cqw;margin:1cqw auto .8cqw;position:relative}
+.ss-tri{background:var(--pink);clip-path:polygon(50% 0,100% 100%,0 100%);filter:drop-shadow(.16cqw .16cqw 0 var(--ink))}
+.ss-ring{border:.55cqw solid var(--blue);border-radius:50%;box-shadow:.16cqw .16cqw 0 var(--ink)}
+.ss-semi{background:var(--orange);border-radius:3.4cqw 3.4cqw 0 0;border:var(--bd);box-shadow:.16cqw .16cqw 0 rgba(20,20,20,.3)}
+.ss-pop{background:var(--mint);border:var(--bd);border-radius:50% 50% 45% 55%/60% 55% 45% 40%}
+.svc-card h3{font-family:"ZCOOL QingKe HuangYou",sans-serif;font-size:clamp(1.15cqw,1.6cqw,1.85cqw);text-align:center}
+.svc-card p{margin-top:.7cqw;font-size:clamp(.72cqw,.95cqw,1.05cqw);line-height:1.65;color:rgba(20,20,20,.68);font-family:"Noto Sans SC",sans-serif;font-weight:500;text-align:center}
+.svc-tag{display:block;width:fit-content;margin:1cqw auto 0;font-size:.68cqw;font-weight:700;padding:.3cqw .8cqw;background:var(--sc);border:var(--bd);border-radius:99cqw;color:var(--ink)}
+
+/* ============ 5/6 案例页（水磨石底） ============ */
+.case{background:#f6f2e8}
+.terrazzo{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.terrazzo i{position:absolute;width:var(--s);height:var(--s);background:var(--tc);opacity:.34;transform:rotate(var(--r));clip-path:polygon(20% 0,100% 15%,85% 100%,0 75%)}
+.terrazzo i:nth-child(3n){clip-path:polygon(50% 0,100% 100%,0 100%)}
+.terrazzo i:nth-child(4n){clip-path:polygon(0 30%,50% 0,100% 30%,100% 100%,0 100%);border-radius:30%}
+.case-body{position:relative;z-index:2;flex:1;display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(1.2cqw,2.5cqw,3cqw);min-height:0;align-items:stretch}
+.case2 .case-body{grid-template-columns:1fr 1.15fr}
+.case-brief{background:#fff;border:var(--bd);border-radius:.9cqw;padding:clamp(1cqw,1.6cqw,1.9cqw);box-shadow:.45cqw .45cqw 0 var(--orange)}
+.case-brief h4{display:inline-block;font-size:.75cqw;letter-spacing:.16em;font-weight:700;background:var(--ink);color:var(--yellow);padding:.3cqw .8cqw;border-radius:.3cqw;margin-bottom:.6cqw;transform:rotate(-1deg)}
+.case-brief p{font-size:clamp(.8cqw,1.05cqw,1.15cqw);line-height:1.75;color:rgba(20,20,20,.75);font-family:"Noto Sans SC",sans-serif;font-weight:500;margin-bottom:1cqw}
+.case-results{display:grid;grid-template-columns:repeat(3,1fr);gap:.9cqw;margin-top:1.1cqw}
+.case-results>div{background:#fff;border:var(--bd);border-radius:.7cqw;padding:.9cqw .8cqw;box-shadow:.3cqw .3cqw 0 var(--rc)}
+.case-results b{display:block;font-family:"ZCOOL QingKe HuangYou",sans-serif;font-size:clamp(1.2cqw,1.9cqw,2.2cqw);color:var(--rc);line-height:1.1}
+.case-results span{display:block;margin-top:.45cqw;font-size:clamp(.62cqw,.8cqw,.9cqw);line-height:1.5;color:rgba(20,20,20,.65);font-family:"Noto Sans SC",sans-serif;font-weight:500}
+.case-visual{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1cqw;background:#fff;border:var(--bd);border-radius:.9cqw;box-shadow:.45cqw .45cqw 0 var(--blue);position:relative;overflow:hidden}
+/* 易拉罐场景（纯 CSS） */
+.can-scene{display:flex;align-items:flex-end;gap:1.4cqw;flex:1;padding-top:2cqw}
+.can{position:relative;width:4.2cqw;height:8.6cqw;border:var(--bd);border-radius:1cqw 1cqw .7cqw .7cqw;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:1.2cqw;box-shadow:.35cqw .35cqw 0 var(--ink)}
+.can:before{content:"";position:absolute;top:.45cqw;left:12%;right:12%;height:.5cqw;background:rgba(20,20,20,.16);border-radius:.3cqw}
+.can.c1{background:linear-gradient(160deg,var(--pink) 55%,var(--yellow) 55%)}
+.can.c2{background:linear-gradient(200deg,var(--mint) 50%,var(--yellow) 50%);transform:translateY(-1.2cqw) rotate(-3deg)}
+.can.c3{background:linear-gradient(170deg,var(--blue) 60%,var(--orange) 60%);transform:rotate(2.5deg)}
+.can-face{width:1.9cqw;height:1.9cqw;border-radius:50%;background:#fff;border:.18cqw solid var(--ink);position:absolute;top:2.6cqw;left:50%;transform:translateX(-50%)}
+.can-face:before,.can-face:after{content:"";position:absolute;top:.6cqw;width:.3cqw;height:.3cqw;border-radius:50%;background:var(--ink)}
+.can-face:before{left:.35cqw}.can-face:after{right:.35cqw}
+.can-face{background-image:radial-gradient(circle at 50% 72%,var(--ink) .22cqw,transparent .24cqw),radial-gradient(circle,#fff 0,#fff 100%)}
+.can span{font-family:"ZCOOL QingKe HuangYou",sans-serif;font-size:.95cqw;color:#fff;text-shadow:.1cqw .1cqw 0 var(--ink)}
+.case-award{position:relative;font-size:clamp(.7cqw,.9cqw,1cqw);font-weight:700;background:var(--yellow);border:var(--bd);border-radius:.5cqw;padding:.5cqw 1.1cqw;margin-bottom:1.4cqw;transform:rotate(-1.5deg);box-shadow:.25cqw .25cqw 0 var(--ink);font-family:"Noto Sans SC",sans-serif}
+/* 唱片场景（纯 CSS） */
+.vinyl-scene{position:relative;flex:1;width:100%;display:flex;align-items:center;justify-content:center;gap:1.6cqw;padding-top:1.5cqw}
+.vinyl{position:relative;width:7cqw;height:7cqw;border-radius:50%;background:repeating-radial-gradient(circle,#1c1c1c 0 .14cqw,#2e2e2e .14cqw .28cqw);border:.22cqw solid var(--ink);box-shadow:.3cqw .3cqw 0 var(--ink);animation:spin 5s linear infinite}
+.vinyl i{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:2.3cqw;height:2.3cqw;border-radius:50%;background:var(--pink);border:.16cqw solid var(--ink)}
+.vinyl.v2{width:5.2cqw;height:5.2cqw;animation-duration:4s;animation-direction:reverse}
+.vinyl.v2 i{background:var(--yellow);width:1.8cqw;height:1.8cqw}
+.vinyl.v3{width:4cqw;height:4cqw;animation-duration:6.5s}
+.vinyl.v3 i{background:var(--mint);width:1.4cqw;height:1.4cqw}
+@keyframes spin{to{transform:rotate(360deg)}}
+.vinyl-note{position:absolute;left:12%;top:8%;font-size:2.4cqw;color:var(--blue);transform:rotate(-14deg);animation:bob 2.4s ease-in-out infinite}
+.vinyl-note.vn2{left:auto;right:10%;top:auto;bottom:18%;color:var(--orange);font-size:2cqw;animation-delay:.8s}
+@keyframes bob{50%{transform:rotate(8deg) translateY(-.8cqw)}}
+
+/* ============ 7 工作方式 ============ */
+.how-flow{position:relative;z-index:2;flex:1;display:flex;align-items:center;justify-content:center;gap:.4cqw}
+.how-step{flex:1;max-width:11.5cqw;background:#fff;border:var(--bd);border-radius:.9cqw;padding:1.2cqw 1cqw 1.1cqw;box-shadow:.42cqw .42cqw 0 var(--hc);transform:rotate(var(--hr))}
+.how-step:nth-child(3){transform:rotate(var(--hr)) translateY(1.1cqw)}
+.how-step:nth-child(7){transform:rotate(var(--hr)) translateY(1.1cqw)}
+.how-step b{display:inline-block;font-size:.66cqw;letter-spacing:.16em;font-weight:700;background:var(--hc);border:var(--bd);border-radius:.3cqw;padding:.28cqw .6cqw}
+.how-step h3{font-family:"ZCOOL QingKe HuangYou",sans-serif;font-size:clamp(1.1cqw,1.55cqw,1.8cqw);margin:.8cqw 0 .6cqw}
+.how-step p{font-size:clamp(.7cqw,.9cqw,1cqw);line-height:1.6;color:rgba(20,20,20,.68);font-family:"Noto Sans SC",sans-serif;font-weight:500}
+.how-time{display:block;margin-top:.8cqw;font-size:.68cqw;font-weight:700;color:rgba(20,20,20,.5);letter-spacing:.08em;font-family:"Noto Sans SC",sans-serif}
+.how-zig{flex:none;width:2.6cqw;height:1.2cqw;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='12'%3E%3Cpath d='M0 6 L6.5 1 L13 6 L19.5 1 L26 6' fill='none' stroke='%23141414' stroke-width='2.6' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:repeat-x;background-size:auto 100%}
+.how-zig.zz-down{transform:scaleY(-1)}
+.how-note{position:relative;z-index:2;margin-top:1.3cqw;align-self:center;padding:.8cqw 1.6cqw;background:var(--ink);color:var(--paper);border-radius:.6cqw;font-size:clamp(.85cqw,1.1cqw,1.25cqw);box-shadow:.35cqw .35cqw 0 var(--pink);transform:rotate(-.5deg);font-family:"Noto Sans SC",sans-serif;font-weight:500}
+.how-note strong{color:var(--yellow)}
+
+/* ============ 8 团队 ============ */
+.team-row{position:relative;z-index:2;flex:1;display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(.7cqw,1.2cqw,1.4cqw);align-content:center}
+.mate{background:#fff;border:var(--bd);border-radius:.9cqw;padding:1.2cqw .8cqw 1.1cqw;text-align:center;box-shadow:.4cqw .4cqw 0 var(--mc);transform:rotate(var(--mr));transition:transform .2s}
+.mate:hover{transform:rotate(0) scale(1.05)}
+.mascot{position:relative;width:4.6cqw;height:4.6cqw;margin:0 auto 1cqw}
+.mascot i{position:absolute}
+.m-tri{background:var(--pink);clip-path:polygon(50% 4%,98% 96%,2% 96%);filter:drop-shadow(.14cqw .14cqw 0 var(--ink))}
+.m-tri i{width:.5cqw;height:.5cqw;border-radius:50%;background:var(--ink);top:58%}
+.m-tri i:first-child{left:30%}.m-tri i:last-child{right:30%}
+.m-ring{border:.6cqw solid var(--blue);border-radius:50%;box-shadow:.14cqw .14cqw 0 var(--ink)}
+.m-ring i{width:.45cqw;height:.45cqw;border-radius:50%;background:var(--ink);top:38%}
+.m-ring i:first-child{left:26%}.m-ring i:last-child{right:26%}
+.m-pop{background:var(--yellow);border:var(--bd);border-radius:48% 52% 45% 55%/58% 52% 48% 42%;box-shadow:.14cqw .14cqw 0 var(--ink)}
+.m-pop i{width:.5cqw;height:.5cqw;border-radius:50%;background:var(--ink);top:42%}
+.m-pop i:first-child{left:24%}.m-pop i:last-child{right:24%}
+.m-semi{background:var(--mint);border:var(--bd);border-radius:4.6cqw 4.6cqw 1cqw 1cqw;box-shadow:.14cqw .14cqw 0 rgba(20,20,20,.35)}
+.m-semi i{width:.48cqw;height:.48cqw;border-radius:50%;background:var(--ink);top:34%}
+.m-semi i:first-child{left:26%}.m-semi i:last-child{right:26%}
+.m-plus{transform:rotate(45deg) scale(.92)}
+.m-plus:before,.m-plus:after{content:"";position:absolute;background:var(--orange);border:.16cqw solid var(--ink)}
+.m-plus:before{left:50%;top:0;width:1.5cqw;height:100%;transform:translateX(-50%);border-radius:.5cqw}
+.m-plus:after{top:50%;left:0;height:1.5cqw;width:100%;transform:translateY(-50%);border-radius:.5cqw}
+.m-plus i{width:.45cqw;height:.45cqw;border-radius:50%;background:var(--ink);top:24%;z-index:2;transform:rotate(-45deg)}
+.m-plus i:first-child{left:44%;top:16%}.m-plus i:last-child{left:44%;top:auto;bottom:16%}
+.mate h3{font-family:"ZCOOL QingKe HuangYou",sans-serif;font-size:clamp(1.05cqw,1.45cqw,1.7cqw)}
+.mate-role{display:block;margin:.4cqw 0 .7cqw;font-size:clamp(.62cqw,.78cqw,.88cqw);font-weight:700;color:var(--mc);letter-spacing:.05em;font-family:"Noto Sans SC",sans-serif}
+.mate p{font-size:clamp(.64cqw,.82cqw,.92cqw);line-height:1.6;color:rgba(20,20,20,.66);font-family:"Noto Sans SC",sans-serif;font-weight:500}
+
+/* ============ 9 客户与伙伴 ============ */
+.logo-wall{position:relative;z-index:2;flex:1;display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(.7cqw,1.2cqw,1.4cqw);align-content:center}
+.lcard{display:flex;flex-direction:column;align-items:center;gap:.5cqw;background:#fff;border:var(--bd);border-radius:.8cqw;padding:1.1cqw .8cqw .9cqw;box-shadow:.32cqw .32cqw 0 var(--lc);transition:transform .2s}
+.lcard:nth-child(odd){transform:rotate(-.8deg)}
+.lcard:nth-child(even){transform:rotate(.7deg)}
+.lcard:hover{transform:rotate(0) scale(1.05)}
+.lg{width:2.6cqw;height:2.6cqw;position:relative;flex:none}
+.lg-burst{background:var(--lc);clip-path:polygon(50% 0,61% 18%,82% 8%,78% 30%,100% 32%,86% 50%,100% 68%,78% 70%,82% 92%,61% 82%,50% 100%,39% 82%,18% 92%,22% 70%,0 68%,14% 50%,0 32%,22% 30%,18% 8%,39% 18%)}
+.lg-disc{border-radius:50%;background:repeating-radial-gradient(circle,var(--lc) 0 .3cqw,#fff .3cqw .55cqw);border:.16cqw solid var(--ink)}
+.lg-sun{border-radius:50%;background:var(--lc);border:.16cqw solid var(--ink);box-shadow:0 0 0 .45cqw #fff,0 0 0 .6cqw var(--lc)}
+.lg-leaf{background:var(--lc);border-radius:0 60% 0 60%;border:.16cqw solid var(--ink);transform:rotate(45deg)}
+.lg-cat{background:var(--lc);border:.16cqw solid var(--ink);border-radius:50% 50% 46% 54%/62% 62% 40% 40%;clip-path:none}
+.lg-cat:before,.lg-cat:after{content:"";position:absolute;top:-.55cqw;width:0;height:0;border-left:.5cqw solid transparent;border-right:.5cqw solid transparent;border-bottom:.8cqw solid var(--lc)}
+.lg-cat:before{left:.2cqw;transform:rotate(-18deg)}.lg-cat:after{right:.2cqw;transform:rotate(18deg)}
+.lg-moon{border-radius:50%;background:var(--lc);border:.16cqw solid var(--ink)}
+.lg-moon:after{content:"";position:absolute;right:-.15cqw;top:-.2cqw;width:2cqw;height:2cqw;border-radius:50%;background:#fff}
+.lg-bolt{background:var(--lc);clip-path:polygon(62% 0,20% 58%,44% 58%,34% 100%,80% 40%,54% 40%);filter:drop-shadow(.1cqw .1cqw 0 var(--ink))}
+.lg-pop{background:var(--lc);border:.16cqw solid var(--ink);border-radius:46% 54% 52% 48%/58% 46% 54% 42%}
+.lcard b{font-family:"ZCOOL QingKe HuangYou",sans-serif;font-size:clamp(.95cqw,1.25cqw,1.45cqw)}
+.lcard i{font-style:normal;font-size:clamp(.62cqw,.76cqw,.85cqw);color:rgba(20,20,20,.58);font-family:"Noto Sans SC",sans-serif;font-weight:500}
+.clients-note{position:relative;z-index:2;margin-top:1.2cqw;text-align:center;font-size:clamp(.78cqw,1cqw,1.15cqw);color:rgba(20,20,20,.7);font-family:"Noto Sans SC",sans-serif;font-weight:500}
+
+/* ============ 10 尾页 ============ */
+.end-inner{position:relative;z-index:2;text-align:center;width:100%}
+.big-bang{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);width:58cqw;height:58cqw;border-radius:50%;background:repeating-conic-gradient(var(--pink) 0 9deg,rgba(0,0,0,0) 9deg 20deg);opacity:.32;animation:spinburst 40s linear infinite;pointer-events:none}
+.end h2{margin-top:1.6cqw;font-family:"ZCOOL QingKe HuangYou",sans-serif;font-size:clamp(3.2cqw,5.8cqw,6.8cqw);line-height:1.15;font-weight:400}
+.end-sub{margin-top:1.2cqw;font-size:clamp(.95cqw,1.3cqw,1.5cqw);color:rgba(20,20,20,.72);font-family:"Noto Sans SC",sans-serif;font-weight:500}
+.contact{display:flex;justify-content:center;gap:clamp(1.5cqw,3.5cqw,4.5cqw);margin-top:clamp(1.8cqw,3cqw,3.6cqw);padding-top:1.5cqw;border-top:.2cqw solid var(--ink)}
+.contact div{display:flex;flex-direction:column;gap:.45cqw}
+.contact span{font-size:.8cqw;color:rgba(20,20,20,.55);letter-spacing:.1em;font-family:"Noto Sans SC",sans-serif}
+.contact strong{font-size:clamp(.9cqw,1.15cqw,1.35cqw)}
+.thanks{margin-top:clamp(1.6cqw,2.6cqw,3.2cqw);font-family:"ZCOOL QingKe HuangYou",sans-serif;font-size:clamp(1cqw,1.4cqw,1.6cqw);color:var(--pink);letter-spacing:.1em}
+
+/* ============ 控制台 ============ */
+.controls{position:fixed;bottom:1.5cqw;left:50%;transform:translateX(-50%);z-index:20;display:flex;align-items:center;gap:1cqw;padding:.5cqw .83cqw;border-radius:999px;background:rgba(253,251,244,.92);border:.16cqw solid var(--ink);box-shadow:.3cqw .3cqw 0 rgba(20,20,20,.35)}
+.controls button{width:2.5cqw;height:2.5cqw;border:.14cqw solid var(--ink);border-radius:50%;background:#fff;color:var(--ink);font-size:1.6cqw;line-height:1;cursor:pointer}
+.controls button:hover{background:var(--yellow)}
+.controls .grid-btn{font-size:1.2cqw}
+.page-indicator{font-size:.92cqw;color:rgba(20,20,20,.6);letter-spacing:.08em;min-width:3.7cqw;text-align:center;font-weight:700}
+.page-indicator b{color:var(--ink);font-size:1.1cqw}
+.unit-label{position:fixed;left:1.7cqw;bottom:1.7cqw;font-size:.83cqw;color:#8d8578;letter-spacing:.12em;z-index:10;font-family:"Noto Sans SC",sans-serif}
+.progress{position:fixed;left:0;bottom:0;height:.35cqw;background:linear-gradient(90deg,var(--pink),var(--yellow),var(--mint),var(--blue));z-index:30;transition:width .35s;width:10%}
+.overview{position:fixed;inset:0;z-index:40;background:rgba(28,26,23,.94);backdrop-filter:blur(10px);display:none;padding:4vh 4vw;overflow:auto}
+.overview.open{display:block}
+.ov-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.3cqw;max-width:100cqw;margin:auto}
+.ov-card{aspect-ratio:16/9;border:.16cqw solid var(--ink);border-radius:.7cqw;background:var(--paper);color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.8cqw;cursor:pointer;box-shadow:.3cqw .3cqw 0 rgba(255,107,157,.6)}
+.ov-card:hover{background:var(--yellow)}
+.ov-card b{font-size:2.3cqw;color:var(--pink);font-family:"ZCOOL QingKe HuangYou",sans-serif}
+.ov-card span{font-size:.92cqw;color:rgba(20,20,20,.65);font-family:"Noto Sans SC",sans-serif}
+@media(max-width:700px){.ov-grid{grid-template-columns:repeat(2,1fr)}.unit-label{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}

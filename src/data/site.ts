@@ -55,6 +55,17 @@ export interface ChangelogEntry {
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    version: 'v2.3.0',
+    date: '2026-12-03',
+    title: 'PPT 模板达 30 套，设计史经典三流派',
+    summary: '包豪斯、孟菲斯、装饰艺术——三个设计史上的经典流派齐聚画廊。',
+    changes: [
+      { type: '新增', text: '包豪斯风工作坊介绍：红黄蓝三原色 + 圆三角方基本形构成，10 页构成主义版式' },
+      { type: '新增', text: '孟菲斯风创意工作室：糖果五色 + 黑色粗轮廓 + 水磨石纹理，10 页视觉轰炸版式' },
+      { type: '新增', text: 'Art Deco 风颁奖典礼：墨绿黑 + 金色放射光线 + 阶梯边框，10 页盖茨比奢华版式' },
+    ],
+  },
+  {
     version: 'v2.2.0',
     date: '2026-12-03',
     title: 'PPT 模板达 27 套，侘寂/图鉴/黑色电影',
