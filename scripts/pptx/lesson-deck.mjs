@@ -117,7 +117,11 @@ export async function build() {
     const pts = [[1.4, 5.2], [2.4, 5.1], [3.4, 5.25], [4.4, 4.9], [5.4, 5.0], [6.4, 4.6], [7.4, 4.4], [8.4, 4.0], [9.4, 3.5], [10.4, 3.0], [11.4, 2.5]];
     for (let i = 0; i < pts.length - 1; i++) {
       const [x1, y1] = pts[i], [x2, y2] = pts[i + 1];
-      s.addShape(pptx.ShapeType.line, { x: x1, y: y1, w: x2 - x1, h: y2 - y1, line: { color: C.red, width: 3 } });
+      const up = y2 < y1; // 向上的线段：取正高度 + 垂直翻转（OOXML 不允许负的 cy）
+      s.addShape(pptx.ShapeType.line, {
+        x: x1, y: up ? y2 : y1, w: x2 - x1, h: Math.abs(y2 - y1), flipV: up,
+        line: { color: C.red, width: 3 },
+      });
     }
     ['1880', '1920', '1960', '2000', '2024'].forEach((l, i) =>
       txt(s, l, 1.2 + i * 2.5, 5.3, 1.2, 0.3, { fontSize: 10, color: '9AABA3', align: 'center' }));
