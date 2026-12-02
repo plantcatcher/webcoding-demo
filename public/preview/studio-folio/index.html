@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>形而上 · 独立设计工作室</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="cursor" id="cursor" aria-hidden="true"></div>
+<header class="top">
+  <a class="brand" href="#top" aria-label="形而上首页"><span class="logo">形</span><span class="brand-text">形而上<i>/ META FORM</i></span></a>
+  <nav class="nav"><a href="#work">作品</a><a href="#services">服务</a><a href="#about">关于</a><a href="#contact">联系</a></nav>
+  <button class="contact-btn" id="topContact">聊个新项目 <span>↗</span></button>
+  <button class="burger" id="burger" aria-label="菜单">☰</button>
+</header>
+<div class="mobile-nav" id="mobileNav"><a href="#work">作品</a><a href="#services">服务</a><a href="#about">关于</a><a href="#contact">联系</a></div>
+
+<main id="top">
+  <section class="hero">
+    <div class="hero-meta"><span class="live">● AVAILABLE FOR WORK</span><span>上海 · 远程协作</span></div>
+    <h1 class="hero-title"><span class="line"><span>好设计</span></span><span class="line"><span><em>会说话</em><b>。</b></span></span></h1>
+    <div class="hero-bottom">
+      <p>我们是形而上，一间小而固执的独立设计工作室。<br>用品牌、界面与动效，把复杂的想法讲明白。</p>
+      <a class="scroll-cue" href="#work"><span class="mouse"><i></i></span>向下看作品</a>
+    </div>
+    <div class="hero-blob" aria-hidden="true"></div>
+    <div class="hero-sticker" aria-hidden="true">DESIGN<br>WITH<br>SOUL ✳</div>
+  </section>
+
+  <section class="marquee"><div class="marquee-in">BRANDING ✳ DIGITAL ✳ MOTION ✳ PACKAGING ✳ BRANDING ✳ DIGITAL ✳ MOTION ✳ PACKAGING ✳ </div></section>
+
+  <section class="work" id="work">
+    <div class="sec-head"><div><p class="eyebrow">SELECTED WORK / 2023—2026</p><h2>精选作品</h2></div><p class="sec-count" id="workCount">06 PROJECTS</p></div>
+    <div class="filters" id="filters"><button class="active" data-f="all">全部</button><button data-f="brand">品牌</button><button data-f="web">网站</button><button data-f="motion">动效</button><button data-f="package">包装</button></div>
+    <div class="work-grid" id="workGrid"></div>
+  </section>
+
+  <section class="services" id="services">
+    <p class="eyebrow">WHAT WE DO</p><h2>我们做什么</h2>
+    <div class="service-list">
+      <article><span>01</span><div><h3>品牌识别</h3><p>从定位、命名到视觉系统，建立能长期生长的品牌语言。</p></div><b>↗</b></article>
+      <article><span>02</span><div><h3>数字产品</h3><p>网站与 App 的体验设计，兼顾好看、好用与好维护。</p></div><b>↗</b></article>
+      <article><span>03</span><div><h3>动效与影像</h3><p>让关键瞬间动起来：开场动画、产品演示、社交内容。</p></div><b>↗</b></article>
+      <article><span>04</span><div><h3>包装与空间</h3><p>把品牌带到货架与现场，从纸面延伸到真实触感。</p></div><b>↗</b></article>
+    </div>
+  </section>
+
+  <section class="about" id="about">
+    <div class="about-left"><div class="portrait"><div class="face">◕‿◕</div><span class="portrait-tag">Hi, we are 形而上 👋</span></div></div>
+    <div class="about-right"><p class="eyebrow">ABOUT US</p><h2>小团队，<br>较真一点。</h2><p>成立于 2021 年，由三位来自品牌与互联网背景的设计师组成。我们拒绝流水线作业，每个项目都由主创全程跟进。</p>
+      <div class="about-stats"><div><b>48</b><span>完成项目</span></div><div><b>12</b><span>设计奖项</span></div><div><b>9</b><span>长期客户</span></div></div>
+      <div class="clients"><span>合作过</span><b>NEON</b><b>山也</b><b>LOOP</b><b>拾光</b><b>KINO</b></div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <p class="eyebrow">HAVE A PROJECT?</p><h2>有个想法？<br><em>一起把它做出来。</em></h2>
+    <a class="big-mail" href="mailto:hello@metaform.studio">hello@metaform.studio <span>↗</span></a>
+    <p class="contact-note">通常 24 小时内回复 · 也欢迎来工作室喝杯咖啡</p>
+  </section>
+</main>
+<footer><span>© 2026 形而上 META FORM STUDIO</span><span>Made with ✳ & coffee in Shanghai</span></footer>
+
+<div class="case-mask" id="caseMask" hidden></div>
+<aside class="case-panel" id="casePanel" aria-hidden="true">
+  <button class="case-close" id="caseClose" aria-label="关闭">×</button>
+  <div id="caseBody"></div>
+</aside>
+<div class="toast" id="toast" role="status"></div>
+<script src="app.js"></script>
+</body>
+</html>

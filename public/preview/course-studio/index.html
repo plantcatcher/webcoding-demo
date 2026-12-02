@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>From Zero · 从零开始的 AI 应用实战课</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700;900&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="bg-grid" aria-hidden="true"></div>
+<header class="top">
+  <a class="brand" href="#"><span class="mark">F<span>0</span></span><span>From Zero<small>实战派在线课程</small></span></a>
+  <nav><a href="#outline">课程大纲</a><a href="#results">学员成果</a><a href="#faq">常见问题</a></nav>
+  <a class="nav-cta" href="#enroll">立即报名 ↗</a>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="hero-left">
+      <div class="badge"><span>●</span> 2026 春季班 · 限量 200 席</div>
+      <h1>别再只看教程了。<br><em>做出你的第一个 AI 应用。</em></h1>
+      <p class="sub">8 周实战 · 从提示词到部署上线 · 全程项目驱动。跟着一线工程师，把一个想法真正变成能给别人用的产品。</p>
+      <div class="hero-cta"><a class="btn primary" href="#enroll">抢先报名 <span>→</span></a><a class="btn ghost" href="#outline">先看课程大纲</a></div>
+      <div class="social-proof"><div class="avatars"><span>陈</span><span>李</span><span>王</span><span>赵</span><span>+</span></div><p><b>4.9 / 5</b> · 来自 1,286 位学员的评价</p></div>
+    </div>
+    <div class="hero-right">
+      <div class="course-card">
+        <div class="cc-top"><span class="cc-tag">BESTSELLER</span><span class="cc-price">¥ <b>1,299</b></span></div>
+        <div class="cc-visual">
+          <div class="code-window"><div class="cw-head"><i></i><i></i><i></i><span>app.js</span></div><pre><span class="c1">const</span> app = <span class="c2">createAI</span>({
+  model: <span class="c3">'claude'</span>,
+  tools: [<span class="c3">'search'</span>, <span class="c3">'code'</span>],
+  onMessage: <span class="c2">render</span>
+});
+
+app.<span class="c2">run</span>(<span class="c3">'帮我做一个天气应用'</span>);
+<span class="c4">// ✓ 已生成并部署</span></pre></div>
+        </div>
+        <div class="cc-body"><h3>AI 应用开发实战营</h3><div class="cc-meta"><span>⏱ 8 周 · 每周 2 次直播</span><span>👥 1,286 人在学</span></div>
+          <div class="cc-bar"><i id="enrollBar"></i></div><p class="cc-seats">本期名额 <b id="seatLeft">137</b> / 200 · 即将满员</p>
+          <a class="cc-btn" href="#enroll">立即加入 →</a>
+        </div>
+      </div>
+      <div class="float-badge fb1">🎓 结业证书</div><div class="float-badge fb2">💬 专属答疑群</div>
+    </div>
+  </section>
+
+  <section class="stats-strip"><div><b>8</b><span>周系统训练</span></div><div><b>24</b><span>节实战课程</span></div><div><b>6</b><span>个完整项目</span></div><div><b>92%</b><span>作业完成率</span></div></section>
+
+  <section class="outline" id="outline">
+    <div class="sec-head"><div><p class="eyebrow">CURRICULUM</p><h2>8 周，做出 6 个作品</h2></div><p>每周都有可交付的项目<br>学完即拥有完整作品集</p></div>
+    <div class="modules" id="modules"></div>
+  </section>
+
+  <section class="results" id="results">
+    <p class="eyebrow">STUDENT WORK</p><h2>他们已经做出来了</h2>
+    <div class="result-grid">
+      <article><div class="rs-art art-a"><span>🧠</span></div><div><b>AI 读书助手</b><p>上传 PDF，自动生成思维导图与问答</p><small>学员 @小林 · 第 3 周作品</small></div></article>
+      <article><div class="rs-art art-b"><span>🛒</span></div><div><b>智能客服 Demo</b><p>接入知识库，自动回复常见售后问题</p><small>学员 @阿哲 · 第 5 周作品</small></div></article>
+      <article><div class="rs-art art-c"><span>📊</span></div><div><b>数据解读 Agent</b><p>上传表格，用自然语言问出业务洞察</p><small>学员 @Mia · 第 7 周作品</small></div></article>
+    </div>
+    <blockquote>“以前收藏了 200 个教程，一个都没做完。这里每周都要交作业，8 周后我竟然真的有了一个能用的产品。”<cite>— 学员 陈同学 · 后端工程师</cite></blockquote>
+  </section>
+
+  <section class="faq" id="faq">
+    <p class="eyebrow">FAQ</p><h2>你可能想问</h2>
+    <div class="faq-list" id="faqList">
+      <details open><summary>完全零基础可以学吗？<span>+</span></summary><p>可以。课程从环境配置和提示词基础讲起，但需要一点点编程常识（会写简单的 JavaScript 或 Python 即可）。开课前有一份 2 小时的预备指南。</p></details>
+      <details><summary>每周需要投入多少时间？<span>+</span></summary><p>建议每周 6–8 小时：2 小时直播、3–4 小时项目实操、1 小时作业与讨论。直播都有回放，时间冲突不影响学习。</p></details>
+      <details><summary>课程用完什么工具？需要付费吗？<span>+</span></summary><p>主要使用免费额度的 API 与开源工具即可完成全部作业。付费部分会提供替代方案，8 周总成本可控制在 100 元以内。</p></details>
+      <details><summary>不上线 App Store 也算完成吗？<span>+</span></summary><p>当然。课程的重点是「做出能用的东西」，部署到免费云平台生成可访问链接就算完成，上架不是必需项。</p></details>
+    </div>
+  </section>
+
+  <section class="enroll" id="enroll">
+    <div class="enroll-inner"><p class="eyebrow">LAST STEP</p><h2>下一期开课：<em>2026.12.15</em></h2><p class="enroll-sub">早晚班可选 · 开课前 7 天可无条件退款</p>
+      <form class="enroll-form" id="enrollForm"><input id="enrollEmail" type="email" placeholder="输入邮箱，锁定早鸟价" required><button type="submit">锁定名额 →</button></form>
+      <p class="enroll-note" id="enrollNote">早鸟价 ¥1,299 · 恢复原价 ¥1,699 · 演示页面不会产生真实订单</p>
+    </div>
+  </section>
+</main>
+<footer><span>© 2026 From Zero Academy</span><span>学以致用 · 做出来才算学会</span></footer>
+<div class="toast" id="toast" role="status"></div>
+<script src="app.js"></script>
+</body>
+</html>

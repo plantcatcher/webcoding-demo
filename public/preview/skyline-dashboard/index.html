@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>航迹 SkyTrace · 航班运营监控台</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <span class="brand-mark">✈</span>
+      <div><b>航迹 <i>SkyTrace</i></b><small>FLIGHT OPERATIONS</small></div>
+    </div>
+    <nav class="side-nav">
+      <span class="nav-caption">工作台</span>
+      <a href="#" class="active"><span>◫</span> 实时态势</a>
+      <a href="#flights"><span>✈</span> 航班列表 <em id="navCount">—</em></a>
+      <a href="#alerts"><span>△</span> 告警中心 <em class="warn">3</em></a>
+      <span class="nav-caption">分析</span>
+      <a href="#routes"><span>◎</span> 航线网络</a>
+      <a href="#metrics"><span>▥</span> 运行报表</a>
+      <span class="nav-caption">系统</span>
+      <a href="#"><span>⚙</span> 设置</a>
+    </nav>
+    <div class="side-foot">
+      <div class="shift-card">
+        <span class="live-dot"></span>
+        <div><b>值班中</b><small>华东管制区 · 早班</small></div>
+      </div>
+      <div class="operator"><span class="op-avatar">林</span><div><b>林航</b><small>高级调度员</small></div></div>
+    </div>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <button class="icon-btn menu-btn" id="menuBtn" aria-label="菜单">☰</button>
+      <div>
+        <h1>实时态势</h1>
+        <p id="clock">— · 华东空域运行总览</p>
+      </div>
+      <div class="top-actions">
+        <label class="search"><span>⌕</span><input id="search" type="search" placeholder="搜索航班号 / 城市" autocomplete="off"></label>
+        <button class="icon-btn" id="soundBtn" title="声音提示" aria-label="声音提示">♪</button>
+        <button class="primary-btn" id="refreshBtn">↻ 刷新数据</button>
+      </div>
+    </header>
+
+    <div class="content">
+      <section class="kpis" id="metrics">
+        <article class="kpi">
+          <div class="kpi-top"><span>在空航班</span><span class="badge up">● LIVE</span></div>
+          <strong class="mono" id="kpiAir">0</strong>
+          <div class="kpi-foot"><span class="spark" data-seed="1"></span><small>较昨日 <b class="green">+8.2%</b></small></div>
+        </article>
+        <article class="kpi">
+          <div class="kpi-top"><span>准点率</span><span class="badge">近 24h</span></div>
+          <strong class="mono"><span id="kpiOnTime">0</span><i>%</i></strong>
+          <div class="kpi-foot"><span class="spark" data-seed="2"></span><small>目标 90% <b class="green">✓ 达标</b></small></div>
+        </article>
+        <article class="kpi">
+          <div class="kpi-top"><span>平均延误</span><span class="badge">分钟</span></div>
+          <strong class="mono"><span id="kpiDelay">0</span><i>m</i></strong>
+          <div class="kpi-foot"><span class="spark" data-seed="3"></span><small>较上周 <b class="green">−3.1%</b></small></div>
+        </article>
+        <article class="kpi">
+          <div class="kpi-top"><span>今日起降</span><span class="badge">架次</span></div>
+          <strong class="mono" id="kpiMovements">0</strong>
+          <div class="kpi-foot"><span class="spark" data-seed="4"></span><small>预计全天 1,280</small></div>
+        </article>
+      </section>
+
+      <section class="radar-panel">
+        <div class="panel-head">
+          <div><h2>空域雷达</h2><p>华东区域 · 实时航班位置模拟</p></div>
+          <div class="radar-legend"><span><i class="lg-green"></i>正常</span><span><i class="lg-amber"></i>延误</span><span><i class="lg-red"></i>告警</span></div>
+        </div>
+        <div class="radar-wrap">
+          <div class="sweep"></div>
+          <svg class="radar-svg" viewBox="0 0 800 420" preserveAspectRatio="xMidYMid meet" aria-label="雷达图">
+            <defs>
+              <pattern id="grid" width="80" height="80" patternUnits="userSpaceOnUse"><path d="M80 0H0V80" fill="none" stroke="rgba(110,231,183,.09)" stroke-width="1"/></pattern>
+            </defs>
+            <rect width="800" height="420" fill="url(#grid)"/>
+            <g fill="none" stroke="rgba(110,231,183,.13)">
+              <ellipse cx="400" cy="210" rx="130" ry="130"/><ellipse cx="400" cy="210" rx="255" ry="180"/><ellipse cx="400" cy="210" rx="375" ry="210"/>
+              <path d="M400 0V420M0 210H800"/>
+            </g>
+            <path id="routeLayer" fill="none" stroke="rgba(110,231,183,.22)" stroke-width="1.5" stroke-dasharray="4 5"/>
+            <g id="planeLayer"></g>
+          </svg>
+          <div class="radar-tag tag-sh">SHA 上海</div>
+          <div class="radar-tag tag-hz">HGH 杭州</div>
+          <div class="radar-tag tag-nj">NKG 南京</div>
+          <div class="radar-tag tag-hf">HFE 合肥</div>
+        </div>
+      </section>
+
+      <div class="lower-grid">
+        <section class="panel" id="flights">
+          <div class="panel-head">
+            <div><h2>航班监控</h2><p>点击行查看详情</p></div>
+            <div class="filter-tabs" id="filterTabs">
+              <button class="active" data-filter="all">全部</button>
+              <button data-filter="normal">正常</button>
+              <button data-filter="delayed">延误</button>
+              <button data-filter="warning">告警</button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>航班</th><th>航线</th><th>状态</th><th>ETA</th><th>延误</th></tr></thead>
+              <tbody id="flightRows"></tbody>
+            </table>
+          </div>
+          <p class="empty" id="empty" hidden>没有匹配的航班</p>
+        </section>
+
+        <div class="side-stack">
+          <section class="panel" id="alerts">
+            <div class="panel-head"><div><h2>告警中心</h2><p>需关注事件</p></div><span class="alert-count">3</span></div>
+            <ul class="alerts" id="alertList">
+              <li class="critical"><span class="alert-icon">!</span><div><b>CCA1832 高度偏差</b><small>2 分钟前 · 偏离指令高度 300ft</small></div></li>
+              <li class="major"><span class="alert-icon">△</span><div><b>CSN6215 流控等待</b><small>6 分钟前 · 预计延误 18 分钟</small></div></li>
+              <li class="minor"><span class="alert-icon">~</span><div><b>浦东机场 阵风增强</b><small>11 分钟前 · 12m/s 阵风</small></div></li>
+            </ul>
+          </section>
+          <section class="panel" id="routes">
+            <div class="panel-head"><div><h2>热门航线</h2><p>今日流量占比</p></div></div>
+            <ul class="routes" id="routesList"></ul>
+          </section>
+        </div>
+      </div>
+      <footer class="page-foot">数据为演示模拟 · 航迹 SkyTrace 仪表盘模板 · <span id="statusText">系统正常</span></footer>
+    </div>
+  </div>
+</div>
+<div class="drawer-mask" id="mask" hidden></div>
+<aside class="drawer" id="drawer" aria-hidden="true">
+  <button class="drawer-close" id="drawerClose" aria-label="关闭">×</button>
+  <div id="drawerBody"></div>
+</aside>
+<div class="toast" id="toast" role="status"></div>
+<script src="app.js"></script>
+</body>
+</html>

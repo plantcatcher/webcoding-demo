@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>专注 · 番茄钟与任务清单</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="ambient"><span></span><span></span><span></span></div>
+<div class="app">
+  <header class="top">
+    <div class="brand"><span class="brand-icon">◷</span><div><b>专注 <i>Focus</i></b><small>DEEP WORK SPACE</small></div></div>
+    <div class="top-right"><span class="today" id="today">—</span><button class="sound-btn" id="soundBtn" aria-label="切换音效">♪ 音效开</button></div>
+  </header>
+
+  <main>
+    <section class="timer-section">
+      <div class="mode-tabs" id="modeTabs">
+        <button data-mode="focus" class="active">专注 <span>25:00</span></button>
+        <button data-mode="short">短休息 <span>05:00</span></button>
+        <button data-mode="long">长休息 <span>15:00</span></button>
+      </div>
+
+      <div class="clock-wrap" id="clockWrap">
+        <svg class="ring" viewBox="0 0 320 320" aria-hidden="true">
+          <defs><linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#6ee7b7"/><stop offset="1" stop-color="#38bdf8"/></linearGradient></defs>
+          <circle class="ring-track" cx="160" cy="160" r="142"/>
+          <circle class="ring-progress" id="ringProgress" cx="160" cy="160" r="142"/>
+        </svg>
+        <div class="clock-inner">
+          <span class="clock-label" id="clockLabel">保持专注</span>
+          <div class="time mono" id="time">25:00</div>
+          <span class="clock-sub" id="clockSub">第 1 个番茄 · 25 分钟</span>
+        </div>
+        <div class="deco-dot d1"></div><div class="deco-dot d2"></div>
+      </div>
+
+      <div class="controls">
+        <button class="btn-reset" id="resetBtn" aria-label="重置">↺</button>
+        <button class="btn-main" id="startBtn"><span id="startIcon">▶</span><span id="startText">开始专注</span></button>
+        <button class="btn-skip" id="skipBtn" aria-label="跳过">⏭</button>
+      </div>
+      <p class="tip" id="tip">小提示：一次只做一件事，效率会高很多。</p>
+    </section>
+
+    <div class="panel-row">
+      <section class="panel tasks-panel">
+        <div class="panel-head"><div><h2>今日任务</h2><p id="taskSummary">0 / 0 已完成</p></div><span class="panel-ico">✓</span></div>
+        <form class="task-form" id="taskForm"><input id="taskInput" placeholder="添加今天要完成的事…" maxlength="60" autocomplete="off"><button type="submit" aria-label="添加任务">+</button></form>
+        <ul class="task-list" id="taskList"></ul>
+        <div class="task-foot"><div class="task-progress"><i id="taskBar"></i></div><button id="clearDone">清除已完成</button></div>
+      </section>
+
+      <section class="panel stats-panel">
+        <div class="panel-head"><div><h2>今日统计</h2><p>每一次专注都算数</p></div><span class="panel-ico">▥</span></div>
+        <div class="stats-grid">
+          <div class="stat"><span>完成番茄</span><b class="mono" id="statPomos">0</b><small>个</small></div>
+          <div class="stat"><span>专注时长</span><b class="mono" id="statMinutes">0</b><small>分钟</small></div>
+          <div class="stat"><span>连续天数</span><b class="mono" id="statStreak">1</b><small>天</small></div>
+          <div class="stat"><span>完成任务</span><b class="mono" id="statTasks">0</b><small>项</small></div>
+        </div>
+        <div class="week">
+          <p class="week-title">近 7 天专注分布</p>
+          <div class="week-bars" id="weekBars"></div>
+        </div>
+        <button class="reset-day" id="resetDay">重置今日数据</button>
+      </section>
+    </div>
+    <p class="foot-note"> localStorage 本地保存 · 数据只留在这台设备上 · <span>专注模板演示</span></p>
+  </main>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script src="app.js"></script>
+</body>
+</html>

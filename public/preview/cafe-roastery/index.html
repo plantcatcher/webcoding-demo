@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>野 cups · 独立咖啡馆</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+<header class="top">
+  <a class="brand" href="#"><span class="cup">☕</span><span><b>野 cups</b><small>WILD CUP COFFEE</small></span></a>
+  <nav><a href="#menu">菜单</a><a href="#story">关于我们</a><a href="#visit">到店</a></nav>
+  <a class="order-btn" href="#menu">点单 <span>→</span></a>
+</header>
+<main>
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="kicker">ROASTED SLOWLY · SERVED SIMPLY</p>
+      <h1>一杯好咖啡，<br><em>值得慢慢等。</em></h1>
+      <p class="lead">我们在城市角落烘焙小批量精品豆，用最简单的方式，把你带回到产地清晨的那一口风味。</p>
+      <div class="hero-btns"><a class="btn dark" href="#menu">看看今日菜单</a><a class="btn line" href="#story">我们的故事</a></div>
+      <div class="hero-stats"><div><b>2016</b><span>开始烘焙</span></div><div><b>28</b><span>合作庄园</span></div><div><b>4.9</b><span>街坊评分</span></div></div>
+    </div>
+    <div class="hero-art">
+      <div class="steam"><i></i><i></i><i></i></div>
+      <div class="cup-art"><div class="coffee"><span class="latte"></span></div><div class="saucer"></div></div>
+      <div class="bean b1">✦</div><div class="bean b2">✦</div>
+      <div class="roast-badge"><b>小批量烘焙</b><span>每周二 / 周五</span></div>
+    </div>
+  </section>
+  <div class="ticker"><div class="ticker-in" id="ticker">今日推荐 · 埃塞俄比亚 水洗耶加雪菲 · 花香与柑橘 · 手冲 ¥32 &nbsp;·&nbsp; 本周豆单已更新 &nbsp;·&nbsp; 自带杯减 ¥3 &nbsp;·&nbsp; </div></div>
+  <section class="menu" id="menu">
+    <div class="sec-head"><div><p class="kicker">WHAT WE SERVE</p><h2>今日菜单</h2></div><p class="sec-note">所有饮品均可换燕麦奶 +¥4<br>菜单随季节豆单更新</p></div>
+    <div class="tabs" id="tabs"><button class="active" data-cat="all">全部</button><button data-cat="espresso">浓缩</button><button data-cat="filter">手冲</button><button data-cat="non">非咖啡</button><button data-cat="food">小食</button></div>
+    <div class="menu-grid" id="menuGrid"></div>
+  </section>
+  <section class="story" id="story">
+    <div class="story-art"><div class="sun"></div><div class="hill h1"></div><div class="hill h2"></div><div class="branch">🌿</div><div class="story-art-label">FROM FARM TO CUP</div></div>
+    <div class="story-copy"><p class="kicker">OUR STORY</p><h2>从一颗种子，<br>到一杯日常。</h2><p>我们每年飞往产地，和庄园主一起挑选批次、控制烘焙曲线。回来后在店里一遍遍杯测，直到它足够好，才端到你面前。</p><ul><li><span>01</span><b>直接贸易</b><small>没有中间商，价格透明回到种植者手中</small></li><li><span>02</span><b>新鲜烘焙</b><small>每周两炉，包装上印着确切的烘焙日期</small></li><li><span>03</span><b>街坊日常</b><small>不赶客人，角落的座位永远留给老朋友</small></li></ul></div>
+  </section>
+  <section class="voice"><div class="voice-mark">“</div><blockquote>这里的拿铁像一杯温柔的早晨。老板记得每个人的口味，也记得你上次说最近很累。</blockquote><p>— 常客 · 小满</p></section>
+  <section class="visit" id="visit">
+    <div><p class="kicker">COME SAY HI</p><h2>来坐坐吧</h2><p class="addr">上海市静安区愚园路 1088 号<br>周一至周日 08:00 – 19:00</p><div class="visit-actions"><a class="btn dark" href="#menu">在线点单</a><a class="btn line" href="#visit">导航到店</a></div></div>
+    <div class="map-card"><div class="map-grid"></div><div class="map-pin">📍</div><div class="map-label">野 cups · YUYUAN RD.</div></div>
+  </section>
+</main>
+<footer><b>野 cups</b><span>© 2026 WILD CUP COFFEE · 单页模板演示</span></footer>
+
+<!-- 点单弹窗 -->
+<div class="mask" id="mask" hidden></div>
+<div class="sheet" id="sheet" aria-hidden="true">
+  <button class="sheet-x" id="sheetX" aria-label="关闭">×</button>
+  <div class="sheet-inner">
+    <span class="dish-emoji" id="dishEmoji">☕</span>
+    <p class="kicker" id="dishCat">ESPRESSO</p><h2 id="dishName">拿铁</h2><p class="dish-desc" id="dishDesc"></p>
+    <div class="dish-price">¥ <b id="dishPrice">0</b></div>
+    <div class="opt-title">温度</div><div class="opts" id="tempOpts"><button class="active">热</button><button>冰</button><button>常温</button></div>
+    <div class="opt-title">奶基</div><div class="opts" id="milkOpts"><button class="active">全脂牛奶</button><button>燕麦奶 +¥4</button><button>不加奶</button></div>
+    <div class="qty"><span>数量</span><div><button id="minus">−</button><b id="qty">1</b><button id="plus">+</button></div></div>
+    <button class="add-btn" id="addBtn">加入订单 · ¥ <span id="addTotal">0</span></button>
+  </div>
+</div>
+<!-- 订单抽屉 -->
+<aside class="cart" id="cart" aria-hidden="true"><div class="cart-head"><h2>我的订单</h2><button id="cartX" aria-label="关闭">×</button></div><div class="cart-body" id="cartBody"></div><div class="cart-foot"><div><span>合计</span><b id="cartTotal">¥ 0</b></div><button id="checkout">去结算</button></div></aside>
+<div class="coffee-float" id="coffeeFloat">☕</div>
+<div class="toast" id="toast" role="status"></div>
+<script src="app.js"></script>
+</body>
+</html>
