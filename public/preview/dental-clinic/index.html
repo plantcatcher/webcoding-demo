@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>皓齿口腔 · 把每一颗牙当作作品</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;700;900&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+<header class="top" id="top">
+  <a class="brand" href="#">
+    <span class="brand-mark">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none"><path d="M12 3.5c-2 0-2.8 1-4.5 1C4.7 4.5 3 6.6 3 9.2c0 4.5 2.6 10.8 4.2 10.8 1.4 0 1.2-4 2.3-6 .4-.8 1-1.3 2.5-1.3s2.1.5 2.5 1.3c1.1 2 .9 6 2.3 6 1.6 0 4.2-6.3 4.2-10.8 0-2.6-1.7-4.7-4.5-4.7-1.7 0-2.5-1-4.5-1z" fill="#fff"/></svg>
+    </span>
+    <span class="brand-text"><b>皓齿口腔</b><small>BRIGHT SMILE DENTAL</small></span>
+  </a>
+  <nav id="nav">
+    <a href="#services">诊疗项目</a>
+    <a href="#implant">种植流程</a>
+    <a href="#doctors">医生团队</a>
+    <a href="#price">价格透明</a>
+    <a href="#voices">患者评价</a>
+  </nav>
+  <a class="reserve-btn" href="#book">在线挂号 <span>→</span></a>
+  <button class="burger" id="burger" aria-label="菜单">☰</button>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="kicker">医保定点 · 卫健委核准执业机构</p>
+      <h1>把每一颗牙<br>当作<em>作品</em>对待。</h1>
+      <p class="lead">种植、正畸、美白、儿牙四大中心，主任医师领衔团队。全程价格透明，治疗方案先确认再动手——看牙这件事，本不该让人紧张。</p>
+      <div class="hero-btns">
+        <a class="btn fire" href="#book">立即挂号</a>
+        <a class="btn line" href="#implant">看懂种植流程</a>
+      </div>
+      <div class="hero-stats">
+        <div><b data-count="98.6">0</b><span>种植五年成功率 %</span></div>
+        <div><b data-count="15000">0</b><span>累计诊疗案例</span></div>
+        <div><b data-count="12">0</b><span>位执业医师</span></div>
+      </div>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <div class="halo"></div>
+      <div class="tooth-hero" id="toothHero">
+        <svg viewBox="0 0 200 190" width="230" height="220">
+          <defs>
+            <linearGradient id="toothG" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#ffffff"/>
+              <stop offset=".55" stop-color="#eef6fd"/>
+              <stop offset="1" stop-color="#d4e7f7"/>
+            </linearGradient>
+          </defs>
+          <path class="tooth-shape" d="M100 18c-20 0-28 10-45 10C27 28 12 48 12 74c0 46 26 100 42 100 14 0 12-38 23-56 4-8 11-13 23-13s19 5 23 13c11 18 9 56 23 56 16 0 42-54 42-100 0-26-15-46-43-46-17 0-25-10-45-10z" fill="url(#toothG)" stroke="#bcd8ef" stroke-width="3"/>
+          <ellipse class="eye" cx="72" cy="82" rx="7" ry="9" fill="#2c4a63"/>
+          <ellipse class="eye" cx="128" cy="82" rx="7" ry="9" fill="#2c4a63"/>
+          <circle cx="74.5" cy="78.5" r="2.4" fill="#fff"/>
+          <circle cx="130.5" cy="78.5" r="2.4" fill="#fff"/>
+          <path class="smile" d="M78 108q22 18 44 0" stroke="#2c4a63" stroke-width="5" fill="none" stroke-linecap="round"/>
+          <ellipse cx="52" cy="98" rx="9" ry="5.5" fill="#ffd9d9" opacity=".8"/>
+          <ellipse cx="148" cy="98" rx="9" ry="5.5" fill="#ffd9d9" opacity=".8"/>
+        </svg>
+        <span class="sparkle sp1">✦</span>
+        <span class="sparkle sp2">✦</span>
+        <span class="sparkle sp3">✦</span>
+      </div>
+      <div class="float-card fc1"><b>数字化种植</b><span>3D 导板精准植入</span></div>
+      <div class="float-card fc2"><b>舒适化诊疗</b><span>笑气镇静 · 儿童友好</span></div>
+      <div class="cross-deco cd1">＋</div>
+      <div class="cross-deco cd2">＋</div>
+    </div>
+  </section>
+
+  <div class="ticker"><div class="ticker-in">本周种植牙公益筛查周 免费拍片检查 &nbsp;·&nbsp; 隐形矫正分期 0 首付 12 期免息 &nbsp;·&nbsp; 所有耗材扫码可溯源 假一赔十 &nbsp;·&nbsp; 儿童齿科周六增设涂氟公益专场 &nbsp;·&nbsp; </div></div>
+
+  <!-- 诊疗项目 -->
+  <section class="services" id="services">
+    <div class="sec-head">
+      <div><p class="kicker">TREATMENTS</p><h2>四大诊疗中心</h2></div>
+      <p class="sec-note">副主任医师以上亲诊<br>方案确认后再收费</p>
+    </div>
+    <div class="service-grid">
+      <article class="svc-card" data-goto="#implant">
+        <div class="svc-ico" style="background:linear-gradient(145deg,#bfe0f7,#6db3e8)">🦷</div>
+        <h3>种植牙中心<span class="svc-tag">医保部分可报</span></h3>
+        <p>瑞士/韩国双种植体系，3D 数字化导板微创植入，即拔即种当天戴牙。</p>
+        <div class="svc-foot"><span class="svc-price">¥<b>3980</b><small>起/颗</small></span><span class="svc-go">看种植流程 <span>→</span></span></div>
+      </article>
+      <article class="svc-card" data-goto="#book">
+        <div class="svc-ico" style="background:linear-gradient(145deg,#c4ecdd,#6fc7a3)">😁</div>
+        <h3>牙齿正畸中心<span class="svc-tag">0 首付分期</span></h3>
+        <p>金属自锁/隐形矫正双方案，口扫 5 分钟预见矫正后笑容，复诊提醒全程托管。</p>
+        <div class="svc-foot"><span class="svc-price">¥<b>12800</b><small>起/全口</small></span><span class="svc-go">预约面诊 <span>→</span></span></div>
+      </article>
+      <article class="svc-card" data-goto="#white">
+        <div class="svc-ico" style="background:linear-gradient(145deg,#d8e8fb,#9ec2ef)">✨</div>
+        <h3>美学美白中心<span class="svc-tag">午休式诊疗</span></h3>
+        <p>冷光美白 40 分钟提亮 4-8 个色阶，温和配方不酸牙，效果维持 1-2 年。</p>
+        <div class="svc-foot"><span class="svc-price">¥<b>980</b><small>起/次</small></span><span class="svc-go">看效果对比 <span>→</span></span></div>
+      </article>
+      <article class="svc-card" data-goto="#book">
+        <div class="svc-ico" style="background:linear-gradient(145deg,#ffe0c7,#f5b37e)">🧒</div>
+        <h3>儿童齿科中心<span class="svc-tag">行为引导</span></h3>
+        <p>涂氟、窝沟封闭、乳牙早矫。诊间配动画与奖励贴纸，让孩子主动张开嘴。</p>
+        <div class="svc-foot"><span class="svc-price">¥<b>99</b><small>起/次</small></span><span class="svc-go">预约儿牙 <span>→</span></span></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- 种植步骤可视化 -->
+  <section class="implant" id="implant">
+    <div class="sec-head light">
+      <div><p class="kicker">IMPLANT GUIDE</p><h2>种植牙，五步看懂</h2></div>
+      <p class="sec-note light-note">点击步骤<br>看牙齿剖面实时变化</p>
+    </div>
+    <div class="implant-layout">
+      <div class="svg-stage">
+        <svg id="implantSvg" viewBox="0 0 360 330" width="100%" style="max-width:420px">
+          <defs>
+            <linearGradient id="boneG" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#f2e3ce"/>
+              <stop offset="1" stop-color="#e2cbaa"/>
+            </linearGradient>
+            <linearGradient id="tiG" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#d7dee6"/>
+              <stop offset=".5" stop-color="#f4f7fa"/>
+              <stop offset="1" stop-color="#b9c4cf"/>
+            </linearGradient>
+            <linearGradient id="crownG" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#ffffff"/>
+              <stop offset="1" stop-color="#dfeefb"/>
+            </linearGradient>
+          </defs>
+          <!-- 牙槽骨 -->
+          <path d="M20 150 Q180 128 340 150 L340 310 L20 310 Z" fill="url(#boneG)"/>
+          <path d="M20 150 Q180 128 340 150" fill="none" stroke="#d4b48e" stroke-width="2"/>
+          <!-- 骨小梁纹理 -->
+          <g stroke="#d9bf9c" stroke-width="1.4" opacity=".55">
+            <path d="M45 200 q12 8 24 0"/><path d="M290 210 q12 8 24 0"/>
+            <path d="M60 250 q12 8 24 0"/><path d="M270 260 q12 8 24 0"/>
+            <path d="M120 280 q12 8 24 0"/><path d="M210 285 q12 8 24 0"/>
+          </g>
+          <!-- 牙龈 -->
+          <path id="gum" d="M20 150 Q180 128 340 150 L340 128 Q180 106 20 128 Z" fill="#f2a7a7"/>
+          <path d="M20 128 Q180 106 340 128" fill="none" stroke="#e08c8c" stroke-width="2"/>
+          <!-- 邻牙 左 -->
+          <g class="neighbor">
+            <path d="M62 128 c-4-34 8-58 26-58 s30 24 26 58 c-2 20-6 34-13 34 c-6 0-6-14-13-14 s-7 14-13 14 c-7 0-11-14-13-34z" fill="#fff" stroke="#c8dcec" stroke-width="2.5"/>
+            <path d="M75 162 l-4 60 q2 10 8 10 q6 0 7-10 l6-60z" fill="#f2f8fd" stroke="#c8dcec" stroke-width="2"/>
+            <path d="M101 162 l4 58 q2 10 8 10 q6 0 7-10 l-6-58z" fill="#f2f8fd" stroke="#c8dcec" stroke-width="2"/>
+          </g>
+          <!-- 邻牙 右 -->
+          <g class="neighbor">
+            <path d="M246 128 c-4-34 8-58 26-58 s30 24 26 58 c-2 20-6 34-13 34 c-6 0-6-14-13-14 s-7 14-13 14 c-7 0-11-14-13-34z" fill="#fff" stroke="#c8dcec" stroke-width="2"/>
+            <path d="M259 162 l-4 58 q2 10 8 10 q6 0 7-10 l6-58z" fill="#f2f8fd" stroke="#c8dcec" stroke-width="2"/>
+            <path d="M285 162 l4 56 q2 10 8 10 q6 0 7-10 l-6-56z" fill="#f2f8fd" stroke="#c8dcec" stroke-width="2"/>
+          </g>
+          <!-- 缺牙区（步骤0）：凹陷牙龈提示 -->
+          <g id="gapMark" class="layer">
+            <path d="M158 122 q22 10 44 0" fill="none" stroke="#e08c8c" stroke-width="3" stroke-linecap="round" stroke-dasharray="6 6"/>
+            <text x="180" y="100" text-anchor="middle" font-size="13" fill="#c97a7a">缺失牙位</text>
+          </g>
+          <!-- 骨整合光圈（步骤2） -->
+          <g id="fuseFx" class="layer" opacity="0">
+            <ellipse class="fuse-ring" cx="180" cy="225" rx="46" ry="60" fill="none" stroke="#8fd0a8" stroke-width="2.5"/>
+            <ellipse class="fuse-ring r2" cx="180" cy="225" rx="60" ry="78" fill="none" stroke="#8fd0a8" stroke-width="1.8"/>
+          </g>
+          <!-- 种植体（步骤1起） -->
+          <g id="screw" class="layer" opacity="0">
+            <path d="M168 158 L192 158 L189 272 Q188 284 180 284 Q172 284 171 272 Z" fill="url(#tiG)" stroke="#a8b5c2" stroke-width="2"/>
+            <g stroke="#a8b5c2" stroke-width="2">
+              <path d="M168 176 l23 -6"/><path d="M168.6 194 l22.4 -6"/><path d="M169.2 212 l21.6 -6"/>
+              <path d="M169.8 230 l20.6 -6"/><path d="M170.4 248 l19.6 -6"/><path d="M171 264 l18.4 -5.6"/>
+            </g>
+          </g>
+          <!-- 基台（步骤3起） -->
+          <g id="abutment" class="layer" opacity="0">
+            <path d="M172 158 L188 158 L187 132 Q187 124 180 124 Q173 124 173 132 Z" fill="url(#tiG)" stroke="#a8b5c2" stroke-width="2"/>
+          </g>
+          <!-- 牙冠（步骤4） -->
+          <g id="crown" class="layer" opacity="0">
+            <path d="M156 128 c-2-30 8-52 24-52 s26 22 24 52 c-1 14-5 24-10 24 c-5 0-5-10-9-10 l-10 0 c-4 0-4 10-9 10 c-5 0-9-10-10-24z" fill="url(#crownG)" stroke="#b8d4ea" stroke-width="2.5"/>
+            <path d="M168 88 q12 -8 24 0" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".9"/>
+          </g>
+          <!-- 步骤标注 -->
+          <text id="stageLabel" x="180" y="322" text-anchor="middle" font-size="12.5" fill="#8a6a4d"></text>
+        </svg>
+      </div>
+      <div class="step-panel">
+        <div class="step-list" id="stepList"></div>
+        <div class="step-detail">
+          <h3 id="stepTitle">第一步 · 检查评估</h3>
+          <p id="stepDesc"></p>
+          <div class="step-meta">
+            <span id="stepTime"></span>
+            <span id="stepPain"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 美白对比 -->
+  <section class="white" id="white">
+    <div class="white-inner">
+      <div class="white-copy">
+        <p class="kicker">WHITENING</p>
+        <h2>美白效果<br>自己动手拖一拖</h2>
+        <p>拖动中间的滑杆，看看冷光美白前后的真实差距。我们承诺提亮 4-8 个色阶，达不到免费重做。</p>
+        <div class="white-facts">
+          <div><b>40 分钟</b><span>单次时长</span></div>
+          <div><b>4-8 阶</b><span>色阶提亮</span></div>
+          <div><b>1-2 年</b><span>效果维持</span></div>
+        </div>
+      </div>
+      <div class="compare-box" id="compareBox">
+        <div class="cmp-scene">
+          <div class="cmp-tooth">
+            <svg viewBox="0 0 200 190" width="200" height="190">
+              <path d="M100 18c-20 0-28 10-45 10C27 28 12 48 12 74c0 46 26 100 42 100 14 0 12-38 23-56 4-8 11-13 23-13s19 5 23 13c11 18 9 56 23 56 16 0 42-54 42-100 0-26-15-46-43-46-17 0-25-10-45-10z" fill="#e8d9a8" stroke="#cbb98a" stroke-width="3"/>
+            </svg>
+            <span class="cmp-tag">美白前 · A3.5 色阶</span>
+          </div>
+          <div class="cmp-after" id="cmpAfter">
+            <div class="cmp-after-in">
+              <svg viewBox="0 0 200 190" width="200" height="190">
+                <path d="M100 18c-20 0-28 10-45 10C27 28 12 48 12 74c0 46 26 100 42 100 14 0 12-38 23-56 4-8 11-13 23-13s19 5 23 13c11 18 9 56 23 56 16 0 42-54 42-100 0-26-15-46-43-46-17 0-25-10-45-10z" fill="#ffffff" stroke="#c4dff3" stroke-width="3"/>
+              </svg>
+              <span class="cmp-tag after">美白后 · B1 色阶</span>
+            </div>
+          </div>
+          <div class="cmp-handle" id="cmpHandle"><span>⇔</span></div>
+        </div>
+        <input type="range" class="cmp-range" id="cmpRange" min="0" max="100" value="50" aria-label="拖动对比美白前后">
+      </div>
+    </div>
+  </section>
+
+  <!-- 医生团队 -->
+  <section class="doctors" id="doctors">
+    <div class="sec-head">
+      <div><p class="kicker">OUR DOCTORS</p><h2>医生团队</h2></div>
+      <p class="sec-note">执业信息公示于院内<br>卫健委官网可查</p>
+    </div>
+    <div class="doc-grid" id="docGrid"></div>
+  </section>
+
+  <!-- 价格透明 -->
+  <section class="price" id="price">
+    <div class="sec-head">
+      <div><p class="kicker">TRANSPARENT PRICING</p><h2>价格透明表</h2></div>
+      <p class="sec-note">签约价即最终价<br>术中绝不加价</p>
+    </div>
+    <div class="price-acc" id="priceAcc"></div>
+    <p class="price-note">* 以上为常规参考价，具体以面诊方案为准。所有价格包含耗材与复查费用，签约后无任何追加收费。</p>
+  </section>
+
+  <!-- 挂号 -->
+  <section class="book" id="book">
+    <div class="book-inner">
+      <div class="book-copy">
+        <p class="kicker light">APPOINTMENT</p>
+        <h2>在线挂号</h2>
+        <p>选科室、挑医生、约时间，三步完成。挂号成功后短信发送就诊指引，初诊含免费口腔检查。</p>
+        <ul class="book-perks">
+          <li>✓ 初诊免费口腔全面检查</li>
+          <li>✓ 免费 CT 拍片（种植牙筛查周）</li>
+          <li>✓ 就诊前一天短信+电话双提醒</li>
+          <li>✓ 过号顺延 3 位，不用重排</li>
+        </ul>
+      </div>
+      <form class="book-form" id="bookForm" novalidate>
+        <div class="f-row">
+          <div class="f-field">
+            <label for="fName">患者姓名</label>
+            <input id="fName" type="text" placeholder="真实姓名" autocomplete="off">
+          </div>
+          <div class="f-field">
+            <label for="fPhone">手机号</label>
+            <input id="fPhone" type="tel" placeholder="11 位手机号" maxlength="11" autocomplete="off">
+          </div>
+        </div>
+        <div class="f-row">
+          <div class="f-field">
+            <label for="fDept">就诊科室</label>
+            <select id="fDept"><option value="">选择科室</option></select>
+          </div>
+          <div class="f-field">
+            <label for="fDoc">选择医生</label>
+            <select id="fDoc" disabled><option value="">请先选科室</option></select>
+          </div>
+        </div>
+        <div class="f-row">
+          <div class="f-field">
+            <label for="fDate">就诊日期</label>
+            <input id="fDate" type="date" disabled>
+          </div>
+          <div class="f-field">
+            <label>就诊时段</label>
+            <div class="slot-grid" id="slotGrid"><span class="slot-empty">请先选择医生和日期</span></div>
+          </div>
+        </div>
+        <div class="f-field">
+          <label for="fNote">症状描述（选填）</label>
+          <input id="fNote" type="text" placeholder="例如：右下后牙缺失两年 / 牙齿不齐想矫正…" autocomplete="off">
+        </div>
+        <p class="f-error" id="fError" hidden></p>
+        <button class="book-submit" type="submit" id="bookSubmit">确认挂号</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- 评价 -->
+  <section class="voices" id="voices">
+    <div class="sec-head center"><div><p class="kicker">PATIENT REVIEWS</p><h2>患者说</h2></div></div>
+    <div class="voice-grid">
+      <blockquote class="voice-card">
+        <div class="v-dept">种植牙 · 半口修复</div>
+        <div class="stars">★★★★★</div>
+        <p>缺了六年牙一直没敢种，林院长用 3D 导板做的微创，全程四十分钟，术后第二天就能正常吃饭。现在啃排骨一点不虚。</p>
+        <footer><span class="v-avatar" style="background:#3d7eb8">王</span><div><b>王先生 · 58 岁</b><small>种植术后 8 个月</small></div></footer>
+      </blockquote>
+      <blockquote class="voice-card">
+        <div class="v-dept">隐形矫正 · 第 14 个月</div>
+        <div class="stars">★★★★★</div>
+        <p>口扫完当场看到了矫正后的模拟效果，那一刻就下决心了。苏医生每次复诊都会对比进度图，牙齿真的在按计划移动。</p>
+        <footer><span class="v-avatar" style="background:#5ba3d9">小</span><div><b>小舟 · 26 岁</b><small>矫正进行中</small></div></footer>
+      </blockquote>
+      <blockquote class="voice-card">
+        <div class="v-dept">儿童齿科 · 涂氟+窝沟封闭</div>
+        <div class="stars">★★★★★</div>
+        <p>女儿以前进牙科就哭，陈医生先让她给玩偶「看牙」熟悉器械，第三次来已经主动爬上牙椅了。老母亲感动。</p>
+        <footer><span class="v-avatar" style="background:#7ec4a5">果</span><div><b>果果妈妈</b><small>女儿 5 岁</small></div></footer>
+      </blockquote>
+      <blockquote class="voice-card">
+        <div class="v-dept">冷光美白 · 单次</div>
+        <div class="stars">★★★★☆</div>
+        <p>咖啡党十年，做完提亮挺明显的，同事以为我换了口红颜色。就是术后 48 小时要戒咖啡，有点难熬。</p>
+        <footer><span class="v-avatar" style="background:#8fa8cc">L</span><div><b>Lily · 31 岁</b><small>美白术后 3 周</small></div></footer>
+      </blockquote>
+      <blockquote class="voice-card">
+        <div class="v-dept">根管治疗 · 显微</div>
+        <div class="stars">★★★★★</div>
+        <p>别的诊所说要拔的牙，何医生用显微镜做根管保住了。报价单每一项都列得清清楚楚，结账和报价一分不差。</p>
+        <footer><span class="v-avatar" style="background:#6a9e7e">老</span><div><b>老周 · 45 岁</b><small>保牙成功</small></div></footer>
+      </blockquote>
+      <blockquote class="voice-card">
+        <div class="v-dept">种植牙 · 即拔即种</div>
+        <div class="stars">★★★★★</div>
+        <p>上午拔牙下午就戴上了临时冠，没怎么肿。最满意的是术前把每一步费用都写进合同，没有任何隐藏消费。</p>
+        <footer><span class="v-avatar" style="background:#3d7eb8">吴</span><div><b>吴女士 · 52 岁</b><small>即拔即种</small></div></footer>
+      </blockquote>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="foot-brand"><span class="brand-mark sm"><svg viewBox="0 0 24 24" width="16" height="16" fill="none"><path d="M12 3.5c-2 0-2.8 1-4.5 1C4.7 4.5 3 6.6 3 9.2c0 4.5 2.6 10.8 4.2 10.8 1.4 0 1.2-4 2.3-6 .4-.8 1-1.3 2.5-1.3s2.1.5 2.5 1.3c1.1 2 .9 6 2.3 6 1.6 0 4.2-6.3 4.2-10.8 0-2.6-1.7-4.7-4.5-4.7-1.7 0-2.5-1-4.5-1z" fill="#fff"/></svg></span><b>皓齿口腔</b></div>
+  <p>杭州市西湖区文三路 506 号 · 每天 9:00 – 18:00 · 医保定点</p>
+  <span>© 2026 皓齿口腔门诊部 · 单页模板演示</span>
+</footer>
+
+<div class="toast" id="toast" role="status"></div>
+<div class="success-mask" id="successMask" hidden>
+  <div class="success-card">
+    <div class="success-check">
+      <svg viewBox="0 0 64 64" width="64" height="64"><circle cx="32" cy="32" r="30" fill="#eaf5ee" stroke="#3da86e" stroke-width="2.5"/><path class="check-path" d="M20 33 l8 8 l16 -17" fill="none" stroke="#3da86e" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+    <h2>挂号成功！</h2>
+    <p id="successText"></p>
+    <p class="success-code">挂号编号 <b class="mono" id="successCode"></b></p>
+    <p class="success-tip">请提前 10 分钟到院 · 携带身份证与医保卡</p>
+    <button class="btn fire" id="successClose">好的，准时到</button>
+  </div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

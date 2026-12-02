@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>爪爪宠物生活馆 · 把它交给我们，放心去忙</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;700;900&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+<header class="top" id="top">
+  <a class="brand" href="#">
+    <span class="brand-paw">🐾</span>
+    <span class="brand-text"><b>爪爪</b><small>PAW PAW PET HOUSE</small></span>
+  </a>
+  <nav id="nav">
+    <a href="#services">服务项目</a>
+    <a href="#boarding">寄养余位</a>
+    <a href="#quote">在线估价</a>
+    <a href="#team">美容师</a>
+    <a href="#voices">家长口碑</a>
+  </nav>
+  <a class="reserve-btn" href="#book">预约到店 <span>→</span></a>
+  <button class="burger" id="burger" aria-label="菜单">☰</button>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="kicker">杭州 · 滨江 · 持证经营第 7 年</p>
+      <h1>把它交给我们，<br><em>放心去忙</em>。</h1>
+      <p class="lead">洗护、寄养、医疗、训练一站式宠物生活馆。23 间恒温寄养房全程可看监控，美容师全员持证上岗。它的一次度假，你的一份安心。</p>
+      <div class="hero-btns">
+        <a class="btn fire" href="#quote">10 秒算出价格</a>
+        <a class="btn line" href="#boarding">看寄养余位</a>
+      </div>
+      <div class="hero-stats">
+        <div><b data-count="7">0</b><span>年持证经营</span></div>
+        <div><b data-count="4200">0</b><span>服务过的毛孩子</span></div>
+        <div><b data-count="4.9">0</b><span>大众点评评分</span></div>
+      </div>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <div class="sun"></div>
+      <div class="cat">
+        <div class="tail"></div>
+        <div class="cat-body"><span class="chest"></span></div>
+        <div class="cat-head">
+          <span class="ear ear-l"></span>
+          <span class="ear ear-r"></span>
+          <span class="stripe st1"></span><span class="stripe st2"></span><span class="stripe st3"></span>
+          <span class="eye eye-l"></span>
+          <span class="eye eye-r"></span>
+          <span class="nose"></span>
+          <span class="mouth"></span>
+          <span class="whiskers wl"></span>
+          <span class="whiskers wr"></span>
+          <span class="blush bl"></span>
+          <span class="blush br"></span>
+        </div>
+        <div class="shadow-cat"></div>
+      </div>
+      <div class="paw-float pf1">🐾</div>
+      <div class="paw-float pf2">🐾</div>
+      <div class="paw-float pf3">🐾</div>
+      <div class="float-card fc1"><b>实时监控</b><span>寄养房 24h 可看</span></div>
+      <div class="float-card fc2"><b>今日洗护</b><span id="todayCount">已约 12 单</span></div>
+    </div>
+  </section>
+
+  <div class="ticker"><div class="ticker-in">本周寄养余位紧张 建议提前 3 天预约 &nbsp;·&nbsp; 新客首次洗护立减 ¥30 &nbsp;·&nbsp; 会员储值 ¥1000 送 ¥150 &nbsp;·&nbsp; 全体美容师持 C 级以上证书上岗 &nbsp;·&nbsp; 春节寄养现已开放预订 &nbsp;·&nbsp; </div></div>
+
+  <!-- 服务项目 -->
+  <section class="services" id="services">
+    <div class="sec-head">
+      <div><p class="kicker">SERVICES</p><h2>四大招牌服务</h2></div>
+      <p class="sec-note">明码标价 · 绝无隐形消费<br>点击卡片直达估价器</p>
+    </div>
+    <div class="service-grid" id="serviceGrid"></div>
+  </section>
+
+  <!-- 寄养余位 -->
+  <section class="boarding" id="boarding">
+    <div class="board-inner">
+      <div class="board-copy">
+        <p class="kicker light">BOARDING</p>
+        <h2>23 间恒温寄养房<br>余位实时看</h2>
+        <p>每间独立新风与监控，猫犬分区、动静分层。绿色是空房，橙色已有小住客——数据每几分钟自动刷新，看到的和现在店里一样。</p>
+        <div class="legend">
+          <span><i class="dot free"></i>可预订</span>
+          <span><i class="dot busy"></i>已入住</span>
+          <span><i class="dot hold"></i>已预订待入住</span>
+        </div>
+        <div class="board-stats">
+          <div><b id="freeCount">–</b><span>当前空房</span></div>
+          <div><b id="occRate">–</b><span>入住率</span></div>
+          <div><b>24h</b><span>监控可调看</span></div>
+        </div>
+        <p class="board-refresh">上次刷新 <b class="mono" id="refreshTime">–</b> · 下次自动刷新约 8 秒后</p>
+      </div>
+      <div class="board-panel">
+        <div class="floor">
+          <h3>三层 · 喵星人静养区</h3>
+          <div class="rooms" id="floorCat"></div>
+        </div>
+        <div class="floor">
+          <h3>二层 · 汪星人阳光区</h3>
+          <div class="rooms" id="floorDog"></div>
+        </div>
+        <div class="floor">
+          <h3>一层 · 豪华套房（猫犬通用）</h3>
+          <div class="rooms" id="floorVip"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 估价器 + 预约 -->
+  <section class="quote" id="quote">
+    <div class="quote-inner">
+      <div class="calc-panel">
+        <p class="kicker light">PRICE CALCULATOR</p>
+        <h2>10 秒估价器</h2>
+        <div class="calc-body">
+          <div class="c-field">
+            <label>毛孩子类型</label>
+            <div class="seg" id="petType">
+              <button type="button" data-v="cat" class="active">🐱 猫咪</button>
+              <button type="button" data-v="dog">🐶 狗狗</button>
+              <button type="button" data-v="other">🐰 其他小宠</button>
+            </div>
+          </div>
+          <div class="c-field" id="weightField">
+            <label>体重档位</label>
+            <div class="seg" id="petWeight"></div>
+          </div>
+          <div class="c-field">
+            <label>选择服务</label>
+            <div class="svc-picks" id="svcPicks"></div>
+          </div>
+          <div class="c-field" id="dayField" hidden>
+            <label>寄养天数 <b class="mono" id="dayNum">3 天</b></label>
+            <input type="range" id="dayRange" min="1" max="30" value="3">
+          </div>
+          <div class="c-field">
+            <label>加购项目</label>
+            <div class="addon-picks" id="addonPicks"></div>
+          </div>
+        </div>
+        <div class="calc-result">
+          <div class="paw-badge" id="pawBadge">🐾</div>
+          <div>
+            <span class="r-label">预估费用</span>
+            <b class="r-price">¥<i id="priceOut">68</i></b>
+            <span class="r-detail" id="priceDetail">基础洗护 · 猫咪</span>
+          </div>
+        </div>
+        <p class="calc-note">* 实际价格以到店评估为准，长毛/打结/特殊护理可能产生附加费，会提前告知</p>
+      </div>
+
+      <form class="book-form" id="book" novalidate>
+        <h3>预约到店</h3>
+        <p class="bf-sub">提交后 30 分钟内客服回电确认，估价结果会自动带入。</p>
+        <div class="f-row">
+          <div class="f-field">
+            <label for="fName">您的称呼</label>
+            <input id="fName" type="text" placeholder="怎么称呼您" autocomplete="off">
+          </div>
+          <div class="f-field">
+            <label for="fPhone">手机号</label>
+            <input id="fPhone" type="tel" placeholder="11 位手机号" maxlength="11" autocomplete="off">
+          </div>
+        </div>
+        <div class="f-row">
+          <div class="f-field">
+            <label for="fPet">毛孩子名字</label>
+            <input id="fPet" type="text" placeholder="它叫什么" autocomplete="off">
+          </div>
+          <div class="f-field">
+            <label for="fDate">到店日期</label>
+            <input id="fDate" type="date">
+          </div>
+        </div>
+        <div class="f-field">
+          <label for="fTime">到店时段</label>
+          <select id="fTime">
+            <option value="">选择时段</option>
+            <option>10:00 – 12:00 上午</option>
+            <option>13:00 – 15:00 午后</option>
+            <option>15:00 – 17:00 下午</option>
+            <option>17:00 – 19:00 傍晚</option>
+          </select>
+        </div>
+        <div class="f-field">
+          <label for="fNote">它的情况（选填）</label>
+          <input id="fNote" type="text" placeholder="品种 / 性格 / 有无打结 / 疫苗情况…" autocomplete="off">
+        </div>
+        <p class="f-error" id="fError" hidden></p>
+        <button class="book-submit" type="submit" id="bookSubmit">提交预约</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- 美容师团队 -->
+  <section class="team" id="team">
+    <div class="sec-head">
+      <div><p class="kicker">OUR TEAM</p><h2>照顾它们的人</h2></div>
+      <p class="sec-note">全员持证上岗<br>证书编号店内公示可查</p>
+    </div>
+    <div class="team-grid">
+      <article class="team-card">
+        <div class="t-avatar" style="--c1:#f0a35e;--c2:#e07b39">梨</div>
+        <h3>梨梨 <span class="t-role">店长 · 首席美容师</span></h3>
+        <div class="t-certs"><span>CKU 美容 A 级</span><span>宠物营养师</span></div>
+        <p>9 年经验，专修贵宾、比熊造型。被店里 300 多只狗子认证为「最会剪圆头的人」。</p>
+        <div class="t-meta"><span>9 年经验</span><span>好评率 99%</span></div>
+      </article>
+      <article class="team-card">
+        <div class="t-avatar" style="--c1:#8ec9a7;--c2:#4f9e74">阿</div>
+        <h3>阿禾 <span class="t-role">猫咪行为师</span></h3>
+        <div class="t-certs"><span>ISFM 猫友好认证</span><span>C 级美容师</span></div>
+        <p>专攻猫咪低压力洗护，再凶的猫到她手里都会眯起眼睛。家里养了 4 只猫。</p>
+        <div class="t-meta"><span>6 年经验</span><span>猫家长指定率第一</span></div>
+      </article>
+      <article class="team-card">
+        <div class="t-avatar" style="--c1:#e8a1a1;--c2:#c96a6a">岩</div>
+        <h3>岩哥 <span class="t-role">训犬师</span></h3>
+        <div class="t-certs"><span>CKU 训犬师</span><span>高级宠物行为</span></div>
+        <p>前搜救犬训导员，擅长纠正暴冲、护食、分离焦虑。口头禅：「没有坏狗，只有累狗」。</p>
+        <div class="t-meta"><span>11 年经验</span><span>矫正案例 400+</span></div>
+      </article>
+      <article class="team-card">
+        <div class="t-avatar" style="--c1:#a9b8e8;--c2:#7185c9">周</div>
+        <h3>周医生 <span class="t-role">驻店兽医</span></h3>
+        <div class="t-certs"><span>执业兽医师</span><span>小动物内科</span></div>
+        <p>每周三、周六驻店坐诊，基础体检、疫苗、绝育术后护理都能在店里完成。</p>
+        <div class="t-meta"><span>12 年临床</span><span>周三/六坐诊</span></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- 评价墙 -->
+  <section class="voices" id="voices">
+    <div class="sec-head center"><div><p class="kicker">PAW REVIEWS</p><h2>家长们说</h2></div></div>
+    <div class="voice-grid">
+      <blockquote class="voice-card">
+        <div class="v-pet">🐱 布偶 · 年糕</div>
+        <div class="stars">★★★★★</div>
+        <p>年糕是出了名的凶猫，之前被两家店拒收。阿禾老师全程轻声细语，洗完居然还翻肚皮。监控视频我看了全程，真的服气。</p>
+        <footer><span class="v-avatar" style="background:#e07b39">桃</span><div><b>桃子妈妈</b><small>猫家长 · 会员 2 年</small></div></footer>
+      </blockquote>
+      <blockquote class="voice-card">
+        <div class="v-pet">🐶 金毛 · 可乐</div>
+        <div class="stars">★★★★★</div>
+        <p>春节寄养 8 天，每天两次遛狗视频雷打不动发到群里。接回来胖了一斤，毛色比送去时还好，可乐自己都想再住几天。</p>
+        <footer><span class="v-avatar" style="background:#4f9e74">可</span><div><b>可乐爸爸</b><small>狗家长 · 寄养 5 次</small></div></footer>
+      </blockquote>
+      <blockquote class="voice-card">
+        <div class="v-pet">🐶 柴犬 · 局长</div>
+        <div class="stars">★★★★★</div>
+        <p>局长暴冲三年，岩哥四节课就治住了。现在遛狗是我遛它，不是它遛我。训练报告写得比我的工作总结还详细。</p>
+        <footer><span class="v-avatar" style="background:#7185c9">局</span><div><b>局长秘书</b><small>训练课学员</small></div></footer>
+      </blockquote>
+      <blockquote class="voice-card">
+        <div class="v-pet">🐱 橘猫 · 布丁</div>
+        <div class="stars">★★★★☆</div>
+        <p>价格确实不是最便宜，但全程透明：称重、拍照、报价，每一步都发消息确认。布丁的打结处理了一个多小时，没有多收一分钱。</p>
+        <footer><span class="v-avatar" style="background:#c96a6a">布</span><div><b>布丁铲屎官</b><small>新客首单</small></div></footer>
+      </blockquote>
+      <blockquote class="voice-card">
+        <div class="v-pet">🐰 垂耳兔 · 芝麻</div>
+        <div class="stars">★★★★★</div>
+        <p>全杭州愿意接兔子洗护的店一只手数得过来。美容师会专门调低水温、用小功率吹风机，芝麻全程很放松。</p>
+        <footer><span class="v-avatar" style="background:#8a5a2a">芝</span><div><b>芝麻妈妈</b><small>小宠家长</small></div></footer>
+      </blockquote>
+      <blockquote class="voice-card">
+        <div class="v-pet">🐶 比熊 · 棉花</div>
+        <div class="stars">★★★★★</div>
+        <p>梨梨店长剪的圆头绝了，每次剪完棉花在小区遛狗都会被拦下来问在哪做的。已经推荐了 6 个邻居办卡。</p>
+        <footer><span class="v-avatar" style="background:#e0a33a">棉</span><div><b>棉花妈妈</b><small>会员 3 年</small></div></footer>
+      </blockquote>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="foot-brand"><span class="brand-paw sm">🐾</span><b>爪爪宠物生活馆</b></div>
+  <p>杭州滨江区江南大道 1288 号 · 每天 10:00 – 20:00</p>
+  <span>© 2026 爪爪宠物生活馆 · 单页模板演示</span>
+</footer>
+
+<div class="toast" id="toast" role="status"></div>
+<div class="success-mask" id="successMask" hidden>
+  <div class="success-card">
+    <div class="success-paw">🐾</div>
+    <h2>预约成功！</h2>
+    <p id="successText"></p>
+    <p class="success-code">预约编号 <b class="mono" id="successCode"></b></p>
+    <p class="success-tip">客服将在 30 分钟内回电确认 · 如携宠寄养请带好疫苗本</p>
+    <button class="btn fire" id="successClose">好的，等你们电话</button>
+  </div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

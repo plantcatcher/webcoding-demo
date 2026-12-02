@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>悦邻 YuelinHome · 物业管理数据看板</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <span class="brand-mark"><svg width="17" height="17" viewBox="0 0 20 20" fill="none"><path d="M10 2L2 8v10h6v-6h4v6h6V8l-8-6z" fill="#fff"/><circle cx="10" cy="9" r="1.6" fill="#d9622b"/></svg></span>
+      <div><b>悦邻 <i>YuelinHome</i></b><small>PROPERTY SERVICE</small></div>
+    </div>
+    <nav class="side-nav">
+      <span class="nav-caption">经营</span>
+      <a href="#" class="active"><span>◫</span> 服务总览</a>
+      <a href="#payChart"><span>◠</span> 缴费分析</a>
+      <a href="#energy"><span>▤</span> 能耗对比</a>
+      <span class="nav-caption">工单</span>
+      <a href="#funnel"><span>▽</span> 工单漏斗</a>
+      <a href="#tickets"><span>≣</span> 工单管理 <em class="warn">9</em></a>
+      <a href="#calendar"><span>◴</span> 设备巡检</a>
+      <span class="nav-caption">系统</span>
+      <a href="#"><span>⚙</span> 项目设置</a>
+    </nav>
+    <div class="side-foot">
+      <div class="proj-card">
+        <div class="proj-row"><span class="pulse-dot"></span><b>银杏里小区</b><span class="mono">12栋</span></div>
+        <small>在管 2,146 户 · 入住率 94.2%</small>
+      </div>
+      <div class="operator"><span class="op-avatar">沈</span><div><b>沈慧兰</b><small>物业服务中心经理</small></div></div>
+    </div>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <button class="icon-btn menu-btn" id="menuBtn" aria-label="菜单">☰</button>
+      <div>
+        <h1>服务总览</h1>
+        <p id="clock">— · 银杏里小区 · 今日实时数据</p>
+      </div>
+      <div class="top-actions">
+        <button class="ghost-btn" id="exportBtn">⤓ 导出月报</button>
+        <button class="primary-btn" id="noticeBtn">✎ 发布公告</button>
+      </div>
+    </header>
+
+    <div class="content">
+      <section class="kpis">
+        <article class="kpi hero-kpi">
+          <div class="kpi-top"><span>本月缴费率</span><span class="badge">物业费</span></div>
+          <strong class="mono"><span id="kpiPay">0</span><i class="suffix">%</i></strong>
+          <div class="kpi-foot"><span class="delta up">▲ 2.1pt</span><small>应收 ¥486 万 · 已收 ¥447 万</small></div>
+        </article>
+        <article class="kpi">
+          <div class="kpi-top"><span>本月工单量</span><span class="badge">全部类型</span></div>
+          <strong class="mono" id="kpiTicket">0</strong>
+          <div class="kpi-foot"><span class="delta down-good">▼ 12.5%</span><small>vs 上月 312 单</small></div>
+        </article>
+        <article class="kpi">
+          <div class="kpi-top"><span>投诉量</span><span class="badge warn-badge">待跟进</span></div>
+          <strong class="mono amber" id="kpiComplaint">0</strong>
+          <div class="kpi-foot"><span class="delta down-good">▼ 3 起</span><small>24h 响应率 100%</small></div>
+        </article>
+        <article class="kpi">
+          <div class="kpi-top"><span>业主满意度</span><span class="badge">季度调研</span></div>
+          <strong class="mono"><span id="kpiSat">0</span><i class="suffix">分</i></strong>
+          <div class="kpi-foot"><span class="delta up">▲ 1.8 分</span><small>回收问卷 1,672 份</small></div>
+        </article>
+      </section>
+
+      <div class="chart-grid">
+        <section class="panel" id="payChart">
+          <div class="panel-head">
+            <div><h2>月度缴费趋势</h2><p>近 12 个月物业费收缴率与金额 · 悬停查看单月明细</p></div>
+            <div class="legend"><span><i class="lg-rate"></i>缴费率</span><span><i class="lg-amt"></i>缴费金额</span></div>
+          </div>
+          <div class="chart-wrap" id="chartWrap">
+            <svg id="paySvg" viewBox="0 0 720 270" preserveAspectRatio="none" aria-label="月度缴费趋势面积图"></svg>
+            <div class="chart-tip" id="chartTip" hidden></div>
+          </div>
+        </section>
+
+        <section class="panel" id="funnel">
+          <div class="panel-head"><div><h2>工单处理漏斗</h2><p>本月 273 单 · 从报修到回访全流程</p></div></div>
+          <div class="funnel" id="funnelBox"></div>
+          <div class="funnel-foot">平均办结时长 <b class="mono">4.2h</b> · 一次解决率 <b class="mono">91.3%</b> <span class="delta up">优于考核线</span></div>
+        </section>
+      </div>
+
+      <div class="mid-grid">
+        <section class="panel" id="tickets">
+          <div class="panel-head">
+            <div><h2>工单管理</h2><p>实时工单流转 · 点击状态可处理</p></div>
+            <div class="table-tools">
+              <label class="search"><span>⌕</span><input id="search" type="search" placeholder="搜索楼栋 / 类型 / 描述" autocomplete="off"></label>
+              <div class="filter-tabs" id="filterTabs">
+                <button class="active" data-filter="all">全部</button>
+                <button data-filter="pending">待处理</button>
+                <button data-filter="doing">处理中</button>
+                <button data-filter="done">已完成</button>
+              </div>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>工单</th><th>类型</th><th>位置</th><th>报修时间</th><th>状态</th><th>操作</th></tr></thead>
+              <tbody id="ticketRows"></tbody>
+            </table>
+          </div>
+          <p class="empty" id="empty" hidden>没有匹配的工单</p>
+        </section>
+
+        <section class="panel" id="energy">
+          <div class="panel-head"><div><h2>楼栋能耗对比</h2><p>本月水电用量 · 按楼栋归一对比</p></div></div>
+          <div class="energy" id="energyBox"></div>
+        </section>
+      </div>
+
+      <div class="lower-grid">
+        <section class="panel" id="calendar">
+          <div class="panel-head">
+            <div><h2>设备巡检日历</h2><p>2026 年 12 月 · 点击日期查看当日巡检安排</p></div>
+            <div class="legend">
+              <span><i class="lg-lift"></i>电梯</span><span><i class="lg-pump"></i>水泵</span>
+              <span><i class="lg-fire"></i>消防</span><span><i class="lg-power"></i>配电</span>
+            </div>
+          </div>
+          <div class="cal-wrap">
+            <div class="cal-grid" id="calGrid"></div>
+            <div class="cal-detail" id="calDetail">
+              <h3 id="calDetailTitle">选择日期查看</h3>
+              <ul id="calDetailList"></ul>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <footer class="page-foot">数据为演示模拟 · 悦邻 YuelinHome 物业看板模板 · <span id="statusText">系统运行正常</span></footer>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script src="app.js"></script>
+</body>
+</html>

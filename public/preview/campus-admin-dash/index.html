@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>博雅 BoyaEdu · 校园教务管理仪表盘</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <span class="brand-mark"><svg width="17" height="17" viewBox="0 0 20 20" fill="none"><path d="M10 2L1 6.5l9 4.5 7-3.5V13h2V6.5L10 2z" fill="#fff"/><path d="M5 10.5V15c0 1.4 2.2 2.5 5 2.5s5-1.1 5-2.5v-4.5l-5 2.5-5-2.5z" fill="#fff"/></svg></span>
+      <div><b>博雅 <i>BoyaEdu</i></b><small>CAMPUS ADMIN</small></div>
+    </div>
+    <nav class="side-nav">
+      <span class="nav-caption">教务</span>
+      <a href="#" class="active"><span>◫</span> 教务总览</a>
+      <a href="#attend"><span>▤</span> 出勤分析</a>
+      <a href="#grades"><span>◠</span> 成绩分布</a>
+      <a href="#schedule"><span>▦</span> 课程表</a>
+      <span class="nav-caption">事务</span>
+      <a href="#approvals"><span>✓</span> 待办审批 <em class="warn">5</em></a>
+      <a href="#notices"><span>✉</span> 通知公告</a>
+      <span class="nav-caption">系统</span>
+      <a href="#"><span>⚙</span> 校务设置</a>
+    </nav>
+    <div class="side-foot">
+      <div class="term-card">
+        <div class="term-row"><span class="pulse-dot"></span><b>2026 秋季学期</b><span class="mono">第 14 周</span></div>
+        <div class="term-bar"><i></i></div>
+        <small>距期末考试周还有 27 天</small>
+      </div>
+      <div class="operator"><span class="op-avatar">顾</span><div><b>顾明远</b><small>教务处主任</small></div></div>
+    </div>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <button class="icon-btn menu-btn" id="menuBtn" aria-label="菜单">☰</button>
+      <div>
+        <h1>教务总览</h1>
+        <p id="clock">— · 博雅实验学校 · 周三</p>
+      </div>
+      <div class="top-actions">
+        <button class="ghost-btn" id="reportBtn">⤓ 教学周报</button>
+        <button class="primary-btn" id="publishBtn">✉ 发布通知</button>
+      </div>
+    </header>
+
+    <div class="content">
+      <section class="kpis">
+        <article class="kpi hero-kpi">
+          <div class="kpi-top"><span>在校学生</span><span class="badge">12 个年级班</span></div>
+          <strong class="mono" id="kpiStu">0</strong>
+          <div class="kpi-foot"><span class="delta up">▲ 36 人</span><small>本学期新转入 12 人</small></div>
+        </article>
+        <article class="kpi">
+          <div class="kpi-top"><span>在职教师</span><span class="badge">专任</span></div>
+          <strong class="mono" id="kpiTeacher">0</strong>
+          <div class="kpi-foot"><span class="delta up">▲ 4 人</span><small>师生比 1:12.8</small></div>
+        </article>
+        <article class="kpi">
+          <div class="kpi-top"><span>开设课程</span><span class="badge">本学期</span></div>
+          <strong class="mono" id="kpiCourse">0</strong>
+          <div class="kpi-foot"><span class="delta up">▲ 6 门</span><small>含 14 门选修课</small></div>
+        </article>
+        <article class="kpi">
+          <div class="kpi-top"><span>今日出勤率</span><span class="badge">全校</span></div>
+          <strong class="mono"><span id="kpiAttend">0</span><i class="suffix">%</i></strong>
+          <div class="kpi-foot"><span class="delta down">▼ 0.4pt</span><small>流感季请假 23 人</small></div>
+        </article>
+      </section>
+
+      <div class="chart-grid">
+        <section class="panel" id="grades">
+          <div class="panel-head">
+            <div><h2>期中成绩分布</h2><p>全校语数英三科总分 · 悬停查看各分数段人数</p></div>
+            <div class="legend"><span><i class="lg-pass"></i>及格以上 94.6%</span></div>
+          </div>
+          <div class="chart-wrap">
+            <svg id="histSvg" viewBox="0 0 720 260" aria-label="成绩分布直方图"></svg>
+            <div class="chart-tip" id="histTip" hidden></div>
+          </div>
+        </section>
+
+        <section class="panel" id="attend">
+          <div class="panel-head"><div><h2>各年级出勤对比</h2><p>今日实到 / 应在册</p></div><span class="head-note">请假含病事假</span></div>
+          <div class="attend" id="attendBox"></div>
+        </section>
+      </div>
+
+      <div class="mid-grid">
+        <section class="panel" id="schedule">
+          <div class="panel-head">
+            <div><h2>本周课程表</h2><p>初三（2）班 · 点击课程查看详情</p></div>
+            <div class="legend">
+              <span><i class="lg-zhu"></i>主科</span><span><i class="lg-fu"></i>副科</span>
+              <span><i class="lg-ti"></i>体艺</span><span><i class="lg-zi"></i>自习/活动</span>
+            </div>
+          </div>
+          <div class="sched-wrap">
+            <div class="sched-grid" id="schedGrid"></div>
+          </div>
+          <div class="sched-detail" id="schedDetail" hidden></div>
+        </section>
+
+        <section class="panel" id="approvals">
+          <div class="panel-head"><div><h2>待办审批</h2><p>需要教务处处理的事务</p></div><span class="alert-count" id="apprCount">5</span></div>
+          <ul class="approval" id="apprList"></ul>
+        </section>
+      </div>
+
+      <div class="lower-grid">
+        <section class="panel" id="notices">
+          <div class="panel-head"><div><h2>通知公告</h2><p>校办与教务处近期发文</p></div></div>
+          <ul class="notice" id="noticeList"></ul>
+        </section>
+      </div>
+
+      <footer class="page-foot">数据为演示模拟 · 博雅 BoyaEdu 教务管理模板 · <span id="statusText">系统运行正常</span></footer>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script src="app.js"></script>
+</body>
+</html>

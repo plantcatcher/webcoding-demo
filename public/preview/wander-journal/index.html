@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>远行笔记 WANDER JOURNAL · 山河湖海间的旅行志</title>
+  <meta name="description" content="远行笔记 — 两个人的十年旅行志。不写攻略清单，只记山河湖海间的真实时刻。">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;600;700;900&family=Noto+Sans+SC:wght@400;500;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="site-header" id="siteHeader">
+    <nav class="nav container">
+      <a class="logo" href="#top">
+        <span class="logo-compass" id="logoCompass"><i></i></span>
+        <span class="logo-text">远行笔记<small>WANDER JOURNAL</small></span>
+      </a>
+      <div class="nav-links">
+        <a href="#journal">游记</a>
+        <a href="#map">足迹地图</a>
+        <a href="#gear">装备</a>
+        <a href="#subscribe">订阅</a>
+      </div>
+      <div class="nav-search">
+        <input type="search" id="searchInput" placeholder="搜目的地 / 关键词…" aria-label="搜索游记">
+      </div>
+      <button class="burger" id="burger" aria-label="打开菜单"><i></i><i></i></button>
+    </nav>
+    <div class="mobile-nav" id="mobileNav">
+      <a href="#journal">游记</a>
+      <a href="#map">足迹地图</a>
+      <a href="#gear">装备</a>
+      <a href="#subscribe">订阅</a>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- Hero：层叠山形视差 -->
+    <section class="hero" id="hero">
+      <div class="hero-sky" aria-hidden="true">
+        <div class="sun"></div>
+        <div class="cloud cl1"></div>
+        <div class="cloud cl2"></div>
+      </div>
+      <div class="mountains" aria-hidden="true">
+        <div class="mt m-back" data-depth="0.12"></div>
+        <div class="mt m-mid" data-depth="0.25"></div>
+        <div class="mt m-front" data-depth="0.45"></div>
+      </div>
+      <div class="hero-inner container">
+        <p class="hero-kicker reveal">VOL.10 · 旅行的第十年</p>
+        <h1 class="reveal">山不向我走来，<br><em>我便向山走去。</em></h1>
+        <p class="hero-sub reveal">两个人，十年，四十七座城市。不写「三天两夜保姆级攻略」，只记下那些在火车窗边、垭口风里、深夜大排档上，真实发生过的时刻。</p>
+        <div class="hero-actions reveal">
+          <a class="btn btn-primary btn-lg" href="#journal">读最新游记</a>
+          <a class="btn btn-ghost btn-lg" href="#map">看足迹地图 →</a>
+        </div>
+      </div>
+      <div class="hero-scrollhint" aria-hidden="true"><span></span>SCROLL</div>
+    </section>
+
+    <!-- 旅行数据 -->
+    <section class="statsband">
+      <div class="container stats-grid">
+        <div class="stat reveal"><b data-count="47">0</b><span>到过的城市</span></div>
+        <div class="stat reveal"><b data-count="31280">0</b><span>公里 · 铁路里程</span></div>
+        <div class="stat reveal"><b data-count="386">0</b><span>天 · 在路上</span></div>
+        <div class="stat reveal"><b data-count="214">0</b><span>篇 · 写下的游记</span></div>
+      </div>
+    </section>
+
+    <!-- 足迹地图 -->
+    <section class="mapsec container" id="map">
+      <div class="sec-head reveal">
+        <p class="kicker">FOOTPRINT MAP</p>
+        <h2>十年足迹，都在这张图上了。</h2>
+        <p class="sec-sub">点击涂色的省份，筛选出发生在那里的游记。再次点击取消。</p>
+      </div>
+      <div class="map-layout">
+        <div class="chinamap-wrap reveal">
+          <svg class="chinamap" id="chinamap" viewBox="0 0 560 460" role="img" aria-label="中国旅行足迹地图">
+            <!-- 艺术化简笔中国轮廓：去过的省份可点击 -->
+            <g class="prov" data-prov="新疆"><path d="M60,120 L110,80 L175,70 L215,95 L230,140 L200,175 L150,185 L95,175 L55,150 Z"/></g>
+            <g class="prov" data-prov="西藏"><path d="M105,210 L175,195 L225,215 L240,255 L205,285 L140,290 L95,265 L85,235 Z"/></g>
+            <g class="prov" data-prov="青海"><path d="M215,150 L265,140 L295,165 L285,200 L240,210 L225,190 Z"/></g>
+            <g class="prov" data-prov="甘肃"><path d="M255,130 L300,105 L340,115 L330,150 L295,165 L265,150 Z"/></g>
+            <g class="prov" data-prov="四川"><path d="M255,225 L300,215 L325,245 L310,280 L265,285 L245,258 Z"/></g>
+            <g class="prov" data-prov="云南"><path d="M240,295 L290,290 L310,320 L295,360 L250,370 L225,340 L222,315 Z"/></g>
+            <g class="prov" data-prov="内蒙古"><path d="M320,70 L400,55 L460,80 L470,115 L420,130 L355,125 L320,105 Z"/></g>
+            <g class="prov" data-prov="陕西"><path d="M330,160 L365,155 L380,185 L370,215 L338,218 L325,190 Z"/></g>
+            <g class="prov" data-prov="山西"><path d="M375,130 L405,125 L418,155 L405,180 L378,178 L368,152 Z"/></g>
+            <g class="prov" data-prov="北京"><path d="M428,110 L448,105 L455,122 L440,132 L426,124 Z"/></g>
+            <g class="prov" data-prov="山东"><path d="M440,155 L478,150 L492,172 L475,195 L445,190 L432,172 Z"/></g>
+            <g class="prov" data-prov="江苏"><path d="M445,200 L478,198 L488,222 L470,240 L444,232 L436,214 Z"/></g>
+            <g class="prov" data-prov="浙江"><path d="M442,248 L472,246 L480,272 L462,292 L438,282 L432,262 Z"/></g>
+            <g class="prov" data-prov="福建"><path d="M415,290 L445,285 L455,312 L440,338 L414,330 L405,308 Z"/></g>
+            <g class="prov" data-prov="广东"><path d="M350,315 L400,310 L415,335 L395,365 L350,368 L330,345 Z"/></g>
+            <g class="prov" data-prov="广西"><path d="M295,320 L340,315 L352,345 L335,372 L298,375 L280,350 Z"/></g>
+            <g class="prov" data-prov="湖南"><path d="M350,250 L385,246 L398,272 L385,300 L352,302 L340,276 Z"/></g>
+            <g class="prov" data-prov="湖北"><path d="M350,215 L388,210 L400,235 L385,258 L352,258 L340,236 Z"/></g>
+            <g class="prov" data-prov="重庆"><path d="M312,248 L340,244 L350,268 L338,290 L312,288 L302,266 Z"/></g>
+            <g class="prov" data-prov="黑龙江"><path d="M460,35 L515,30 L540,60 L525,95 L480,100 L458,72 Z"/></g>
+            <g class="prov" data-prov="海南"><path d="M325,395 L350,392 L358,412 L345,428 L325,424 L318,408 Z"/></g>
+          </svg>
+          <div class="map-pins" id="mapPins"></div>
+          <p class="map-hint" id="mapHint">点击涂色省份查看当地游记</p>
+        </div>
+        <div class="map-side reveal">
+          <div class="ms-card">
+            <h3 id="msTitle">旅途分布</h3>
+            <div class="ms-list" id="msList"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 游记网格 -->
+    <section class="journal container" id="journal">
+      <div class="sec-head reveal">
+        <div>
+          <p class="kicker">JOURNALS</p>
+          <h2>游记</h2>
+        </div>
+        <div class="chips" id="tagChips" role="tablist" aria-label="按类型筛选">
+          <button class="chip active" data-tag="all">全部</button>
+          <button class="chip" data-tag="mountain">山野</button>
+          <button class="chip" data-tag="city">城市漫游</button>
+          <button class="chip" data-tag="water">湖海</button>
+          <button class="chip" data-tag="food">风味人间</button>
+        </div>
+      </div>
+      <p class="filter-hint" id="filterHint" hidden></p>
+      <div class="journal-grid" id="journalGrid"></div>
+      <p class="empty" id="emptyState" hidden>🏔 这一带还没留下足迹，换个筛选条件看看。</p>
+    </section>
+
+    <!-- 行程单示例 -->
+    <section class="itinerary" id="itinerary">
+      <div class="container iti-layout">
+        <div class="iti-copy reveal">
+          <p class="kicker light">ITINERARY</p>
+          <h2>一篇游记的<br>标准长相。</h2>
+          <p>每篇游记末尾，我们都附上这样的行程单：真实花费、真实耗时、真实踩坑。方便你原样复制，也方便你刻意绕开。</p>
+          <a class="btn btn-light btn-lg" href="#journal">去读完整版 →</a>
+        </div>
+        <div class="iti-card reveal">
+          <div class="iti-head">
+            <b>川西小环线 · 5 日</b>
+            <span>成都进出 · 人均 ¥2,400</span>
+          </div>
+          <div class="iti-timeline">
+            <div class="iti-day">
+              <span class="it-d">D1</span>
+              <div class="it-body"><b>成都 — 康定</b><p>雅叶高速 4h。住康定老城，晚上吃牦牛肉汤锅，先适应 2560m 海拔。</p><span class="it-cost">¥380</span></div>
+            </div>
+            <div class="iti-day">
+              <span class="it-d">D2</span>
+              <div class="it-body"><b>康定 — 新都桥 — 塔公</b><p>翻折多山垭口 4298m，下午塔公草原看雅拉雪山。风大，羽绒服别放箱底。</p><span class="it-cost">¥460</span></div>
+            </div>
+            <div class="iti-day">
+              <span class="it-d">D3</span>
+              <div class="it-body"><b>塔公 — 墨石公园 — 丹巴</b><p>墨石公园 2h 够拍。傍晚到丹巴藏寨，住碉楼民宿，老板家的酥油茶免费续。</p><span class="it-cost">¥520</span></div>
+            </div>
+            <div class="iti-day">
+              <span class="it-d">D4</span>
+              <div class="it-body"><b>丹巴 — 四姑娘山</b><p>双桥沟景区车直达，红杉林站下车往回走，人少景密。高反预警：别跑。</p><span class="it-cost">¥580</span></div>
+            </div>
+            <div class="iti-day">
+              <span class="it-d">D5</span>
+              <div class="it-body"><b>四姑娘山 — 成都</b><p>巴朗山隧道回成都 4h。晚上必须一顿火锅收尾，这是环线的仪式感。</p><span class="it-cost">¥460</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 装备清单 -->
+    <section class="gear container" id="gear">
+      <div class="sec-head reveal">
+        <p class="kicker">GEAR LIST</p>
+        <h2>十年筛出来的背包。</h2>
+        <p class="sec-sub">每件装备都跟着我们超过三万公里。点一点，看你和我们差几件。</p>
+      </div>
+      <div class="gear-layout">
+        <div class="gear-grid" id="gearGrid"></div>
+        <div class="gear-pack reveal">
+          <div class="gp-visual" aria-hidden="true">
+            <div class="backpack">
+              <div class="bp-top"></div>
+              <div class="bp-body"></div>
+              <div class="bp-pocket"></div>
+              <div class="bp-strap s1"></div>
+              <div class="bp-strap s2"></div>
+            </div>
+          </div>
+          <div class="gp-progress">
+            <p><b id="gearCount">0</b> / 8 件 · 你已有</p>
+            <div class="gp-bar"><div class="gp-fill" id="gearFill"></div></div>
+            <p class="gp-msg" id="gearMsg">点选你已有的装备</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 订阅 -->
+    <section class="subscribe" id="subscribe">
+      <div class="container sub-inner reveal">
+        <div class="sub-copy">
+          <h2>每月一封，<br>从路上寄出的信。</h2>
+          <p>一篇完整游记 + 当月私藏机位 + 一份可照抄的行程单。<br>已有 8,600+ 位同路人。随时可退，绝不打扰。</p>
+        </div>
+        <form class="sub-form" id="subForm" novalidate>
+          <input type="email" id="subMail" placeholder="输入你的邮箱" autocomplete="email">
+          <button class="btn btn-primary" type="submit" id="subBtn">订阅月信</button>
+          <p class="sub-msg" id="subMsg"></p>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <a class="logo footer-logo" href="#top"><span class="logo-compass"><i></i></span><span class="logo-text">远行笔记<small>WANDER JOURNAL</small></span></a>
+        <p class="footer-desc">山不向我走来，我便向山走去。</p>
+      </div>
+      <div><h4>内容</h4><a href="#journal">全部游记</a><a href="#map">足迹地图</a><a href="#itinerary">行程单</a></div>
+      <div><h4>原则</h4><a href="#top">不恰烂饭</a><a href="#top">花费全公开</a><a href="#top">踩坑必写</a></div>
+      <div><h4>同路</h4><a href="#subscribe">订阅月信</a><a href="#top">投稿</a><a href="#top">结伴出行</a></div>
+    </div>
+    <p class="copyright">© 2026 远行笔记 WANDER JOURNAL · 虚构品牌 Demo，仅作演示</p>
+  </footer>
+
+  <!-- 游记详情弹窗 -->
+  <div class="modal" id="articleModal" role="dialog" aria-modal="true" hidden>
+    <div class="modal-panel">
+      <button class="modal-close" id="amClose" aria-label="关闭">✕</button>
+      <div class="am-body" id="amBody"></div>
+    </div>
+  </div>
+  <div class="overlay" id="overlay" hidden></div>
+
+  <div class="toast-wrap" id="toastWrap" aria-live="polite"></div>
+  <script src="app.js" defer></script>
+</body>
+</html>

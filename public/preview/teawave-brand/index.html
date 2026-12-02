@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>茶浪 TEA WAVE · 一杯入山海</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;700;900&family=Noto+Sans+SC:wght@400;500;700&family=ZCOOL+XiaoWei&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+<header class="top" id="top">
+  <a class="brand" href="#">
+    <span class="brand-seal">茶</span>
+    <span class="brand-text"><b>茶浪</b><small>TEA WAVE · EST.2019</small></span>
+  </a>
+  <nav id="nav">
+    <a href="#menu">爆款菜单</a>
+    <a href="#queue">门店实况</a>
+    <a href="#story">品牌故事</a>
+    <a href="#join">招商加盟</a>
+  </nav>
+  <a class="reserve-btn" href="#join">申请加盟 <span>→</span></a>
+  <button class="burger" id="burger" aria-label="菜单">☰</button>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="kicker">新中式茶饮 · 鲜叶现萃第 6 年</p>
+      <h1>一杯入山海，<br><em>满口香。</em></h1>
+      <p class="lead">不预泡、不隔夜，每一杯都是到店现萃的鲜叶茶汤。高山乌龙作底，水牛乳轻盈托住奶盖，这是属于东方的一杯奶茶。</p>
+      <div class="hero-btns">
+        <a class="btn fire" href="#menu">看爆款菜单</a>
+        <a class="btn line" href="#story">读品牌故事</a>
+      </div>
+      <div class="hero-stats">
+        <div><b data-count="128">0</b><span>直营门店</span></div>
+        <div><b data-count="2300">0</b><span>累计售出（万杯）</span></div>
+        <div><b data-count="96">0</b><span>现萃弃茶率 %</span></div>
+      </div>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <div class="moon"></div>
+      <div class="mtn m1"></div>
+      <div class="mtn m2"></div>
+      <div class="leaf lf1"></div>
+      <div class="leaf lf2"></div>
+      <div class="leaf lf3"></div>
+      <div class="leaf lf4"></div>
+      <div class="teacup-scene">
+        <div class="steam-col"><i></i><i></i><i></i></div>
+        <div class="teacup">
+          <div class="tea-surface"></div>
+          <div class="cup-body"></div>
+          <div class="cup-ear"></div>
+        </div>
+        <div class="saucer"></div>
+        <div class="cup-shadow"></div>
+      </div>
+      <div class="float-card fc1"><b>今日现萃</b><span>高山乌龙 · 第 42 泡</span></div>
+      <div class="float-card fc2"><b>茶汤弃置</b><span>超过 2 小时必倒</span></div>
+    </div>
+  </section>
+
+  <div class="ticker"><div class="ticker-in">冬至新品「雪顶观音」全门店上市 &nbsp;·&nbsp; 会员日每月 8 号第二杯半价 &nbsp;·&nbsp; 茶汤超过两小时必倒 欢迎监督 &nbsp;·&nbsp; 2026 春季加盟通道已开启 限额 30 席 &nbsp;·&nbsp; </div></div>
+
+  <!-- 爆款菜单 -->
+  <section class="menu" id="menu">
+    <div class="sec-head">
+      <div><p class="kicker">BEST SELLERS</p><h2>爆款菜单</h2></div>
+      <p class="sec-note"> hover 卡片<br>左侧茶杯实时换装</p>
+    </div>
+    <div class="menu-layout">
+      <div class="cup-stage" aria-hidden="true">
+        <div class="stage-halo"></div>
+        <div class="milkcup" id="milkcup">
+          <div class="lid"><span class="lid-notch"></span></div>
+          <div class="cup-glass">
+            <div class="liquid" id="liquid">
+              <span class="foam-layer" id="foamLayer"></span>
+              <span class="tea-layer" id="teaLayer"></span>
+              <span class="bottom-layer" id="bottomLayer"></span>
+              <span class="pearl pr1"></span><span class="pearl pr2"></span><span class="pearl pr3"></span>
+              <span class="pearl pr4"></span><span class="pearl pr5"></span><span class="pearl pr6"></span>
+              <span class="ice ic1"></span><span class="ice ic2"></span>
+            </div>
+            <div class="glass-shine"></div>
+          </div>
+          <div class="straw"></div>
+          <div class="cup-label"><b>茶浪</b><span>TEA WAVE</span></div>
+        </div>
+        <div class="stage-shadow"></div>
+        <div class="cup-caption">
+          <b id="cupName">云盖乌龙</b>
+          <span id="cupDesc">芝士奶盖 × 高山乌龙</span>
+          <span class="cup-price" id="cupPrice">¥19</span>
+        </div>
+      </div>
+      <div class="drink-list" id="drinkList"></div>
+    </div>
+  </section>
+
+  <!-- 门店排队实况 -->
+  <section class="queue" id="queue">
+    <div class="queue-inner">
+      <div class="queue-copy">
+        <p class="kicker light">LIVE STATUS</p>
+        <h2>门店实况<br>此刻正在发生</h2>
+        <p>数字每几秒跳动一次，和店里的叫号屏同步。高峰期建议小程序先点单，到店即取。</p>
+        <div class="store-tabs" id="storeTabs">
+          <button class="active" data-s="0">杭州·湖滨 in77</button>
+          <button data-s="1">上海·新天地</button>
+          <button data-s="2">成都·太古里</button>
+        </div>
+        <div class="queue-stats">
+          <div class="qs-card">
+            <b class="mono" id="qMaking">–</b>
+            <span>杯在制作</span>
+          </div>
+          <div class="qs-card">
+            <b class="mono" id="qWaiting">–</b>
+            <span>单排队中</span>
+          </div>
+          <div class="qs-card">
+            <b class="mono" id="qMinutes">–</b>
+            <span>预计等待（分钟）</span>
+          </div>
+        </div>
+        <p class="queue-tip" id="queueTip">现在下单，约 <b>12</b> 分钟后可取</p>
+      </div>
+      <div class="pipe-panel">
+        <h3>制作流水线 · 实时</h3>
+        <div class="pipe-cols">
+          <div class="pipe-col">
+            <h4><i class="pd" style="background:#c98a4b"></i>已下单</h4>
+            <div class="pipe-list" id="pipeNew"></div>
+          </div>
+          <div class="pipe-col">
+            <h4><i class="pd" style="background:#b96a3f"></i>萃茶中</h4>
+            <div class="pipe-list" id="pipeMaking"></div>
+          </div>
+          <div class="pipe-col">
+            <h4><i class="pd" style="background:#3e7d5b"></i>待取餐</h4>
+            <div class="pipe-list" id="pipeDone"></div>
+          </div>
+        </div>
+        <p class="pipe-note">号单每 5 秒模拟刷新 · 与门店叫号屏同源数据</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 品牌故事 -->
+  <section class="story" id="story">
+    <div class="sec-head center"><div><p class="kicker">OUR STORY</p><h2>从一片叶子到一杯浪</h2></div></div>
+    <div class="timeline">
+      <div class="tl-rail" aria-hidden="true"><span class="tl-progress" id="tlProgress"></span></div>
+      <div class="tl-item">
+        <span class="tl-year">2019</span>
+        <div class="tl-card">
+          <h3>杭州小巷的第一家店</h3>
+          <p>创始人在狮峰山脚租下 12 平米的小店，只卖三款现萃纯茶。第一个月亏了两万八，但没有一个客人说茶不好喝。</p>
+        </div>
+      </div>
+      <div class="tl-item">
+        <span class="tl-year">2021</span>
+        <div class="tl-card">
+          <h3>「云盖乌龙」意外爆红</h3>
+          <p>水牛乳芝士奶盖配高山乌龙的组合被博主拍到网上，单店日销从 80 杯冲到 900 杯，排队的队伍拐了三条街。</p>
+        </div>
+      </div>
+      <div class="tl-item">
+        <span class="tl-year">2023</span>
+        <div class="tl-card">
+          <h3>自建高山茶园基地</h3>
+          <p>在海拔 1200 米的闽北山区签下 600 亩茶园，从茶青采摘到门店萃茶不超过 72 小时，鲜度第一次写进了合同。</p>
+        </div>
+      </div>
+      <div class="tl-item">
+        <span class="tl-year">2025</span>
+        <div class="tl-card">
+          <h3>百店计划达成</h3>
+          <p>第 100 家直营店在成都开业。同一天我们立下规矩：任何加盟店必须通过 90 天实训，学不会萃茶就不许挂牌。</p>
+        </div>
+      </div>
+      <div class="tl-item">
+        <span class="tl-year">2026</span>
+        <div class="tl-card">
+          <h3>浪潮才刚刚开始</h3>
+          <p>春季加盟通道开启，限额 30 席。我们找的不是投资人，是愿意凌晨四点起来验茶青的同路人。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 加盟 -->
+  <section class="join" id="join">
+    <div class="join-inner">
+      <div class="join-copy">
+        <p class="kicker light">FRANCHISE</p>
+        <h2>2026 春季加盟<br>限额 30 席</h2>
+        <p>不收快招公司的天价加盟费，只收志同道合的笨功夫。总部输出茶园直供、90 天实训、开业驻店督导。</p>
+        <ul class="join-feats">
+          <li><b>¥12.8 万起</b><span>整店投入（含设备物料）</span></li>
+          <li><b>90 天</b><span>实训上岗 · 学不会不授牌</span></li>
+          <li><b>72 小时</b><span>茶园到门店冷链直达</span></li>
+          <li><b>0 元</b><span>品牌管理费（首年减免）</span></li>
+        </ul>
+        <div class="join-progress">
+          <p>本季度席位申请进度</p>
+          <div class="jp-bar"><span id="jpFill"></span></div>
+          <p class="jp-num"><b class="mono" id="jpNum">21</b> / 30 席已提交申请</p>
+        </div>
+      </div>
+      <form class="join-form" id="joinForm" novalidate>
+        <h3>申请面谈</h3>
+        <p class="bf-sub">提交后 3 个工作日内，拓展经理一对一电话沟通。</p>
+        <div class="f-row">
+          <div class="f-field">
+            <label for="jName">您的称呼</label>
+            <input id="jName" type="text" placeholder="怎么称呼您" autocomplete="off">
+          </div>
+          <div class="f-field">
+            <label for="jPhone">手机号</label>
+            <input id="jPhone" type="tel" placeholder="11 位手机号" maxlength="11" autocomplete="off">
+          </div>
+        </div>
+        <div class="f-row">
+          <div class="f-field">
+            <label for="jCity">意向城市</label>
+            <input id="jCity" type="text" placeholder="例如：苏州" autocomplete="off">
+          </div>
+          <div class="f-field">
+            <label for="jBudget">预算区间</label>
+            <select id="jBudget">
+              <option value="">选择预算</option>
+              <option>15 万以内</option>
+              <option>15 – 25 万</option>
+              <option>25 – 40 万</option>
+              <option>40 万以上</option>
+            </select>
+          </div>
+        </div>
+        <div class="f-field">
+          <label>是否有餐饮经验</label>
+          <div class="exp-picker" id="expPicker">
+            <button type="button" data-v="有" class="active">有经验</button>
+            <button type="button" data-v="无">新手入行</button>
+            <button type="button" data-v="在营">现有门店改造</button>
+          </div>
+        </div>
+        <div class="f-field">
+          <label for="jNote">想说的话（选填）</label>
+          <input id="jNote" type="text" placeholder="你的资源 / 铺面情况 / 为什么是茶浪…" autocomplete="off">
+        </div>
+        <p class="f-error" id="jError" hidden></p>
+        <button class="join-submit" type="submit" id="joinSubmit">提交加盟申请</button>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="foot-brand"><span class="brand-seal sm">茶</span><b>茶浪 TEA WAVE</b></div>
+  <p>一杯入山海</p>
+  <span>© 2026 茶浪新中式茶饮 · 单页模板演示</span>
+</footer>
+
+<div class="toast" id="toast" role="status"></div>
+<div class="success-mask" id="successMask" hidden>
+  <div class="success-card">
+    <div class="success-seal">茶</div>
+    <h2>申请已收到！</h2>
+    <p id="successText"></p>
+    <p class="success-code">申请编号 <b class="mono" id="successCode"></b></p>
+    <p class="success-tip">拓展经理将在 3 个工作日内致电 · 请保持手机畅通</p>
+    <button class="btn fire" id="successClose">好的，等电话</button>
+  </div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

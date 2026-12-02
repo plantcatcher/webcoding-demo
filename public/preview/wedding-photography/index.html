@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>白纱纪 BlancVeil · 婚纱摄影工作室</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Noto+Serif+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- 花瓣容器 -->
+<div class="petals" id="petals" aria-hidden="true"></div>
+<!-- 金色光标 -->
+<div class="glow-cursor" id="glowCursor" aria-hidden="true"></div>
+
+<header class="nav" id="nav">
+  <a class="nav-brand" href="#top">
+    <span class="brand-monogram">白</span>
+    <span class="brand-text">白纱纪 <i>BlancVeil</i></span>
+  </a>
+  <nav class="nav-links" id="navLinks">
+    <a href="#gallery">客片画廊</a>
+    <a href="#packages">拍摄套餐</a>
+    <a href="#process">拍摄流程</a>
+    <a href="#reviews">新人评价</a>
+  </nav>
+  <a class="nav-cta" href="#booking">查询档期</a>
+  <button class="nav-burger" id="navBurger" aria-label="菜单">☰</button>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="hero-bg" aria-hidden="true"></div>
+  <div class="hero-inner">
+    <div class="hero-copy">
+      <p class="hero-eyebrow reveal">EST. 2012 · 婚纱摄影工作室</p>
+      <h1 class="hero-title">
+        <span class="line reveal">把一生一次的晨光，</span>
+        <span class="line reveal d1">装进会呼吸的<em>胶片</em>里</span>
+      </h1>
+      <p class="hero-sub reveal d2">十四年，我们为 2,800 对新人记录了誓言落下的瞬间。<br>不做流水线模板，每一帧都是你们独有的叙事。</p>
+      <div class="hero-actions reveal d3">
+        <a class="btn-gold" href="#booking">预约 2027 春季档期</a>
+        <a class="btn-ghost" href="#gallery">浏览真实客片</a>
+      </div>
+      <div class="hero-stats reveal d4">
+        <div><b class="mono" data-count="2800">0</b><span>对新人见证</span></div>
+        <div><b class="mono" data-count="14">0</b><span>年影像深耕</span></div>
+        <div><b class="mono" data-count="98">0</b><i class="pct">%</i><span>客户转介绍率</span></div>
+      </div>
+    </div>
+    <!-- 纯 CSS 意境插画：戒指与婚纱 -->
+    <div class="hero-art reveal d2" aria-hidden="true">
+      <div class="art-frame">
+        <div class="art-sky"></div>
+        <div class="art-arch"></div>
+        <div class="art-ring ring-left"><span class="sparkle s1">✦</span></div>
+        <div class="art-ring ring-right"><span class="sparkle s2">✦</span></div>
+        <div class="art-gown">
+          <div class="gown-bodice"></div>
+          <div class="gown-skirt"></div>
+          <div class="gown-veil"></div>
+        </div>
+        <div class="art-bouquet">
+          <span class="flower f1"></span><span class="flower f2"></span><span class="flower f3"></span>
+          <span class="flower f4"></span><span class="flower f5"></span>
+          <span class="leaf l1"></span><span class="leaf l2"></span>
+        </div>
+        <div class="art-floor"></div>
+      </div>
+    </div>
+  </div>
+  <a class="hero-scroll" href="#gallery" aria-label="向下滚动"><span></span></a>
+</section>
+
+<!-- 客片画廊 -->
+<section class="section gallery-sec" id="gallery">
+  <div class="sec-head reveal">
+    <p class="sec-eyebrow">PORTFOLIO</p>
+    <h2 class="sec-title">真实客片，不样板</h2>
+    <p class="sec-sub">以下全部为素人新人的真实交付客片风格示意 · 点击分类筛选</p>
+  </div>
+  <div class="gal-filter reveal" id="galFilter">
+    <button class="active" data-cat="all">全部风格</button>
+    <button data-cat="indoor">室内光影</button>
+    <button data-cat="travel">旅拍远方</button>
+    <button data-cat="chinese">中式囍韵</button>
+    <button data-cat="forest">森系呼吸</button>
+  </div>
+  <div class="gal-grid" id="galGrid"></div>
+</section>
+
+<!-- 套餐 -->
+<section class="section pkg-sec" id="packages">
+  <div class="sec-head reveal">
+    <p class="sec-eyebrow">PACKAGES</p>
+    <h2 class="sec-title">三档套餐，透明定价</h2>
+    <p class="sec-sub">无隐形消费 · 底片全送 · 不满意免费重拍</p>
+  </div>
+  <div class="pkg-grid">
+    <article class="pkg-card reveal">
+      <h3>初见 <i>First Sight</i></h3>
+      <p class="pkg-price"><em>¥</em><b class="mono">5,999</b></p>
+      <ul>
+        <li>室内棚拍 1 组造型</li>
+        <li>精修 25 张 · 底片 120+ 全送</li>
+        <li>资深摄影师单机位 4 小时</li>
+        <li>12 寸水晶相册一本</li>
+      </ul>
+      <a class="pkg-btn" href="#booking" data-pkg="初见套餐">选择初见</a>
+    </article>
+    <article class="pkg-card featured reveal d1">
+      <span class="pkg-flag">最多新人选择</span>
+      <h3>倾心 <i>Devotion</i></h3>
+      <p class="pkg-price"><em>¥</em><b class="mono">9,999</b></p>
+      <ul>
+        <li>室内 + 城市外景 3 组造型</li>
+        <li>精修 45 张 · 底片 300+ 全送</li>
+        <li>总监摄影师双机位 8 小时</li>
+        <li>18 寸皮质相册 + 双相框</li>
+        <li>花絮短视频 30 秒</li>
+      </ul>
+      <a class="pkg-btn gold" href="#booking" data-pkg="倾心套餐">选择倾心</a>
+    </article>
+    <article class="pkg-card reveal d2">
+      <h3>隽永 <i>Eternity</i></h3>
+      <p class="pkg-price"><em>¥</em><b class="mono">18,999</b></p>
+      <ul>
+        <li>两天一夜目的地旅拍</li>
+        <li>精修 80 张 · 底片 600+ 全送</li>
+        <li>创始人团队三机位全程</li>
+        <li>电影感纪录短片 3 分钟</li>
+        <li>婚纱高定租赁 + 跟妆师</li>
+      </ul>
+      <a class="pkg-btn" href="#booking" data-pkg="隽永套餐">选择隽永</a>
+    </article>
+  </div>
+</section>
+
+<!-- 拍摄流程 -->
+<section class="section proc-sec" id="process">
+  <div class="sec-head reveal">
+    <p class="sec-eyebrow">PROCESS</p>
+    <h2 class="sec-title">从加好友到收到相册的 42 天</h2>
+  </div>
+  <div class="proc-line">
+    <div class="proc-item reveal"><i class="proc-no">01</i><b>线上沟通</b><p>顾问一对一了解你们的爱情故事与偏好风格，发送完整客片参考，不满意可无条件退订金。</p><span class="proc-when">第 1 天</span></div>
+    <div class="proc-item reveal d1"><i class="proc-no">02</i><b>试纱定妆</b><p>到店试穿 200+ 件婚纱礼服，化妆师定妆并确认每套造型的妆面细节。</p><span class="proc-when">拍摄前 7 天</span></div>
+    <div class="proc-item reveal d2"><i class="proc-no">03</i><b>正式拍摄</b><p>全天一对一专属团队，边拍边看原片，现场不满意当场重拍，中午提供简餐茶歇。</p><span class="proc-when">拍摄日</span></div>
+    <div class="proc-item reveal d3"><i class="proc-no">04</i><b>选片精修</b><p>拍摄后 3 天线上选片，修图师逐张手工精修，支持两轮免费修改意见。</p><span class="proc-when">第 15—30 天</span></div>
+    <div class="proc-item reveal d4"><i class="proc-no">05</i><b>成品交付</b><p>相册相框出厂质检后顺丰包邮到家，电子底片云端永久存档随时下载。</p><span class="proc-when">第 42 天</span></div>
+  </div>
+</section>
+
+<!-- 评价 -->
+<section class="section rev-sec" id="reviews">
+  <div class="sec-head reveal">
+    <p class="sec-eyebrow">TESTIMONIALS</p>
+    <h2 class="sec-title">他们这样说</h2>
+  </div>
+  <div class="rev-grid">
+    <blockquote class="rev-card reveal">
+      <div class="rev-stars">★★★★★</div>
+      <p>「摄影师阿澈太会引导了，我们俩镜头恐惧症，结果笑得最自然的全被抓到了。妈妈看相册的时候哭了。」</p>
+      <footer><span class="rev-ava" style="--c1:#e8b4a0;--c2:#c98850">陆</span><div><b>陆小姐 & 周先生</b><small>倾心套餐 · 2026 年 10 月</small></div></footer>
+    </blockquote>
+    <blockquote class="rev-card reveal d1">
+      <div class="rev-stars">★★★★★</div>
+      <p>「旅拍去了大理，两天一夜完全像朋友一起出游。凌晨四点陪我们等洱海的日出，这一份诚意值了。」</p>
+      <footer><span class="rev-ava" style="--c1:#a8c8b8;--c2:#5d8a72">温</span><div><b>温先生 & 林小姐</b><small>隽永套餐 · 2026 年 9 月</small></div></footer>
+    </blockquote>
+    <blockquote class="rev-card reveal d2">
+      <div class="rev-stars">★★★★★</div>
+      <p>「中式那组凤凰披惊艳了全家人，长辈直接把放大的相框摆进了客厅正中。修图师连头饰的绒花都修得一丝不苟。」</p>
+      <footer><span class="rev-ava" style="--c1:#d8a8b8;--c2:#a85d72">苏</span><div><b>苏小姐 & 陈先生</b><small>倾心套餐 · 2026 年 11 月</small></div></footer>
+    </blockquote>
+  </div>
+</section>
+
+<!-- 档期查询 -->
+<section class="section book-sec" id="booking">
+  <div class="book-inner">
+    <div class="book-copy reveal">
+      <p class="sec-eyebrow">BOOKING</p>
+      <h2 class="sec-title">查询你的婚期档期</h2>
+      <p class="book-desc">2027 年春季档期开放预约中，周末档通常提前 3 个月订满。提交后顾问将在 2 小时内与你联系确认。</p>
+      <ul class="book-notes">
+        <li><i>✦</i> 拍摄日可免费改期一次</li>
+        <li><i>✦</i> 订金 ¥1,000，试纱不满意全额退</li>
+        <li><i>✦</i> 节假日档期不额外加价</li>
+      </ul>
+    </div>
+    <form class="book-form reveal d1" id="bookForm" novalidate>
+      <div class="form-row">
+        <label>您怎么称呼<input type="text" id="fName" placeholder="如：王小姐" autocomplete="off"><em class="err" id="errName"></em></label>
+        <label>手机号码<input type="tel" id="fPhone" placeholder="用于顾问回电" maxlength="11" autocomplete="off"><em class="err" id="errPhone"></em></label>
+      </div>
+      <label>意向套餐
+        <div class="pkg-tabs" id="pkgTabs">
+          <button type="button" data-pkg="初见套餐">初见 ¥5,999</button>
+          <button type="button" class="active" data-pkg="倾心套餐">倾心 ¥9,999</button>
+          <button type="button" data-pkg="隽永套餐">隽永 ¥18,999</button>
+        </div>
+      </label>
+      <label>期望拍摄日期 <small>（浅金为热门周末，灰色已订满）</small>
+        <div class="mini-cal" id="miniCal"></div>
+        <input type="hidden" id="fDate"><em class="err" id="errDate"></em>
+      </label>
+      <button class="btn-gold form-submit" type="submit" id="submitBtn">提交档期查询</button>
+      <p class="form-ok" id="formOk" hidden></p>
+    </form>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="foot-inner">
+    <div>
+      <b>白纱纪 BlancVeil</b>
+      <p>上海市徐汇区武康路 376 号 2 楼 · 周二至周日 10:00—20:00</p>
+    </div>
+    <p class="foot-fine">页面为演示模板 · 数据与评价均为虚构 · 纯 CSS 插画零图片依赖</p>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>一盏 TEACRAFT · 手作茶器工作室</title>
+  <meta name="description" content="一盏 — 手作茶器工作室。宜兴紫砂、建阳建盏、青花盖碗，一窑一器，皆有落款。">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;600;700;900&family=Noto+Sans+SC:wght@400;500;700&family=Ma+Shan+Zheng&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- 顶部细条 -->
+  <div class="topline">
+    <p>一窑一器 · 皆有落款 — 满 <strong>¥299</strong> 顺丰包邮 · 满 <strong>¥399</strong> 减 30 · 满 <strong>¥699</strong> 减 80</p>
+  </div>
+
+  <!-- 吸顶导航 -->
+  <header class="site-header" id="siteHeader">
+    <nav class="nav container">
+      <a class="logo" href="#top">
+        <span class="logo-seal">盏</span>
+        <span class="logo-text">一盏<small>TEACRAFT</small></span>
+      </a>
+      <div class="nav-search">
+        <input type="search" id="searchInput" placeholder="搜：紫砂 / 建盏 / 盖碗…" aria-label="搜索茶器">
+        <span class="search-ico">⌕</span>
+      </div>
+      <button class="cart-btn" id="cartBtn" aria-label="打开茶篮">
+        <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M5 8h14l-1.2 11.2a1.7 1.7 0 0 1-1.7 1.5H7.9a1.7 1.7 0 0 1-1.7-1.5L5 8Z"/>
+          <path d="M8.5 10V6.5a3.5 3.5 0 0 1 7 0V10"/>
+        </svg>
+        <span class="cart-btn-text">茶篮</span>
+        <span class="cart-badge" id="cartBadge" hidden>0</span>
+      </button>
+    </nav>
+  </header>
+
+  <main id="top">
+
+    <!-- Hero -->
+    <section class="hero container">
+      <div class="hero-copy reveal">
+        <p class="kicker"><span class="kicker-line"></span>霜降窑 · 今晨开窑 11 件</p>
+        <h1>器物有温度，<br>因为<em>手</em>记得。</h1>
+        <p class="hero-sub">宜兴的泥、建阳的火、德化的瓷。每一只器物从揉泥到出窑要经匠人三十七道工序，底款刻着窑口与年月——它不是商品，是一段时间的化石。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary btn-lg" href="#shop">入店选器</a>
+          <a class="btn btn-line btn-lg" href="#craftsman">识匠人 →</a>
+        </div>
+        <dl class="hero-stats">
+          <div><dt><b data-count="37">0</b></dt><dd>道手工工序</dd></div>
+          <div><dt><b data-count="1280">0</b>°C</dt><dd>窑火温度</dd></div>
+          <div><dt><b data-count="14">0</b>年</dt><dd>作坊光阴</dd></div>
+        </dl>
+      </div>
+      <div class="hero-stage reveal" aria-hidden="true">
+        <div class="hs-circle"></div>
+        <div class="steam st1"></div><div class="steam st2"></div><div class="steam st3"></div>
+        <!-- 纯 CSS 紫砂壶 -->
+        <div class="vessel v-zisha hero-vessel">
+          <i class="knob"></i><i class="lid"></i><i class="spout"></i><i class="handle"></i><i class="body"></i><i class="foot"></i>
+        </div>
+        <div class="hs-shadow"></div>
+        <div class="hero-card">
+          <span class="hc-tag">本窑主推</span>
+          <strong>子冶石瓢 · 底槽清</strong>
+          <span class="hc-price">¥680 <s>¥820</s></span>
+        </div>
+        <span class="hs-seal" aria-hidden="true">手<br>作</span>
+      </div>
+    </section>
+
+    <!-- 承诺条 -->
+    <section class="perks">
+      <div class="container perks-grid">
+        <div class="perk reveal"><span class="perk-mark">窑</span><div><strong>一窑一器</strong><small>同款器型釉色各异</small></div></div>
+        <div class="perk reveal"><span class="perk-mark">款</span><div><strong>底款溯源</strong><small>窑口年月匠人手签</small></div></div>
+        <div class="perk reveal"><span class="perk-mark">护</span><div><strong>终身养护</strong><small>磕碰可寄回修补</small></div></div>
+        <div class="perk reveal"><span class="perk-mark">退</span><div><strong>七日心不合</strong><small>未使用可退可换</small></div></div>
+      </div>
+    </section>
+
+    <!-- 商品区 -->
+    <section class="shop container" id="shop">
+      <div class="shop-head reveal">
+        <div>
+          <p class="kicker"><span class="kicker-line"></span>THE SHELF</p>
+          <h2>架上器物</h2>
+        </div>
+        <div class="shop-tools">
+          <div class="chips" id="catChips" role="tablist" aria-label="器物分类">
+            <button class="chip active" data-cat="all">全部</button>
+            <button class="chip" data-cat="zisha">紫砂壶</button>
+            <button class="chip" data-cat="jianzhan">建盏</button>
+            <button class="chip" data-cat="gaiwan">盖碗</button>
+            <button class="chip" data-cat="pitcher">公道杯</button>
+            <button class="chip" data-cat="ware">周边雅物</button>
+          </div>
+          <select class="sort-select" id="sortSelect" aria-label="排序方式">
+            <option value="featured">默认排序</option>
+            <option value="price-asc">价格从低到高</option>
+            <option value="price-desc">价格从高到低</option>
+            <option value="sales">茶友最爱</option>
+          </select>
+        </div>
+      </div>
+      <p class="search-hint" id="searchHint" hidden></p>
+      <div class="product-grid" id="productGrid"></div>
+      <p class="empty" id="emptyState" hidden>🍃 架上暂无此器，换个关键词或分类看看。</p>
+    </section>
+
+    <!-- 匠人故事 -->
+    <section class="craftsman" id="craftsman">
+      <div class="container cm-layout">
+        <div class="cm-visual reveal" aria-hidden="true">
+          <div class="wheel">
+            <div class="wheel-disc"></div>
+            <div class="clay"></div>
+            <div class="potters-hand"></div>
+          </div>
+          <div class="cm-caption">拉坯 · 每日寅时开工</div>
+        </div>
+        <div class="cm-copy reveal">
+          <p class="kicker light"><span class="kicker-line"></span>THE HANDS</p>
+          <h2>沈师傅的手，<br>比尺更准。</h2>
+          <p>沈敬亭，五十七岁，十四岁进宜兴紫砂一厂当学徒。他不用模具，一把石瓢壶的身筒全靠手感拍出来——拍片、围身、上底、满片，四十年做同一组动作。</p>
+          <p>「壶嘴歪一毫米，出水就差一口气。」作坊里年轻的徒弟说，师傅验壶从不用量具，闭眼摸一遍壶身，就把不合格的回炉揉成泥。</p>
+          <blockquote class="cm-quote">「器物不会骗人。你糊弄它一道工序，泡茶的时候它全都还给你。」</blockquote>
+          <dl class="cm-nums">
+            <div><dt>43 年</dt><dd>与泥为伴</dd></div>
+            <div><dt>6 位</dt><dd>入室徒弟</dd></div>
+            <div><dt>0 件</dt><dd>模具量产</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- 养护知识 -->
+    <section class="care container" id="care">
+      <div class="sec-head reveal">
+        <p class="kicker"><span class="kicker-line"></span>THE CARE</p>
+        <h2>养器如养心</h2>
+        <p class="sec-sub">茶器是有生命的。买回去只是开始，怎么养，它才怎么回报你。</p>
+      </div>
+      <div class="accordion" id="accordion">
+        <div class="acc-item">
+          <button class="acc-head" aria-expanded="false">
+            <span class="acc-num">壹</span>
+            <span class="acc-title">新壶开壶，为什么要先「喂」豆腐？</span>
+            <span class="acc-icon">+</span>
+          </button>
+          <div class="acc-body"><div class="acc-inner">
+            <p>紫砂壶出窑后火气未退，壶体内还有窑灰与石英砂残留。老法子是用清水慢煮一小时，再与豆腐同煮半小时——豆腐中的石膏能吸走火气和杂质。之后用甘蔗或头道茶汤再煮一次，壶就算「醒」了。切忌用洗洁精，紫砂双气孔结构会吸味，一串化学香精味半年都散不掉。</p>
+          </div></div>
+        </div>
+        <div class="acc-item">
+          <button class="acc-head" aria-expanded="false">
+            <span class="acc-num">贰</span>
+            <span class="acc-title">一壶为什么只侍一茶？</span>
+            <span class="acc-icon">+</span>
+          </button>
+          <div class="acc-body"><div class="acc-inner">
+            <p>紫砂的气孔会记忆茶汤。今天泡岩茶、明天泡熟普，壶体吸足了混杂的香气，泡什么都是一团混沌。讲究的茶客一把壶只泡一类茶：段泥配生普白茶，朱泥配高香乌龙，紫泥底槽清配熟普岩茶。三年之后，空壶注入热水都能荡出茶香——这就是「养壶」真正的奖赏。</p>
+          </div></div>
+        </div>
+        <div class="acc-item">
+          <button class="acc-head" aria-expanded="false">
+            <span class="acc-num">叁</span>
+            <span class="acc-title">建盏的「七彩宝光」是怎么养出来的？</span>
+            <span class="acc-icon">+</span>
+          </button>
+          <div class="acc-body"><div class="acc-inner">
+            <p>建盏釉面含铁量高，茶汤中的茶碱与铁质缓慢反应，日复一日，盏底会浮出一层变幻的彩光。关键只有三点：坚持用、茶汤不留过夜、清洗只用软布清水。急不得——有人拿茶水泡盏想速成，养出来的只是茶垢，不是宝光。真正的七彩，最快也要两年。</p>
+          </div></div>
+        </div>
+        <div class="acc-item">
+          <button class="acc-head" aria-expanded="false">
+            <span class="acc-num">肆</span>
+            <span class="acc-title">盖碗烫手，是碗的问题还是手的问题？</span>
+            <span class="acc-icon">+</span>
+          </button>
+          <div class="acc-body"><div class="acc-inner">
+            <p>多半是手法。三指法：拇指中指捏住碗沿外翻处，食指搭在盖钮上，出汤时盖与碗身留一线月牙缝。水别超过七分满，盖碗撇口越外翻越防烫。初学选 110ml 的小盖碗，手小的选撇口大的器型。烫，是学茶的学费，但好器型能替你省下大半。</p>
+          </div></div>
+        </div>
+        <div class="acc-item">
+          <button class="acc-head" aria-expanded="false">
+            <span class="acc-num">伍</span>
+            <span class="acc-title">磕了口、裂了缝，还有救吗？</span>
+            <span class="acc-icon">+</span>
+          </button>
+          <div class="acc-body"><div class="acc-inner">
+            <p>有。小磕口可以用大漆调金粉做「金缮」，裂缝可以请锔瓷匠人打锔钉——旧时走街串巷的「锔盆锔碗锔大缸」就是这门手艺。器物有了修缮的痕迹，反而成了独一份的印记。本店售出的器物，终身免费评估修缮方案，只需付匠人材料费。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 茶友评价 -->
+    <section class="reviews container">
+      <div class="reveal">
+        <p class="kicker"><span class="kicker-line"></span>VOICES</p>
+        <h2>茶桌上的回响</h2>
+      </div>
+      <div class="review-grid">
+        <figure class="review reveal">
+          <div class="stars">★★★★★</div>
+          <blockquote>石瓢到手比图里更润。泡了半个月熟普，壶身已经开始泛光，出水确实如油，断水利落得没有一丝涎水。</blockquote>
+          <figcaption><span class="avatar a1">陆</span><div><b>陆知远</b><small>杭州 · 岩茶党 · 复购 3 次</small></div></figcaption>
+        </figure>
+        <figure class="review reveal">
+          <div class="stars">★★★★★</div>
+          <blockquote>建盏束口那只，喝茶时嘴唇贴着盏沿的弧度刚刚好。底款、窑变花纹、证书都对得上，是正经建阳水吉的盏。</blockquote>
+          <figcaption><span class="avatar a2">闻</span><div><b>闻笛</b><small>厦门 · 宋代美学爱好者</small></div></figcaption>
+        </figure>
+        <figure class="review reveal">
+          <div class="stars">★★★★☆</div>
+          <blockquote>盖碗撇口大不烫手，110ml 一人饮刚好。包装是棉纸加桐木盒，送人拿得出手。唯一遗憾是想再配个同款杯，已经售罄了。</blockquote>
+          <figcaption><span class="avatar a3">顾</span><div><b>顾晚舟</b><small>成都 · 一日三泡</small></div></figcaption>
+        </figure>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <a class="logo footer-logo" href="#top"><span class="logo-seal">盏</span><span class="logo-text">一盏<small>TEACRAFT</small></span></a>
+        <p class="footer-desc">器物有温度，因为手记得。</p>
+      </div>
+      <div><h4>选器</h4><a href="#shop">架上器物</a><a href="#care">养护知识</a><a href="#craftsman">匠人故事</a></div>
+      <div><h4>保障</h4><a href="#top">终身养护</a><a href="#top">底款溯源</a><a href="#top">七日退换</a></div>
+      <div><h4>往来</h4><a href="#top">茶席预约</a><a href="#top">定制器型</a><a href="#top">窑口探班</a></div>
+    </div>
+    <p class="copyright">© 2026 一盏 TEACRAFT 手作茶器工作室 · 虚构品牌 Demo，仅作演示</p>
+  </footer>
+
+  <!-- 遮罩 -->
+  <div class="overlay" id="overlay" hidden></div>
+
+  <!-- 茶篮抽屉 -->
+  <aside class="cart-drawer" id="cartDrawer" aria-label="茶篮" aria-hidden="true">
+    <div class="cart-head">
+      <h3>茶篮 <span id="cartCount"></span></h3>
+      <button class="icon-btn" id="cartClear" title="清空茶篮">🗑</button>
+      <button class="icon-btn" id="cartClose" aria-label="关闭茶篮">✕</button>
+    </div>
+    <div class="cart-progress">
+      <p id="shipMsg"></p>
+      <div class="cp-bar"><div class="cp-fill" id="shipFill"></div></div>
+      <p class="cp-discount" id="discountMsg"></p>
+    </div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-foot" id="cartFoot">
+      <div class="cf-row"><span>器物小计</span><span id="cartSubtotal">¥0.00</span></div>
+      <div class="cf-row discount" id="discountRow" hidden><span>满减优惠</span><span id="cartDiscount">-¥0</span></div>
+      <div class="cf-row" id="shipRow"><span>运费</span><span id="cartShip">¥12.00</span></div>
+      <div class="cf-row total"><span>合计</span><strong id="cartTotal">¥0.00</strong></div>
+      <button class="btn btn-primary btn-block btn-lg" id="checkoutBtn">去结算</button>
+    </div>
+  </aside>
+
+  <!-- 器物详情弹窗 -->
+  <div class="modal" id="quickView" role="dialog" aria-modal="true" hidden>
+    <div class="modal-panel">
+      <button class="icon-btn modal-close" id="qvClose" aria-label="关闭">✕</button>
+      <div class="qv-media" id="qvMedia"></div>
+      <div class="qv-info">
+        <p class="kicker" id="qvCat"></p>
+        <h3 id="qvName"></h3>
+        <p class="qv-meta"><span class="stars" id="qvStars"></span><span id="qvSold"></span></p>
+        <p class="qv-price" id="qvPrice"></p>
+        <p class="qv-desc" id="qvDesc"></p>
+        <div class="qv-spec" id="qvSpec"></div>
+        <div class="qv-crafts" id="qvCrafts"></div>
+        <div class="qv-actions">
+          <div class="qty">
+            <button id="qvMinus" aria-label="减少数量">−</button>
+            <span id="qvQty">1</span>
+            <button id="qvPlus" aria-label="增加数量">+</button>
+          </div>
+          <button class="btn btn-primary" id="qvAdd">放入茶篮</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 轻提示 -->
+  <div class="toast-wrap" id="toastWrap" aria-live="polite"></div>
+  <script src="app.js" defer></script>
+</body>
+</html>

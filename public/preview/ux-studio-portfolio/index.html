@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>方糖 CUBESUGAR · UI/UX 设计工作室</title>
+  <meta name="description" content="方糖 — 把复杂业务做成好上手的产品。UI/UX 设计、设计系统、增长改版，服务 60+ 团队。">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&family=ZCOOL+KuaiLe&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="site-header" id="siteHeader">
+    <nav class="nav container">
+      <a class="logo" href="#top">
+        <span class="logo-cube"><i></i></span>
+        <span class="logo-text">方糖<small>CUBESUGAR</small></span>
+      </a>
+      <div class="nav-links" id="navLinks">
+        <a href="#cases">案例</a>
+        <a href="#services">服务</a>
+        <a href="#calculator">估价</a>
+        <a href="#contact">联系</a>
+      </div>
+      <a class="nav-cta" href="#calculator">免费估价 ↗</a>
+      <button class="burger" id="burger" aria-label="打开菜单"><i></i><i></i></button>
+    </nav>
+    <div class="mobile-nav" id="mobileNav">
+      <a href="#cases">案例</a>
+      <a href="#services">服务</a>
+      <a href="#calculator">估价</a>
+      <a href="#contact">联系</a>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-glow g1" aria-hidden="true"></div>
+      <div class="hero-glow g2" aria-hidden="true"></div>
+      <div class="container hero-layout">
+        <div class="hero-copy reveal">
+          <p class="kicker"><span class="kicker-pulse"></span>2026 年 Q1 排期开放中</p>
+          <h1>把复杂业务，<br>做成<em>好上手</em>的产品。</h1>
+          <p class="hero-sub">方糖是一支 9 人的 UI/UX 设计工作室。我们不画「好看的图」，我们拆业务流程、建设计系统、盯上线数据——让设计真正成为增长的一部分。</p>
+          <div class="hero-actions">
+            <a class="btn btn-grad btn-lg" href="#cases">看真实案例</a>
+            <a class="btn btn-ghost btn-lg" href="#calculator">算算要多少钱 →</a>
+          </div>
+          <dl class="hero-stats">
+            <div><dt><b data-count="60">0</b>+</dt><dd>服务团队</dd></div>
+            <div><dt><b data-count="140">0</b>+</dt><dd>交付项目</dd></div>
+            <div><dt><b data-count="92">0</b>%</dt><dd>客户续约率</dd></div>
+          </dl>
+        </div>
+        <div class="hero-stage reveal" aria-hidden="true">
+          <!-- 纯 CSS 手机 mockup，屏幕内容 JS 轮播 -->
+          <div class="phone hero-phone">
+            <div class="ph-notch"></div>
+            <div class="ph-screen" id="heroScreen">
+              <div class="scr scr-bank active">
+                <div class="sb-head"><i></i><i></i></div>
+                <div class="sb-balance"></div>
+                <div class="sb-row"><i></i><i></i><i></i><i></i></div>
+                <div class="sb-list"><i></i><i></i><i></i></div>
+              </div>
+              <div class="scr scr-shop">
+                <div class="ss-banner"></div>
+                <div class="ss-grid"><i></i><i></i><i></i><i></i></div>
+                <div class="ss-bar"></div>
+              </div>
+              <div class="scr scr-fit">
+                <div class="sf-ring"></div>
+                <div class="sf-bars"><i></i><i></i><i></i><i></i><i></i></div>
+                <div class="sf-line"></div>
+              </div>
+            </div>
+            <div class="ph-homebar"></div>
+          </div>
+          <div class="hs-float-card c1">
+            <span class="hf-ico violet">↗</span>
+            <div><b>转化率 +34%</b><small>薪薪金融 App 改版后</small></div>
+          </div>
+          <div class="hs-float-card c2">
+            <span class="hf-ico coral">✓</span>
+            <div><b>设计系统交付</b><small>186 个组件 · 42 条规范</small></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 客户 logo 墙 -->
+    <section class="clients">
+      <p class="clients-label">他们信任方糖</p>
+      <div class="marquee" id="marquee">
+        <div class="marquee-track" id="marqueeTrack">
+          <span class="clogo">薪薪金融</span><span class="clogo">候鸟旅行</span><span class="clogo">麦田课堂</span><span class="clogo">元气食谱</span><span class="clogo">青柠健康</span><span class="clogo">澎湃地产</span><span class="clogo">白熊物流</span><span class="clogo">亦心心理</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 案例 -->
+    <section class="cases container" id="cases">
+      <div class="sec-head reveal">
+        <div>
+          <p class="kicker">SELECTED WORK</p>
+          <h2>上线了的，才算案例。</h2>
+        </div>
+        <div class="chips" id="caseChips" role="tablist" aria-label="案例类型">
+          <button class="chip active" data-cat="all">全部</button>
+          <button class="chip" data-cat="app">App 设计</button>
+          <button class="chip" data-cat="web">网页产品</button>
+          <button class="chip" data-cat="system">设计系统</button>
+        </div>
+      </div>
+      <div class="case-grid" id="caseGrid"></div>
+    </section>
+
+    <!-- 服务流程 -->
+    <section class="services" id="services">
+      <div class="container">
+        <div class="sec-head reveal">
+          <p class="kicker light">HOW WE WORK</p>
+          <h2>四周到八周，<br>每一步你都看得见。</h2>
+          <p class="sec-sub">不是黑盒外包。每周五交付评审，你在飞书里能看到每一张图的进展和理由。</p>
+        </div>
+        <div class="svc-timeline">
+          <div class="svc-step reveal">
+            <span class="svc-num">01</span>
+            <h3>业务拆解</h3>
+            <p> stakeholder 访谈 + 数据分析 + 竞品走查。先搞清楚「为什么做」，再谈「怎么做」。输出：调研报告与机会点地图。</p>
+            <span class="svc-days">第 1-2 周</span>
+          </div>
+          <div class="svc-step reveal">
+            <span class="svc-num">02</span>
+            <h3>信息架构与线框</h3>
+            <p>用户流程图、低保真线框、关键路径走查。这一步改方案的成本最低，我们会推到最细。输出：可点击线框原型。</p>
+            <span class="svc-days">第 2-4 周</span>
+          </div>
+          <div class="svc-step reveal">
+            <span class="svc-num">03</span>
+            <h3>高保真与动效</h3>
+            <p>视觉语言定义、全页面高保真、核心动效 Lottie 标注。设计系统同步搭建，不是交付后补。输出：Figma 全量源文件。</p>
+            <span class="svc-days">第 4-6 周</span>
+          </div>
+          <div class="svc-step reveal">
+            <span class="svc-num">04</span>
+            <h3>开发跟进与验收</h3>
+            <p>走查还原度、标注疑难交互、配合 AB 实验上线。上线后 30 天内免费修两轮。输出：验收清单与上线复盘。</p>
+            <span class="svc-days">第 6-8 周</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 报价计算器 -->
+    <section class="calculator container" id="calculator">
+      <div class="calc-shell reveal">
+        <div class="calc-left">
+          <p class="kicker light">PRICE CALCULATOR</p>
+          <h2>你的项目，<br>大概要多少预算？</h2>
+          <p class="calc-sub">拖动和点选，三秒出估价。这是参考区间，正式报价以需求访谈为准——但八九不离十。</p>
+
+          <div class="calc-block">
+            <label class="calc-label">项目类型</label>
+            <div class="calc-types" id="calcTypes">
+              <button class="ctype active" data-type="app" data-base="8"><span class="ct-ico">📱</span>移动 App<small>¥8 万起</small></button>
+              <button class="ctype" data-type="web" data-base="6"><span class="ct-ico">🖥</span>网页产品<small>¥6 万起</small></button>
+              <button class="ctype" data-type="mini" data-base="5"><span class="ct-ico">⚡</span>小程序<small>¥5 万起</small></button>
+              <button class="ctype" data-type="system" data-base="12"><span class="ct-ico">🧩</span>设计系统<small>¥12 万起</small></button>
+            </div>
+          </div>
+
+          <div class="calc-block">
+            <label class="calc-label">页面规模 <output id="pagesOut">20 页</output></label>
+            <input type="range" id="pagesRange" min="5" max="120" value="20" step="5" aria-label="页面数量">
+            <div class="range-marks"><span>5 页</span><span>120 页</span></div>
+          </div>
+
+          <div class="calc-block">
+            <label class="calc-label">设计要求</label>
+            <div class="calc-levels" id="calcLevels">
+              <button class="clevel" data-mult="0.8"><b>实用优先</b><small>规范组件库快速搭建</small></button>
+              <button class="clevel active" data-mult="1"><b>品牌定制</b><small>定制视觉语言与动效</small></button>
+              <button class="clevel" data-mult="1.5"><b>奖项水准</b><small>冲奖级视觉 + 先锋交互</small></button>
+            </div>
+          </div>
+
+          <div class="calc-block">
+            <label class="calc-label">期望工期</label>
+            <div class="calc-speed" id="calcSpeed">
+              <button class="cspeed" data-fee="1.3">加急 · 4 周内<small>+30%</small></button>
+              <button class="cspeed active" data-fee="1">标准 · 6-8 周<small>常规排期</small></button>
+              <button class="cspeed" data-fee="0.9">从容 · 10 周+<small>-10%</small></button>
+            </div>
+          </div>
+        </div>
+
+        <div class="calc-right" id="calcRight">
+          <div class="cr-inner">
+            <p class="cr-label">预估报价</p>
+            <div class="cr-price"><small>¥</small><b id="calcPrice">0</b><small>万</small></div>
+            <div class="cr-range" id="calcRange"></div>
+            <div class="cr-breakdown" id="calcBreakdown"></div>
+            <p class="cr-note">含 2 轮修改 + 30 天上线护航<br>签约后此估价 30 天内有效</p>
+            <a href="#contact" class="btn btn-light btn-lg btn-block">拿这个估价来聊聊 →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 客户评价 -->
+    <section class="quotes container">
+      <div class="reveal">
+        <p class="kicker">TESTIMONIALS</p>
+        <h2>甲方怎么说</h2>
+      </div>
+      <div class="quote-grid">
+        <figure class="quote reveal">
+          <blockquote>「最意外的是他们会挑战我们的需求。PRD 里三个『必不可少』的功能被数据说服砍掉了，上线后留存反而涨了。」</blockquote>
+          <figcaption><span class="qavatar q1">程</span><div><b>程立</b><small>薪薪金融 · 产品 VP</small></div></figcaption>
+        </figure>
+        <figure class="quote reveal">
+          <blockquote>「设计系统交付半年了，我们新来前端照着文档就能搭出八九不离十的页面，这是以前想都不敢想的。」</blockquote>
+          <figcaption><span class="qavatar q2">苏</span><div><b>苏蔓</b><small>候鸟旅行 · CTO</small></div></figcaption>
+        </figure>
+        <figure class="quote reveal">
+          <blockquote>「每周五的评审会是我们全公司围观人数最多的会。看他们把线框一点点变成会动的产品，比追剧上头。」</blockquote>
+          <figcaption><span class="qavatar q3">何</span><div><b>何一禾</b><small>麦田课堂 · 创始人</small></div></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 联系 -->
+    <section class="contact" id="contact">
+      <div class="container contact-layout">
+        <div class="contact-copy reveal">
+          <h2>有个产品想法？<br>先来聊 30 分钟。</h2>
+          <p>首次咨询免费。带上你的困惑来就行——哪怕最后不合作，这 30 分钟也会帮你理清方向。</p>
+          <div class="contact-lines">
+            <p><span>邮箱</span>hello@cubesugar.design</p>
+            <p><span>上海</span>杨浦区创智天地 7 号楼 3F</p>
+            <p><span>远程</span>全国可接 · 飞书协作</p>
+          </div>
+        </div>
+        <form class="contact-form reveal" id="contactForm" novalidate>
+          <div class="cfield">
+            <label for="cName">怎么称呼你</label>
+            <input type="text" id="cName" placeholder="姓名或花名都行">
+            <p class="cerr" id="errCName"></p>
+          </div>
+          <div class="cfield">
+            <label for="cMail">工作邮箱</label>
+            <input type="email" id="cMail" placeholder="方便我们回复方案">
+            <p class="cerr" id="errCMail"></p>
+          </div>
+          <div class="cfield">
+            <label for="cMsg">简单说两句你的项目</label>
+            <textarea id="cMsg" rows="4" placeholder="做什么产品？现在到哪一步了？最头疼的问题是什么？"></textarea>
+            <p class="cerr" id="errCMsg"></p>
+          </div>
+          <button class="csubmit" type="submit" id="cSubmit">发送 · 预约 30 分钟聊聊</button>
+          <p class="csuccess" id="cSuccess" hidden>✉ 收到！我们会在一个工作日内回复，留意邮箱。</p>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <a class="logo footer-logo" href="#top"><span class="logo-cube"><i></i></span><span class="logo-text">方糖<small>CUBESUGAR</small></span></a>
+        <p class="footer-desc">把复杂业务，做成好上手的产品。</p>
+      </div>
+      <div><h4>服务</h4><a href="#services">服务流程</a><a href="#calculator">在线估价</a><a href="#cases">精选案例</a></div>
+      <div><h4>工作室</h4><a href="#top">关于方糖</a><a href="#top">加入我们</a><a href="#top">设计笔记</a></div>
+      <div><h4>联系</h4><a href="#contact">项目咨询</a><a href="#top">媒体合作</a><a href="#top">课程分享</a></div>
+    </div>
+    <p class="copyright">© 2026 方糖 CUBESUGAR 设计工作室 · 虚构品牌 Demo，仅作演示</p>
+  </footer>
+
+  <!-- 案例详情弹窗 -->
+  <div class="case-modal" id="caseModal" role="dialog" aria-modal="true" hidden>
+    <div class="cm-panel">
+      <button class="cm-close" id="cmClose" aria-label="关闭">✕</button>
+      <div class="cm-body" id="cmBody"></div>
+    </div>
+  </div>
+  <div class="overlay" id="overlay" hidden></div>
+
+  <div class="toast-wrap" id="toastWrap" aria-live="polite"></div>
+  <script src="app.js" defer></script>
+</body>
+</html>
