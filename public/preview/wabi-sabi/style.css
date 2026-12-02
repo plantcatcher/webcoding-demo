@@ -1,0 +1,413 @@
+/* 寂庵 SABI-AN · 日式侘寂风茶室品牌手册幻灯片（原创设计） */
+/* 与水墨中国风的差异：不画山水、不写书法 —— 用粗陶大地色、不对称有机留白、手作痕迹说话 */
+:root{
+  --paper:#e8e0d0;        /* 灰纸 hai-gami */
+  --paper-deep:#ddd2bc;
+  --dry:#c9b99b;          /* 枯野 kareno */
+  --clay:#a08872;         /* 陶土 toudo */
+  --wall:#8a7a5f;         /* 土壁 tsuchikabe */
+  --ink:#3a3532;          /* 墨黒 sumi */
+  --ink-soft:#6f655a;
+  --ink-faint:#97897a;
+  --line:rgba(58,53,50,.3);
+  --line-soft:rgba(58,53,50,.14);
+  --rust:#a5694f;         /* 锈赤 · 仅印章与极少点缀 */
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:#211d1a}
+body{font-family:"Noto Serif SC","Shippori Mincho",serif;color:var(--ink)}
+.stage{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:2cqw;container-type:size}
+.deck{position:relative;width:min(100%,calc((100cqh - 4cqh)*16/9));aspect-ratio:16/9;background:var(--paper);box-shadow:0 2.2cqw 6cqw rgba(0,0,0,.6);overflow:hidden;border-radius:.15cqw;container-type:inline-size}
+
+/* ————— 纸面粗颗粒肌理（手抄和纸感，非平整宣纸） ————— */
+.slide{
+  position:absolute;inset:0;
+  padding:4.8cqw 9cqw 5cqw 5.4cqw;   /* 不对称边距：右侧留出有机负空间 */
+  display:flex;flex-direction:column;
+  opacity:0;visibility:hidden;transform:scale(1.012);
+  transition:opacity .45s,transform .45s,visibility .45s;
+  background:
+    radial-gradient(ellipse 26cqw 22cqw at 88% 102%,rgba(165,137,105,.14),transparent 70%),
+    radial-gradient(ellipse 30cqw 26cqw at -6% -10%,rgba(138,122,95,.12),transparent 70%),
+    var(--paper);
+}
+.slide:before{ /* 粗颗粒斑点纹理：大小不一、方向不一的点阵叠加 */
+  content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+  background-image:
+    radial-gradient(circle at 50% 50%,rgba(58,53,50,.055) .09cqw,transparent .12cqw),
+    radial-gradient(circle at 50% 50%,rgba(58,53,50,.045) .14cqw,transparent .17cqw),
+    radial-gradient(circle at 50% 50%,rgba(255,252,240,.09) .1cqw,transparent .13cqw);
+  background-size:2.6cqw 2.9cqw,4.2cqw 3.8cqw,3.3cqw 3.6cqw;
+  background-position:0 0,1.3cqw 1.7cqw,.8cqw .5cqw;
+}
+.slide:after{ /* 边缘轻微熏旧 */
+  content:"";position:absolute;inset:0;pointer-events:none;
+  box-shadow:inset 0 0 7cqw rgba(120,100,72,.18);
+}
+.slide.active{opacity:1;visibility:visible;transform:none}
+
+/* 墨纸反色页（第 6 / 10 页）：炭纸质感 */
+.slide.dark{background:
+  radial-gradient(ellipse 24cqw 20cqw at 90% -8%,rgba(201,185,155,.07),transparent 70%),
+  radial-gradient(ellipse 30cqw 24cqw at -8% 108%,rgba(160,136,114,.09),transparent 70%),
+  var(--ink);}
+.slide.dark,.slide.dark h2,.slide.dark h3{color:var(--paper)}
+.slide.dark:after{box-shadow:inset 0 0 8cqw rgba(0,0,0,.42)}
+.slide.dark .slide-vnote{color:rgba(232,224,208,.34)}
+
+/* 茶渍晕斑：时间留下的水痕 */
+.stain{position:absolute;border-radius:47% 53% 52% 48%/53% 46% 54% 47%;pointer-events:none;
+  background:radial-gradient(circle at 46% 44%,rgba(160,136,114,.13),rgba(160,136,114,.05) 55%,transparent 72%);
+  border:1px solid rgba(160,136,114,.07);filter:blur(.08cqw)}
+.stain.st1{width:23cqw;height:21cqw;right:-6cqw;top:-7cqw;transform:rotate(12deg)}
+.stain.st2{width:15cqw;height:14cqw;left:-4cqw;bottom:-4cqw;transform:rotate(-8deg)}
+.stain.st3{width:20cqw;height:18cqw;left:-5cqw;top:-6cqw;background:radial-gradient(circle at 46% 44%,rgba(232,224,208,.05),transparent 70%);border-color:rgba(232,224,208,.05)}
+
+/* ————— 圆相 enso：禅僧一笔，永不闭合，缺口朝右上 ————— */
+.enso{position:absolute;pointer-events:none;border-radius:49% 51% 47% 53%/51% 48% 52% 49%}
+.enso:before{content:"";position:absolute;inset:0;border-radius:inherit}
+.enso-cover{
+  width:24cqw;height:23cqw;left:11cqw;top:16cqw;
+  border:.85cqw solid rgba(58,53,50,.72);
+  border-top-color:transparent;
+  border-right:.85cqw solid rgba(58,53,50,.35);
+  transform:rotate(24deg);
+  box-shadow:inset .2cqw .25cqw 0 -.05cqw rgba(58,53,50,.25);
+  filter:blur(.04cqw);
+}
+.enso-cover:after{ /* 起笔处的飞白 */
+  content:"";position:absolute;width:3.6cqw;height:1.2cqw;left:-2.2cqw;top:38%;
+  background:linear-gradient(90deg,transparent,rgba(58,53,50,.22),transparent);
+  border-radius:50%;transform:rotate(-14deg);filter:blur(.1cqw);
+}
+.enso-end{
+  width:17cqw;height:16.4cqw;right:7cqw;bottom:9cqw;
+  border:.6cqw solid rgba(232,224,208,.5);
+  border-top-color:transparent;border-right:.6cqw solid rgba(232,224,208,.2);
+  transform:rotate(28deg);filter:blur(.05cqw);opacity:.8;
+}
+.enso-card{ /* 图形元素页示意用 */
+  position:relative;width:9.5cqw;height:9.2cqw;
+  border:.55cqw solid rgba(232,224,208,.85);
+  border-top-color:transparent;border-right:.55cqw solid rgba(232,224,208,.3);
+  transform:rotate(26deg);
+}
+
+/* ————— 印章：两枚小方块，略歪 ————— */
+.seal{
+  display:flex;gap:.18cqw;padding:.3cqw;
+  width:2.7cqw;height:5.3cqw;flex-direction:column;
+  background:linear-gradient(150deg,var(--rust),#8a4f3a);
+  border-radius:.22cqw .3cqw .24cqw .3cqw;
+  box-shadow:inset 0 0 .3cqw rgba(70,30,16,.55),0 .12cqw .4cqw rgba(60,40,28,.28);
+}
+.seal span{
+  flex:1;display:grid;place-items:center;color:#f2ead9;
+  font-family:"Shippori Mincho","Noto Serif SC",serif;font-weight:700;
+  font-size:1.1cqw;line-height:1;
+}
+.seal-cover{position:absolute;left:9.6cqw;bottom:14.5cqw;transform:rotate(3.5deg)}
+
+/* ————— 竖排工具 ————— */
+.vline{writing-mode:vertical-rl;font-family:"Shippori Mincho","Noto Serif SC",serif;line-height:1.8}
+.slide-vnote{
+  position:absolute;right:2.9cqw;top:8cqw;font-size:.85cqw;color:var(--ink-faint);
+  letter-spacing:.34em;height:24cqw;z-index:2;
+}
+.slide-vnote.light{color:rgba(232,224,208,.34)}
+
+/* ————— 封面 ————— */
+.cover{justify-content:center}
+.cover-inner{position:relative;z-index:2;width:100%;height:100%;display:flex;flex-direction:column}
+.cover-brand{display:flex;align-items:center;gap:.8cqw;font-size:1cqw;color:var(--ink-soft);letter-spacing:.3em}
+.cover-brand i{font-style:normal;color:var(--dry)}
+.brand-dot{width:.7cqw;height:.75cqw;background:var(--clay);border-radius:48% 52% 55% 45%/52% 47% 53% 48%;display:inline-block}
+.cover-main{flex:1;display:flex;align-items:center;gap:5cqw;padding-left:1.5cqw}
+.cover h1{
+  font-family:"Shippori Mincho","Noto Serif SC",serif;font-weight:800;
+  font-size:clamp(4.4cqw,7.6cqw,8.6cqw);line-height:1.06;letter-spacing:.06em;
+  color:var(--ink);text-shadow:.12cqw .1cqw 0 rgba(58,53,50,.07);
+}
+.cover-side{max-width:30cqw;transform:translateY(2.4cqw)}
+.cover-en{font-size:.9cqw;letter-spacing:.42em;color:var(--clay);margin-bottom:1.6cqw}
+.cover-desc{font-size:1.15cqw;line-height:2.3;color:var(--ink-soft);letter-spacing:.12em}
+.cover-vnote{
+  position:absolute;right:3.1cqw;top:6.5cqw;font-size:1.05cqw;color:var(--ink-soft);
+  letter-spacing:.5em;height:23cqw;z-index:2;
+}
+.cover-meta{display:flex;gap:4.2cqw;padding-top:1.4cqw;border-top:1px solid var(--line)}
+.cover-meta div{display:flex;flex-direction:column;gap:.5cqw}
+.cover-meta span{font-size:.82cqw;color:var(--ink-faint);letter-spacing:.22em}
+.cover-meta strong{font-size:1.15cqw;font-weight:600;letter-spacing:.08em}
+.corner{position:absolute;right:4.2%;bottom:4%;font-size:.78cqw;letter-spacing:.26em;color:var(--ink-faint)}
+
+/* ————— 页头（不对称：苇线短而偏） ————— */
+.slide-head{position:relative;z-index:2;margin-bottom:2cqw}
+.eyebrow{display:block;font-size:.85cqw;letter-spacing:.4em;color:var(--wall);font-weight:600;margin-bottom:.9cqw}
+.eyebrow.clay{color:var(--clay)}
+.slide-head h2{
+  font-size:clamp(1.8cqw,2.7cqw,3.1cqw);font-weight:900;letter-spacing:.1em;line-height:1.3;
+  font-family:"Shippori Mincho","Noto Serif SC",serif;
+}
+.slide-head h2.light{color:var(--paper)}
+.slide-head:after{ /* 苇线分隔：偏左一截，不做满宽 */
+  content:"";display:block;width:3.6cqw;height:.09cqw;margin-top:1.1cqw;
+  background:var(--clay);opacity:.8;transform:rotate(-.4deg);
+}
+.slide-caption{margin-top:auto;padding-top:1.2cqw;font-size:1.1cqw;color:var(--ink-soft);letter-spacing:.1em;position:relative;z-index:2}
+.slide-caption strong{color:var(--clay);font-weight:600}
+.slide-caption.light{color:rgba(232,224,208,.6)}
+.slide-caption.light strong{color:var(--dry)}
+
+/* ————— 入场 ————— */
+.reveal{opacity:0;transform:translateY(1.3cqw);transition:opacity .55s ease,transform .55s ease}
+.active .reveal{opacity:1;transform:none}
+.active .reveal.d1{transition-delay:.09s}.active .reveal.d2{transition-delay:.18s}
+.active .reveal.d3{transition-delay:.27s}.active .reveal.d4{transition-delay:.36s}
+
+/* ————— 2 品牌理念：侘 / 寂 两词拆解 ————— */
+.wabisabi-wrap{display:flex;gap:3.4cqw;flex:1;align-items:center;position:relative;z-index:2}
+.ws-word{flex:1;max-width:34cqw}
+.ws-word:nth-child(1){transform:translateY(-1.2cqw)}   /* 不对称：一高一低 */
+.ws-word:nth-child(3){transform:translateY(1.4cqw)}
+.ws-char{display:flex;align-items:baseline;gap:1.1cqw;margin-bottom:1.4cqw}
+.ws-char b{
+  font-family:"Shippori Mincho","Noto Serif SC",serif;font-weight:800;
+  font-size:clamp(3.4cqw,5.4cqw,6.2cqw);line-height:1;color:var(--ink);
+  text-shadow:.12cqw .1cqw 0 rgba(58,53,50,.08);
+}
+.ws-char em{font-style:normal;font-size:1.05cqw;letter-spacing:.34em;color:var(--clay)}
+.ws-word h3{font-size:1.35cqw;letter-spacing:.2em;margin-bottom:1cqw;color:var(--ink)}
+.ws-word p{font-size:1cqw;line-height:2.05;color:var(--ink-soft);letter-spacing:.05em}
+.ws-note{display:block;margin-top:1.1cqw;font-size:.82cqw;color:var(--ink-faint);line-height:1.9;letter-spacing:.06em;border-top:1px solid var(--line-soft);padding-top:.8cqw}
+.ws-divider{width:.09cqw;align-self:stretch;background:linear-gradient(180deg,transparent,var(--wall) 22%,var(--wall) 78%,transparent);opacity:.5;flex:none}
+
+/* ————— 3 品牌故事 ————— */
+.story-wrap{display:flex;gap:3.8cqw;flex:1;align-items:center;position:relative;z-index:2}
+.story-quote{
+  flex:none;display:flex;gap:2.4cqw;align-items:flex-start;padding:2.2cqw 1.9cqw;
+  border:1px solid var(--line-soft);background:rgba(255,250,236,.35);
+  border-radius:.3cqw .4cqw .3cqw .42cqw;
+}
+.vquote{font-size:1.5cqw;letter-spacing:.42em;color:var(--ink);height:17cqw}
+.vquote-sub{font-size:.95cqw;letter-spacing:.3em;color:var(--ink-faint);height:17cqw;padding-top:3cqw}
+.story-lines{flex:1;display:flex;flex-direction:column;gap:1.35cqw;max-width:40cqw}
+.story-item{padding-left:1.5cqw;border-left:.18cqw solid var(--clay);transform:rotate(0deg)}
+.story-item:nth-child(2){margin-left:2.2cqw}   /* 错落，不齐头 */
+.story-item:nth-child(3){margin-left:.7cqw}
+.story-item b{font-size:.95cqw;letter-spacing:.24em;color:var(--clay);display:block;margin-bottom:.5cqw}
+.story-item p{font-size:.98cqw;line-height:1.95;color:var(--ink-soft);letter-spacing:.04em}
+.story-note{font-size:.85cqw;color:var(--ink-faint);letter-spacing:.08em;margin-left:.7cqw}
+
+/* ————— 4 色彩体系 ————— */
+.palette{display:grid;grid-template-columns:repeat(5,1fr);gap:1.5cqw;flex:1;align-content:center;position:relative;z-index:2}
+.swatch{display:flex;flex-direction:column;gap:.7cqw}
+.swatch:nth-child(odd){transform:translateY(-.9cqw)}   /* 色卡也错落 */
+.swatch:nth-child(even){transform:translateY(.9cqw)}
+.sw-blob{
+  width:100%;aspect-ratio:1/1.12;margin-bottom:.5cqw;
+  box-shadow:inset -.4cqw -.5cqw 1.2cqw rgba(58,53,50,.18),inset .3cqw .4cqw .9cqw rgba(255,252,240,.25);
+}
+/* 手捏陶土般的不规则边缘 —— 五色五形，无一是正方圆角 */
+.blob-gray{border-radius:46% 54% 51% 49%/53% 47% 52% 48%}
+.blob-dry{border-radius:53% 47% 44% 56%/48% 55% 45% 52%}
+.blob-clay{border-radius:47% 53% 56% 44%/54% 46% 53% 47%}
+.blob-wall{border-radius:55% 45% 48% 52%/46% 52% 48% 54%}
+.blob-ink{border-radius:44% 56% 52% 48%/52% 48% 54% 46%}
+.swatch h3{font-size:1.25cqw;letter-spacing:.22em;display:flex;align-items:baseline;gap:.7cqw}
+.swatch h3 em{font-style:normal;font-size:.78cqw;letter-spacing:.14em;color:var(--ink-faint)}
+.sw-hex{font-size:.8cqw;letter-spacing:.12em;color:var(--clay);font-weight:600}
+.swatch p{font-size:.82cqw;line-height:1.85;color:var(--ink-soft);letter-spacing:.04em}
+
+/* ————— 5 字体与排版 ————— */
+.type-wrap{display:flex;gap:3.6cqw;flex:1;align-items:center;position:relative;z-index:2}
+.type-demo{flex:1.6;display:flex;gap:3cqw;align-items:center;max-width:44cqw}
+.type-v{font-size:1.6cqw;letter-spacing:.44em;color:var(--ink);height:19cqw;padding:1.6cqw 1.1cqw;border:1px solid var(--line-soft);background:rgba(255,250,236,.3)}
+.type-h h3{font-size:clamp(1.9cqw,2.7cqw,3.1cqw);font-weight:900;letter-spacing:.2em;color:var(--ink)}
+.type-latin{font-size:.82cqw;letter-spacing:.42em;color:var(--clay);margin:.8cqw 0 1.4cqw}
+.type-body{font-size:.98cqw;line-height:2.05;color:var(--ink-soft);letter-spacing:.05em;margin-bottom:1.5cqw;max-width:24em}
+.type-scale-row{display:flex;align-items:baseline;gap:1.1cqw;padding:.55cqw 0;border-top:1px solid var(--line-soft)}
+.type-scale-row b{font-size:1cqw;color:var(--clay);width:1.6cqw;flex:none}
+.type-scale-row span{font-size:.85cqw;color:var(--ink-soft);letter-spacing:.1em}
+.type-rules{
+  flex:1;max-width:19cqw;padding:1.8cqw 1.9cqw;transform:translateY(1cqw) rotate(-.5deg);
+  background:rgba(255,250,236,.42);border:1px solid var(--line-soft);
+  border-radius:.26cqw .36cqw .28cqw .4cqw;
+}
+.type-rules h4{font-size:1.05cqw;letter-spacing:.3em;color:var(--ink);margin-bottom:1.2cqw}
+.type-rules p{font-size:.92cqw;line-height:2.1;color:var(--ink-soft);letter-spacing:.05em;margin-bottom:.8cqw}
+
+/* ————— 6 图形元素（墨纸页） ————— */
+.forms-wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:2.2cqw;flex:1;align-content:center;position:relative;z-index:2}
+.form-card:nth-child(1){transform:translateY(-1cqw)}
+.form-card:nth-child(3){transform:translateY(1cqw)}
+.form-visual{height:12cqw;display:flex;align-items:center;justify-content:center;gap:1.4cqw;margin-bottom:1.4cqw}
+.form-card h3{font-size:1.3cqw;letter-spacing:.24em;display:flex;align-items:baseline;gap:.7cqw;margin-bottom:.9cqw;color:var(--paper)}
+.form-card h3 em{font-style:normal;font-size:.78cqw;letter-spacing:.16em;color:rgba(232,224,208,.45)}
+.form-card p{font-size:.9cqw;line-height:2;color:rgba(232,224,208,.68);letter-spacing:.05em}
+.clay-form{
+  width:7.6cqw;height:6.8cqw;background:var(--clay);
+  border-radius:48% 52% 44% 56%/54% 45% 55% 46%;
+  box-shadow:inset -.5cqw -.6cqw 1.3cqw rgba(30,24,20,.35),inset .3cqw .4cqw .9cqw rgba(232,224,208,.2);
+  transform:rotate(-5deg);
+}
+.clay-form.small{width:3.4cqw;height:3.1cqw;border-radius:54% 46% 52% 48%/45% 55% 47% 53%;transform:rotate(9deg) translateY(1.6cqw)}
+.reed-lines{display:flex;flex-direction:column;gap:2.1cqw;align-items:flex-start}
+.reed-lines i{display:block;height:.09cqw;background:rgba(232,224,208,.7)}
+.reed-lines i:nth-child(1){width:8.4cqw}
+.reed-lines i:nth-child(2){width:6.1cqw;transform:translateX(1.6cqw)}
+.reed-lines i:nth-child(3){width:4.2cqw;transform:translateX(3.4cqw)}
+
+/* ————— 7 空间应用 ————— */
+.space-wrap{display:flex;gap:3.6cqw;flex:1;align-items:center;position:relative;z-index:2;min-height:0}
+.space-scene{
+  flex:none;width:24cqw;height:100%;max-height:21cqw;position:relative;
+  border:1px solid var(--line-soft);
+  background:linear-gradient(180deg,rgba(255,250,236,.35),rgba(221,210,188,.55));
+  overflow:hidden;border-radius:.2cqw .3cqw .22cqw .34cqw;
+}
+.shoji{position:absolute;left:1.6cqw;top:1.5cqw;width:9.6cqw;height:8.6cqw;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(3,1fr);gap:.14cqw;background:rgba(120,100,72,.5);padding:.14cqw}
+.shoji i{background:rgba(240,232,210,.88)}
+.shoji-light{position:absolute;inset:0;background:radial-gradient(ellipse at 68% 30%,rgba(255,250,230,.7),transparent 65%)}
+.tatami{position:absolute;left:0;right:0;bottom:0;height:7.6cqw;display:flex;gap:.14cqw;padding:0 1.2cqw}
+.tatami i{flex:1;background:linear-gradient(180deg,#b3a37f,#a1916c);border-top:.18cqw solid rgba(90,76,54,.5)}
+.tatami i:nth-child(2){background:linear-gradient(180deg,#ab9a74,#998862)}
+.irori{position:absolute;right:2.6cqw;bottom:2.2cqw;width:8.6cqw;height:6cqw}
+.irori-frame{position:absolute;left:0;right:0;bottom:0;height:3.4cqw;border:.35cqw solid #5a4c3c;border-radius:.2cqw}
+.irori-ash{position:absolute;left:.7cqw;right:.7cqw;bottom:.5cqw;height:2.3cqw;background:radial-gradient(ellipse at 50% 80%,#7a6a55,#94836a);border-radius:50% 50% 12% 12%/30% 30% 12% 12%}
+.irori-kettle{
+  position:absolute;left:2.7cqw;bottom:2.1cqw;width:3.1cqw;height:2.2cqw;
+  background:linear-gradient(160deg,#4a4238,#332d26);
+  border-radius:46% 54% 40% 42%/60% 58% 40% 40%;
+  box-shadow:inset -.3cqw -.3cqw .7cqw rgba(0,0,0,.45);
+}
+.irori-kettle:before{ /* 壶梁 */
+  content:"";position:absolute;left:50%;top:-.95cqw;width:1.9cqw;height:1.3cqw;transform:translateX(-50%);
+  border:.24cqw solid #3c352c;border-bottom:none;border-radius:1cqw 1cqw 0 0;
+}
+.irori-kettle:after{content:"";position:absolute;left:.3cqw;top:.5cqw;width:.5cqw;height:.7cqw;background:#332d26;border-radius:.2cqw .1cqw .3cqw .2cqw}
+.smoke{position:absolute;bottom:4.8cqw;width:.8cqw;border-radius:50%;filter:blur(.16cqw);opacity:.65;
+  background:linear-gradient(180deg,transparent,rgba(120,110,98,.35),transparent)}
+.smoke.sm1{height:4.6cqw;left:3.6cqw;transform:rotate(5deg)}
+.smoke.sm2{height:3.4cqw;left:4.4cqw;transform:rotate(-7deg);opacity:.45}
+.space-text{flex:1;display:flex;flex-direction:column;gap:1.5cqw;max-width:40cqw}
+.space-item h3{font-size:1.2cqw;letter-spacing:.2em;color:var(--ink);margin-bottom:.6cqw}
+.space-item h3:before{content:"—  ";color:var(--clay)}
+.space-item p{font-size:.94cqw;line-height:2;color:var(--ink-soft);letter-spacing:.05em}
+.space-item:nth-child(2){margin-left:2cqw}
+
+/* ————— 8 器物与包装 ————— */
+.objects{display:grid;grid-template-columns:repeat(4,1fr);gap:1.7cqw;flex:1;align-content:center;position:relative;z-index:2}
+.obj-card{
+  padding:1.5cqw 1.3cqw 1.4cqw;border:1px solid var(--line-soft);
+  background:rgba(255,250,236,.32);border-radius:.24cqw .34cqw .26cqw .4cqw;
+}
+.obj-card:nth-child(1){transform:translateY(-.8cqw)}
+.obj-card:nth-child(3){transform:translateY(.8cqw)}
+.obj-visual{height:8cqw;display:flex;align-items:flex-end;justify-content:center;padding-bottom:.8cqw;margin-bottom:1cqw}
+.obj-card h3{font-size:1.15cqw;letter-spacing:.26em;margin-bottom:.5cqw}
+.obj-note{font-size:.8cqw;color:var(--ink-faint);letter-spacing:.08em;line-height:1.8}
+/* 抹茶碗：手捏微歪 */
+.bowl{
+  width:5.6cqw;height:3.2cqw;transform:rotate(-2deg);
+  background:linear-gradient(160deg,#6b5a49 10%,#463b30 75%);
+  border-radius:12% 14% 50% 46%/8% 10% 100% 96%;
+  box-shadow:inset -.4cqw -.3cqw .9cqw rgba(0,0,0,.4),inset .3cqw .2cqw .5cqw rgba(160,136,114,.3);
+  position:relative;
+}
+.bowl:before{ /* 碗口 */
+  content:"";position:absolute;left:4%;right:4%;top:-.5cqw;height:1cqw;
+  background:radial-gradient(ellipse at 50% 100%,#2c241d 40%,#544739 90%);
+  border-radius:50%;
+}
+.bowl:after{ /* 高台 */
+  content:"";position:absolute;left:32%;right:32%;bottom:-.35cqw;height:.42cqw;
+  background:#3c322a;border-radius:.12cqw;
+}
+/* 茶杓：一弯细竹 */
+.scoop{width:.62cqw;height:6.6cqw;position:relative;transform:rotate(8deg);
+  background:linear-gradient(90deg,#a9946f,#8d7753);
+  border-radius:.3cqw .32cqw .2cqw .22cqw;
+}
+.scoop:after{content:"";position:absolute;top:-1.05cqw;left:-.32cqw;width:1.25cqw;height:1.5cqw;
+  background:linear-gradient(160deg,#b09a72,#937c56);border-radius:50% 50% 46% 54%/62% 60% 40% 38%}
+/* 枣形茶罐 */
+.caddy{width:3.6cqw;height:4.4cqw;background:linear-gradient(160deg,#4a3c2f,#33291f 75%);
+  border-radius:46% 54% 48% 52%/34% 36% 62% 64%;
+  box-shadow:inset -.35cqw -.4cqw 1cqw rgba(0,0,0,.5),inset .3cqw .3cqw .7cqw rgba(160,136,114,.22)}
+.caddy:before{content:"";position:absolute;left:16%;right:16%;top:.9cqw;height:.22cqw;background:rgba(232,224,208,.18);border-radius:50%}
+/* 和纸包装 */
+.paper-pack{
+  width:5cqw;height:4.6cqw;position:relative;transform:rotate(-1.5deg);
+  background:linear-gradient(150deg,#efe6d2,#e0d4ba);
+  border-radius:.3cqw .42cqw .28cqw .44cqw;
+  box-shadow:inset 0 0 .8cqw rgba(138,122,95,.3),.14cqw .18cqw .4cqw rgba(58,53,50,.18);
+}
+.twine{position:absolute;left:0;right:0;top:46%;height:.2cqw;background:#8d7753;opacity:.85}
+.twine:after{content:"";position:absolute;left:50%;top:-.3cqw;width:.5cqw;height:.8cqw;background:#8d7753;transform:translateX(-50%) rotate(6deg);border-radius:.16cqw}
+.mini-seal{
+  position:absolute;right:.5cqw;top:.5cqw;width:1.15cqw;height:1.15cqw;display:grid;place-items:center;
+  background:linear-gradient(150deg,var(--rust),#8a4f3a);color:#f2ead9;
+  font-style:normal;font-size:.72cqw;font-family:"Shippori Mincho",serif;font-weight:700;
+  border-radius:.14cqw;transform:rotate(4deg);
+}
+.obj-rules{margin-top:1.6cqw;padding:1.1cqw 1.7cqw;border-left:.22cqw solid var(--clay);background:rgba(160,136,114,.1);position:relative;z-index:2}
+.obj-rules p{font-size:1cqw;line-height:1.95;color:var(--ink-soft);letter-spacing:.06em}
+.obj-rules strong{color:var(--clay);letter-spacing:.1em}
+
+/* ————— 9 品牌语调 ————— */
+.voice-table{position:relative;z-index:2;border-top:1px solid var(--line);max-width:66cqw}
+.v-row{display:grid;grid-template-columns:8.5cqw 1.25fr 1fr;gap:1.8cqw;align-items:center;padding:1.05cqw .4cqw;border-bottom:1px solid var(--line-soft)}
+.v-row:nth-child(odd){transform:translateX(.7cqw)}   /* 行也轻微不齐 */
+.v-row>span{font-size:.95cqw;color:var(--ink);letter-spacing:.12em;font-weight:600}
+.v-row i{font-style:normal;font-size:.92cqw;line-height:1.85;letter-spacing:.04em;color:var(--ink-soft)}
+.v-row i:nth-child(2){color:var(--ink)}
+.v-row i:nth-child(2):before{content:"「"}
+.v-row i:nth-child(2):after{content:"」"}
+.v-row i:nth-child(3):before{content:"✕ ";color:var(--rust);opacity:.85;font-size:.8cqw}
+.v-row i:nth-child(3){color:var(--ink-faint);text-decoration:line-through;text-decoration-color:rgba(165,105,79,.45);text-decoration-thickness:.09cqw}
+.v-head{padding:.8cqw .4cqw;border-bottom:1px solid var(--line)}
+.v-head span{font-size:.8cqw!important;color:var(--ink-faint)!important;letter-spacing:.3em!important;font-weight:400!important}
+.voice-rules{display:flex;gap:2.8cqw;margin-top:1.7cqw;position:relative;z-index:2}
+.voice-rules div{display:flex;gap:1cqw;align-items:baseline}
+.voice-rules b{
+  flex:none;font-size:.95cqw;color:#f2ead9;letter-spacing:.2em;padding:.28cqw .8cqw;
+  background:var(--clay);border-radius:.2cqw .28cqw .22cqw .3cqw;font-weight:600;
+}
+.voice-rules p{font-size:.92cqw;color:var(--ink-soft);letter-spacing:.05em;line-height:1.8}
+
+/* ————— 10 尾页 ————— */
+.end{justify-content:center}
+.end-inner{position:relative;z-index:2;width:100%;height:100%;display:flex;flex-direction:column;align-items:flex-start;justify-content:center}
+.end-poem{display:flex;gap:3.2cqw;align-items:flex-start;padding-left:2cqw}
+.end-v{font-size:1.1cqw;color:rgba(232,224,208,.5);letter-spacing:.42em;height:15cqw;padding-top:2.5cqw}
+.end-v.big{
+  font-size:clamp(2.2cqw,3.4cqw,3.9cqw);letter-spacing:.3em;color:var(--paper);
+  font-family:"Shippori Mincho","Noto Serif SC",serif;font-weight:700;height:21cqw;padding-top:0;
+}
+.end-contact{display:flex;gap:4.2cqw;margin-top:4cqw;padding-top:1.5cqw;border-top:1px solid rgba(232,224,208,.18);padding-left:2cqw}
+.end-contact div{display:flex;flex-direction:column;gap:.55cqw}
+.end-contact span{font-size:.8cqw;color:rgba(232,224,208,.42);letter-spacing:.22em}
+.end-contact strong{font-size:1.05cqw;font-weight:500;letter-spacing:.06em;color:var(--paper)}
+.end-sign{display:flex;align-items:center;gap:1.1cqw;margin-top:3cqw;padding-left:2cqw}
+.end-sign p{font-size:.85cqw;color:rgba(232,224,208,.42);letter-spacing:.3em}
+.seal-end{width:2.5cqw;height:4.9cqw;transform:rotate(-3deg)}
+.end .corner{color:rgba(232,224,208,.3)}
+
+/* ————— 控制台 / 总览（粗陶炭色） ————— */
+.controls{position:fixed;bottom:1.5cqw;left:50%;transform:translateX(-50%);z-index:20;display:flex;align-items:center;gap:1cqw;padding:.5cqw .83cqw;border-radius:999px;background:rgba(40,36,32,.9);border:1px solid rgba(232,224,208,.16);backdrop-filter:blur(12px)}
+.controls button{width:2.5cqw;height:2.5cqw;border:0;border-radius:50%;background:rgba(232,224,208,.09);color:#e6ddcb;font-size:1.6cqw;line-height:1;cursor:pointer}
+.controls button:hover{background:var(--clay);color:#f5efe1}
+.controls .grid-btn{font-size:1.2cqw}
+.page-indicator{font-size:.92cqw;color:#a99b87;letter-spacing:.08em;min-width:3.7cqw;text-align:center}
+.page-indicator b{color:#f0e9da;font-size:1.1cqw}
+.unit-label{position:fixed;left:1.7cqw;bottom:1.7cqw;font-size:.83cqw;color:#7d7264;letter-spacing:.2em;z-index:10}
+.progress{position:fixed;left:0;bottom:0;height:2px;background:linear-gradient(90deg,var(--wall),var(--clay));z-index:30;transition:width .35s;width:10%}
+.overview{position:fixed;inset:0;z-index:40;background:rgba(33,29,26,.96);backdrop-filter:blur(10px);display:none;padding:4vh 4vw;overflow:auto}
+.overview.open{display:block}
+.ov-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.3cqw;max-width:100cqw;margin:auto}
+.ov-card{aspect-ratio:16/9;border:1px solid rgba(232,224,208,.18);border-radius:.5cqw;background:#e5dcca;color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.8cqw;cursor:pointer}
+.ov-card b{font-size:2.3cqw;color:var(--clay)}
+.ov-card span{font-size:.92cqw;color:var(--ink-soft)}
+@media(max-width:700px){.ov-grid{grid-template-columns:repeat(2,1fr)}.unit-label{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}

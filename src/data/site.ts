@@ -55,6 +55,17 @@ export interface ChangelogEntry {
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    version: 'v2.2.0',
+    date: '2026-12-03',
+    title: 'PPT 模板达 27 套，侘寂/图鉴/黑色电影',
+    summary: '风格化系列第三批：日式侘寂品牌手册、植物图鉴科普、黑色电影剧本推介。',
+    changes: [
+      { type: '新增', text: '侘寂风茶室品牌手册：大地色系 + enso 圆相 + 不对称拙朴留白，10 页品牌规范版式' },
+      { type: '新增', text: '植物图鉴风科普讲座：拉丁学名 + 标本采集签 + 纯 CSS 叶片手绘，10 页博物学版式' },
+      { type: '新增', text: '黑色电影风剧本推介：百叶窗光影 + 打字机纸页 + 标准剧本格式，10 页 noir 版式' },
+    ],
+  },
+  {
     version: 'v2.1.0',
     date: '2026-12-03',
     title: 'PPT 模板达 24 套，风格化系列再扩三套',

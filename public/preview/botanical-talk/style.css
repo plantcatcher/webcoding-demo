@@ -1,0 +1,296 @@
+/* 城市里的植物猎手 · 十九世纪植物学图鉴风 */
+:root{
+  --paper:#f4ead5; --paper-dk:#eaddc0; --ink:#2e2a20;
+  --green:#4a6741; --green-dk:#2d4a33; --brown:#6b4f35; --rust:#8a5a33;
+  --line:rgba(90,70,40,.45); --line-soft:rgba(90,70,40,.22);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:#252119}
+body{font-family:"Cormorant Garamond","Noto Serif SC",serif;color:var(--ink)}
+.stage{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:2cqw;container-type:size}
+.deck{position:relative;width:min(100%,calc((100cqh - 4cqh)*16/9));aspect-ratio:16/9;background:var(--paper);box-shadow:0 30px 90px rgba(0,0,0,.7);overflow:hidden;border-radius:.2cqw;container-type:inline-size}
+
+/* 羊皮纸底纹：纤维、旧渍、四边泛黄 */
+.slide{
+  position:absolute;inset:0;padding:5.2cqw 6cqw 4.6cqw;display:flex;flex-direction:column;
+  opacity:0;visibility:hidden;transform:scale(1.012);transition:opacity .45s,transform .45s,visibility .45s;
+  background:
+    radial-gradient(ellipse at 18% 12%,rgba(150,110,55,.10),transparent 42%),
+    radial-gradient(ellipse at 86% 88%,rgba(140,100,55,.12),transparent 46%),
+    radial-gradient(ellipse at 50% 50%,transparent 62%,rgba(120,90,45,.14) 100%),
+    repeating-linear-gradient(0deg,rgba(110,85,45,.028) 0 1px,transparent 1px 4px),
+    repeating-linear-gradient(90deg,rgba(110,85,45,.02) 0 1px,transparent 1px 5px),
+    var(--paper);
+}
+.slide.active{opacity:1;visibility:visible;transform:none}
+
+/* 钢笔双线边框：图鉴图版框 */
+.plate-frame{position:absolute;inset:2.6cqw 3cqw;border:1px solid var(--line);pointer-events:none}
+.plate-frame:before{content:"";position:absolute;inset:.28cqw;border:1px solid var(--line-soft)}
+.plate-no{position:absolute;top:1.3cqw;left:50%;transform:translateX(-50%);font-family:"Cormorant Garamond",serif;font-size:.95cqw;letter-spacing:.32em;color:var(--brown);text-transform:uppercase;z-index:3}
+
+.corner{position:absolute;right:5.4%;bottom:3.6%;font-size:.88cqw;letter-spacing:.22em;color:var(--brown);font-family:"Ma Shan Zheng",serif;z-index:3}
+
+/* 头部 */
+.slide-head{position:relative;z-index:2;margin-bottom:clamp(1.2cqw,2.2cqw,2.6cqw);text-align:center}
+.eyebrow{display:block;font-size:.95cqw;letter-spacing:.3em;color:var(--green);font-weight:600;margin-bottom:.8cqw;font-family:"Cormorant Garamond","Noto Serif SC",serif}
+.slide-head h2{font-size:clamp(1.7cqw,2.7cqw,3.2cqw);font-weight:900;letter-spacing:.06em;line-height:1.3;color:var(--green-dk)}
+.slide-head h2:after{content:"";display:block;width:5.5cqw;height:1px;background:var(--line);margin:.9cqw auto 0;box-shadow:0 2px 0 var(--line-soft)}
+
+/* 入场动画 */
+.reveal{opacity:0;transform:translateY(1.3cqw);transition:opacity .55s ease,transform .55s ease}
+.active .reveal{opacity:1;transform:none}
+.active .reveal.d1{transition-delay:.09s}.active .reveal.d2{transition-delay:.18s}.active .reveal.d3{transition-delay:.27s}.active .reveal.d4{transition-delay:.36s}
+
+/* ======== 封面 ======== */
+.slide.cover{justify-content:center;align-items:center;text-align:center}
+.cover-inner{position:relative;z-index:2;width:100%;max-width:60cqw}
+.museum-line{font-size:1.05cqw;letter-spacing:.3em;color:var(--brown);font-weight:600}
+.rule-line{display:flex;align-items:center;gap:1.2cqw;margin-top:1.6cqw;color:var(--brown)}
+.rule-line i{flex:1;height:1px;background:var(--line);box-shadow:0 2px 0 var(--line-soft)}
+.rule-line span{font-family:"Cormorant Garamond",serif;font-size:.95cqw;letter-spacing:.28em;white-space:nowrap}
+.cover h1{margin-top:1.4cqw;font-size:clamp(2.4cqw,4.9cqw,5.6cqw);font-weight:900;letter-spacing:.08em;line-height:1.25;color:var(--green-dk);text-shadow:0 1px 0 rgba(255,255,255,.4)}
+.cover h1 em{font-style:normal;color:var(--green);border-bottom:.18cqw double var(--brown)}
+.cover-sub{margin-top:1.5cqw;font-size:clamp(1.1cqw,1.6cqw,1.9cqw);color:var(--brown);letter-spacing:.34em;font-weight:600}
+.cover-latin{margin-top:1.1cqw;font-family:"Cormorant Garamond",serif;font-size:1.15cqw;color:var(--brown);letter-spacing:.12em}
+.cover-latin i{font-style:italic}
+.cover-meta{display:flex;justify-content:center;gap:clamp(1.5cqw,3.6cqw,4.5cqw);margin-top:2.6cqw;padding-top:1.6cqw;border-top:1px solid var(--line);position:relative}
+.cover-meta:before{content:"";position:absolute;top:3px;left:0;right:0;border-top:1px solid var(--line-soft)}
+.cover-meta div{display:flex;flex-direction:column;gap:.45cqw}
+.cover-meta span{font-size:.88cqw;color:var(--brown);letter-spacing:.14em}
+.cover-meta strong{font-size:clamp(1.05cqw,1.4cqw,1.6cqw);font-weight:700;color:var(--green-dk)}
+
+/* 封面角落的干标本 */
+.cover-specimen{position:absolute;right:6.5%;bottom:9%;width:11cqw;height:15cqw;transform:rotate(6deg);z-index:1;opacity:.95}
+.spec-tag{position:absolute;bottom:0;left:0;width:9.2cqw;padding:.55cqw .7cqw;background:#f8f1de;border:1px solid var(--line);box-shadow:0 1px 0 var(--line-soft),2px 3px 6px rgba(70,50,25,.18);font-size:.72cqw;line-height:1.45;color:var(--ink);text-align:left}
+.spec-tag .tag-no{display:block;font-family:"Cormorant Garamond",serif;font-weight:700;color:var(--rust);font-size:.8cqw}
+.spec-tag i{font-style:italic;font-family:"Cormorant Garamond",serif;font-size:.82cqw}
+.spec-tag .tag-note{display:block;color:var(--brown);font-size:.68cqw;margin-top:.2cqw;border-top:1px dashed var(--line-soft);padding-top:.2cqw}
+.dandelion-head{position:absolute;top:0;right:1.2cqw;width:6cqw;height:9cqw}
+.dm-stem{position:absolute;left:48%;bottom:0;width:2px;height:5.4cqw;background:linear-gradient(180deg,#6a7d4e,#55663f);transform:rotate(7deg);transform-origin:bottom}
+.dm-clock{position:absolute;top:.2cqw;left:.4cqw;width:4.4cqw;height:4.4cqw;border-radius:50%;
+  background:
+    radial-gradient(circle,rgba(244,234,213,.0) 32%,rgba(244,234,213,.35) 33%,transparent 60%),
+    repeating-conic-gradient(from 4deg,#e8e4d2 0 2deg,rgba(210,205,185,0) 2deg 9deg);
+  filter:drop-shadow(1px 2px 1px rgba(90,70,40,.2))}
+.dm-clock:after{content:"";position:absolute;inset:38%;border-radius:50%;background:radial-gradient(circle,#c9bd97,#a89c72)}
+
+/* 角落干花剪影（复用部件） */
+.herb-sil{position:absolute;width:9cqw;height:12cqw;opacity:.16;pointer-events:none;z-index:1}
+.herb-sil i{position:absolute;bottom:0;left:50%;width:2px;height:100%;background:var(--green-dk);transform-origin:bottom}
+.herb-sil i:before{content:"";position:absolute;width:1.7cqw;height:1cqw;background:var(--green-dk);border-radius:0 60% 0 60%;top:8%;left:-1.6cqw;transform:rotate(-28deg)}
+.herb-sil i:after{content:"";position:absolute;width:1.7cqw;height:1cqw;background:var(--green-dk);border-radius:0 60% 0 60%;top:26%;right:-1.6cqw;transform:rotate(28deg) scaleX(-1)}
+.herb-sil i:nth-child(1){transform:rotate(-9deg);height:88%}
+.herb-sil i:nth-child(2){transform:rotate(3deg);height:100%}
+.herb-sil i:nth-child(3){transform:rotate(13deg);height:74%}
+.herb-br{right:4.6%;bottom:5%;transform:rotate(4deg)}
+.herb-tl{left:4.2%;top:5%;transform:rotate(186deg)}
+.herb-bl{left:4.5%;bottom:5%;transform:rotate(-8deg)}
+
+/* ======== 目录：索引页 ======== */
+.toc-list{flex:1;display:flex;flex-direction:column;justify-content:center;gap:1.15cqw;max-width:72cqw;width:100%;margin:0 auto}
+.toc-item{display:flex;align-items:baseline;gap:.9cqw;font-size:clamp(.95cqw,1.3cqw,1.45cqw)}
+.toc-item b{font-family:"Ma Shan Zheng",serif;font-weight:400;font-size:1.4cqw;color:var(--rust);width:1.8cqw}
+.toc-name{font-weight:700;color:var(--green-dk);letter-spacing:.05em;white-space:nowrap}
+.dots{flex:1;border-bottom:2px dotted rgba(107,79,53,.55);margin:0 .6cqw;transform:translateY(-.35cqw)}
+.toc-page{white-space:nowrap;color:var(--ink);font-size:1em}
+.toc-note{position:absolute;margin-left:calc(100% + .8cqw);white-space:nowrap;font-family:"Zhi Mang Xing",cursive;color:var(--rust);font-size:1.05cqw;transform:rotate(-2deg)}
+.toc-item{position:relative}
+.toc-note.latin{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:.95cqw}
+.hand-note{position:absolute;right:6.5%;bottom:6.5%;font-family:"Zhi Mang Xing",cursive;font-size:1.3cqw;color:var(--rust);transform:rotate(-3deg)}
+.hand-note.small{position:static;margin-top:1.1cqw;font-size:1.15cqw;transform:rotate(-1.5deg);align-self:flex-start}
+.hand-inline{font-family:"Zhi Mang Xing",cursive;color:var(--rust);font-size:1.1em;margin-left:.8cqw;font-style:normal}
+
+/* ======== 第 3 页：植物猎手 ======== */
+.hunter-layout{flex:1;display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(1.6cqw,3.2cqw,3.8cqw);align-items:center;position:relative;z-index:2}
+.para{font-size:clamp(.98cqw,1.28cqw,1.42cqw);line-height:2;color:var(--ink);margin-bottom:1.4cqw;text-indent:2em}
+.para b{color:var(--green-dk);border-bottom:1px solid rgba(107,79,53,.4)}
+.quote-block{margin-top:1.6cqw;padding:1.1cqw 1.5cqw 1cqw;border-left:.22cqw solid var(--green);background:rgba(74,103,65,.07);position:relative}
+.quote-block .quote-mark{position:absolute;top:.3cqw;left:.5cqw;font-size:1.9cqw;color:var(--green);opacity:.55;font-family:"Cormorant Garamond",serif}
+.quote-block p{font-size:clamp(1.05cqw,1.42cqw,1.6cqw);font-weight:700;color:var(--green-dk);padding-left:1.8cqw;letter-spacing:.04em}
+.quote-by{display:block;text-align:right;margin-top:.6cqw;font-size:.92cqw;color:var(--brown)}
+.specimen-card{background:#f8f1de;border:1px solid var(--line);box-shadow:0 1px 0 var(--line-soft),3px 4px 10px rgba(70,50,25,.14);padding:1.3cqw 1.5cqw;position:relative}
+.specimen-card:before{content:"";position:absolute;inset:.35cqw;border:1px solid var(--line-soft);pointer-events:none}
+.spec-card-head{text-align:center;font-weight:900;font-size:1.25cqw;color:var(--green-dk);letter-spacing:.14em;border-bottom:1px solid var(--line);padding-bottom:.8cqw;margin-bottom:1cqw}
+.spec-card-head i{display:block;font-family:"Cormorant Garamond",serif;font-weight:500;font-size:.88cqw;color:var(--brown);letter-spacing:.2em;margin-top:.25cqw}
+.weed-row{display:flex;gap:.9cqw;align-items:flex-start;padding:.55cqw .2cqw;border-bottom:1px dashed var(--line-soft)}
+.weed-row:last-of-type{border-bottom:0}
+.weed-dot{flex:none;width:.72cqw;height:1.1cqw;margin-top:.32cqw;background:var(--green);border-radius:0 70% 0 70%;transform:rotate(24deg)}
+.weed-row b{font-size:clamp(.92cqw,1.15cqw,1.28cqw);color:var(--green-dk)}
+.weed-row span{display:block;font-size:clamp(.8cqw,1cqw,1.12cqw);color:#5a5142;line-height:1.55;margin-top:.15cqw}
+.spec-card-foot{margin-top:.9cqw;padding-top:.7cqw;border-top:1px solid var(--line);font-family:"Zhi Mang Xing",cursive;color:var(--rust);font-size:1.02cqw}
+
+/* ======== 第 4 页：叶形 ======== */
+.leaf-grid{flex:1;display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(.9cqw,1.5cqw,1.8cqw);align-content:center;position:relative;z-index:2}
+.leaf-card{border:1px solid var(--line);background:rgba(248,241,222,.55);padding:1cqw .8cqw 1.2cqw;text-align:center;box-shadow:0 1px 0 var(--line-soft)}
+.leaf-stage{height:6.6cqw;display:grid;place-items:center;border-bottom:1px dashed var(--line-soft);margin-bottom:.85cqw}
+.leaf-card h3{font-size:clamp(1cqw,1.3cqw,1.5cqw);font-weight:900;color:var(--green-dk);letter-spacing:.1em}
+.leaf-latin{display:block;font-family:"Cormorant Garamond",serif;font-style:italic;font-size:.85cqw;color:var(--brown);margin:.25cqw 0 .6cqw}
+.leaf-card p{font-size:clamp(.74cqw,.92cqw,1.02cqw);color:#5a5142;line-height:1.6}
+/* 纯 CSS 叶片 */
+.leaf{position:relative;display:block;background:linear-gradient(135deg,#5d7a50,#415c37);box-shadow:inset 0 0 0 1px rgba(45,74,51,.4),1px 2px 2px rgba(90,70,40,.18)}
+.leaf:before{content:"";position:absolute;left:50%;top:6%;bottom:6%;width:1px;background:rgba(244,234,213,.5)}
+.lf-lance{width:1.15cqw;height:5.4cqw;border-radius:50% 50% 46% 46%/72% 72% 30% 30%}
+.lf-ovate{width:2.9cqw;height:3.9cqw;border-radius:52% 48% 55% 45%/78% 76% 26% 24%}
+.lf-palmate{width:4.5cqw;height:4.4cqw;clip-path:polygon(50% 100%,38% 62%,14% 74%,30% 44%,4% 40%,36% 28%,30% 0,50% 22%,70% 0,64% 28%,96% 40%,70% 44%,86% 74%,62% 62%);background:linear-gradient(135deg,#5d7a50,#415c37)}
+.lf-palmate:before{display:none}
+.lf-pinnate{width:.28cqw;height:5.2cqw;background:#415c37;box-shadow:none;border-radius:.2cqw}
+.lf-pinnate:before{display:none}
+.lf-pinnate u{position:absolute;width:1.7cqw;height:.95cqw;background:linear-gradient(135deg,#5d7a50,#415c37);border-radius:0 70% 0 70%;left:.24cqw}
+.lf-pinnate u:nth-of-type(odd){left:auto;right:.24cqw;transform:scaleX(-1) rotate(18deg)}
+.lf-pinnate u:nth-of-type(even){transform:rotate(18deg)}
+.lf-pinnate u:nth-of-type(1){top:.3cqw}.lf-pinnate u:nth-of-type(2){top:.3cqw}
+.lf-pinnate u:nth-of-type(3){top:1.7cqw}.lf-pinnate u:nth-of-type(4){top:1.7cqw}
+.lf-pinnate u:nth-of-type(5){top:3.1cqw}.lf-pinnate u:nth-of-type(6){top:3.1cqw}
+.lf-serrate{width:2.7cqw;height:4.2cqw;clip-path:polygon(50% 0,58% 8%,70% 4%,74% 14%,88% 12%,88% 24%,100% 26%,94% 36%,100% 46%,90% 52%,94% 64%,84% 66%,84% 78%,72% 76%,66% 88%,56% 84%,50% 100%,44% 84%,34% 88%,28% 76%,16% 78%,16% 66%,6% 64%,10% 52%,0 46%,6% 36%,0 26%,12% 24%,12% 12%,26% 14%,30% 4%,42% 8%)}
+.lf-serrate:before{display:none}
+.takeaway-line{position:relative;z-index:2;margin-top:1.4cqw;text-align:center;font-size:clamp(.95cqw,1.25cqw,1.4cqw);color:var(--green-dk);font-weight:600;letter-spacing:.04em;padding-top:1cqw;border-top:1px solid var(--line)}
+
+/* ======== 物种图鉴页（5-7） ======== */
+.species-layout{flex:1;display:grid;grid-template-columns:5.2fr 7fr;gap:clamp(1.6cqw,3cqw,3.4cqw);align-items:stretch;position:relative;z-index:2}
+.species-layout.flip{direction:rtl}
+.species-layout.flip>*{direction:ltr}
+.species-fig{display:flex;flex-direction:column;background:#f8f1de;border:1px solid var(--line);box-shadow:0 1px 0 var(--line-soft),3px 4px 10px rgba(70,50,25,.14);padding:1cqw 1.2cqw;position:relative}
+.species-fig:before{content:"";position:absolute;inset:.35cqw;border:1px solid var(--line-soft);pointer-events:none;z-index:4}
+.fig-caption-top{font-family:"Cormorant Garamond",serif;font-weight:700;font-size:1cqw;color:var(--rust);text-align:left;letter-spacing:.1em;margin-bottom:.4cqw}
+.fig-box{flex:1;position:relative;display:grid;place-items:center;min-height:16cqw}
+.fig-caption{margin-top:.7cqw;padding-top:.6cqw;border-top:1px solid var(--line);text-align:center;font-family:"Cormorant Garamond",serif;font-size:.95cqw;color:var(--ink);line-height:1.6}
+.fig-caption i{font-style:italic}
+.species-info{display:flex;flex-direction:column;justify-content:center;gap:1.2cqw}
+.sp-cn{display:block;font-family:"Ma Shan Zheng",serif;font-size:1.3cqw;color:var(--rust);letter-spacing:.16em;margin-bottom:.3cqw}
+.sp-name h2{font-family:"Cormorant Garamond",serif;font-size:clamp(1.8cqw,2.7cqw,3.1cqw);font-weight:600;color:var(--green-dk);letter-spacing:.02em;line-height:1.2}
+.sp-name h2 i{font-style:italic}
+.sp-family{display:inline-block;margin-top:.5cqw;font-size:.98cqw;letter-spacing:.14em;color:var(--brown);padding-bottom:.45cqw;border-bottom:1px solid var(--line)}
+.sp-label{border:1px solid var(--line);background:rgba(248,241,222,.6)}
+.sl-row{display:flex;gap:1cqw;padding:.55cqw 1cqw;border-bottom:1px dashed var(--line-soft);align-items:baseline}
+.sl-row:last-child{border-bottom:0}
+.sl-row span{flex:none;width:3.4cqw;font-size:.88cqw;color:var(--brown);letter-spacing:.1em;border-right:1px solid var(--line-soft);padding-right:.8cqw}
+.sl-row b{font-size:clamp(.88cqw,1.1cqw,1.22cqw);font-weight:600;color:var(--ink)}
+.sp-keys h4{font-size:1.08cqw;font-weight:900;color:var(--green-dk);letter-spacing:.1em;margin-bottom:.6cqw}
+.sp-keys h4 i{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:.82cqw;color:var(--brown);margin-left:.4cqw}
+.sp-keys ul{list-style:none;display:grid;gap:.5cqw}
+.sp-keys li{position:relative;padding-left:1.5cqw;font-size:clamp(.85cqw,1.05cqw,1.18cqw);line-height:1.65;color:#463f31}
+.sp-keys li:before{content:"";position:absolute;left:.2cqw;top:.42cqw;width:.62cqw;height:.92cqw;background:var(--green);border-radius:0 70% 0 70%;transform:rotate(24deg);opacity:.85}
+
+/* 蒲公英植株（纯 CSS） */
+.dm-plant{position:relative;width:14cqw;height:15cqw}
+.dm-leaf{position:absolute;bottom:0;left:50%;width:1.1cqw;height:5.6cqw;background:linear-gradient(90deg,#4e6a41,#5d7a50);transform-origin:bottom center;clip-path:polygon(50% 0,72% 12%,62% 22%,84% 34%,68% 46%,90% 58%,72% 70%,86% 82%,60% 92%,50% 100%,40% 92%,14% 82%,28% 70%,10% 58%,32% 46%,16% 34%,38% 22%,28% 12%)}
+.dm-leaf.l1{transform:translateX(-50%) rotate(-52deg)}
+.dm-leaf.l2{transform:translateX(-50%) rotate(-26deg) scaleY(.94)}
+.dm-leaf.l3{transform:translateX(-50%) rotate(0deg)}
+.dm-leaf.l4{transform:translateX(-50%) rotate(27deg) scaleY(.9)}
+.dm-leaf.l5{transform:translateX(-50%) rotate(53deg) scaleY(.82)}
+.dm-fstem{position:absolute;bottom:.2cqw;left:47%;width:2px;height:8.6cqw;background:#5a7049;transform:rotate(-3deg)}
+.dm-flower{position:absolute;top:1.2cqw;left:calc(47% - 1.5cqw);width:3.1cqw;height:3.1cqw;border-radius:50%;
+  background:repeating-conic-gradient(from 0deg,#e6b93e 0 3deg,#d9a92c 3deg 6deg);
+  box-shadow:inset 0 0 0 .35cqw rgba(214,164,44,.55),1px 2px 2px rgba(90,70,40,.22)}
+.dm-flower:after{content:"";position:absolute;inset:36%;border-radius:50%;background:#c4932a}
+.dm-cstem{position:absolute;bottom:.2cqw;left:62%;width:2px;height:9.8cqw;background:#5a7049;transform:rotate(5deg)}
+.dm-puff{position:absolute;top:.2cqw;left:calc(62% - .6cqw);width:3.8cqw;height:3.8cqw;border-radius:50%;
+  background:repeating-conic-gradient(from 2deg,#e6e2cf 0 2deg,rgba(214,210,190,0) 2deg 7deg),
+  radial-gradient(circle,rgba(230,226,207,.25) 30%,transparent 62%);
+  filter:drop-shadow(1px 2px 1px rgba(90,70,40,.18))}
+.dm-puff:after{content:"";position:absolute;inset:44%;border-radius:50%;background:#b3a780}
+
+/* 车前草植株（纯 CSS） */
+.pl-plant{position:relative;width:14cqw;height:15cqw}
+.pl-leaf{position:absolute;bottom:0;left:50%;width:3.1cqw;height:4.1cqw;border-radius:52% 48% 55% 45%/82% 80% 22% 20%;background:linear-gradient(135deg,#5d7a50,#415c37);transform-origin:bottom center;box-shadow:inset 0 0 0 1px rgba(45,74,51,.35)}
+.pl-leaf:before{content:"";position:absolute;left:50%;top:8%;bottom:4%;width:1px;background:rgba(244,234,213,.5)}
+.pl-leaf.l1{transform:translateX(-50%) rotate(-58deg) scale(.88)}
+.pl-leaf.l2{transform:translateX(-50%) rotate(-24deg)}
+.pl-leaf.l3{transform:translateX(-50%) rotate(6deg) scale(1.05)}
+.pl-leaf.l4{transform:translateX(-50%) rotate(32deg) scale(.95)}
+.pl-leaf.l5{transform:translateX(-50%) rotate(60deg) scale(.8)}
+.pl-spike{position:absolute;bottom:.4cqw;width:2px;height:9cqw;background:#5a7049;transform-origin:bottom}
+.pl-spike u{position:absolute;top:-2.1cqw;left:-.21cqw;width:.46cqw;height:2.6cqw;border-radius:.23cqw;background:linear-gradient(180deg,#c9bd97,#a5946c);box-shadow:inset 0 0 0 1px rgba(107,79,53,.3)}
+.pl-spike.s1{left:36%;transform:rotate(-7deg);height:9.4cqw}
+.pl-spike.s2{left:53%;transform:rotate(2deg);height:10.6cqw}
+.pl-spike.s3{left:68%;transform:rotate(9deg);height:8.4cqw}
+
+/* 酢浆草植株（纯 CSS） */
+.ox-plant{position:relative;width:14cqw;height:15cqw}
+.ox-stem{position:absolute;bottom:.6cqw;width:1.5px;height:7cqw;background:#5a7049;transform-origin:bottom}
+.ox-stem.st1{left:30%;transform:rotate(-14deg)}
+.ox-stem.st2{left:47%;transform:rotate(1deg);height:7.8cqw}
+.ox-stem.st3{left:64%;transform:rotate(13deg);height:6.6cqw}
+.ox-leaf{position:absolute;top:-1.35cqw;width:1.45cqw;height:1.3cqw;background:linear-gradient(135deg,#5d7a50,#46603a);
+  clip-path:polygon(50% 0,28% 2%,10% 14%,3% 34%,6% 56%,20% 78%,50% 100%,80% 78%,94% 56%,97% 34%,90% 14%,72% 2%)}
+.ox-leaf.a{left:-1.35cqw;transform:rotate(-32deg)}
+.ox-leaf.b{left:-.1cqw;transform:rotate(32deg)}
+.ox-leaf.c{left:-.62cqw;top:-1.7cqw}
+.ox-fstem{position:absolute;bottom:.6cqw;left:55%;width:1.5px;height:10cqw;background:#5a7049;transform:rotate(6deg);transform-origin:bottom}
+.ox-flower{position:absolute;top:1cqw;left:calc(55% + .3cqw);width:2.3cqw;height:2.3cqw}
+.ox-flower u{position:absolute;left:50%;top:50%;width:.95cqw;height:1.25cqw;margin:-1.15cqw 0 0 -.48cqw;background:linear-gradient(180deg,#e8c94e,#d9b232);border-radius:50% 50% 50% 50%/60% 60% 40% 40%;transform-origin:50% 1.15cqw}
+.ox-flower u:nth-child(1){transform:rotate(0deg)}
+.ox-flower u:nth-child(2){transform:rotate(72deg)}
+.ox-flower u:nth-child(3){transform:rotate(144deg)}
+.ox-flower u:nth-child(4){transform:rotate(216deg)}
+.ox-flower u:nth-child(5){transform:rotate(288deg)}
+.ox-flower:after{content:"";position:absolute;left:50%;top:50%;width:.5cqw;height:.5cqw;margin:-.25cqw;border-radius:50%;background:#c4932a;box-shadow:0 0 0 1px rgba(107,79,53,.25)}
+
+/* ======== 第 8 页：采集标签 ======== */
+.note-layout{flex:1;display:grid;grid-template-columns:7fr 5fr;gap:clamp(1.6cqw,3cqw,3.4cqw);align-items:center;position:relative;z-index:2}
+.collect-label{background:#f8f1de;border:1px solid var(--line);box-shadow:0 1px 0 var(--line-soft),3px 4px 10px rgba(70,50,25,.14);padding:1.3cqw 1.5cqw;position:relative}
+.collect-label:before{content:"";position:absolute;inset:.35cqw;border:1px solid var(--line-soft);pointer-events:none}
+.cl-head{display:flex;align-items:baseline;gap:.8cqw;font-weight:900;font-size:1.3cqw;color:var(--green-dk);letter-spacing:.12em;border-bottom:1px solid var(--line);padding-bottom:.75cqw;margin-bottom:.9cqw}
+.cl-head i{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:.9cqw;color:var(--brown);letter-spacing:.16em}
+.cl-no{margin-left:auto;font-family:"Cormorant Garamond",serif;font-weight:700;font-size:1cqw;color:var(--rust);letter-spacing:.08em}
+.cl-grid{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line)}
+.cl-cell{padding:.65cqw .9cqw;border-bottom:1px solid var(--line-soft);border-right:1px solid var(--line-soft)}
+.cl-cell.w2{grid-column:span 2;border-right:0}
+.cl-cell:nth-child(2),.cl-cell:nth-child(3){border-bottom:1px solid var(--line-soft)}
+.cl-cell:nth-child(3){border-right:0}
+.cl-cell:nth-last-child(-n+3){border-bottom:0}
+.cl-cell span{display:block;font-family:"Cormorant Garamond",serif;font-size:.78cqw;letter-spacing:.12em;color:var(--brown);margin-bottom:.25cqw}
+.cl-cell b{font-size:clamp(.9cqw,1.12cqw,1.25cqw);font-weight:700;color:var(--ink)}
+.cl-foot{margin-top:.85cqw;font-family:"Zhi Mang Xing",cursive;font-size:1.02cqw;color:var(--rust);transform:rotate(-.8deg)}
+.note-rules{display:flex;flex-direction:column;gap:1.05cqw}
+.rule-item{display:flex;gap:1cqw;align-items:flex-start;padding:.9cqw 1cqw;border:1px solid var(--line);background:rgba(248,241,222,.5)}
+.rule-item b{flex:none;font-family:"Ma Shan Zheng",serif;font-weight:400;font-size:1.6cqw;color:var(--rust);line-height:1.1}
+.rule-item h4{font-size:clamp(.95cqw,1.18cqw,1.32cqw);font-weight:900;color:var(--green-dk);letter-spacing:.06em}
+.rule-item p{font-size:clamp(.8cqw,.98cqw,1.1cqw);color:#5a5142;line-height:1.6;margin-top:.25cqw}
+
+/* ======== 第 9 页：日历 ======== */
+.calendar{position:relative;z-index:2;border:1px solid var(--line);background:rgba(248,241,222,.55);max-width:78cqw;width:100%;margin:0 auto;box-shadow:0 1px 0 var(--line-soft)}
+.cal-row{display:grid;grid-template-columns:1.1fr 4.4fr 1.1fr 4.4fr;border-bottom:1px solid var(--line-soft)}
+.cal-row:last-child{border-bottom:0}
+.cal-row.hd{background:rgba(74,103,65,.1);border-bottom:1px solid var(--line)}
+.cal-row>span,.cal-row>b{padding:.5cqw .9cqw;font-size:clamp(.8cqw,1.02cqw,1.14cqw)}
+.cal-row b{color:var(--rust);font-family:"Ma Shan Zheng",serif;font-weight:400;letter-spacing:.1em;border-right:1px solid var(--line-soft)}
+.cal-row span{color:#463f31}
+.cal-row>span:nth-child(2){border-right:1px solid var(--line)}
+.cal-row.hd span{font-weight:900;color:var(--green-dk);letter-spacing:.12em;font-size:clamp(.78cqw,.95cqw,1.05cqw)}
+.cal-row.hd b{font-family:"Noto Serif SC",serif;font-weight:900;color:var(--green-dk);font-size:clamp(.78cqw,.95cqw,1.05cqw)}
+
+/* ======== 尾页 ======== */
+.slide.end{justify-content:center;align-items:center;text-align:center}
+.end-inner{position:relative;z-index:2;width:100%;max-width:56cqw}
+.end h2{margin-top:1.6cqw;font-size:clamp(2cqw,3.8cqw,4.4cqw);font-weight:900;letter-spacing:.1em;line-height:1.5;color:var(--green-dk)}
+.end h2 em{font-style:normal;color:var(--green);border-bottom:.18cqw double var(--brown)}
+.end-sub{margin-top:1.4cqw;font-size:clamp(1cqw,1.35cqw,1.5cqw);color:var(--brown);letter-spacing:.14em}
+.end-sign{margin-top:2cqw;display:flex;flex-direction:column;align-items:center;gap:.3cqw}
+.sign-name{font-family:"Zhi Mang Xing",cursive;font-size:2.6cqw;color:var(--green-dk);transform:rotate(-3deg)}
+.sign-title{font-size:.92cqw;color:var(--brown);letter-spacing:.12em}
+.end-meta{display:flex;justify-content:center;gap:clamp(1.5cqw,3.6cqw,4.5cqw);margin-top:2cqw;padding-top:1.5cqw;border-top:1px solid var(--line);position:relative}
+.end-meta:before{content:"";position:absolute;top:3px;left:0;right:0;border-top:1px solid var(--line-soft)}
+.end-meta div{display:flex;flex-direction:column;gap:.45cqw}
+.end-meta span{font-size:.86cqw;color:var(--brown);letter-spacing:.12em}
+.end-meta strong{font-size:clamp(.95cqw,1.2cqw,1.35cqw);font-weight:700;color:var(--green-dk)}
+
+/* ======== 控制台 ======== */
+.controls{position:fixed;bottom:1.5cqw;left:50%;transform:translateX(-50%);z-index:20;display:flex;align-items:center;gap:1cqw;padding:.5cqw .83cqw;border-radius:999px;background:rgba(56,48,32,.92);border:1px solid rgba(244,234,213,.2);backdrop-filter:blur(12px)}
+.controls button{width:2.5cqw;height:2.5cqw;border:0;border-radius:50%;background:rgba(244,234,213,.12);color:#f4ead5;font-size:1.6cqw;line-height:1;cursor:pointer}
+.controls button:hover{background:var(--green);color:#f4ead5}
+.controls .grid-btn{font-size:1.2cqw}
+.page-indicator{font-size:.92cqw;color:rgba(244,234,213,.65);letter-spacing:.08em;min-width:3.7cqw;text-align:center;font-family:"Cormorant Garamond",serif}
+.page-indicator b{color:#f4ead5;font-size:1.1cqw}
+.unit-label{position:fixed;left:1.7cqw;bottom:1.7cqw;font-size:.83cqw;color:rgba(244,234,213,.45);letter-spacing:.18em;z-index:10}
+.progress{position:fixed;left:0;bottom:0;height:2px;background:linear-gradient(90deg,var(--green-dk),var(--brown));z-index:30;transition:width .35s;width:10%}
+.overview{position:fixed;inset:0;z-index:40;background:rgba(37,33,25,.95);backdrop-filter:blur(10px);display:none;padding:4vh 4vw;overflow:auto}
+.overview.open{display:block}
+.ov-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.3cqw;max-width:100cqw;margin:auto}
+.ov-card{aspect-ratio:16/9;border:1px solid var(--line);border-radius:.2cqw;background:var(--paper);color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.8cqw;cursor:pointer;font-family:"Noto Serif SC",serif}
+.ov-card b{font-size:2.3cqw;color:var(--green);font-family:"Cormorant Garamond",serif}
+.ov-card span{font-size:.92cqw;color:var(--brown)}
+@media(max-width:700px){.ov-grid{grid-template-columns:repeat(2,1fr)}.unit-label{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
