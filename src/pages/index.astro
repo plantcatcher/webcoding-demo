@@ -12,6 +12,15 @@ const web = all.filter((t) => t.kind === 'web');
 const featured = all.filter((t) => t.featured);
 const shown = featured.length > 0 ? featured.slice(0, 6) : all.slice(0, 6);
 const latest = CHANGELOG[0];
+const searchIndex = all.map((t) => ({
+  title: t.title,
+  slug: t.slug,
+  kind: t.kind,
+  category: CATEGORIES[t.category],
+  desc: t.description,
+  haystack: `${t.title} ${t.description} ${t.tags.join(' ')}`.toLowerCase(),
+}));
+const hotTags = [...new Set(all.flatMap((t) => t.tags))].slice(0, 6);
 ---
 
 <BaseLayout>
@@ -28,19 +37,55 @@ const latest = CHANGELOG[0];
       <p class="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-ink-soft">
         {copy.hero.subtitle}
       </p>
-      <div class="mt-9 flex flex-wrap justify-center gap-3">
-        <a
-          href="/templates/"
-          class="rounded-full bg-brand px-6 py-2.5 text-sm font-medium text-white shadow-sm transition-colors hover:bg-indigo-700"
-        >
-          {copy.hero.ctaBrowse} →
-        </a>
-        <a
-          href="/docs/"
-          class="rounded-full border border-slate-300 bg-white px-6 py-2.5 text-sm font-medium text-ink transition-colors hover:border-brand hover:text-brand"
-        >
-          {copy.hero.ctaDocs}
-        </a>
+
+      <!-- 大搜索框 -->
+      <form action="/templates/" method="get" role="search" class="relative mx-auto mt-10 max-w-2xl" id="hero-search-form">
+        <div class="relative">
+          <svg
+            class="pointer-events-none absolute left-5 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-400"
+            fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"
+          >
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 10.5a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z" />
+          </svg>
+          <input
+            id="hero-search-input"
+            name="q"
+            type="search"
+            placeholder="搜索模板：落地页、仪表盘、赛博朋克…"
+            autocomplete="off"
+            aria-label="搜索模板"
+            aria-expanded="false"
+            class="w-full rounded-full border border-slate-200 bg-white py-4 pl-12 pr-28 text-base text-ink shadow-lg shadow-indigo-100/60 placeholder:text-slate-400 focus:border-brand focus:outline-none focus:ring-4 focus:ring-brand/15"
+          />
+          <button
+            type="submit"
+            class="absolute right-2 top-1/2 -translate-y-1/2 rounded-full bg-brand px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-indigo-700"
+          >
+            搜索
+          </button>
+        </div>
+        <!-- 实时建议 -->
+        <ul
+          id="hero-search-results"
+          role="listbox"
+          aria-label="搜索建议"
+          class="absolute left-0 right-0 top-full z-20 mt-2 hidden overflow-hidden rounded-2xl border border-slate-200 bg-white text-left shadow-xl"
+        ></ul>
+      </form>
+
+      <!-- 热门标签 -->
+      <div class="mt-5 flex flex-wrap items-center justify-center gap-2 text-sm">
+        <span class="text-slate-400">热门：</span>
+        {
+          hotTags.map((tag) => (
+            <a
+              href={`/templates/?q=${encodeURIComponent(tag)}`}
+              class="rounded-full bg-white px-3 py-1 text-ink-soft ring-1 ring-slate-200 transition-colors hover:text-brand hover:ring-brand"
+            >
+              {tag}
+            </a>
+          ))
+        }
       </div>
 
       <!-- 类型入口 -->
@@ -184,3 +229,111 @@ const latest = CHANGELOG[0];
     </div>
   </section>
 </BaseLayout>
+
+<script define:vars={{ searchIndex }}>
+  const input = document.getElementById('hero-search-input');
+  const list = document.getElementById('hero-search-results');
+  if (input && list) {
+    let activeIndex = -1;
+    let matches = [];
+
+    const kindIcon = (kind) => (kind === 'slides' ? '📊' : '🖥️');
+
+    function close() {
+      list.classList.add('hidden');
+      input.setAttribute('aria-expanded', 'false');
+      activeIndex = -1;
+      matches = [];
+    }
+
+    function highlight(text, query) {
+      const idx = text.toLowerCase().indexOf(query);
+      if (idx < 0) return text.slice(0, 28);
+      const safe = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      const snippet = text.slice(0, 60);
+      if (idx >= 60) return safe(snippet);
+      return (
+        safe(snippet.slice(0, idx)) +
+        '<mark class="bg-transparent font-semibold text-brand">' +
+        safe(snippet.slice(idx, idx + query.length)) +
+        '</mark>' +
+        safe(snippet.slice(idx + query.length))
+      );
+    }
+
+    function render(query) {
+      matches = searchIndex.filter((t) => t.haystack.includes(query)).slice(0, 6);
+      activeIndex = -1;
+      if (matches.length === 0) {
+        list.innerHTML = '<li class="px-5 py-4 text-sm text-ink-soft">没有找到匹配的模板，按回车查看全部结果</li>';
+      } else {
+        list.innerHTML = matches
+          .map(
+            (t, i) => `
+            <li role="option" data-index="${i}" aria-selected="false"
+              class="hero-suggestion flex cursor-pointer items-center gap-3 px-5 py-3 transition-colors hover:bg-slate-50">
+              <span class="text-lg">${kindIcon(t.kind)}</span>
+              <span class="min-w-0 flex-1">
+                <span class="block truncate text-sm font-medium text-ink">${highlight(t.title, query)}</span>
+                <span class="block truncate text-xs text-ink-soft">${highlight(t.desc, query)}</span>
+              </span>
+              <span class="shrink-0 rounded-full bg-slate-100 px-2 py-0.5 text-xs text-ink-soft">${t.category}</span>
+            </li>`,
+          )
+          .join('');
+      }
+      list.classList.remove('hidden');
+      input.setAttribute('aria-expanded', 'true');
+    }
+
+    function go(index) {
+      const t = matches[index];
+      if (t) window.location.href = '/templates/' + t.slug + '/';
+    }
+
+    function syncActive() {
+      list.querySelectorAll('.hero-suggestion').forEach((el, i) => {
+        el.classList.toggle('bg-slate-100', i === activeIndex);
+        el.setAttribute('aria-selected', String(i === activeIndex));
+      });
+    }
+
+    input.addEventListener('input', () => {
+      const query = input.value.trim().toLowerCase();
+      if (!query) {
+        close();
+        return;
+      }
+      render(query);
+    });
+
+    input.addEventListener('keydown', (e) => {
+      if (list.classList.contains('hidden')) return;
+      if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        activeIndex = Math.min(activeIndex + 1, matches.length - 1);
+        syncActive();
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        activeIndex = Math.max(activeIndex - 1, -1);
+        syncActive();
+      } else if (e.key === 'Enter' && activeIndex >= 0) {
+        e.preventDefault();
+        go(activeIndex);
+      } else if (e.key === 'Escape') {
+        close();
+      }
+    });
+
+    list.addEventListener('mousedown', (e) => {
+      const item = e.target.closest('.hero-suggestion');
+      if (item) {
+        e.preventDefault();
+        go(Number(item.dataset.index));
+      }
+    });
+
+    input.addEventListener('blur', () => close());
+  }
+</script>
+

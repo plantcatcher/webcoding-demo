@@ -193,6 +193,15 @@ const usedStyles = [...styleCounts.entries()]
     });
   });
 
+  // 从 URL ?q= 参数恢复搜索词（首页大搜索框跳转过来）
+  const initialQuery = new URLSearchParams(window.location.search).get('q')?.trim() ?? '';
+  if (initialQuery && searchInput) {
+    searchInput.value = initialQuery;
+    query = initialQuery.toLowerCase();
+    searchClear?.classList.remove('hidden');
+    apply();
+  }
+
   searchInput?.addEventListener('input', () => {
     query = searchInput.value.trim().toLowerCase();
     searchClear?.classList.toggle('hidden', !query);
