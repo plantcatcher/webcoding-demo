@@ -55,6 +55,17 @@ export interface ChangelogEntry {
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    version: 'v2.4.0',
+    date: '2026-12-03',
+    title: '模板搜索与风格筛选上线',
+    summary: '52 个模板不再难逛：支持关键词搜索与 16 种视觉风格筛选。',
+    changes: [
+      { type: '新增', text: '模板页搜索框：按名称、描述、标签实时匹配，支持一键清空' },
+      { type: '新增', text: '按风格筛选：商务/学术/中式/侘寂/霓虹/复古/几何构成等 16 种风格大类' },
+      { type: '新增', text: '类型、分类、风格、搜索四个维度可自由组合，无结果时一键重置' },
+    ],
+  },
+  {
     version: 'v2.3.0',
     date: '2026-12-03',
     title: 'PPT 模板达 30 套，设计史经典三流派',

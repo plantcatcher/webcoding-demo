@@ -3,12 +3,26 @@
   "slug": "cyberpunk-tech",
   "description": "赛博朋克 HUD 终端风的 10 页科技主题演讲幻灯片：glitch 故障标题、扫描线底纹、透视网格地平线、终端命令行卡片，虚构「极客公园首席 futurist 雷骁」关于 Web4 与脑机接口的 keynote，支持键盘翻页、点击翻页与全局总览。",
   "category": "slides",
-  "tags": ["PPT", "赛博朋克", "科技演讲", "未来", "AI", "脑机接口", "glitch"],
-  "tech": ["HTML", "CSS", "JS", "幻灯片"],
+  "tags": [
+    "PPT",
+    "赛博朋克",
+    "科技演讲",
+    "未来",
+    "AI",
+    "脑机接口",
+    "glitch"
+  ],
+  "tech": [
+    "HTML",
+    "CSS",
+    "JS",
+    "幻灯片"
+  ],
   "kind": "slides",
   "slides": 10,
   "prompt": "请用纯 HTML/CSS/JS（不依赖框架和构建工具，三个文件：index.html / style.css / app.js，除 Google Fonts 外不引用任何外部资源、无外部图片，所有图形纯 CSS 实现）帮我实现一个 16:9 浏览器版赛博朋克科技主题演讲幻灯片，虚构演讲《2077 年的互联网：Web4 与脑机接口的前夜》，演讲者为虚构的「极客公园首席 futurist 雷骁」，全中文文案，共 10 页。整体风格：硬核赛博朋克 HUD 终端风 —— 近黑底 #0a0a0f，酸性霓虹绿 #00ff9c + 电子青 #00e5ff + 警示品红 #ff2d78，等宽字体 JetBrains Mono 为主、Noto Sans SC 中文。标志性元素：① 全屏扫描线底纹（repeating-linear-gradient 细横线 + 四角暗角 vignette，mix-blend-mode multiply 叠在最上层 pointer-events:none）；② glitch 故障风大标题：文字带品红/青色错位重影 text-shadow，并用 ::before/::after 伪元素（content:attr(data-text)）做 clip-path 切片 + translate 错位的 steps 关键帧抖动动画；③ 透视网格地平线（perspective rotateX(64deg) 变形的青绿色网格从画面底部延伸，mask 渐变淡出）；④ 所有卡片使用 clip-path 多边形切出直角斜削角（切掉右上角与左下角），绝不使用圆角；⑤ HUD 界面元素：角括号装饰、内边框框架四角直角描边、数据流虚线、// 注释风格的页码前缀。技术要求：舞台固定居中，幻灯片容器宽度 min(100%, (100vh-40px)*16/9) 保持 16:9，所有 .slide 绝对定位叠放，仅 .active 页通过 opacity/transform 淡入；每页元素用 .reveal 与 d1/d2/d3/d4 延迟逐级入场，尊重 prefers-reduced-motion。交互：底部控制台含上一页/下一页/页码/总览按钮（控制台本身也用 clip-path 斜切造型），键盘 ← → 空格 Home End 翻页，点击幻灯片左半区上一页右半区下一页，G 键打开总览网格可点选跳页，ESC 关闭，底部绿青品红渐变进度条随页数增长，右下角 // 前缀的等宽页码。10 页内容：1 封面（SYS.INIT 加载条动画 + [极客公园 · GEEKPARK X-KEYNOTE 2038] 角括号品牌行 + glitch 大标题「2077 年的互联网」+ >_ keynote --speaker=\"雷骁\" 终端命令行参数风格的信息行带闪烁光标 ▊）；2 目录（FILE_SYSTEM 文件系统索引样式，6 行 /usr/keynote/ 路径前缀 + 编号 + 标题 + SIZE: 伪文件大小标签）；3 现状诊断「互联网已死？」（3 张故障数据卡 ERR_01~03：61% 流量来自机器人 / 0.8 秒注意力窗口 / 5 家平台垄断 92% 数据 + 终端风格结论条 >> 前缀）；4 趋势一 AI 原生应用（NODE.A~D 四节点数据流：意图输入→Agent 编排→即时生成 UI→结果交付 + [CASE] 幽灵旅行社案例卡与 [DATA] 渗透速度卡）；5 趋势二空间计算（DEVICE_PENETRATION 设备渗透率 CSS 条纹柱状图 2032-2038 七年，后期柱体用霓虹绿条纹 + 右侧三个数据卡 + 结论条）；6 趋势三脑机接口（横向时间线 2024 首个人体植入 → 2029 半侵入式普及 → 2034 消费级头环 → 2038 神经直连协议，节点用旋转 45° 的菱形，进度线绿到品红渐变 + 品红警示结论条）；7 2049 场景推演（三张场景卡：07:00 晨间醒来即同步 / 14:00 工作与三个自己协作 / 23:30 睡眠梦境也要签名，底部 DATA_SYNC / INSTANCE / FIREWALL 状态行）；8 风险与伦理（WARNING 警示风红色清单 4 行：WARN_01 认知鸿沟 / WARN_02 脑数据主权 / WARN_03 决策外包成瘾 / WARN_04 现实层污染，CRITICAL 实心品红标签与 SEVERE 描边标签）；9 我们能做什么（两个终端窗口卡片 dev@future 与 user@future，菱形终端按钮装饰标题栏，$ run build_future --open 等命令行 + → 注释中文解释）；10 尾页（glitch 大字「未来已来」+「只是分布不均 —— 那就由我们来重新分布它」+ 联系方式 + 闪烁的 ▮ END_OF_TRANSMISSION ■ 结束符）。响应式：小屏下容器缩放保持比例，总览改两列，控制台固定底部。",
   "createdAt": "2026-12-03",
   "featured": false,
-  "status": "published"
+  "status": "published",
+  "style": "neon"
 }

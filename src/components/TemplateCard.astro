@@ -15,6 +15,8 @@ const categoryLabel = CATEGORIES[template.category];
   data-category={template.category}
   data-kind={template.kind}
   data-tags={template.tags.join(',')}
+  data-style={template.style ?? ''}
+  data-search={`${template.title} ${template.description} ${template.tags.join(' ')}`.toLowerCase()}
 >
   <a href={`/templates/${template.slug}/`} class="block">
     <div class="relative aspect-[16/10] overflow-hidden bg-slate-100">

@@ -13,6 +13,8 @@ const metaSchema = z.object({
   /** 幻灯片张数，仅 slides 使用 */
   slides: z.number().int().min(1).optional(),
   prompt: z.string(),
+  /** 视觉风格大类，仅 slides 模板使用，用于风格筛选 */
+  style: z.string().optional(),
   createdAt: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
   featured: z.boolean().default(false),
   status: z.enum(['published', 'draft']).default('published'),

@@ -31,3 +31,25 @@ export const FILTERS = [
 ] as const;
 
 export type FilterKey = (typeof FILTERS)[number]['key'];
+
+/** 演示文稿模板的视觉风格大类（meta.json 的 style 字段） */
+export const STYLES = {
+  business: '商务专业',
+  academic: '学术教育',
+  artistic: '文艺杂志',
+  vibrant: '活力撞色',
+  tech: '科技硬核',
+  minimal: '极简留白',
+  neon: '霓虹夜色',
+  playful: '童趣活泼',
+  vintage: '复古怀旧',
+  chinese: '中式美学',
+  zen: '日式侘寂',
+  noir: '黑白影像',
+  geometric: '几何构成',
+  luxe: '华丽奢华',
+  formal: '庄重正式',
+  fresh: '清新洁净',
+} as const;
+
+export type Style = keyof typeof STYLES;
