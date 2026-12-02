@@ -55,6 +55,17 @@ export interface ChangelogEntry {
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    version: 'v1.7.0',
+    date: '2026-12-03',
+    title: 'PPT 模板扩充至 12 套',
+    summary: '新增政务汇报、投资研究、项目复盘三套演示文稿，覆盖体制内外高频汇报场景。',
+    changes: [
+      { type: '新增', text: '政务工作汇报：庄重红金风，含指标总览、民生保障、营商环境、季度部署等 10 页版式' },
+      { type: '新增', text: '投资研究报告：白底数据密排金融研报风，含技术路线对比、产业链拆解、盈利预测等 10 页版式' },
+      { type: '新增', text: '项目复盘：工程蓝图 blueprint 风，含双轨甘特图、踩坑分析、SOP 沉淀等 10 页版式' },
+    ],
+  },
+  {
     version: 'v1.6.0',
     date: '2026-12-02',
     title: 'PPT 模板扩充至 9 套',

@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>星桥 App 3.0 · 项目复盘</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700;900&family=Zhi+Mang+Xing&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div class="stage">
+  <div class="deck" id="deck">
+
+    <!-- 1 封面 -->
+    <section class="slide cover" data-title="封面">
+      <div class="blueprint-grid"></div>
+      <div class="sheet-frame"></div>
+      <div class="cover-inner">
+        <div class="brand"><span class="logo-mark">桥</span> 星桥团队 <span class="brand-en">STUDIO STARBRIDGE</span></div>
+        <div class="kicker reveal">PROJECT: STAR-3.0 · RETRO REPORT</div>
+        <h1 class="reveal d1">项目复盘<em>POST-MORTEM</em></h1>
+        <div class="dim-line reveal d2"><span class="dim-text">SCALE 1:1 · 工期 15 周 · 延期 +3 周</span></div>
+        <p class="sub reveal d2">延期 3 周，但核心指标全部超额达标 —— 我们把它拆到零件级，看看哪些学费值得再交一次。</p>
+      </div>
+      <div class="hc-wrap reveal d3">
+        <div class="hand-circle hc-cover"></div>
+        <span class="hc-text">复盘人：阿澈</span>
+        <i class="hand-arrow">↙</i>
+      </div>
+      <div class="title-block reveal d3">
+        <div class="tb-cell"><span>项目代号</span><b>STAR-3.0</b></div>
+        <div class="tb-cell"><span>图纸编号</span><b>RETRO-2026-018</b></div>
+        <div class="tb-cell"><span>版本</span><b>REV. A</b></div>
+        <div class="tb-cell"><span>密级</span><b>内部公开</b></div>
+        <div class="tb-cell"><span>日期</span><b>2026-11-28</b></div>
+      </div>
+      <div class="corner">01 / 10</div>
+    </section>
+
+    <!-- 2 目录 -->
+    <section class="slide" data-title="目录">
+      <div class="blueprint-grid"></div>
+      <div class="slide-head"><span class="eyebrow">CONTENTS · 目录</span><h2>这份图纸怎么看</h2></div>
+      <div class="agenda">
+        <div class="agenda-item reveal"><b>01</b><div><h3>项目档案</h3><p>把项目摊开在图纸上：目标 / 周期 / 团队 / 预算</p></div></div>
+        <div class="agenda-item reveal"><b>02</b><div><h3>结果总览</h3><p>KPI 目标 vs 实际，包括那 3 周延期</p></div></div>
+        <div class="agenda-item reveal d1"><b>03</b><div><h3>时间线还原</h3><p>计划轨 vs 实际轨的双轨甘特图</p></div></div>
+        <div class="agenda-item reveal d1"><b>04</b><div><h3>做对了什么</h3><p>三个值得写进 SOP 的成功动作</p></div></div>
+        <div class="agenda-item reveal d2"><b>05</b><div><h3>踩过的坑</h3><p>需求变更、联调阻塞、发布回滚，诚实记录</p></div></div>
+        <div class="agenda-item reveal d2"><b>06</b><div><h3>数据说话</h3><p>改版前后核心指标硬对比</p></div></div>
+        <div class="agenda-item reveal d3"><b>07</b><div><h3>沉淀与 SOP</h3><p>把学费变成资产的流程改进清单</p></div></div>
+        <div class="agenda-item agenda-note reveal d3"><b>08</b><div><h3>结语</h3><p>复盘的意义不在追责</p></div></div>
+      </div>
+      <div class="corner">02 / 10</div>
+    </section>
+
+    <!-- 3 项目档案 -->
+    <section class="slide" data-title="项目档案">
+      <div class="blueprint-grid"></div>
+      <div class="slide-head"><span class="eyebrow">SEC.01 / PROJECT SHEET · 技术参数表</span><h2>项目档案：先把边界条件写清楚</h2></div>
+      <div class="sheet-layout">
+        <div class="spec-table reveal">
+          <div class="spec-row"><span class="spec-k">项目名称</span><span class="spec-v">星桥 App 3.0 大版本改版</span></div>
+          <div class="spec-row"><span class="spec-k">项目代号</span><span class="spec-v mono">PROJECT: STAR-3.0</span></div>
+          <div class="spec-row"><span class="spec-k">核心目标</span><span class="spec-v">DAU +20% · 次日留存 ≥42% · 崩溃率 ≤0.2%</span></div>
+          <div class="spec-row"><span class="spec-k">立项日期</span><span class="spec-v mono">2026-05-06</span></div>
+          <div class="spec-row"><span class="spec-k">原计划上线</span><span class="spec-v mono">2026-09-15<span class="strikethrough-note">（后延至 10-06）</span></span></div>
+          <div class="spec-row"><span class="spec-k">团队配置</span><span class="spec-v">产品 2 · 设计 2 · 前端 4 · 后端 5 · 测试 2 <span class="mono">= 15 人</span></span></div>
+          <div class="spec-row"><span class="spec-k">预算执行</span><span class="spec-v"><span class="mono">¥218 万 / ¥240 万</span>（执行率 91%）</span></div>
+          <div class="spec-row"><span class="spec-k">项目经理</span><span class="spec-v">阿澈 · PMO 直属</span></div>
+        </div>
+        <div class="sheet-side">
+          <div class="sticky-note reveal d1">需求冻结在 W4 才补上 —— 如果立项时就有，能省 2 周。<i class="tape"></i></div>
+          <div class="dim-block reveal d2">
+            <div class="dim-line"><span class="dim-text">总周期 15 周 / 计划 12 周</span></div>
+            <div class="dim-line"><span class="dim-text">人力投入 ≈ 180 人·周</span></div>
+          </div>
+          <div class="mini-frame reveal d3"><span class="mono">DWG NO. STAR-3.0-A-001</span><span class="mono">SHEET 1 OF 10</span></div>
+        </div>
+      </div>
+      <div class="corner">03 / 10</div>
+    </section>
+
+    <!-- 4 结果总览 -->
+    <section class="slide" data-title="结果总览">
+      <div class="blueprint-grid"></div>
+      <div class="slide-head"><span class="eyebrow">SEC.02 / KPI REVIEW · 验收记录</span><h2>结果总览：四项超额，一项如实记</h2></div>
+      <div class="kpi-list">
+        <div class="kpi-row reveal">
+          <div class="kpi-label"><h3>DAU 增长</h3><span class="mono">+20% → +28.6%</span></div>
+          <div class="kpi-bars">
+            <div class="kpi-bar"><span class="kb-tag mono">目标</span><div class="kb-track"><i class="kb target" style="width:66%"></i><b class="mono">+20%</b></div></div>
+            <div class="kpi-bar"><span class="kb-tag mono">实际</span><div class="kb-track"><i class="kb actual" style="width:94%"></i><b class="mono">+28.6%</b></div></div>
+          </div>
+          <div class="kpi-verdict ok">✓ 超额</div>
+        </div>
+        <div class="kpi-row reveal d1">
+          <div class="kpi-label"><h3>次日留存</h3><span class="mono">42% → 47.3%</span></div>
+          <div class="kpi-bars">
+            <div class="kpi-bar"><span class="kb-tag mono">目标</span><div class="kb-track"><i class="kb target" style="width:70%"></i><b class="mono">42%</b></div></div>
+            <div class="kpi-bar"><span class="kb-tag mono">实际</span><div class="kb-track"><i class="kb actual" style="width:79%"></i><b class="mono">47.3%</b></div></div>
+          </div>
+          <div class="kpi-verdict ok">✓ 超额</div>
+        </div>
+        <div class="kpi-row reveal d2">
+          <div class="kpi-label"><h3>崩溃率（越低越好）</h3><span class="mono">≤0.20% → 0.08%</span></div>
+          <div class="kpi-bars">
+            <div class="kpi-bar"><span class="kb-tag mono">目标</span><div class="kb-track"><i class="kb target" style="width:60%"></i><b class="mono">≤0.20%</b></div></div>
+            <div class="kpi-bar"><span class="kb-tag mono">实际</span><div class="kb-track"><i class="kb actual" style="width:24%"></i><b class="mono">0.08%</b></div></div>
+          </div>
+          <div class="kpi-verdict ok">✓ 超额</div>
+        </div>
+        <div class="kpi-row delay reveal d3">
+          <div class="kpi-label"><h3>交付时间</h3><span class="mono">12 周 → 15 周</span></div>
+          <div class="kpi-bars">
+            <div class="kpi-bar"><span class="kb-tag mono">目标</span><div class="kb-track"><i class="kb target" style="width:80%"></i><b class="mono">W12</b></div></div>
+            <div class="kpi-bar"><span class="kb-tag mono">实际</span><div class="kb-track"><i class="kb late" style="width:100%"></i><b class="mono">W15</b></div></div>
+          </div>
+          <div class="kpi-verdict bad">✕ 延期 +3 周</div>
+        </div>
+      </div>
+      <div class="takeaway reveal d3">→ 延期全部源于需求变更与外部联调，<strong>质量与结果没有妥协</strong> —— 这是本次复盘最重要的定性。</div>
+      <div class="corner">04 / 10</div>
+    </section>
+
+    <!-- 5 时间线还原 -->
+    <section class="slide" data-title="时间线还原">
+      <div class="blueprint-grid"></div>
+      <div class="slide-head"><span class="eyebrow">SEC.03 / TIMELINE · 计划轨 vs 实际轨</span><h2>时间线还原：三周，具体丢在哪</h2></div>
+      <div class="gantt reveal">
+        <div class="g-weeks mono">
+          <span>W1</span><span>W2</span><span>W3</span><span>W4</span><span>W5</span><span>W6</span><span>W7</span><span>W8</span><span>W9</span><span>W10</span><span>W11</span><span>W12</span><span>W13</span><span>W14</span><span>W15</span>
+        </div>
+        <div class="g-lanes">
+          <div class="g-row">
+            <span class="g-name">需求与原型</span>
+            <div class="g-track"><i class="g-bar plan" style="left:0%;width:13.33%"></i><i class="g-bar act" style="left:0%;width:13.33%"></i></div>
+          </div>
+          <div class="g-row">
+            <span class="g-name">UI 设计</span>
+            <div class="g-track"><i class="g-bar plan" style="left:6.67%;width:20%"></i><i class="g-bar act" style="left:6.67%;width:20%"></i></div>
+          </div>
+          <div class="g-row">
+            <span class="g-name">前端开发</span>
+            <div class="g-track"><i class="g-bar plan" style="left:20%;width:33.33%"></i><i class="g-bar act" style="left:20%;width:40%"></i></div>
+            <em class="g-flag mono">+1 周 · 需求变更</em>
+          </div>
+          <div class="g-row">
+            <span class="g-name">后端开发</span>
+            <div class="g-track"><i class="g-bar plan" style="left:20%;width:33.33%"></i><i class="g-bar act" style="left:20%;width:40%"></i></div>
+          </div>
+          <div class="g-row">
+            <span class="g-name">联调测试</span>
+            <div class="g-track"><i class="g-bar plan" style="left:53.33%;width:20%"></i><i class="g-bar act warn" style="left:60%;width:26.67%"></i></div>
+            <em class="g-flag mono">+2 周 · 第三方接口延期</em>
+          </div>
+          <div class="g-row">
+            <span class="g-name">灰度发布</span>
+            <div class="g-track"><i class="g-bar plan" style="left:73.33%;width:6.67%"></i><i class="g-bar act danger" style="left:86.67%;width:6.67%"></i></div>
+            <em class="g-flag mono">回滚 1 次</em>
+          </div>
+          <div class="g-row">
+            <span class="g-name">全量上线</span>
+            <div class="g-track"><i class="g-bar plan" style="left:80%;width:6.67%"></i><i class="g-bar act" style="left:93.33%;width:6.67%"></i></div>
+          </div>
+        </div>
+      </div>
+      <div class="g-legend reveal d1">
+        <span><i class="lg plan"></i>计划</span><span><i class="lg act"></i>实际</span><span><i class="lg warn"></i>外部阻塞</span><span><i class="lg danger"></i>事故 / 回滚</span>
+      </div>
+      <div class="corner">05 / 10</div>
+    </section>
+
+    <!-- 6 做对了什么 -->
+    <section class="slide" data-title="做对了什么">
+      <div class="blueprint-grid"></div>
+      <div class="slide-head"><span class="eyebrow">SEC.04 / WHAT WORKED · 亮黄色 = 保持</span><h2>做对了什么：三个动作写进肌肉记忆</h2></div>
+      <div class="three-col">
+        <div class="win-card reveal">
+          <span class="win-tag mono">KEEP · 01</span>
+          <h3>架构评审前置</h3>
+          <p>需求评审的同一周做完技术架构评审，提前锁死接口契约。</p>
+          <div class="win-num mono">联调阶段接口返工 <b>-70%</b></div>
+          <div class="hand-circle-small">这一步救了后端</div>
+        </div>
+        <div class="win-card reveal d1">
+          <span class="win-tag mono">KEEP · 02</span>
+          <h3>每日站会 + 阻塞升级机制</h3>
+          <p>任何阻塞超过 24 小时自动升级到项目经理，不等人来催。</p>
+          <div class="win-num mono">阻塞平均解决 <b>1.8 天</b></div>
+          <div class="hand-circle-small">比上个项目快一倍</div>
+        </div>
+        <div class="win-card reveal d2">
+          <span class="win-tag mono">KEEP · 03</span>
+          <h3>灰度分批 + 自动回滚预案</h3>
+          <p>发布前先写好回滚脚本与触发条件，5%→30%→100% 三批走。</p>
+          <div class="win-num mono">回滚决策 <b>20 分钟</b> 内完成</div>
+          <div class="hand-circle-small">真出事时救了一命</div>
+        </div>
+      </div>
+      <div class="corner">06 / 10</div>
+    </section>
+
+    <!-- 7 踩过的坑 -->
+    <section class="slide" data-title="踩过的坑">
+      <div class="blueprint-grid"></div>
+      <div class="slide-head"><span class="eyebrow">SEC.05 / PITFALLS · 红色警示区</span><h2>踩过的坑：当时的决策 vs 事后看来</h2></div>
+      <div class="pit-list">
+        <div class="pit-card reveal">
+          <div class="pit-head"><span class="pit-tag mono">PIT · 01</span><h3>需求变更失控</h3><span class="mono pit-stat">变更 14 次 · 7 次 W8 后</span></div>
+          <p class="pit-desc">业务方在开发中期持续追加需求，「小改动」累积吃掉两周缓冲。</p>
+          <div class="pit-pair">
+            <div class="pit-then"><b>当时的决策</b><span>照单全收，怕得罪业务方，用加班消化。</span></div>
+            <div class="pit-now"><b>事后看来</b><span>W4 冻结 + 变更委员会评估，「小改动」也要排期计价。</span></div>
+          </div>
+        </div>
+        <div class="pit-card reveal d1">
+          <div class="pit-head"><span class="pit-tag mono">PIT · 02</span><h3>外部联调阻塞</h3><span class="mono pit-stat">空等 2 周</span></div>
+          <p class="pit-desc">第三方支付渠道接口延期交付，联调窗口被整体压缩，测试挤到最后。</p>
+          <div class="pit-pair">
+            <div class="pit-then"><b>当时的决策</b><span>干等对方排期，每周邮件催一次。</span></div>
+            <div class="pit-now"><b>事后看来</b><span>Mock 服务先行开发，真实联调只验收；合同写明接口交付违约条款。</span></div>
+          </div>
+        </div>
+        <div class="pit-card reveal d2">
+          <div class="pit-head"><span class="pit-tag mono">PIT · 03</span><h3>灰度发布回滚</h3><span class="mono pit-stat">5% 阶段崩溃率飙升</span></div>
+          <p class="pit-desc">首晚灰度崩溃率冲到 0.9%，定位为低端机型的图片缓存 OOM。</p>
+          <div class="pit-pair">
+            <div class="pit-then"><b>当时的决策</b><span>20 分钟果断回滚，先止血再排查 —— 这步没错。</span></div>
+            <div class="pit-now"><b>事后看来</b><span>灰度准入清单加低端机型自动化巡检，OOM 本可以提前拦住。</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="corner">07 / 10</div>
+    </section>
+
+    <!-- 8 数据说话 -->
+    <section class="slide" data-title="数据说话">
+      <div class="blueprint-grid"></div>
+      <div class="slide-head"><span class="eyebrow">SEC.06 / MEASUREMENT · 计量记录</span><h2>数据说话：改版前后硬对比</h2></div>
+      <div class="data-table reveal">
+        <div class="dt-row dt-head mono"><span>指标</span><span>改版前 v2.8</span><span>改版后 v3.0</span><span>变化</span><span>备注</span></div>
+        <div class="dt-row"><span>冷启动耗时</span><span class="mono">2.8 s</span><span class="mono">1.6 s</span><span class="mono up">-42.9%</span><span>预加载 + 懒初始化</span></div>
+        <div class="dt-row"><span>崩溃率</span><span class="mono">0.35%</span><span class="mono">0.08%</span><span class="mono up">-77%</span><span>OOM 治理专项</span></div>
+        <div class="dt-row"><span>DAU</span><span class="mono">112 万</span><span class="mono">144 万</span><span class="mono up">+28.6%</span><span>上线后 30 天均值</span></div>
+        <div class="dt-row"><span>次日留存</span><span class="mono">38.4%</span><span class="mono">47.3%</span><span class="mono up">+8.9 pt</span><span>新引导流程贡献约 5 pt</span></div>
+        <div class="dt-row"><span>应用商店评分</span><span class="mono">4.2</span><span class="mono">4.6</span><span class="mono up">+0.4</span><span>差评关键词减少 61%</span></div>
+        <div class="dt-row"><span>客服工单 / 周</span><span class="mono">1,240</span><span class="mono">870</span><span class="mono up">-29.8%</span><span>设置项自助化改造</span></div>
+      </div>
+      <div class="sticky-note small reveal d1">统计口径：全量后 30 天 vs 改版前 30 天，剔除大促异常周。<i class="tape"></i></div>
+      <div class="corner">08 / 10</div>
+    </section>
+
+    <!-- 9 沉淀与 SOP -->
+    <section class="slide" data-title="沉淀与 SOP">
+      <div class="blueprint-grid"></div>
+      <div class="slide-head"><span class="eyebrow">SEC.07 / SOP CHECKLIST · 已并入《星桥研发手册 v2.1》</span><h2>沉淀与 SOP：把学费变成资产</h2></div>
+      <div class="checklist">
+        <div class="check-item reveal"><i class="cb done">✓</i><div><h3>需求冻结机制</h3><p>立项后 W4 冻结需求，之后变更一律过变更委员会并重新排期。</p></div><span class="mono check-status">W1 起生效</span></div>
+        <div class="check-item reveal"><i class="cb done">✓</i><div><h3>外部依赖 Mock 先行</h3><p>第三方接口先用 Mock 服务并行开发，真实联调只做验收。</p></div><span class="mono check-status">已执行</span></div>
+        <div class="check-item reveal d1"><i class="cb done">✓</i><div><h3>灰度准入清单</h3><p>发布前强制过低端机型巡检、性能基线、回滚脚本演练三项检查。</p></div><span class="mono check-status">已执行</span></div>
+        <div class="check-item reveal d2"><i class="cb done">✓</i><div><h3>双周轻复盘</h3><p>项目进行中也做 30 分钟小复盘，问题不等结项才发现。</p></div><span class="mono check-status">已执行</span></div>
+        <div class="check-item doing reveal d3"><i class="cb doing">…</i><div><h3>自动化 UI 回归覆盖 80%</h3><p>核心链路脚本化，目标下个版本前完成，目前 62%。</p></div><span class="mono check-status warn">进行中 62%</span></div>
+      </div>
+      <div class="dim-line bottom-dim reveal d3"><span class="dim-text">SOP 不是文档，是下个项目的起跑线</span></div>
+      <div class="corner">09 / 10</div>
+    </section>
+
+    <!-- 10 尾页 -->
+    <section class="slide end" data-title="结语">
+      <div class="blueprint-grid"></div>
+      <div class="sheet-frame"></div>
+      <div class="end-inner">
+        <div class="kicker reveal">FINAL NOTE · 结语</div>
+        <h2 class="reveal d1">复盘的意义不在追责<em>在于把学费变成资产</em></h2>
+        <p class="end-sub reveal d2">感谢每一位在深夜里改 bug、在白板前吵需求、在灰度当晚守在监控前的人。</p>
+        <div class="sign-wall reveal d3">
+          <div class="sign"><span class="sig">阿澈</span><b>阿澈</b><i>项目经理</i></div>
+          <div class="sign"><span class="sig">岑岑</span><b>岑岑</b><i>产品设计</i></div>
+          <div class="sign"><span class="sig">Ray</span><b>Ray</b><i>前端负责人</i></div>
+          <div class="sign"><span class="sig">岚</span><b>岚</b><i>后端负责人</i></div>
+          <div class="sign"><span class="sig">Momo</span><b>Momo</b><i>测试负责人</i></div>
+          <div class="sign"><span class="sig">老周</span><b>老周</b><i>数据与运维</i></div>
+        </div>
+        <p class="thanks reveal d4">STUDIO STARBRIDGE · 下一个项目见</p>
+      </div>
+      <div class="corner">10 / 10</div>
+    </section>
+
+  </div>
+</div>
+
+<!-- 控制台 -->
+<div class="controls" id="controls">
+  <button id="prev" aria-label="上一页">‹</button>
+  <span class="page-indicator"><b id="cur">1</b> / <span id="total">10</span></span>
+  <button id="next" aria-label="下一页">›</button>
+  <button id="grid-toggle" class="grid-btn" aria-label="幻灯片总览">☰</button>
+</div>
+<div class="unit-label">星桥团队 · 项目复盘 · STAR-3.0</div>
+<div class="progress" id="progress"></div>
+<div class="overview" id="overview"><div class="ov-grid" id="ov-grid"></div></div>
+<script src="app.js"></script>
+</body>
+</html>
