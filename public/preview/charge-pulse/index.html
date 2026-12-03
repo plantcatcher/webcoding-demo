@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>脉冲充电 · 站点运营中心</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div class="layout">
+<aside class="sidebar" id="sidebar">
+  <div class="logo"><span>⚡</span><div><b>脉冲充电</b><small>PULSE CHARGE OPS</small></div></div>
+  <nav class="side-nav"><a class="active" href="#overview">◫ 运营总览</a><a href="#stations">◎ 站点地图</a><a href="#posts">▤ 充电桩状态</a><a href="#energy">◈ 能耗分析</a><a href="#orders">◷ 充电订单</a></nav>
+  <div class="side-status"><span class="live"></span> 网络运行正常<small>实时数据模拟 · 每 8 秒</small></div>
+  <div class="side-user"><span>运</span><div><b>运营 · 小周</b><small>城市能源部</small></div></div>
+</aside>
+
+<main class="main">
+<header class="topbar"><button class="hamburger" id="hamburger">☰</button><div><h1>充电网络运营总览</h1><p id="nowTime">——</p></div><div class="top-right"><button class="icon-btn" id="alertBtn">🔔<span class="badge">2</span></button><div class="avatar">周</div></div></header>
+
+<section id="overview"><div id="kpis" class="kpis"></div></section>
+
+<div class="grid">
+<section id="stations" class="panel map-panel">
+  <div class="panel-head"><div><h2>城市站点分布</h2><p>点击站点查看桩位使用情况 · 光点表示正在充电</p></div><div class="legend"><span><i class="free"></i>空闲</span><span><i class="busy"></i>占用</span></div></div>
+  <div class="map-wrap"><svg viewBox="0 0 700 360" aria-label="充电站点地图">
+    <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#0c2232"/><stop offset="1" stop-color="#0a1826"/></linearGradient></defs>
+    <rect width="700" height="360" fill="url(#bg)"/>
+    <g fill="#14324a" opacity=".8"><path d="M40 60l120-20 80 40-30 80-120 20-60-60z"/><path d="M280 40l140-10 60 70-50 80-140-20-30-70z"/><path d="M500 60l130 20 50 80-90 50-110-50z"/><path d="M80 220l160-30 90 70-50 80-170-10z"/><path d="M360 210l140-20 90 80-80 70-150-30z"/></g>
+    <g stroke="#1f4a63" stroke-width="2" fill="none" opacity=".7"><path d="M0 150 Q350 200 700 130"/><path d="M0 260 Q350 210 700 270"/><path d="M180 0 Q220 180 160 360"/><path d="M480 0 Q440 180 520 360"/></g>
+    <g id="stationPins"></g>
+  </svg></div>
+  <div class="station-info" id="stationInfo">请选择一个站点查看详情</div>
+</section>
+
+<section class="panel load-panel">
+  <div class="panel-head"><div><h2>实时负载率</h2><p>过去 12 小时站点使用率</p></div><span class="trend" id="trendPill">↑ 平稳</span></div>
+  <div class="gauge-wrap"><svg viewBox="0 0 240 150"><path d="M30 130 A90 90 0 0 1 210 130" fill="none" stroke="#203a4d" stroke-width="16" stroke-linecap="round"/><path id="gaugeArc" d="M30 130 A90 90 0 0 1 210 130" fill="none" stroke="url(#gaugeGrad)" stroke-width="16" stroke-linecap="round" stroke-dasharray="283" stroke-dashoffset="283"/><defs><linearGradient id="gaugeGrad" x1="0" x2="1"><stop stop-color="#4fd1c5"/><stop offset="1" stop-color="#f0b35c"/></linearGradient></defs><text x="120" y="108" text-anchor="middle" fill="#e8f4fb" font-size="34" font-weight="700" id="gaugeText">0%</text><text x="120" y="132" text-anchor="middle" fill="#7f9db2" font-size="11">当前负载</text></svg></div>
+  <div class="load-row"><div><span>快充中</span><b id="fastCount">0</b></div><div><span>慢充中</span><b id="slowCount">0</b></div><div><span>空闲桩</span><b id="freeCount">0</b></div></div>
+</section>
+
+<section id="posts" class="panel posts-panel">
+  <div class="panel-head"><div><h2>充电桩状态</h2><p>点击桩位模拟启动/停止充电</p></div><div class="tabs" id="postTabs"></div></div>
+  <div class="post-grid" id="postGrid"></div>
+</section>
+
+<section id="energy" class="panel energy-panel">
+  <div class="panel-head"><div><h2>今日电量分布</h2><p>按时段统计充电量 kWh</p></div></div>
+  <div class="bars" id="energyBars"></div>
+</section>
+
+<section id="orders" class="panel orders-panel">
+  <div class="panel-head"><div><h2>最近充电订单</h2><p>点击订单查看明细</p></div><button class="mini-btn" id="exportBtn">导出报表</button></div>
+  <div class="order-list" id="orderList"></div>
+  <div class="order-detail" id="orderDetail"></div>
+</section>
+
+<section class="panel price-panel">
+  <div class="panel-head"><div><h2>充电价格模拟</h2><p>拖动滑杆估算充电费用</p></div></div>
+  <div class="price-sim"><label>充电量 <b id="kwhVal">30 kWh</b></label><input type="range" id="kwhRange" min="5" max="100" value="30" /><div class="price-types" id="priceTypes"></div><div class="price-result"><span>预估费用</span><b id="priceResult">¥0</b></div></div>
+</section>
+</div>
+</main>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script src="app.js"></script>
+</body>
+</html>

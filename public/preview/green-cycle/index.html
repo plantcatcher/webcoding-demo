@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>绿循 · 城市回收｜把废物，还给城市下一站</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="leaf-bg" aria-hidden="true"></div>
+<header class="top" id="top">
+  <a class="brand" href="#">
+    <span class="brand-mark"><span>♻</span></span>
+    <span class="brand-txt"><b>绿循</b><small>GREEN CYCLE · 城市回收计划</small></span>
+  </a>
+  <nav id="nav">
+    <a href="#sort">垃圾分类挑战</a>
+    <a href="#points">积分计算</a>
+    <a href="#map">回收点</a>
+    <a href="#progress">兑换进度</a>
+  </nav>
+  <a class="top-cta" href="#map">找回收点 ↗</a>
+  <button class="burger" id="burger" aria-label="菜单">☰</button>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="kicker">已连接 128 个社区 · 累计回收 4,620 吨</p>
+      <h1>把废物，<br>还给城市<em>下一站</em>。</h1>
+      <p class="lead">一瓶废纸变成再生纸，一只旧瓶重回货架。绿循把分类、积分、兑换串成一条线，让每次弯腰都有回响。</p>
+      <div class="hero-btns">
+        <a class="btn primary" href="#sort">试试分类小游戏 →</a>
+        <a class="btn line" href="#points">算算我能得多少分</a>
+      </div>
+      <div class="hero-stats">
+        <div><b data-count="4620">0</b><span>吨累计回收</span></div>
+        <div><b data-count="128">0</b><span>个社区站点</span></div>
+        <div><b data-count="36000">0</b><span>位活跃用户</span></div>
+      </div>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <div class="sun-circle"></div>
+      <div class="recycle-ring r1">♻</div>
+      <div class="recycle-ring r2">♻</div>
+      <!-- 纯 CSS 循环地球 -->
+      <div class="earth">
+        <div class="land l-a"></div><div class="land l-b"></div><div class="land l-c"></div>
+        <div class="orbit o1"><i>🌱</i></div>
+        <div class="orbit o2"><i>♻️</i></div>
+      </div>
+      <div class="float-chip fc1">今日回收 <b>12.6 吨</b></div>
+      <div class="float-chip fc2">减碳 <b>≈ 3.2 吨 CO₂</b></div>
+      <span class="leaf-float lf1">🍃</span><span class="leaf-float lf2">🍃</span><span class="leaf-float lf3">🍃</span>
+    </div>
+  </section>
+
+  <!-- 分类拖拽游戏 -->
+  <section class="sort" id="sort">
+    <div class="sec-top">
+      <div><p class="kicker">SORTING CHALLENGE</p><h2>30 秒，测测你是分类高手吗</h2></div>
+      <p class="sec-note">拖动垃圾到正确的桶里<br>手机端点选垃圾再点桶</p>
+    </div>
+    <div class="sort-panel">
+      <div class="score-bar">
+        <span>得分 <b id="sortScore">0</b> / <span id="sortTotal">0</span></span>
+        <span class="sort-hint" id="sortHint">按住垃圾，拖进下方对应的垃圾桶</span>
+        <button type="button" id="sortReset">重新挑战 ↻</button>
+      </div>
+      <div class="trash-pool" id="trashPool"></div>
+      <div class="bin-row" id="binRow">
+        <div class="bin" data-bin="recyclable"><div class="bin-lid"></div><div class="bin-body"><span>♻️</span><b>可回收物</b><small>纸 · 塑 · 玻璃 · 金属</small></div></div>
+        <div class="bin" data-bin="kitchen"><div class="bin-lid"></div><div class="bin-body"><span>🍎</span><b>厨余垃圾</b><small>果皮 · 剩饭 · 茶叶</small></div></div>
+        <div class="bin" data-bin="hazardous"><div class="bin-lid"></div><div class="bin-body"><span>☣️</span><b>有害垃圾</b><small>电池 · 灯管 · 药品</small></div></div>
+        <div class="bin" data-bin="other"><div class="bin-lid"></div><div class="bin-body"><span>🗑️</span><b>其他垃圾</b><small>烟蒂 · 尘土 · 污染纸</small></div></div>
+      </div>
+      <p class="sort-feedback" id="sortFeedback" role="status"></p>
+    </div>
+  </section>
+
+  <!-- 积分计算器 -->
+  <section class="points" id="points">
+    <div class="points-inner">
+      <div class="points-copy">
+        <p class="kicker light">POINTS CALCULATOR</p>
+        <h2>你扔掉的，<br>其实都是积分</h2>
+        <p>选择你每周分类投放的物品与重量，绿循按再生价值折算积分。积分能换洗衣液、纸巾，也能兑换社区农场采摘券。</p>
+        <div class="points-ring">
+          <div class="pt-ring"><b id="pointsOut">0</b><span>每周积分</span></div>
+          <div class="pt-detail"><div><span>减碳量</span><b id="carbonOut">0</b><small>kg CO₂</small></div><div><span>累计一月</span><b id="monthOut">0</b><small>积分</small></div></div>
+        </div>
+      </div>
+      <div class="points-panel">
+        <div class="panel-head"><b>本周投放清单</b><span>拖动滑杆调整重量</span></div>
+        <div class="point-items" id="pointItems"></div>
+        <p class="points-note">* 积分为演示估算，实际以站点称重为准 · 每 100 积分 ≈ ¥1</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 回收点地图 -->
+  <section class="map-section" id="map">
+    <div class="sec-top">
+      <div><p class="kicker">NEARBY STATIONS</p><h2>身边的回收点，步行可达</h2></div>
+      <p class="sec-note">点击站点卡片，地图光点同步定位<br>营业时间以现场为准</p>
+    </div>
+    <div class="map-layout">
+      <div class="map-canvas" id="mapCanvas" aria-hidden="true">
+        <div class="map-grid"></div>
+        <div class="road rd1"></div><div class="road rd2"></div><div class="road rd3"></div>
+        <div class="river"></div>
+        <div class="park">公园绿地</div>
+        <div class="map-pin pin1" data-id="s1"><span>♻</span></div>
+        <div class="map-pin pin2" data-id="s2"><span>♻</span></div>
+        <div class="map-pin pin3" data-id="s3"><span>♻</span></div>
+        <div class="map-pin pin4" data-id="s4"><span>♻</span></div>
+        <div class="map-label">滨江社区</div>
+      </div>
+      <div class="station-list" id="stationList"></div>
+    </div>
+  </section>
+
+  <!-- 兑换进度 -->
+  <section class="reward" id="progress">
+    <div class="reward-inner">
+      <div class="reward-copy">
+        <p class="kicker">REWARD PROGRESS</p>
+        <h2>离下一次兑换，还差一点点</h2>
+        <p>当前会员：小绿 · 累计积分 <b id="memberPoints">860</b> 分。拖动滑杆模拟本周新增投放，看看能解锁什么。</p>
+        <input type="range" id="rewardRange" min="0" max="500" value="120" aria-label="模拟新增积分">
+        <p class="reward-tip" id="rewardTip">再攒一点，就能换走那瓶洗衣液了</p>
+      </div>
+      <div class="reward-card">
+        <div class="reward-badge">🎁</div>
+        <h3 id="rewardName">洗衣液 1 桶</h3>
+        <p id="rewardDesc">1000 积分可兑换 · 社区便利店自提</p>
+        <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+        <div class="progress-meta"><span id="progressNow">860 / 1000</span><span id="progressPct">86%</span></div>
+        <div class="reward-levels" id="rewardLevels"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <a class="brand" href="#"><span class="brand-mark"><span>♻</span></span><span class="brand-txt"><b>绿循</b><small>GREEN CYCLE</small></span></a>
+  <p>上海市杨浦区环保公益联合项目 · 周一至周六 9:00–18:00</p>
+  <span>© 2026 绿循城市回收计划 · 单页模板演示</span>
+</footer>
+<div class="toast" id="toast" role="status"></div>
+<script src="app.js"></script>
+</body>
+</html>

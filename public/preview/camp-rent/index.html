@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>野行营地 · 露营装备租赁</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&family=Noto+Serif+SC:wght@700;900&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+<header class="nav" id="nav">
+  <a class="brand" href="#top"><span class="mark">⛺</span><span><b>野行营地</b><small>WILD TRAIL RENTALS</small></span></a>
+  <nav class="links" id="links"><a href="#gear">装备清单</a><a href="#calendar">查看档期</a><a href="#routes">推荐路线</a><a href="#faq">常见问题</a><a href="#book">预订</a></nav>
+  <button class="menu" id="menu" aria-label="菜单">☰</button>
+  <a href="#book" class="btn nav-cta">开始预订 <span>→</span></a>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="hero-copy">
+    <div class="kicker">⛺ 杭州出发 · 装备租赁 · 送营地上门</div>
+    <h1>说走就走，<br />装备<em>交给我们。</em></h1>
+    <p class="lede">帐篷、天幕、炉具、睡袋，我们帮你准备好，送到营地再收走。你只需要带上好心情和一双走得脏的鞋。</p>
+    <div class="hero-actions"><a href="#gear" class="btn btn-main">挑一套装备 <span>→</span></a><a href="#calendar" class="btn btn-outline">看看哪天有空</a></div>
+    <div class="hero-facts"><span>🎒 全套打包</span><span>🚚 免费配送（市区）</span><span>🧼 每次归还专业清洗</span></div>
+  </div>
+  <div class="hero-art" aria-label="露营场景插画">
+    <div class="sky"><div class="sun">🌤️</div><div class="cloud c1"></div><div class="cloud c2"></div>
+      <div class="mountain m1"></div><div class="mountain m2"></div>
+      <div class="tent"><div class="tent-roof"></div><div class="tent-door"></div><div class="tent-line"></div></div>
+      <div class="campfire"><div class="flame f1"></div><div class="flame f2"></div><div class="flame f3"></div><div class="logs"></div></div>
+      <div class="ground"></div><div class="tree t1">🌲</div><div class="tree t2">🌲</div>
+    </div>
+    <div class="float-card fc1"><span>🏕️</span><div><b>今日可租 28 套</b><small>其中 6 套含天幕</small></div></div>
+    <div class="float-card fc2"><span>📦</span><div><b>已服务 1,860 次出逃</b><small>归还率 100%</small></div></div>
+  </div>
+</section>
+
+<section id="gear" class="section gear-section">
+  <div class="section-head row"><div><span class="eyebrow">// GEAR LIST</span><h2>挑一套适合你的装备</h2></div><p>按人数筛选，点卡片把装备加入租赁清单。</p></div>
+  <div class="filters" id="filters"></div>
+  <div class="gear-grid" id="gearGrid"></div>
+</section>
+
+<section id="calendar" class="calendar-section">
+  <div class="calendar-inner"><div class="calendar-copy"><span class="eyebrow">// AVAILABILITY</span><h2>这个月<br />哪天可以出发？</h2><p>点击日期查看库存。绿色有余量，橙色紧张，灰色已订满。</p><div class="cal-legend"><span><i class="ok"></i>充足</span><span><i class="few"></i>紧张</span><span><i class="full"></i>订满</span></div><div class="cal-stat" id="calStat">选择一个日期</div></div>
+  <div class="calendar"><div class="cal-head" id="calHead"></div><div class="cal-grid" id="calGrid"></div></div></div>
+</section>
+
+<section id="routes" class="section routes-section">
+  <div class="section-head"><span class="eyebrow">// ROUTES</span><h2>三条我们私藏的路线</h2></div>
+  <div class="routes-grid" id="routesGrid"></div>
+</section>
+
+<section id="faq" class="section faq-section">
+  <div class="section-head"><span class="eyebrow">// GOOD TO KNOW</span><h2>租之前，先看看这里</h2></div>
+  <div class="faq-list" id="faqList"></div>
+</section>
+
+<section id="book" class="book-section">
+  <div class="book-card"><div class="book-copy"><span class="eyebrow">// YOUR TRIP</span><h2>你的租赁清单</h2><p>选好装备与日期，留下联系方式。我们会在出发前一天把装备送到指定地点。</p><div id="bookSummary" class="book-summary">还没有选择装备，去上面挑一套吧 ↑</div></div>
+    <form id="bookForm" novalidate>
+      <label>你的称呼<input name="name" placeholder="怎么称呼你？" required /></label>
+      <label>手机号<input name="phone" inputmode="numeric" placeholder="11 位手机号" required /></label>
+      <div class="form-row"><label>出发日期<input type="date" name="date" required /></label><label>送达地点<select name="place"><option>市区自提点</option><option>营地门口</option><option>指定地址（另计运费）</option></select></label></div>
+      <label>人数<select name="people"><option>2 人</option><option>3—4 人</option><option>5—6 人</option><option>7 人以上</option></select></label>
+      <p class="err" id="err" role="alert"></p>
+      <button class="btn btn-main submit" type="submit">确认预订 <span>→</span></button>
+    </form>
+  </div>
+</section>
+</main>
+<footer><div class="brand"><span class="mark">⛺</span><span><b>野行营地</b><small>WILD TRAIL RENTALS</small></span></div><p>杭州市西湖区转塘街道野行路 12 号 · 周一至周日 8:00—20:00<br />© 2026 野行营地 · 本页为演示模板</p></footer>
+<div class="toast" id="toast" role="status"></div>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>栖屋 · 智能家居｜把家的每一盏灯，都交给懂你的系统</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="grid-bg" aria-hidden="true"></div>
+<header class="top" id="top">
+  <a class="brand" href="#">
+    <span class="brand-mark"><i></i><i></i><i></i></span>
+    <span class="brand-txt"><b>栖屋</b><small>NEST HOME OS</small></span>
+  </a>
+  <nav id="nav">
+    <a href="#house">场景演示</a>
+    <a href="#energy">能耗中枢</a>
+    <a href="#devices">设备矩阵</a>
+    <a href="#why">为什么栖屋</a>
+  </nav>
+  <a class="top-cta" href="#contact">预约上门勘测 <span>↗</span></a>
+  <button class="burger" id="burger" aria-label="菜单">☰</button>
+</header>
+
+<main>
+  <!-- HERO + 房屋剖面 -->
+  <section class="hero" id="house">
+    <div class="hero-copy">
+      <p class="kicker"><span class="live-dot"></span> NEST OS 3.2 已在本演示屋运行 428 天</p>
+      <h1>家，应该<br>比你更懂<em>你</em>。</h1>
+      <p class="lead">灯光、温度、窗帘与安防在同一套系统里彼此呼应。说一句话，或一个场景按钮，整间屋子会按你的习惯缓缓亮起。</p>
+      <div class="hero-btns">
+        <a class="btn primary" href="#scenePanel">切换场景看效果</a>
+        <a class="btn ghost" href="#energy">查看能耗中枢 ↓</a>
+      </div>
+      <div class="hero-stats">
+        <div><b data-count="428">0</b><span>天稳定运行</span></div>
+        <div><b data-count="36">0</b><span>件设备在线</span></div>
+        <div><b data-count="99.98">0</b><span>% 场景执行成功率</span></div>
+      </div>
+    </div>
+
+    <div class="hero-stage">
+      <div class="stage-glow"></div>
+      <!-- 纯 CSS 房屋剖面 -->
+      <div class="house" id="houseArt" data-scene="home">
+        <div class="roof"><span class="chimney"></span></div>
+        <div class="house-body">
+          <div class="floor floor-3">
+            <div class="room room-study" data-room="study">
+              <div class="win"><span class="light-beam"></span></div>
+              <div class="furniture desk"></div>
+              <div class="device">🖥️</div>
+              <span class="room-label">书房</span>
+            </div>
+            <div class="room room-bed" data-room="bed">
+              <div class="win"><span class="light-beam"></span></div>
+              <div class="furniture bed-f"></div>
+              <div class="device">🛏️</div>
+              <span class="room-label">主卧</span>
+            </div>
+          </div>
+          <div class="floor floor-2">
+            <div class="room room-kitchen" data-room="kitchen">
+              <div class="win"><span class="light-beam"></span></div>
+              <div class="furniture counter"></div>
+              <div class="device">🍵</div>
+              <span class="room-label">茶水间</span>
+            </div>
+            <div class="room room-living" data-room="living">
+              <div class="win big"><span class="light-beam"></span></div>
+              <div class="furniture sofa"></div>
+              <div class="device">📺</div>
+              <span class="room-label">客厅</span>
+            </div>
+          </div>
+          <div class="floor floor-1">
+            <div class="room room-entry" data-room="entry">
+              <div class="door"></div>
+              <div class="device">🚪</div>
+              <span class="room-label">玄关</span>
+            </div>
+            <div class="room room-garden" data-room="garden">
+              <div class="win"><span class="light-beam"></span></div>
+              <div class="furniture plant">🌿</div>
+              <div class="device">💧</div>
+              <span class="room-label">阳光房</span>
+            </div>
+          </div>
+          <div class="house-base"></div>
+        </div>
+        <div class="signal s1">●</div><div class="signal s2">●</div><div class="signal s3">●</div>
+      </div>
+      <div class="house-status">
+        <span class="hs-dot"></span>
+        <span id="statusText">回家场景已就绪 · 玄关灯渐亮，空调调至 26℃</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 场景控制台 -->
+  <section class="scenes" id="scenePanel">
+    <div class="sec-top">
+      <div><p class="kicker">SCENE SWITCHER</p><h2>一个按钮，调动整间屋子</h2></div>
+      <p class="sec-note">点击场景，观察上方房屋剖面逐层点亮<br>所有设备状态同步切换</p>
+    </div>
+    <div class="scene-grid" id="sceneGrid">
+      <button class="scene-card active" data-scene="home">
+        <span class="scene-ico">🏡</span><b>回家</b><small>18:30 · 推门即暖</small>
+        <span class="scene-desc">玄关灯先亮，客厅窗帘缓缓拉开</span>
+        <span class="scene-bar"><i></i></span>
+      </button>
+      <button class="scene-card" data-scene="away">
+        <span class="scene-ico">🚶</span><b>离家</b><small>08:40 · 一键断电</small>
+        <span class="scene-desc">关灯断空调，安防布防开始巡检</span>
+        <span class="scene-bar"><i></i></span>
+      </button>
+      <button class="scene-card" data-scene="sleep">
+        <span class="scene-ico">🌙</span><b>睡眠</b><small>23:00 · 夜灯微亮</small>
+        <span class="scene-desc">主卧调暗，门窗落锁，地暖保温</span>
+        <span class="scene-bar"><i></i></span>
+      </button>
+      <button class="scene-card" data-scene="movie">
+        <span class="scene-ico">🎬</span><b>观影</b><small>20:15 · 沉浸模式</small>
+        <span class="scene-desc">客厅灯渐暗，幕布落下，音响开启</span>
+        <span class="scene-bar"><i></i></span>
+      </button>
+    </div>
+    <div class="scene-timeline" id="sceneTimeline"></div>
+  </section>
+
+  <!-- 能耗中枢 -->
+  <section class="energy" id="energy">
+    <div class="energy-inner">
+      <div class="energy-copy">
+        <p class="kicker light">ENERGY CONTROL</p>
+        <h2>每一度电，<br>都花得明明白白</h2>
+        <p>拖动滑杆模拟全天用电强度，栖屋会实时拆解各系统占比，并给出本月电费估算。设备待机偷跑的电，我们替你盯着。</p>
+        <div class="energy-meter">
+          <div class="meter-ring"><b id="powerKw">2.4</b><span>当前功率 kW</span></div>
+          <div class="meter-nums">
+            <div><span>今日累计</span><b id="todayKwh">18.6</b><small>kWh</small></div>
+            <div><span>预计月费</span><b id="monthFee">268</b><small>元</small></div>
+            <div><span>较邻居节省</span><b id="saveRate">23</b><small>%</small></div>
+          </div>
+        </div>
+      </div>
+      <div class="energy-panel">
+        <div class="panel-head"><b>用电强度模拟</b><span class="mono" id="levelLabel">标准模式 · 60%</span></div>
+        <input type="range" id="energyRange" min="10" max="100" value="60" aria-label="用电强度">
+        <div class="range-marks"><span>节能</span><span>标准</span><span>舒适</span><span>全开</span></div>
+        <div class="bars" id="energyBars"></div>
+        <div class="panel-foot"><span class="leaf">🌱</span><span id="energyTip">空调占今日用电 42%，建议调高 1℃ 可省约 ¥18/月</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 设备矩阵 -->
+  <section class="devices" id="devices">
+    <div class="sec-top">
+      <div><p class="kicker">DEVICE MATRIX</p><h2>36 件设备，一个界面管完</h2></div>
+      <p class="sec-note">点击卡片即可开关设备<br>在线设备数会同步变化</p>
+    </div>
+    <div class="dev-summary">
+      <span><i class="dot on"></i> 在线 <b id="onCount">6</b> 件</span>
+      <span><i class="dot off"></i> 待机 <b id="offCount">2</b> 件</span>
+      <span class="dev-summary-tip">设备状态变更后，能耗估算会重新计算</span>
+    </div>
+    <div class="device-grid" id="deviceGrid"></div>
+  </section>
+
+  <!-- 为什么栖屋 -->
+  <section class="why" id="why">
+    <div class="why-inner">
+      <div class="why-head"><p class="kicker">WHY NEST</p><h2>不联网也能用，<br>懂分寸才叫智能。</h2></div>
+      <div class="why-grid">
+        <article><span class="why-ico">🔒</span><h3>本地优先</h3><p>场景与自动化在自家网关上运行，断网照样执行。摄像头画面不出户，隐私不上传。</p></article>
+        <article><span class="why-ico">🧠</span><h3>越住越懂</h3><p>记录你手动调节的习惯，两周后主动建议新场景。不打扰，只在合适时问一句。</p></article>
+        <article><span class="why-ico">🔌</span><h3>不换家电</h3><p>兼容米家、HomeKit、Modbus 等主流协议，旧家电接上网关就能纳入同一套场景。</p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta" id="contact">
+    <div class="cta-card">
+      <div class="cta-orb" aria-hidden="true"></div>
+      <p class="kicker">GET STARTED</p>
+      <h2>让家先亮一盏灯，<br>剩下的交给我们。</h2>
+      <p>免费上门勘测 · 出具专属场景方案 · 旧房改造同样适用</p>
+      <form class="cta-form" id="ctaForm" novalidate>
+        <input type="text" id="ctaName" placeholder="您的称呼" autocomplete="off">
+        <input type="tel" id="ctaPhone" placeholder="手机号" maxlength="11" autocomplete="off">
+        <button type="submit">预约勘测 →</button>
+      </form>
+      <p class="form-msg" id="formMsg" role="status"></p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <a class="brand" href="#"><span class="brand-mark"><i></i><i></i><i></i></span><span class="brand-txt"><b>栖屋</b><small>NEST HOME OS</small></span></a>
+  <p>上海市静安区江场三路 88 号 · 周一至周日 10:00–20:00</p>
+  <span>© 2026 栖屋智能 · 本页为单页模板演示</span>
+</footer>
+<div class="toast" id="toast" role="status"></div>
+<script src="app.js"></script>
+</body>
+</html>

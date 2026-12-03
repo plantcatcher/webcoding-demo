@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>知田智慧农场 · 种植 Monitoring</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div class="layout">
+<aside class="sidebar" id="sidebar">
+  <div class="logo"><span>🌱</span><div><b>知田农场</b><small>FARM SENSE OPS</small></div></div>
+  <nav class="side-nav"><a class="active" href="#overview">◫ 农场总览</a><a href="#greenhouse">◎ 大棚监控</a><a href="#sensors">▤ 传感器</a><a href="#irrigation">◈ 灌溉控制</a><a href="#harvest">◷ 采收计划</a></nav>
+  <div class="side-status"><span class="live"></span> 42 个传感器在线<small>数据每 10 秒模拟刷新</small></div>
+  <div class="side-user"><span>农</span><div><b>场长 · 老周</b><small>三号基地</small></div></div>
+</aside>
+
+<main class="main">
+<header class="topbar"><button class="hamburger" id="hamburger">☰</button><div><h1>知田智慧农场 · 种植监测</h1><p id="nowTime">——</p></div><div class="top-right"><button class="icon-btn" id="alertBtn">🔔<span class="badge">2</span></button><div class="avatar">周</div></div></header>
+
+<section id="overview"><div id="kpis" class="kpis"></div></section>
+
+<div class="grid">
+<section id="greenhouse" class="panel house-panel">
+  <div class="panel-head"><div><h2>大棚实时剖面</h2><p>点击区域查看环境数据 · 叶片随光照呼吸</p></div><div class="legend"><span><i class="ok"></i>正常</span><span><i class="warn"></i>需关注</span></div></div>
+  <div class="house-wrap"><svg viewBox="0 0 700 340" aria-label="大棚剖面示意图">
+    <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#143a4a"/><stop offset="1" stop-color="#122a33"/></linearGradient><linearGradient id="glass" x1="0" x2="1"><stop stop-color="#4fd1c5" stop-opacity=".18"/><stop offset="1" stop-color="#86efac" stop-opacity=".08"/></linearGradient></defs>
+    <rect width="700" height="340" fill="url(#sky)"/>
+    <g class="zone" data-i="0"><path d="M40 150 L160 70 L280 150 L280 290 L40 290Z" fill="url(#glass)" stroke="#4fd1c5" stroke-width="2"/><text x="160" y="105">A 区 · 番茄</text></g>
+    <g class="zone warn" data-i="1"><path d="M300 150 L420 70 L540 150 L540 290 L300 290Z" fill="url(#glass)" stroke="#f0b35c" stroke-width="2"/><text x="420" y="105">B 区 · 草莓</text></g>
+    <g class="zone" data-i="2"><path d="M560 150 L650 90 L690 150 L690 290 L560 290Z" fill="url(#glass)" stroke="#4fd1c5" stroke-width="2"/><text x="625" y="115">C 区 · 生菜</text></g>
+    <g id="plants"></g>
+    <g stroke="#2d5f5a" stroke-width="1" opacity=".5"><path d="M160 70 V290"/><path d="M420 70 V290"/><path d="M650 90 V290"/></g>
+    <g fill="#8fe3c0"><circle cx="90" cy="240" r="4"><animate attributeName="opacity" values=".3;1;.3" dur="3s" repeatCount="indefinite"/></circle><circle cx="230" cy="260" r="4"><animate attributeName="opacity" values=".3;1;.3" dur="3.5s" repeatCount="indefinite"/></circle><circle cx="360" cy="230" r="4"><animate attributeName="opacity" values=".3;1;.3" dur="4s" repeatCount="indefinite"/></circle><circle cx="480" cy="265" r="4"><animate attributeName="opacity" values=".3;1;.3" dur="2.8s" repeatCount="indefinite"/></circle><circle cx="620" cy="250" r="4"><animate attributeName="opacity" values=".3;1;.3" dur="3.2s" repeatCount="indefinite"/></circle></g>
+  </svg></div>
+  <div class="zone-info" id="zoneInfo">点击大棚区域查看环境数据</div>
+</section>
+
+<section class="panel env-panel">
+  <div class="panel-head"><div><h2>环境舒适度</h2><p>综合温湿度与光照评分</p></div></div>
+  <div class="env-score"><svg viewBox="0 0 200 120"><path d="M20 105 A80 80 0 0 1 180 105" fill="none" stroke="#203a3a" stroke-width="14" stroke-linecap="round"/><path id="envArc" d="M20 105 A80 80 0 0 1 180 105" fill="none" stroke="url(#envGrad)" stroke-width="14" stroke-linecap="round" stroke-dasharray="251" stroke-dashoffset="251"/><defs><linearGradient id="envGrad"><stop stop-color="#f0b35c"/><stop offset="1" stop-color="#4fd1c5"/></linearGradient></defs><text x="100" y="88" text-anchor="middle" fill="#e8f4f0" font-size="30" font-weight="700" id="envText">0</text></svg></div>
+  <div class="env-rows" id="envRows"></div>
+</section>
+
+<section id="sensors" class="panel sensors-panel">
+  <div class="panel-head"><div><h2>传感器趋势</h2><p>近 12 小时 · 点击指标切换曲线</p></div><div class="tabs" id="sensorTabs"></div></div>
+  <div class="sensor-chart"><svg viewBox="0 0 640 200" preserveAspectRatio="none"><defs><linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#4fd1c5" stop-opacity=".3"/><stop offset="1" stop-color="#4fd1c5" stop-opacity="0"/></linearGradient></defs><g id="sensorGrid"></g><path id="sensorArea" fill="url(#areaGrad)"/><path id="sensorLine" fill="none" stroke="#4fd1c5" stroke-width="2.5" stroke-linejoin="round"/><g id="sensorDots"></g></svg></div>
+  <div class="sensor-labels" id="sensorLabels"></div>
+</section>
+
+<section id="irrigation" class="panel irrigation-panel">
+  <div class="panel-head"><div><h2>灌溉控制</h2><p>点击阀门模拟开关 · 滑杆调整时长</p></div></div>
+  <div class="valves" id="valves"></div>
+  <label class="duration">灌溉时长 <b id="durationVal">20 分钟</b></label>
+  <input type="range" id="durationRange" min="5" max="60" value="20" />
+  <button class="run-btn" id="runBtn">▶ 启动所选区域灌溉</button>
+</section>
+
+<section id="harvest" class="panel harvest-panel">
+  <div class="panel-head"><div><h2>采收计划</h2><p>未来 7 天预计成熟地块</p></div><button class="mini-btn" id="exportBtn">导出计划</button></div>
+  <div class="harvest-list" id="harvestList"></div>
+</section>
+
+<section class="panel alert-panel">
+  <div class="panel-head"><div><h2>农事提醒</h2><p>来自传感器与巡检记录</p></div></div>
+  <div class="alerts" id="alerts"></div>
+</section>
+</div>
+</main>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script src="app.js"></script>
+</body>
+</html>

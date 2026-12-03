@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>潮汐电台 · 独立乐队官方站</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;700;900&family=Oswald:wght@500;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+<header class="nav" id="nav">
+  <a class="brand" href="#top"><span class="mark">⌁</span><span><b>潮汐电台</b><small>TIDE RADIO BAND</small></span></a>
+  <nav class="links" id="links"><a href="#music">音乐</a><a href="#shows">巡演</a><a href="#band">乐队</a><a href="#news">动态</a><a href="#join">加入名单</a></nav>
+  <button class="menu" id="menu" aria-label="菜单">☰</button>
+  <a href="#shows" class="btn nav-cta">巡演日程 <span>→</span></a>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="hero-copy">
+    <div class="kicker">🎸 杭州 · 四人独立摇滚 · 新专辑《夜航船》已发行</div>
+    <h1 class="band-title">TIDE<br /><span>RADIO</span></h1>
+    <p class="lede">我们写关于城市夜晚、末班地铁和没说出口的话。四个人，三把吉他，一台旧鼓机，和一张刚做完的唱片。</p>
+    <div class="hero-actions"><button class="btn btn-main" id="heroPlay">▶ 试听新单曲</button><a href="#shows" class="btn btn-outline">看巡演日程</a></div>
+    <div class="hero-meta"><span>🎧 月听众 42 万</span><span>📀 2 张专辑</span><span>🎤 36 场演出</span></div>
+  </div>
+  <div class="hero-art" aria-label="黑胶唱片插画">
+    <div class="vinyl-wrap"><div class="vinyl" id="vinyl"><div class="groove g1"></div><div class="groove g2"></div><div class="groove g3"></div><div class="label"><span>TIDE RADIO</span><small>夜航船 / 2026</small><i></i></div></div><div class="tonearm"></div></div>
+    <div class="sticker s1">NEW ALBUM</div><div class="sticker s2">SIDE A</div>
+    <div class="eq" id="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  </div>
+</section>
+
+<section id="music" class="section music-section">
+  <div class="section-head row"><div><span class="eyebrow">// DISCOGRAPHY</span><h2>音乐作品</h2></div><p>点击曲目播放（模拟播放器，无真实音频文件）。</p></div>
+  <div class="album-grid" id="albumGrid"></div>
+  <div class="player" id="player"><button class="play" id="playBtn">▶</button><div class="track"><b id="trackName">——</b><small id="trackInfo">选择曲目开始试听</small><div class="progress"><div id="progressFill"></div></div></div><span class="time" id="playTime">00:00</span></div>
+</section>
+
+<section id="shows" class="shows-section">
+  <div class="shows-inner"><div class="shows-head"><div><span class="eyebrow">// TOUR DATES</span><h2>2026 秋季巡演</h2></div><div class="tabs" id="cityTabs"></div></div>
+  <div class="show-list" id="showList"></div></div>
+</section>
+
+<section id="band" class="section band-section">
+  <div class="section-head"><span class="eyebrow">// THE BAND</span><h2>四个人，一台车</h2></div>
+  <div class="members" id="members"></div>
+</section>
+
+<section id="news" class="section news-section">
+  <div class="section-head row"><div><span class="eyebrow">// LATEST NEWS</span><h2>最近动态</h2></div><button class="mini-btn" id="moreNews">加载更多 ↓</button></div>
+  <div class="news-list" id="newsList"></div>
+</section>
+
+<section id="join" class="join-section">
+  <div class="join-card"><div><span class="eyebrow">// MAILING LIST</span><h2>巡演开票前，<br />先告诉你。</h2><p>一个月最多两封邮件：新歌、巡演、和一些没地方说的话。不卖你的信息，随时可以退订。</p></div>
+    <form id="joinForm" novalidate>
+      <label>你的称呼<input name="name" placeholder="怎么称呼你？" required /></label>
+      <label>邮箱<input name="email" type="email" placeholder="name@example.com" required /></label>
+      <label>最喜欢的城市<select name="city" id="joinCity"></select></label>
+      <p class="err" id="err" role="alert"></p>
+      <button class="btn btn-main submit" type="submit">加入名单 <span>→</span></button>
+    </form>
+  </div>
+</section>
+</main>
+<footer><div class="brand"><span class="mark">⌁</span><span><b>潮汐电台</b><small>TIDE RADIO BAND</small></span></div><p>杭州 · 独立摇滚 · 成立于 2019<br />© 2026 潮汐电台 · 本页为演示模板</p></footer>
+<div class="toast" id="toast" role="status"></div>
+<script src="app.js"></script>
+</body>
+</html>

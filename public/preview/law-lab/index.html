@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>知衡法律工作室 · 把复杂的事说清楚</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&family=Noto+Serif+SC:wght@700;900&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+<header class="nav" id="nav">
+  <a class="brand" href="#top"><span class="mark">⚖</span><span><b>知衡法律</b><small>ZHIHENG LEGAL STUDIO</small></span></a>
+  <nav class="links" id="links"><a href="#services">业务领域</a><a href="#process">服务流程</a><a href="#cases">案例观察</a><a href="#fee">费用估算</a><a href="#contact">预约咨询</a></nav>
+  <button class="menu" id="menu" aria-label="菜单">☰</button>
+  <a href="#contact" class="btn nav-cta">预约咨询 <span>→</span></a>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="hero-copy">
+    <div class="kicker">⚖ 杭州 · 合伙制法律工作室 · 不打广告，只办案</div>
+    <h1>法律不该是<br />一门<em>听不懂的语言。</em></h1>
+    <p class="lede">我们把合同条款拆成大白话，把诉讼风险摆到桌面上。你关心的不是法条编号，而是这件事值不值得做、下一步该怎么走。</p>
+    <div class="hero-actions"><a href="#contact" class="btn btn-main">说说你的事 <span>→</span></a><a href="#fee" class="btn btn-outline">先估个费用</a></div>
+    <div class="hero-facts"><span>✓ 首次咨询 30 分钟免费</span><span>✓ 一对一主办律师</span><span>✓ 收费透明，按阶段结算</span></div>
+  </div>
+  <div class="hero-art" aria-label="天平插画">
+    <div class="halo"></div>
+    <div class="balance">
+      <div class="pillar"></div><div class="base"></div><div class="beam"></div>
+      <div class="pan left"><div class="strings"><i></i><i></i><i></i></div><div class="dish">📄</div></div>
+      <div class="pan right"><div class="strings"><i></i><i></i><i></i></div><div class="dish">🤝</div></div>
+      <div class="top-ornament">⚖️</div>
+    </div>
+    <div class="doc d1"><span>合同审查</span><b>12 处风险点已标注</b></div>
+    <div class="doc d2"><span>案件进度</span><b>已进入举证阶段</b></div>
+    <div class="stamp">知衡<br />ZHIHENG</div>
+  </div>
+</section>
+
+<section id="services" class="section services-section">
+  <div class="section-head row"><div><span class="eyebrow">// PRACTICE AREAS</span><h2>我们擅长的五件事</h2></div><p>点击卡片查看服务细节与常见问题。</p></div>
+  <div class="service-grid" id="serviceGrid"></div>
+  <div class="service-detail" id="serviceDetail">选择一项业务，查看我们可以做什么。</div>
+</section>
+
+<section id="process" class="process-section">
+  <div class="process-inner"><div><span class="eyebrow">// HOW WE WORK</span><h2>四步，把事情<br />一件件办妥。</h2><p>没有「先交钱再说」的套路，每一步你都知道在做什么、花多少钱。</p></div>
+  <div class="steps" id="steps"></div></div>
+</section>
+
+<section id="cases" class="section cases-section">
+  <div class="section-head row"><div><span class="eyebrow">// CASE NOTES</span><h2>案例观察</h2></div><div class="tabs" id="caseTabs"></div></div>
+  <div class="case-grid" id="caseGrid"></div>
+</section>
+
+<section id="fee" class="fee-section">
+  <div class="fee-inner"><div class="fee-copy"><span class="eyebrow">// FEE ESTIMATE</span><h2>先算算<br />大概要花多少。</h2><p>这是粗略估算，实际费用会在首次沟通后以书面报价确认。咨询服务按小时计费，诉讼案件按阶段收费。</p></div>
+  <div class="fee-calc"><div class="fee-row"><label>事项类型</label><select id="feeType"><option value="consult">法律咨询（小时）</option><option value="contract">合同审查（份）</option><option value="dispute">民事诉讼（阶段）</option><option value="company">公司设立（次）</option></select></div>
+    <div class="fee-row"><label>复杂程度</label><div class="fee-chips" id="feeLevel"><button class="active" data-l="1">简单</button><button data-l="2">一般</button><button data-l="3">复杂</button></div></div>
+    <div class="fee-row"><label>数量 / 时长 <b id="feeQtyVal">2</b></label><input type="range" id="feeQty" min="1" max="10" value="2" /></div>
+    <div class="fee-result"><span>预估费用区间</span><b id="feeResult">¥0 — ¥0</b><small>仅供参考，最终以书面报价为准</small></div></div></div>
+</section>
+
+<section id="contact" class="section contact-section">
+  <div class="contact-card"><div><span class="eyebrow">// TALK TO US</span><h2>先聊聊，<br />再决定要不要委托。</h2><p>首次 30 分钟咨询免费。你可以带着合同、催款记录或一团乱麻的描述来，我们会帮你理出头绪。</p><div class="contact-meta"><span>📍 杭州市西湖区文三路 259 号</span><span>✉️ hello@zhiheng.legal</span><span>🕘 周一至周五 9:00—18:00</span></div></div>
+    <form id="contactForm" novalidate>
+      <label>你的称呼<input name="name" placeholder="怎么称呼你？" required /></label>
+      <label>联系方式<input name="contact" placeholder="手机号或邮箱" required /></label>
+      <div class="form-row"><label>事项类型<select name="type" id="contactType"></select></label><label>紧急程度<select name="urgent"><option>一般，先了解</option><option>本周内需要处理</option><option>已收到法院传票</option></select></label></div>
+      <label>简单说说情况<textarea name="note" rows="4" placeholder="比如：房东不退押金、客户拖欠货款、自己签了一份看不懂的合同……" required></textarea></label>
+      <p class="err" id="err" role="alert"></p>
+      <button class="btn btn-main submit" type="submit">预约免费咨询 <span>→</span></button>
+    </form>
+  </div>
+</section>
+</main>
+<footer><div class="brand"><span class="mark">⚖</span><span><b>知衡法律</b><small>ZHIHENG LEGAL STUDIO</small></span></div><p>本页为法律咨询演示模板，内容与数据均为虚构，不构成法律意见。<br />© 2026 知衡法律工作室</p></footer>
+<div class="toast" id="toast" role="status"></div>
+<script src="app.js"></script>
+</body>
+</html>

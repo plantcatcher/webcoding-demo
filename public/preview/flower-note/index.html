@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>花叙 · 花艺工作室｜把说不出口的话，交给花说</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="paper-grain" aria-hidden="true"></div>
+<header class="top" id="top">
+  <a class="brand" href="#">
+    <span class="brand-flower">✿</span>
+    <span class="brand-txt"><b>花叙</b><small>HUA XU FLORAL STUDIO</small></span>
+  </a>
+  <nav id="nav">
+    <a href="#bouquets">花束精选</a>
+    <a href="#builder">自由搭配</a>
+    <a href="#story">关于花叙</a>
+    <a href="#care">养护指南</a>
+  </nav>
+  <button class="cart-btn" id="cartBtn" aria-label="购物车">🧺 <span class="cart-count" id="cartCount">0</span></button>
+  <button class="burger" id="burger" aria-label="菜单">☰</button>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="kicker">城西花艺工作室 · 每日 8:00 更新花材</p>
+      <h1>把说不出口的话，<br>交给<em>花</em>说。</h1>
+      <p class="lead">不卖标语，只做一周鲜花。每束都由主理人按当天花材重新搭配，附一张手写卡片。今天订，明天送达。</p>
+      <div class="hero-btns">
+        <a class="btn primary" href="#bouquets">挑一束现成花</a>
+        <a class="btn line" href="#builder">自己搭配 →</a>
+      </div>
+      <div class="hero-notes">
+        <span>✦ 同城当日可达</span><span>✦ 保鲜包装</span><span>✦ 手写卡片</span>
+      </div>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <div class="halo"></div>
+      <div class="bouquet-hero">
+        <span class="wrap-paper"></span>
+        <span class="stem s1"></span><span class="stem s2"></span><span class="stem s3"></span><span class="stem s4"></span><span class="stem s5"></span>
+        <span class="leaf l1"></span><span class="leaf l2"></span>
+        <span class="bloom b1"><i></i><i></i><i></i><i></i><i></i><i></i><b></b></span>
+        <span class="bloom b2"><i></i><i></i><i></i><i></i><i></i><b></b></span>
+        <span class="bloom b3"><i></i><i></i><i></i><i></i><i></i><i></i><b></b></span>
+        <span class="bloom b4"><i></i><i></i><i></i><i></i><i></i><b></b></span>
+        <span class="bloom b5"><i></i><i></i><i></i><i></i><i></i><i></i><b></b></span>
+        <span class="ribbon"></span>
+      </div>
+      <div class="floating-note fn1">今日花材<br><b>洋桔梗 · 郁金香</b></div>
+      <div class="floating-note fn2">已卖出 <b>126</b> 束</div>
+      <span class="petal-float pf1">✿</span><span class="petal-float pf2">✿</span><span class="petal-float pf3">✿</span>
+    </div>
+  </section>
+
+  <!-- 跑马灯 -->
+  <div class="ticker"><div class="ticker-in">母亲节花束预订中 · 同城 3 小时送达 · 每周一更新花材 · 附赠手写卡片 · 企业桌花可定制 · 母亲节花束预订中 · 同城 3 小时送达 · 每周一更新花材 · 附赠手写卡片 · 企业桌花可定制 · </div></div>
+
+  <!-- 花束精选 -->
+  <section class="bouquets" id="bouquets">
+    <div class="sec-top">
+      <div><p class="kicker">BOUQUET COLLECTION</p><h2>按场合，挑一束对的</h2></div>
+      <p class="sec-note">全部为当日花材手作<br>点击「加入花篮」即可配送</p>
+    </div>
+    <div class="filters" id="filters">
+      <button class="filter active" data-f="all">全部花束</button>
+      <button class="filter" data-f="love">告白心意</button>
+      <button class="filter" data-f="gift">生日赠礼</button>
+      <button class="filter" data-f="daily">日常悦己</button>
+      <button class="filter" data-f="thanks">感谢师友</button>
+    </div>
+    <div class="bouquet-grid" id="bouquetGrid"></div>
+  </section>
+
+  <!-- 造型搭配器 -->
+  <section class="builder" id="builder">
+    <div class="builder-inner">
+      <div class="builder-copy">
+        <p class="kicker">DIY BOUQUET</p>
+        <h2>自己搭一束，<br>只送给他/她。</h2>
+        <p>选 2–5 种花材，我们会按颜色层次替你排布。价格随花材实时变化，同一束绝不重复。</p>
+        <div class="builder-preview" id="builderPreview" aria-hidden="true"></div>
+        <p class="preview-tip" id="previewTip">点击右侧花材，花束会慢慢长出来</p>
+      </div>
+      <div class="builder-panel">
+        <div class="panel-head"><b>选花材</b><span id="pickCount">已选 0 / 5</span></div>
+        <div class="flower-picks" id="flowerPicks"></div>
+        <div class="wrap-choice">
+          <span>包装纸</span>
+          <div class="seg" id="wrapSeg">
+            <button class="active" data-v="奶油白">奶油白 +¥0</button>
+            <button data-v="雾粉">雾粉 +¥8</button>
+            <button data-v="牛皮纸">牛皮纸 +¥6</button>
+          </div>
+        </div>
+        <div class="card-choice">
+          <label for="cardText">手写卡片内容（选填）</label>
+          <input type="text" id="cardText" maxlength="30" placeholder="写下想说的话，30 字内">
+        </div>
+        <div class="builder-total">
+          <div><span>搭配价</span><b>¥<i id="buildPrice">0</i></b><small id="buildDetail">先选花材吧</small></div>
+          <button class="add-btn" id="addBuild" type="button">加入花篮 →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 关于 -->
+  <section class="story" id="story">
+    <div class="story-inner">
+      <div class="story-art" aria-hidden="true">
+        <div class="jar"><span class="jar-water"></span><span class="jar-flower">🌷</span></div>
+        <div class="story-tag">工作室一角</div>
+      </div>
+      <div class="story-copy">
+        <p class="kicker">OUR STORY</p>
+        <h2>花叙，是花与话之间的那段空白。</h2>
+        <p>主理人阿棠做了九年花艺，最早在花市帮人包花，后来有了自己的小工作室。我们不信「玫瑰代表爱情」这种标准答案——每一束花，都该配得上你想要说的那句话。</p>
+        <div class="story-stats"><div><b data-count="9">0</b><span>年花艺经验</span></div><div><b data-count="3200">0</b><span>束手作花束</span></div><div><b data-count="4.9">0</b><span>顾客评分</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 养护指南 -->
+  <section class="care" id="care">
+    <div class="sec-top"><div><p class="kicker">FLOWER CARE</p><h2>收到花之后的三件小事</h2></div></div>
+    <div class="care-grid">
+      <article><span>01</span><h3>剪根</h3><p>斜剪 45°，增加吸水面积。每两天剪一次，花能多开两三天。</p></article>
+      <article><span>02</span><h3>换水</h3><p>每天换清水，水位没过花茎三分之一。加半包保鲜剂效果更好。</p></article>
+      <article><span>03</span><h3>避晒</h3><p>放在通风阴凉处，远离水果——成熟水果释放的乙烯会让花早谢。</p></article>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <a class="brand" href="#"><span class="brand-flower">✿</span><span class="brand-txt"><b>花叙</b><small>HUA XU FLORAL STUDIO</small></span></a>
+  <p>杭州市西湖区文二西路 218 号 · 每天 9:00–20:00</p>
+  <span>© 2026 花叙花艺工作室 · 单页模板演示</span>
+</footer>
+
+<!-- 购物车抽屉 -->
+<div class="drawer-mask" id="drawerMask" hidden></div>
+<aside class="cart-drawer" id="cartDrawer" aria-label="购物车">
+  <div class="drawer-head"><h2>我的花篮 <span id="drawerCount">0</span></h2><button id="drawerClose" aria-label="关闭">×</button></div>
+  <div class="drawer-body" id="drawerBody"><p class="drawer-empty">花篮还是空的，去挑一束吧 🌷</p></div>
+  <div class="drawer-foot"><div><span>合计</span><b id="drawerTotal">¥0</b></div><button id="checkoutBtn">去结算 →</button></div>
+</aside>
+<div class="toast" id="toast" role="status"></div>
+<script src="app.js"></script>
+</body>
+</html>

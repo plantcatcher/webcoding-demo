@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>码头剧社｜在城市的码头上，演一场认真的戏</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="poster-noise" aria-hidden="true"></div>
+<header class="top" id="top">
+  <a class="brand" href="#">
+    <span class="brand-seal">碼</span>
+    <span class="brand-txt"><b>码头剧社</b><small>DOCK SIDE THEATRE · EST.2016</small></span>
+  </a>
+  <nav id="nav">
+    <a href="#stage">正在上演</a>
+    <a href="#roles">演员阵容</a>
+    <a href="#join">加入我们</a>
+    <a href="#visit">来剧场</a>
+  </nav>
+  <a class="top-cta" href="#join">报名试戏 ↗</a>
+  <button class="burger" id="burger" aria-label="菜单">☰</button>
+</header>
+
+<main>
+  <!-- HERO：幕布舞台 -->
+  <section class="hero" id="stage">
+    <div class="hero-inner">
+      <div class="hero-copy">
+        <p class="kicker">第 27 个演出季 · 正在售票</p>
+        <h1>在城市的码头上，<br>演一场<em>认真的戏</em>。</h1>
+        <p class="lead">我们是一群白天上班、晚上排戏的人。十年来在仓库改造的小剧场里，演过 34 部戏，观众从 12 人长到 1200 人。舞台很小，真心很大。</p>
+        <div class="hero-btns">
+          <button class="btn fire" id="curtainBtn">拉开幕布，看今季剧目</button>
+          <a class="btn line" href="#join">报名试戏 →</a>
+        </div>
+        <p class="curtain-hint" id="curtainHint">点击按钮，幕布将缓缓拉开 ↓</p>
+      </div>
+      <div class="stage-wrap" id="stageWrap" aria-hidden="true">
+        <div class="stage-frame">
+          <div class="stage-lights"><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="curtain curtain-l"><span class="fold f1"></span><span class="fold f2"></span><span class="fold f3"></span></div>
+          <div class="curtain curtain-r"><span class="fold f1"></span><span class="fold f2"></span><span class="fold f3"></span></div>
+          <div class="valance"><span class="tassel t1"></span><span class="tassel t2"></span><span class="tassel t3"></span><span class="tassel t4"></span><span class="tassel t5"></span></div>
+          <div class="stage-scene">
+            <div class="moon"></div>
+            <div class="skyline"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <div class=" dock-line"></div>
+            <div class="figure f-a">🎭</div>
+            <div class="figure f-b">🎭</div>
+            <div class=" spotlight"></div>
+          </div>
+          <div class="stage-floor"></div>
+          <div class="stage-sign">碼頭劇社 · 原創話劇</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="marquee"><div class="marquee-in">今季新戏《潮汐来信》11.14 首演 · 开放夜场志愿者招募 · 《海雾》加场 11.22 · 剧本朗读会每周三 19:30 · 青年票半价 · 今季新戏《潮汐来信》11.14 首演 · 开放夜场志愿者招募 · 《海雾》加场 11.22 · 剧本朗读会每周三 19:30 · 青年票半价 · </div></div>
+
+  <!-- 剧目轮播 / 筛选 -->
+  <section class="plays" id="plays">
+    <div class="sec-top">
+      <div><p class="kicker">NOW SHOWING</p><h2>正在上演 & 即将开演</h2></div>
+      <p class="sec-note">左右按钮切换剧目<br>筛选标签按演出状态查找</p>
+    </div>
+    <div class="play-filters" id="playFilters">
+      <button class="active" data-f="all">全部剧目</button>
+      <button data-f="now">正在热演</button>
+      <button data-f="soon">即将开演</button>
+      <button data-f="classic">经典重排</button>
+    </div>
+    <div class="play-showcase">
+      <button class="nav-arrow prev" id="playPrev" aria-label="上一部">‹</button>
+      <div class="play-card" id="playCard"></div>
+      <button class="nav-arrow next" id="playNext" aria-label="下一部">›</button>
+    </div>
+    <div class="play-dots" id="playDots"></div>
+  </section>
+
+  <!-- 角色卡翻转 -->
+  <section class="roles" id="roles">
+    <div class="sec-top">
+      <div><p class="kicker">THE COMPANY</p><h2>舞台上的人</h2></div>
+      <p class="sec-note">点击角色卡翻到背面<br>看看他们排戏时的小秘密</p>
+    </div>
+    <div class="role-grid" id="roleGrid"></div>
+  </section>
+
+  <!-- 报名表单 -->
+  <section class="join" id="join">
+    <div class="join-inner">
+      <div class="join-copy">
+        <p class="kicker light">JOIN THE CREW</p>
+        <h2>不会演戏也没关系，<br>先来剧场坐一坐。</h2>
+        <p>我们常年招募演员、灯光助理、宣传志愿者。没有经验要求，只有一条：准时到场，认真对待。报名后我们会邀请你来看一次公开排练，再决定要不要加入。</p>
+        <div class="join-perks"><span>✓ 免费看排练</span><span>✓ 老演员带教</span><span>✓ 演出季署名</span></div>
+      </div>
+      <form class="join-form" id="joinForm" novalidate>
+        <h3>报名试戏 / 志愿者</h3>
+        <div class="f-row">
+          <div class="f-field"><label for="jName">姓名</label><input id="jName" type="text" placeholder="怎么称呼你" autocomplete="off"></div>
+          <div class="f-field"><label for="jPhone">手机号</label><input id="jPhone" type="tel" maxlength="11" placeholder="11 位手机号" autocomplete="off"></div>
+        </div>
+        <div class="f-field"><label for="jRole">想参与的方向</label><select id="jRole"><option value="">请选择</option><option>演员</option><option>灯光 / 音响助理</option><option>宣传志愿者</option><option>只想来看排练</option></select></div>
+        <div class="f-field"><label for="jWhy">简单说说你（选填）</label><input id="jWhy" type="text" placeholder="为什么想加入？一句话就好" maxlength="40"></div>
+        <p class="f-error" id="jError" role="alert" hidden></p>
+        <button type="submit">提交报名 →</button>
+        <p class="f-note">我们只用手机号联系你，不会用于其他用途。</p>
+      </form>
+    </div>
+  </section>
+
+  <!-- 来剧场 -->
+  <section class="visit" id="visit">
+    <div class="visit-inner">
+      <div><p class="kicker">FIND US</p><h2>来剧场</h2><p>上海市杨浦区安浦路 615 号 · 老仓库二楼<br>地铁 12 号线宁国路站 2 号口步行 8 分钟</p></div>
+      <div class="visit-cards">
+        <div><b>演出日</b><span>19:30 开演 · 提前 30 分钟入场</span></div>
+        <div><b>票 价</b><span>学生票 ¥60 · 普通票 ¥120 · 青年场半价</span></div>
+        <div><b>联系方式</b><span>021-5566 7788 · 周二至周日 13:00–21:00</span></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <a class="brand" href="#"><span class="brand-seal">碼</span><span class="brand-txt"><b>码头剧社</b><small>DOCK SIDE THEATRE</small></span></a>
+  <p>一个认真演戏的业余剧团 · 自 2016 年</p>
+  <span>© 2026 码头剧社 · 单页模板演示</span>
+</footer>
+<div class="toast" id="toast" role="status"></div>
+<div class="success-mask" id="successMask" hidden>
+  <div class="success-card">
+    <div class="success-seal">碼</div>
+    <h2>报名收到！</h2>
+    <p id="successText"></p>
+    <p class="success-code">报名编号 <b id="successCode"></b></p>
+    <button id="successClose">好，等你们的排练通知</button>
+  </div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>本草堂 · 中医馆｜望闻问切，慢慢把身体调回来</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="xuan-grain" aria-hidden="true"></div>
+<header class="top" id="top">
+  <a class="brand" href="#">
+    <span class="brand-seal">本草</span>
+    <span class="brand-txt"><b>本草堂</b><small>BEN CAO TANG · 中医馆</small></span>
+  </a>
+  <nav id="nav">
+    <a href="#diagnose">体质辨识</a>
+    <a href="#acupoint">穴位图谱</a>
+    <a href="#herbs">药材柜</a>
+    <a href="#doctors">坐诊医师</a>
+  </nav>
+  <a class="top-cta" href="#booking">预约挂号 ↗</a>
+  <button class="burger" id="burger" aria-label="菜单">☰</button>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="kicker">百年街巷里的中医馆 · 每周三位医师轮值</p>
+      <h1>望闻问切，<br>慢慢把身体<em>调回来</em>。</h1>
+      <p class="lead">不做「三分钟看诊」。每位医师留足 30 分钟，问睡眠、问饮食、问情绪，再开一张只属于你的方子。调理是慢事，我们陪你慢慢来。</p>
+      <div class="hero-btns">
+        <a class="btn primary" href="#diagnose">做个体质辨识 →</a>
+        <a class="btn line" href="#booking">预约看诊</a>
+      </div>
+      <div class="hero-stats">
+        <div><b data-count="32">0</b><span>年坐堂经验</span></div>
+        <div><b data-count="8600">0</b><span>位调理过的街坊</span></div>
+        <div><b data-count="30">0</b><span>分钟/人 看诊时长</span></div>
+      </div>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <!-- 纯 CSS 八卦图 -->
+      <div class="bagua" id="bagua">
+        <div class="bagua-ring"><span class="gua g1">☰</span><span class="gua g2">☱</span><span class="gua g3">☲</span><span class="gua g4">☳</span><span class="gua g5">☴</span><span class="gua g6">☵</span><span class="gua g7">☶</span><span class="gua g8">☷</span></div>
+        <div class="yin-yang"><span class="yang-dot"></span><span class="yin-dot"></span></div>
+        <div class="bagua-core">和</div>
+      </div>
+      <div class="herb-sprig hs1">🌿</div><div class="herb-sprig hs2">🍃</div><div class="herb-sprig hs3">🌾</div>
+      <div class="herb-note hn1">今日药材<br><b>当归 · 黄芪 · 陈皮</b></div>
+      <div class="herb-note hn2">药材柜 <b>108 味</b></div>
+    </div>
+  </section>
+
+  <!-- 体质问卷 -->
+  <section class="diagnose" id="diagnose">
+    <div class="sec-top">
+      <div><p class="kicker">CONSTITUTION QUIZ</p><h2>五道题，认清自己的体质</h2></div>
+      <p class="sec-note">逐题作答，生成专属调养报告<br>仅供日常参考，不替代医生诊断</p>
+    </div>
+    <div class="quiz-layout">
+      <div class="quiz-panel">
+        <div class="quiz-progress" id="quizProgress"></div>
+        <div class="quiz-body" id="quizBody"></div>
+        <div class="quiz-nav">
+          <button type="button" id="quizPrev" disabled>← 上一题</button>
+          <span id="quizCounter">第 1 / 5 题</span>
+          <button type="button" id="quizNext" disabled>下一题 →</button>
+        </div>
+      </div>
+      <div class="quiz-report" id="quizReport">
+        <div class="report-empty"><span>🀄</span><p>答完五道题，<br>这里会出现你的体质调养报告</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 穴位 SVG -->
+  <section class="acupoint" id="acupoint">
+    <div class="acupoint-inner">
+      <div class="acu-copy">
+        <p class="kicker light">ACUPOINTS MAP</p>
+        <h2>按对地方，<br>身体会给你回应</h2>
+        <p>点击人形图上的发光穴位，查看位置、功效与按揉手法。转转脖子，跟着图示试一试。</p>
+        <div class="acu-detail" id="acuDetail">
+          <b>请选择一个穴位</b>
+          <p>图中共有 5 个常用保健穴，点按即可查看详情。</p>
+        </div>
+      </div>
+      <div class="acu-figure" id="acuFigure">
+        <svg viewBox="0 0 300 460" role="img" aria-label="人体穴位示意图">
+          <defs>
+            <linearGradient id="bodyG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e8d5b0"/><stop offset="1" stop-color="#cfae7c"/></linearGradient>
+          </defs>
+          <!-- 人体轮廓 -->
+          <circle cx="150" cy="62" r="36" fill="url(#bodyG)" stroke="#8c6a3c" stroke-width="2"/>
+          <path d="M150 98 C130 98 116 112 112 140 L104 240 L116 244 L132 158 L132 250 L124 350 L138 352 L150 272 L162 352 L176 350 L168 250 L168 158 L184 244 L196 240 L188 140 C184 112 170 98 150 98Z" fill="url(#bodyG)" stroke="#8c6a3c" stroke-width="2"/>
+          <path d="M112 130 C88 150 78 190 76 226" fill="none" stroke="#8c6a3c" stroke-width="9" stroke-linecap="round"/>
+          <path d="M188 130 C212 150 222 190 224 226" fill="none" stroke="#8c6a3c" stroke-width="9" stroke-linecap="round"/>
+          <!-- 经络虚线 -->
+          <path d="M150 118 L150 340" fill="none" stroke="#a9563f" stroke-width="1.5" stroke-dasharray="5 6" opacity=".6"/>
+          <!-- 穴位点 -->
+          <g class="point" data-acu="0" tabindex="0" role="button" aria-label="百会穴"><circle cx="150" cy="34" r="10"/><circle cx="150" cy="34" r="3" class="core"/></g>
+          <g class="point" data-acu="1" tabindex="0" role="button" aria-label="风池穴"><circle cx="122" cy="84" r="10"/><circle cx="122" cy="84" r="3" class="core"/></g>
+          <g class="point" data-acu="2" tabindex="0" role="button" aria-label="足三里"><circle cx="132" cy="310" r="10"/><circle cx="132" cy="310" r="3" class="core"/></g>
+          <g class="point" data-acu="3" tabindex="0" role="button" aria-label="合谷穴"><circle cx="196" cy="216" r="10"/><circle cx="196" cy="216" r="3" class="core"/></g>
+          <g class="point" data-acu="4" tabindex="0" role="button" aria-label="涌泉穴"><circle cx="138" cy="360" r="10"/><circle cx="138" cy="360" r="3" class="core"/></g>
+        </svg>
+        <div class="acu-legend">● 常用保健穴 · 点击查看详情</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 药材抽屉 -->
+  <section class="herbs" id="herbs">
+    <div class="sec-top">
+      <div><p class="kicker">HERB CABINET</p><h2>108 味药材，逐格拉开给你看</h2></div>
+      <p class="sec-note">点击抽屉，查看药材档案<br>抽屉会缓缓滑出</p>
+    </div>
+    <div class="cabinet" id="cabinet"></div>
+  </section>
+
+  <!-- 医师 -->
+  <section class="doctors" id="doctors">
+    <div class="sec-top"><div><p class="kicker">OUR PHYSICIANS</p><h2>坐堂医师</h2></div></div>
+    <div class="doctor-grid">
+      <article><div class="doc-avatar" style="--c1:#c9a96e;--c2:#8f6a3c">陈</div><h3>陈守仁 <span>馆长 · 主任医师</span></h3><p>从医 32 年，擅脾胃调理与睡眠障碍。看诊时先问「最近睡得好吗」，再问别的。</p><div class="doc-tag">周二 / 四 / 六 全天</div></article>
+      <article><div class="doc-avatar" style="--c1:#d3b78e;--c2:#a37b4d">林</div><h3>林清和 <span>副主任医师 · 针灸</span></h3><p>师承江南针灸流派，擅长颈肩腰腿痛的穴位调理。手法轻，进针少，怕针的人也放心。</p><div class="doc-tag">周一 / 三 / 五 全天</div></article>
+      <article><div class="doc-avatar" style="--c1:#c6b59b;--c2:#8a7559">苏</div><h3>苏小满 <span>青年医师 · 皮肤科</span></h3><p>专注痤疮、湿疹等皮肤问题的内调外治。说话慢，会把病机画成图讲给病人听。</p><div class="doc-tag">周三 / 六 / 日 全天</div></article>
+    </div>
+  </section>
+
+  <!-- 预约 -->
+  <section class="booking" id="booking">
+    <div class="booking-inner">
+      <div class="booking-copy">
+        <p class="kicker">MAKE A VISIT</p>
+        <h2>来喝杯热茶，<br>好好说说最近的身体。</h2>
+        <p>首次看诊请预留 40 分钟。带上既往检查报告更好，没有也没关系。我们不急着让你吃药。</p>
+        <p class="booking-note">📍 杭州市上城区中山中路 118 号 · ☎ 0571-8802 6618</p>
+      </div>
+      <form class="book-form" id="bookForm" novalidate>
+        <div class="f-row">
+          <div class="f-field"><label for="bName">姓名</label><input id="bName" type="text" placeholder="您的姓名" autocomplete="off"></div>
+          <div class="f-field"><label for="bPhone">手机号</label><input id="bPhone" type="tel" maxlength="11" placeholder="11 位手机号" autocomplete="off"></div>
+        </div>
+        <div class="f-row">
+          <div class="f-field"><label for="bDate">就诊日期</label><input id="bDate" type="date"></div>
+          <div class="f-field"><label for="bDoc">选择医师</label><select id="bDoc"><option value="">请选择</option><option>陈守仁 主任</option><option>林清和 副主任</option><option>苏小满 医师</option></select></div>
+        </div>
+        <div class="f-field"><label for="bNote">想咨询的问题（选填）</label><input id="bNote" type="text" placeholder="比如：睡眠浅、胃胀、手脚冰凉…" maxlength="40"></div>
+        <p class="f-error" id="bError" role="alert" hidden></p>
+        <button type="submit">提交预约 →</button>
+        <p class="f-note">提交后馆内会在 30 分钟内电话确认时段。</p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <a class="brand" href="#"><span class="brand-seal">本草</span><span class="brand-txt"><b>本草堂</b><small>BEN CAO TANG</small></span></a>
+  <p>杭州市上城区中山中路 118 号 · 周一至周日 9:00–20:00</p>
+  <span>© 2026 本草堂中医馆 · 单页模板演示</span>
+</footer>
+<div class="toast" id="toast" role="status"></div>
+<div class="success-mask" id="successMask" hidden>
+  <div class="success-card">
+    <div class="success-seal">妥</div>
+    <h2>挂号已登记</h2>
+    <p id="successText"></p>
+    <p class="success-code">登记编号 <b id="successCode"></b></p>
+    <button id="successClose">好，等馆内电话</button>
+  </div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
