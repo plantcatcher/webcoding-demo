@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>栖点酒店 · 客房收益仪表盘</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div class="layout">
+<aside class="sidebar" id="sidebar">
+  <div class="logo"><span>🏨</span><div><b>栖点酒店</b><small>QIDIAN HOTEL OPS</small></div></div>
+  <nav class="side-nav"><a class="active" href="#overview">◫ 收益总览</a><a href="#rooms">▦ 房态看板</a><a href="#pricing">◈ 价格策略</a><a href="#orders">▤ 预订订单</a><a href="#service">◷ 服务工单</a></nav>
+  <div class="side-status"><span class="live"></span> PMS 系统在线<small>数据每 30 秒模拟刷新</small></div>
+  <div class="side-user"><span>经</span><div><b>店长 · 陈姐</b><small>栖点·滨江店</small></div></div>
+</aside>
+<main class="main">
+<header class="topbar"><button class="hamburger" id="hamburger">☰</button><div><h1>客房收益总览</h1><p id="nowTime">——</p></div><div class="top-right"><button class="icon-btn" id="alertBtn">🔔<span class="badge">2</span></button><div class="avatar">陈</div></div></header>
+
+<section id="overview"><div id="kpis" class="kpis"></div></section>
+
+<div class="grid">
+<section id="rooms" class="panel rooms-panel">
+  <div class="panel-head"><div><h2>今日房态看板</h2><p>点击客房切换状态 · 查看房态分布</p></div><div class="room-legend"><span><i class="vacant"></i>空房</span><span><i class="occupied"></i>在住</span><span><i class="dirty"></i>待清洁</span><span><i class="maintain"></i>维修</span></div></div>
+  <div class="floor-tabs" id="floorTabs"></div>
+  <div class="room-grid" id="roomGrid"></div>
+  <div class="room-summary" id="roomSummary"></div>
+</section>
+
+<section class="panel occupancy-panel">
+  <div class="panel-head"><div><h2>入住率趋势</h2><p>近 7 日入住率</p></div><span class="trend" id="occTrend">↑ 较上周 +5.2%</span></div>
+  <div class="donut-wrap"><svg viewBox="0 0 180 180"><circle cx="90" cy="90" r="68" fill="none" stroke="#183344" stroke-width="14"/><circle cx="90" cy="90" r="68" fill="none" stroke="url(#occGrad)" stroke-width="14" stroke-linecap="round" id="occArc" transform="rotate(-90 90 90)"/><defs><linearGradient id="occGrad"><stop stop-color="#f0b35c"/><stop offset="1" stop-color="#4fd1c5"/></linearGradient></defs></svg><div class="donut-center"><b id="occPct">0%</b><span>今日入住率</span></div></div>
+  <div class="bar-chart" id="occBars"></div>
+</section>
+
+<section id="pricing" class="panel pricing-panel">
+  <div class="panel-head"><div><h2>动态定价试算</h2><p>选择房型与日期，查看推荐价</p></div></div>
+  <div class="price-sim"><div class="pf-row"><label>房型</label><select id="roomType"><option value="deluxe">豪华江景房 · 680</option><option value="standard">高级双床房 · 480</option><option value="suite">行政套房 · 980</option></select></div><div class="pf-row"><label>日期类型</label><div class="chip-group" id="dayChips"><button data-day="weekday" class="active">工作日</button><button data-day="weekend">周末</button><button data-day="holiday">节假日</button></div></div><div class="pf-row"><label>入住晚数</label><input type="range" id="nights" min="1" max="7" value="2"/><span id="nightsVal">2 晚</span></div><div class="price-result"><div><span>基础价</span><b id="basePrice">¥680</b></div><div><span>动态系数</span><b id="factorVal">×1.00</b></div><div class="total"><span>预估总价</span><b id="totalPrice">¥1,360</b></div></div><button class="run-btn" id="applyPrice">应用推荐价</button></div>
+</section>
+
+<section class="panel rev-panel">
+  <div class="panel-head"><div><h2>营收构成</h2><p>本月各渠道收入占比</p></div></div>
+  <div class="rev-list" id="revList"></div>
+</section>
+
+<section id="orders" class="panel orders-panel">
+  <div class="panel-head"><div><h2>最新预订</h2><p>点击订单查看详情</p></div><button class="mini-btn" id="refreshOrders">模拟新单</button></div>
+  <div class="order-list" id="orderList"></div>
+</section>
+
+<section id="service" class="panel service-panel">
+  <div class="panel-head"><div><h2>服务工单</h2><p>待处理客房需求</p></div></div>
+  <div class="service-list" id="serviceList"></div>
+</section>
+</div>
+</main>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script src="app.js"></script>
+</body>
+</html>

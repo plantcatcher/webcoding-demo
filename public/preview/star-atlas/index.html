@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>星野天文社 · 把宇宙讲给你听</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;600;700;900&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="sky" id="sky" aria-hidden="true"><div class="stars s1"></div><div class="stars s2"></div><div class="stars s3"></div><div class="shooting sh1"></div><div class="shooting sh2"></div><div class="shooting sh3"></div></div>
+<header class="top" id="top">
+  <a class="brand" href="#"><span class="brand-mark">✦</span><span><b>星野</b><small>STAR ATLAS CLUB</small></span></a>
+  <nav id="nav">
+    <a href="#about">关于我们</a><a href="#moon">今夜月相</a><a href="#constellations">星座图鉴</a><a href="#events">观星日历</a><a href="#join">加入我们</a>
+  </nav>
+  <a class="top-cta" href="#events">查活动 <span>→</span></a>
+  <button class="burger" id="burger" aria-label="菜单">☰</button>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="kicker">西安 · 城墙上的天文社团 · 成立于 2016</p>
+      <h1>城市的灯光之上，<br><em>还有整片宇宙</em>。</h1>
+      <p class="lead">我们从光污染里抢救星光，把望远镜搬到天台、河堤和城墙根。每月一次公开观星夜，不讲公式，只讲你抬头就能看懂的故事。</p>
+      <div class="hero-btns"><a class="btn primary" href="#moon">看看今夜的天空</a><a class="btn ghost" href="#events">报名观星夜</a></div>
+      <div class="hero-stats">
+        <div><b data-count="118">0</b><span>场公开观星夜</span></div>
+        <div><b data-count="4200">0</b><span>位星空同行者</span></div>
+        <div><b data-count="9">0</b><span>台主力望远镜</span></div>
+      </div>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <div class="halo"></div>
+      <div class="moon-hero"><span class="crater c1"></span><span class="crater c2"></span><span class="crater c3"></span></div>
+      <svg class="orbit" viewBox="0 0 400 400"><ellipse cx="200" cy="200" rx="170" ry="66"/><ellipse cx="200" cy="200" rx="150" ry="150" class="faint"/></svg>
+      <div class="planet"></div>
+      <div class="satellite">✦</div>
+      <div class="float-note fn1"><b>今晚 21:40</b><span>英仙座流星雨极大期</span></div>
+      <div class="float-note fn2"><b>观测点 A</b><span>南门城墙 · 能见度 4 级</span></div>
+      <span class="twinkle t1">✦</span><span class="twinkle t2">✧</span><span class="twinkle t3">✦</span>
+    </div>
+  </section>
+
+  <div class="ticker"><div class="ticker-in">✦ 本周六南门观星夜开放报名，余位 12 人 &nbsp;·&nbsp; 8 月 12 日英仙座流星雨专场，望远镜已就位 &nbsp;·&nbsp; 新手友好，无需任何基础 &nbsp;·&nbsp; 晴天照常，多云顺延 &nbsp;·&nbsp; </div></div>
+
+  <section class="about" id="about">
+    <div class="sec-head"><p class="kicker">WHO WE ARE</p><h2>把天文从教科书里<em>搬到夜空下</em></h2></div>
+    <div class="about-grid">
+      <article class="about-card"><div class="a-ico">🔭</div><h3>看得见的专业</h3><p>9 台反射望远镜与 2 台折射镜常驻，每台都配了讲解员。你看的不只是月亮，还有它环形山投下的影子。</p></article>
+      <article class="about-card"><div class="a-ico">🗺️</div><h3>找得到的星星</h3><p>自制西安市区光污染地图，标出 17 个肉眼可见银河的角落。我们会告诉你几点几分往哪看。</p></article>
+      <article class="about-card"><div class="a-ico">🎙️</div><h3>听得懂的语言</h3><p>没有晦涩术语。把恒星演化讲成一锅粥，把黑洞讲成小区里最狠的那位邻居。</p></article>
+    </div>
+  </section>
+
+  <section class="moon-section" id="moon">
+    <div class="moon-inner">
+      <div class="moon-copy">
+        <p class="kicker light">MOON PHASE TONIGHT</p>
+        <h2>今夜月相，<br>由你来翻</h2>
+        <p>拖动相位条，看看月亮在农历一个月里如何被阳光一点点雕刻。点击月相可直接跳转到对应农历日期的观测建议。</p>
+        <div class="moon-info"><span>当前选择</span><b id="moonName">满月</b><em id="moonDesc">整夜可见，日落后东方升起；月光较亮，适合观测月面细节与环形山阴影。</em></div>
+        <div class="moon-control">
+          <label for="phaseRange">农历 <b id="moonDay">十五</b> · 月相相位</label>
+          <input type="range" id="phaseRange" min="0" max="7" value="4" step="1">
+          <div class="phase-ticks" id="phaseTicks"></div>
+        </div>
+      </div>
+      <div class="moon-stage">
+        <div class="moon-orb" id="moonOrb"><div class="moon-disc" id="moonDisc"></div><div class="moon-glow"></div></div>
+        <p class="moon-hint">✦ 点击左侧月相名称可快速切换</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="constellation" id="constellations">
+    <div class="sec-head"><div><p class="kicker">CONSTELLATION MAP</p><h2>点亮一片星座</h2></div><p class="sec-note">点击星座名称或星点<br>查看它的故事与观测月份</p></div>
+    <div class="constel-grid">
+      <div class="sky-map" id="skyMap" aria-label="星座连线图"></div>
+      <div class="constel-panel">
+        <div class="constel-tabs" id="constelTabs"></div>
+        <div class="constel-detail" id="constelDetail"></div>
+        <div class="constel-tip">小提示：图上星点也可点击，连线会像被电流点亮一样依次亮起。</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="events" id="events">
+    <div class="sec-head"><div><p class="kicker">STARGAZING CALENDAR</p><h2>本季观星日历</h2></div></div>
+    <div class="filters" id="eventFilters">
+      <button type="button" class="active" data-v="all">全部活动</button>
+      <button type="button" data-v="meteor">流星雨</button>
+      <button type="button" data-v="moon">月球观测</button>
+      <button type="button" data-v="deep">深空摄影</button>
+      <button type="button" data-v="talk">星空讲座</button>
+      <label class="month-pick">月份 <select id="monthPick"><option value="all">不限</option><option value="8">八月</option><option value="9">九月</option><option value="10">十月</option><option value="11">十一月</option></select></label>
+    </div>
+    <div class="event-list" id="eventList"></div>
+    <p class="event-empty" id="eventEmpty" hidden>这个组合下暂时没有活动，换个条件看看吧。</p>
+  </section>
+
+  <section class="join" id="join">
+    <div class="join-inner">
+      <div class="join-copy"><p class="kicker light">JOIN THE CLUB</p><h2>下一次抬头，<br>让我们一起。</h2><p>留下联系方式，下一场观星夜的报名链接会第一时间发给你。我们每周只发一封「本周天空」邮件，绝不刷屏。</p>
+        <div class="join-perks"><span>✦ 优先报名</span><span>✦ 电子星图</span><span>✦ 每月天空简报</span></div>
+      </div>
+      <form class="join-form" id="joinForm" novalidate>
+        <h3>加入星野</h3>
+        <div class="f-field"><label for="jName">怎么称呼你</label><input id="jName" type="text" placeholder="昵称即可" autocomplete="off"></div>
+        <div class="f-field"><label for="jPhone">手机号</label><input id="jPhone" type="tel" inputmode="numeric" maxlength="11" placeholder="11 位手机号" autocomplete="off"></div>
+        <div class="f-field"><label for="jCity">你所在城市</label><select id="jCity"><option value="">选择城市</option><option>西安</option><option>咸阳</option><option>宝鸡</option><option>其他城市</option></select></div>
+        <div class="f-field"><label for="jInterest">最想看什么</label><select id="jInterest"><option value="">选一个方向</option><option>流星雨</option><option>月亮与行星</option><option>深空星云</option><option>天文摄影</option></select></div>
+        <p class="f-error" id="jError" hidden></p>
+        <button class="join-submit" type="submit">提交申请 <span>✦</span></button>
+        <p class="form-note">信息仅用于活动通知，不会向第三方透露。</p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="foot-brand"><span>✦</span><b>星野天文社</b></div>
+  <p>西安市碑林区南门内城墙观测点 · 每周六 20:00 集合</p>
+  <span>© 2026 星野天文社 · 单页模板演示</span>
+</footer>
+<div class="toast" id="toast" role="status"></div>
+<div class="success-mask" id="successMask" hidden>
+  <div class="success-card">
+    <div class="success-star">✦</div>
+    <h2>欢迎加入星野！</h2>
+    <p id="successText"></p>
+    <p class="success-code">社员编号 <b id="successCode"></b></p>
+    <button class="primary" id="successClose">收到，等你通知</button>
+  </div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

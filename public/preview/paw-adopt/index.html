@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>它之家 · 给它一个回家的机会</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;600;700;900&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="paper-grain" aria-hidden="true"></div>
+<header class="top" id="top">
+  <a class="brand" href="#"><span class="brand-mark">🐾</span><span><b>它之家</b><small>TA'S HOME · ADOPTION</small></span></a>
+  <nav id="nav">
+    <a href="#pets">等你带它回家</a><a href="#process">领养流程</a><a href="#stories">领养故事</a><a href="#apply">申请领养</a>
+  </nav>
+  <a class="top-cta" href="#pets">看看它们 <span>→</span></a>
+  <button class="burger" id="burger" aria-label="菜单">☰</button>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="kicker">成都 · 民间流浪动物救助站 · 第 9 年</p>
+      <h1>给它一个<br><em>回家的机会</em>。</h1>
+      <p class="lead">这里没有「买到」的宠物，只有等了很久、终于又愿意相信人的毛孩子。每一次领养，背后都是一次双向的拯救。</p>
+      <div class="hero-btns"><a class="btn primary" href="#pets">见见它们</a><a class="btn line" href="#stories">看看领养后的故事</a></div>
+      <div class="hero-stats"><div><b data-count="386">0</b><span>只毛孩子找到家</span></div><div><b data-count="72">0</b><span>只在等一个家</span></div><div><b data-count="9">0</b><span>年坚持不放弃</span></div></div>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <div class="sun"></div>
+      <!-- 纯 CSS 猫咪 -->
+      <div class="cat">
+        <div class="cat-tail"></div>
+        <div class="cat-body"><span class="cat-belly"></span></div>
+        <div class="cat-head">
+          <span class="cat-ear el"></span><span class="cat-ear er"></span>
+          <span class="cat-stripe cs1"></span><span class="cat-stripe cs2"></span>
+          <span class="cat-eye eye-l"></span><span class="cat-eye eye-r"></span>
+          <span class="cat-nose"></span><span class="cat-mouth"></span>
+          <span class="cat-whisker wl"></span><span class="cat-whisker wr"></span>
+          <span class="cat-blush bl"></span><span class="cat-blush br"></span>
+        </div>
+      </div>
+      <!-- 纯 CSS 狗狗 -->
+      <div class="dog">
+        <div class="dog-tail"></div>
+        <div class="dog-body"><span class="dog-belly"></span></div>
+        <div class="dog-head">
+          <span class="dog-ear dl"></span><span class="dog-ear dr"></span>
+          <span class="dog-eye de-l"></span><span class="dog-eye de-r"></span>
+          <span class="dog-muzzle"></span><span class="dog-nose"></span><span class="dog-tongue"></span>
+        </div>
+      </div>
+      <div class="ground"></div>
+      <div class="float-card fc1"><b>本周新到</b><span>3 只小猫 · 2 只小狗</span></div>
+      <div class="float-card fc2"><b>领养成功率</b><span>94%</span></div>
+      <span class="heart h1">♥</span><span class="heart h2">♥</span><span class="heart h3">♥</span>
+    </div>
+  </section>
+
+  <div class="ticker"><div class="ticker-in">♥ 领养代替购买，给流浪一个终点 &nbsp;·&nbsp; 本周六 14:00 救助站开放日，欢迎来看它们 &nbsp;·&nbsp; 所有毛孩子已完成绝育与疫苗 &nbsp;·&nbsp; 领养后 30 天回访，我们陪你一起适应 &nbsp;·&nbsp; </div></div>
+
+  <section class="pets" id="pets">
+    <div class="sec-head"><div><p class="kicker">MEET YOUR NEW FRIEND</p><h2>它们，在等你</h2></div><p class="sec-note">点击卡片查看档案<br>每个生命都值得被认真对待</p></div>
+    <div class="filters" id="petFilters">
+      <button type="button" class="active" data-kind="all">全部</button>
+      <button type="button" data-kind="cat">猫咪</button>
+      <button type="button" data-kind="dog">狗狗</button>
+      <span class="filter-divider"></span>
+      <button type="button" class="age-btn active" data-age="all">不限年龄</button>
+      <button type="button" class="age-btn" data-age="young">幼年</button>
+      <button type="button" class="age-btn" data-age="adult">成年</button>
+      <button type="button" class="age-btn" data-age="senior">老年</button>
+    </div>
+    <p class="result-note" id="resultNote"></p>
+    <div class="pet-grid" id="petGrid"></div>
+    <p class="empty" id="petEmpty" hidden>这个组合里暂时没有毛孩子，换个条件看看吧。</p>
+  </section>
+
+  <section class="process" id="process">
+    <div class="process-inner">
+      <div class="process-copy"><p class="kicker light">HOW IT WORKS</p><h2>领养不是一时冲动，<br>我们慢慢来</h2><p>填表、见面、家访、试养，每一步都不是刁难——只是想确认这是真的家，不是又一次被退回。</p>
+        <div class="process-badges"><span>✓ 签订领养协议</span><span>✓ 30 天回访</span><span>✓ 终身咨询</span></div>
+      </div>
+      <div class="steps" id="steps"></div>
+    </div>
+  </section>
+
+  <section class="stories" id="stories">
+    <div class="sec-head"><div><p class="kicker">HAPPY TAILS</p><h2>它们后来，都很好</h2></div><p class="sec-note">照片来自领养人真实反馈<br>经授权使用</p></div>
+    <div class="story-grid">
+      <article class="story-card"><div class="story-art art1" aria-hidden="true"><span>🐱</span><i>🏠</i></div><div class="story-body"><span class="story-tag">2024 年领养</span><h3>年糕：从纸箱到沙发</h3><p>被装在纸箱里丢在菜市场门口时，它才两个月大。现在它每天最重要的工作，是趴在主人键盘上阻止加班。</p><footer>— 领养人 桃子</footer></div></article>
+      <article class="story-card"><div class="story-art art2" aria-hidden="true"><span>🐶</span><i>🌳</i></div><div class="story-body"><span class="story-tag">2023 年领养</span><h3>可乐：三条腿也能跑</h3><p>车祸后截掉一条后腿，曾被判定「没人要」。如今它每天在小区里三条腿狂奔，邻居都叫它「闪电」。</p><footer>— 领养人 阿哲</footer></div></article>
+      <article class="story-card"><div class="story-art art3" aria-hidden="true"><span>🐕</span><i>☀️</i></div><div class="story-body"><span class="story-tag">2025 年领养</span><h3>阿黄：守了三年的车站</h3><p>在公交站等了三年，风雨无阻。被带回家后，它花了两个月才明白：这次不用再等谁回来，自己就是家的一员。</p><footer>— 领养人 林女士</footer></div></article>
+    </div>
+  </section>
+
+  <section class="apply" id="apply">
+    <div class="apply-inner">
+      <div class="apply-copy"><p class="kicker light">ADOPTION APPLICATION</p><h2>申请领养</h2><p>三步填完，志愿者会在 48 小时内联系你。我们也会认真看你的问卷——不是审查，是为了帮它找到最合适的家。</p></div>
+      <div class="wizard">
+        <div class="wizard-steps" id="wizardSteps"><span class="active">1 关于你</span><span>2 关于家</span><span>3 关于它</span></div>
+        <form id="applyForm" novalidate>
+          <div class="wiz-page" data-page="0">
+            <div class="f-field"><label for="aName">你的称呼</label><input id="aName" type="text" placeholder="怎么称呼你" autocomplete="off"></div>
+            <div class="f-field"><label for="aPhone">手机号</label><input id="aPhone" type="tel" inputmode="numeric" maxlength="11" placeholder="11 位手机号" autocomplete="off"></div>
+            <div class="f-field"><label for="aCity">所在城市</label><select id="aCity"><option value="">请选择</option><option>成都</option><option>重庆</option><option>绵阳</option><option>其他城市</option></select></div>
+          </div>
+          <div class="wiz-page" data-page="1" hidden>
+            <div class="f-field"><label for="aHome">居住环境</label><select id="aHome"><option value="">请选择</option><option>自有住房</option><option>整租</option><option>合租（主人同意）</option></select></div>
+            <div class="f-field"><label for="aExp">养宠经验</label><select id="aExp"><option value="">请选择</option><option>第一次养</option><option>养过 1–3 年</option><option>养过 3 年以上</option></select></div>
+            <div class="f-field"><label for="aFamily">家人是否同意</label><select id="aFamily"><option value="">请选择</option><option>全家同意</option><option>主要照顾者同意</option><option>还需商量</option></select></div>
+          </div>
+          <div class="wiz-page" data-page="2" hidden>
+            <div class="f-field"><label for="aPet">想领养的毛孩子</label><select id="aPet"><option value="">请选择（可后续调整）</option></select></div>
+            <div class="f-field"><label for="aWhy">为什么想领养它</label><textarea id="aWhy" rows="3" placeholder="随便写几句真话就好"></textarea></div>
+          </div>
+          <p class="f-error" id="aError" hidden></p>
+          <div class="wiz-actions"><button type="button" class="wiz-prev" id="wizPrev" hidden>← 上一步</button><button type="button" class="wiz-next" id="wizNext">下一步 →</button></div>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="foot-brand"><span>🐾</span><b>它之家</b></div>
+  <p>成都市武侯区暖阳巷 12 号 · 每周六 14:00 开放日</p>
+  <span>© 2026 它之家 · 单页模板演示</span>
+</footer>
+<div class="toast" id="toast" role="status"></div>
+<div class="pet-modal" id="petModal" hidden>
+  <div class="pet-modal-card" id="petModalCard"></div>
+</div>
+<div class="success-mask" id="successMask" hidden>
+  <div class="success-card">
+    <div class="success-paw">🐾</div>
+    <h2>申请已提交！</h2>
+    <p id="successText"></p>
+    <p class="success-code">申请编号 <b id="successCode"></b></p>
+    <button id="successClose">好的，等你们联系</button>
+  </div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>墨言书法 · 让每一个字，都有呼吸</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;500;600;700;900&family=ZCOOL+XiaoWei&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="paper-grain" aria-hidden="true"></div>
+<header class="top" id="top">
+  <a class="brand" href="#"><span class="brand-seal">墨</span><span><b>墨言书法</b><small>MOYAN CALLIGRAPHY</small></span></a>
+  <nav id="nav">
+    <a href="#about">about 关于</a><a href="#styles">书体体验</a><a href="#brush">笔法课堂</a><a href="#seal">印章刻字</a><a href="#courses">报名课程</a>
+  </nav>
+  <a class="top-cta" href="#courses">试听一节课 <span>→</span></a>
+  <button class="burger" id="burger" aria-label="菜单">☰</button>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="kicker">杭州 · 西湖边上的书法工作室 · 第七年</p>
+      <h1>让每一个字，<br><em>都有呼吸</em>。</h1>
+      <p class="lead">不教印刷体，不赶进度。从握笔、运腕到落款盖章，把写字的节奏还给你的手。零基础也能在一节课后写出自己的第一幅字。</p>
+      <div class="hero-btns"><a class="btn primary" href="#styles">试试写一笔</a><a class="btn line" href="#courses">看看课程</a></div>
+      <div class="hero-stats"><div><b data-count="1600">0</b><span>位学生写过第一幅字</span></div><div><b data-count="12">0</b><span>位驻堂老师</span></div><div><b data-count="7">0</b><span>年只教写字</span></div></div>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <div class="ink-splash s1"></div><div class="ink-splash s2"></div>
+      <div class="scroll-paper">
+        <div class="paper-top">墨 言</div>
+        <div class="brush-word">静</div>
+        <div class="paper-line l1"></div><div class="paper-line l2"></div>
+        <div class="paper-seal">墨<br>言</div>
+      </div>
+      <div class="brush-stroke bs1"></div><div class="brush-stroke bs2"></div>
+      <div class="float-note fn1"><b>今日临帖</b><span>《兰亭序》· 行书入门</span></div>
+      <div class="float-note fn2"><b>周六班</b><span>还剩 3 个座位</span></div>
+    </div>
+  </section>
+
+  <section class="about" id="about">
+    <div class="sec-head"><p class="kicker">ABOUT MOYAN</p><h2>写字这件事，<em>慢一点才对</em></h2></div>
+    <div class="about-grid">
+      <article class="about-card"><span class="a-no">壹</span><h3>从手腕开始</h3><p>第一节课不讲结构，先教你怎么坐、怎么悬腕。手放松了，线条自然就有了粗细和呼吸。</p></article>
+      <article class="about-card"><span class="a-no">贰</span><h3>临帖也临自己</h3><p>选一本适合自己的帖，临它的笔意，不临它的形状。你的字最终要像你，不像复印机。</p></article>
+      <article class="about-card"><span class="a-no">叁</span><h3>写完要盖章</h3><p>一幅字落款盖章才算完成。我们自己刻的闲章，写着「写得不好但很开心」之类的混账话。</p></article>
+    </div>
+  </section>
+
+  <section class="styles" id="styles">
+    <div class="sec-head"><div><p class="kicker light">FIVE SCRIPTS · ONE SENTENCE</p><h2>同一句话，<br>五种写法</h2></div><p class="sec-note">点击书体切换<br>看「静水流深」如何变形</p></div>
+    <div class="style-tabs" id="styleTabs"></div>
+    <div class="style-stage" id="styleStage">
+      <div class="stage-word" id="stageWord">静水流深</div>
+      <div class="stage-meta" id="stageMeta"></div>
+    </div>
+  </section>
+
+  <section class="brush" id="brush">
+    <div class="brush-inner">
+      <div class="brush-copy">
+        <p class="kicker">BRUSH STROKES</p>
+        <h2>一笔一画，<br>看笔锋怎么走</h2>
+        <p>楷书的「永」字包含八种基本笔法，古人叫「永字八法」。点击下面任意一个笔画，看毛笔如何起笔、行笔、收锋。</p>
+        <div class="stroke-list" id="strokeList"></div>
+      </div>
+      <div class="brush-canvas" id="brushCanvas">
+        <div class="grid-lines"></div>
+        <div class="yong-character" aria-hidden="true">永</div>
+        <div class="moving-brush" id="movingBrush" aria-hidden="true"><span class="brush-handle"></span><span class="brush-tip"></span></div>
+        <div class="stroke-note" id="strokeNote">点击左侧笔画，看笔锋演示</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="seal-section" id="seal">
+    <div class="sec-head"><div><p class="kicker">SEAL STAMP</p><h2>盖一枚自己的章</h2></div><p class="sec-note">选内容 · 点印章<br>看朱红落纸的瞬间</p></div>
+    <div class="seal-inner">
+      <div class="seal-options" id="sealOptions"></div>
+      <div class="seal-stage">
+        <div class="seal-paper">
+          <p class="paper-poem">写 字 是 一 件<br>安 静 的 事</p>
+          <div class="stamp-slot" id="stampSlot"></div>
+        </div>
+        <button class="stamp-handle" id="stampBtn" type="button"><span class="stamp-top">印</span><span class="stamp-label">点我盖章</span></button>
+      </div>
+    </div>
+  </section>
+
+  <section class="courses" id="courses">
+    <div class="sec-head"><div><p class="kicker light">COURSES</p><h2>找到适合你的那一班</h2></div><p class="sec-note">小班制 · 每班不超过 8 人<br>第一节可免费试听</p></div>
+    <div class="course-grid">
+      <article class="course-card"><span class="c-tag">零基础首选</span><h3>楷书启蒙班</h3><p class="c-price">¥<b>1280</b> / 12 课时</p><p>从握笔到独立写完一幅字。田楷与欧楷双路径，选一本你看着舒服的帖开始。</p><div class="c-meta"><span>每周六 10:00</span><span>8 人小班</span></div></article>
+      <article class="course-card hot"><span class="c-tag">人气最高</span><h3>行书进阶班</h3><p class="c-price">¥<b>1680</b> / 16 课时</p><p>以《兰亭序》《圣教序》为骨，写出连带与节奏。需有楷书基础或老师面试通过。</p><div class="c-meta"><span>每周三 19:00</span><span>6 人小班</span></div></article>
+      <article class="course-card"><span class="c-tag">静心首选</span><h3>篆隶体验班</h3><p class="c-price">¥<b>980</b> / 8 课时</p><p>从《峄山碑》到《曹全碑》，线条的圆与方是另一种呼吸。写字像慢跑，也像冥想。</p><div class="c-meta"><span>每周日 14:00</span><span>8 人小班</span></div></article>
+    </div>
+    <form class="signup" id="signupForm" novalidate>
+      <div class="signup-head"><h3>报名 / 预约试听</h3><p>留下信息，教务老师会在 24 小时内联系你安排试听时间。</p></div>
+      <div class="form-grid">
+        <div class="f-field"><label for="sName">你的称呼</label><input id="sName" type="text" placeholder="怎么称呼你" autocomplete="off"></div>
+        <div class="f-field"><label for="sPhone">手机号</label><input id="sPhone" type="tel" inputmode="numeric" maxlength="11" placeholder="11 位手机号" autocomplete="off"></div>
+        <div class="f-field"><label for="sCourse">意向课程</label><select id="sCourse"><option value="">请选择课程</option><option>楷书启蒙班</option><option>行书进阶班</option><option>篆隶体验班</option></select></div>
+        <div class="f-field"><label for="sLevel">你的基础</label><select id="sLevel"><option value="">选一个</option><option>完全零基础</option><option>写过一两年</option><option>有基础，想进阶</option></select></div>
+      </div>
+      <p class="f-error" id="sError" hidden></p>
+      <button class="signup-submit" type="submit">提交报名 <span>→</span></button>
+    </form>
+  </section>
+
+  <section class="voices">
+    <div class="sec-head"><p class="kicker">STUDENT VOICES</p><h2>学生们说</h2></div>
+    <div class="voice-grid">
+      <blockquote><p>“第一节课老师只让我画了二十条横线。回家路上突然发现，原来我一直握笔太紧了。”</p><footer>—— 小林 · 楷书班学员</footer></blockquote>
+      <blockquote><p>“写了三个月行书，最大的变化是开会记笔记不再像狗爬了。同事问我是不是练过。”</p><footer>—— 阿哲 · 行书班学员</footer></blockquote>
+      <blockquote><p>“那枚「写得不好但很开心」的闲章我盖在了每幅字上，朋友们都问哪里刻的。”</p><footer>—— 桃子 · 篆隶班学员</footer></blockquote>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="foot-brand"><span class="brand-seal sm">墨</span><b>墨言书法</b></div>
+  <p>杭州市西湖区北山街 88 号 · 周二至周日 10:00 – 20:00</p>
+  <span>© 2026 墨言书法 · 单页模板演示</span>
+</footer>
+<div class="toast" id="toast" role="status"></div>
+<div class="success-mask" id="successMask" hidden>
+  <div class="success-card">
+    <div class="success-seal">墨</div>
+    <h2>报名成功！</h2>
+    <p id="successText"></p>
+    <p class="success-code">报名编号 <b id="successCode"></b></p>
+    <button id="successClose">好的，等你们电话</button>
+  </div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

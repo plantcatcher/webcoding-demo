@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>夜市计划 · 把夜晚还给街头</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;600;700;900&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="city-glow" aria-hidden="true"></div>
+<header class="top" id="top">
+  <a class="brand" href="#"><span class="brand-mark">夜</span><span><b>夜市计划</b><small>NIGHT BAZAAR PROJECT</small></span></a>
+  <nav id="nav">
+    <a href="#about">关于夜市</a><a href="#map">逛摊地图</a><a href="#stamp">集章打卡</a><a href="#schedule">活动时间表</a><a href="#tickets">门票档位</a>
+  </nav>
+  <a class="top-cta" href="#tickets">抢票 <span>→</span></a>
+  <button class="burger" id="burger" aria-label="菜单">☰</button>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="kicker">城市夜生活企划 · 每周五至周日</p>
+      <h1>把夜晚<br><em>还给街头</em>。</h1>
+      <p class="lead">四十二个摊位、两百六十盏灯笼、一整条会发光的街。烤串在铁板上滋啦作响，独立音乐人把吉他搬上三轮车——这里没有商场里的冷气，只有真实的夏夜。</p>
+      <div class="hero-btns"><a class="btn primary" href="#tickets">抢今夜门票</a><a class="btn line" href="#map">先逛逛摊位</a></div>
+      <div class="hero-stats"><div><b data-count="42">0</b><span>个原创摊位</span></div><div><b data-count="260">0</b><span>盏手作灯笼</span></div><div><b data-count="18">0</b><span>场街头演出</span></div></div>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <div class="lanterns">
+        <div class="lantern l1"><span>夜</span></div><div class="lantern l2"><span>市</span></div><div class="lantern l3"><span>计</span></div><div class="lantern l4"><span>划</span></div>
+      </div>
+      <div class="stall">
+        <div class="stall-roof"></div>
+        <div class="stall-board">夜市计划</div>
+        <div class="stall-lights"></div>
+        <div class="stall-body">
+          <div class="grill"><span class="smoke s1"></span><span class="smoke s2"></span><span class="smoke s3"></span></div>
+          <div class="pot"></div>
+          <div class="crate"></div>
+        </div>
+      </div>
+      <div class="neon">OPEN <span>营业中</span></div>
+      <div class="float-card fc1"><b>今晚 19:30</b><span>露天电影《重庆森林》</span></div>
+      <div class="float-card fc2"><b>集章进度</b><span>盖满 5 枚换限定灯笼</span></div>
+    </div>
+  </section>
+
+  <div class="ticker"><div class="ticker-in">✦ 本周五 18:00 开门，早鸟票限量 200 张 &nbsp;·&nbsp; 集齐 5 枚印章兑换手作灯笼 &nbsp;·&nbsp; 摊位招募持续进行，带你的创意来摆摊 &nbsp;·&nbsp; 雨天照常，我们发雨衣 &nbsp;·&nbsp; </div></div>
+
+  <section class="about" id="about">
+    <div class="sec-head"><div><p class="kicker">WHAT IS NIGHT BAZAAR</p><h2>不只是夜市，<em>是一场城市实验</em></h2></div><p class="sec-note">每周五至周日 18:00–23:00<br>老纺织厂改造的露天院子</p></div>
+    <div class="about-grid">
+      <article class="about-card"><span class="a-ico">🏮</span><h3>手作的温度</h3><p>260 盏灯笼由街坊和孩子一起糊出来。每盏都有编号，散场后送给集章完成的朋友。</p></article>
+      <article class="about-card"><span class="a-ico">🎸</span><h3>街头的声音</h3><p>不收演出费，只给一块能站稳的台子。独立乐队、说唱、民谣，音量小一点，人情味大一点。</p></article>
+      <article class="about-card"><span class="a-ico">🍢</span><h3>认真做吃的</h3><p>42 个摊位全部自己报名筛选。没有加盟连锁，只有做了十几年小吃的老师和第一次摆摊的年轻人。</p></article>
+    </div>
+  </section>
+
+  <section class="map-section" id="map">
+    <div class="sec-head"><div><p class="kicker light">STALL MAP</p><h2> 今晚逛哪条街？</h2></div><p class="sec-note">点摊位分类筛选地图<br>点击地图摊位可查看详情</p></div>
+    <div class="map-layout">
+      <div class="map-filters" id="mapFilters">
+        <button type="button" class="active" data-v="all">全地图</button>
+        <button type="button" data-v="food">吃</button>
+        <button type="button" data-v="drink">喝</button>
+        <button type="button" data-v="game">玩</button>
+        <button type="button" data-v="shop">买</button>
+        <p class="map-legend">🟡 摊位亮点 &nbsp; ⚪ 普通摊位<br>筛选后地图只显示对应摊位</p>
+      </div>
+      <div class="bazaar-map" id="bazaarMap"></div>
+    </div>
+    <div class="stall-detail" id="stallDetail"></div>
+  </section>
+
+  <section class="stamp-section" id="stamp">
+    <div class="stamp-inner">
+      <div class="stamp-copy">
+        <p class="kicker">COLLECT THE NIGHT</p>
+        <h2>集章打卡，<br>把夜晚存下来</h2>
+        <p>在地图上点开摊位，再点一次就能盖章。每枚印章对应一个摊位，盖满 3 枚解锁隐藏故事，盖满 5 枚兑换每晚限量的手作灯笼。</p>
+        <div class="stamp-progress"><div class="stamp-dots" id="stampDots"></div><span id="stampText">已收集 0 / 5 枚</span></div>
+        <button class="reset-stamp" id="resetStamp" type="button">重置打卡</button>
+      </div>
+      <div class="stamp-card">
+        <div class="stamp-card-head"><span>夜市计划 · 打卡卡</span><b id="stampDate">2026.12</b></div>
+        <div class="stamp-grid" id="stampGrid"></div>
+        <p class="stamp-tip">每枚印章都藏着摊位主理人的一句话</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="schedule" id="schedule">
+    <div class="sec-head"><div><p class="kicker light">TONIGHT'S LINEUP</p><h2>今夜时间表</h2></div><p class="sec-note">周五特别场 · 12 月 5 日<br>所有演出免费，凭票入场</p></div>
+    <div class="timeline" id="timeline"></div>
+  </section>
+
+  <section class="tickets" id="tickets">
+    <div class="sec-head"><div><p class="kicker">TICKETS</p><h2>选一张票，今晚见</h2></div></div>
+    <div class="ticket-grid">
+      <article class="ticket-card"><span class="tk-tag">随来随逛</span><h3>夜游票</h3><p class="tk-price">¥<b>0</b></p><p>进门不花钱。逛摊、听街头演出、参加集章都免费。</p><ul><li>✓ 全场通行</li><li>✓ 集章打卡</li><li>✗ 不含演出预留座</li></ul><button type="button" class="tk-btn" data-ticket="夜游票">免费入场</button></article>
+      <article class="ticket-card hot"><span class="tk-tag">最受欢迎</span><h3>灯笼票</h3><p class="tk-price">¥<b>39</b></p><p>送一盏编号手作灯笼，散场后可以提着它回家。</p><ul><li>✓ 全场通行</li><li>✓ 手作灯笼 1 盏</li><li>✓ 演出预留座</li><li>✓ 热饮 1 杯</li></ul><button type="button" class="tk-btn" data-ticket="灯笼票">立即抢票</button></article>
+      <article class="ticket-card"><span class="tk-tag">深度体验</span><h3>摊主之夜</h3><p class="tk-price">¥<b>88</b></p><p>周五下午 16:00 提前入场，跟着摊主学做一道小吃再带走。</p><ul><li>✓ 提前 2 小时入场</li><li>✓ 摊主手作体验</li><li>✓ 灯笼 + 热饮</li><li>✓ 限定徽章</li></ul><button type="button" class="tk-btn" data-ticket="摊主之夜">立即抢票</button></article>
+    </div>
+    <form class="order-form" id="orderForm" novalidate>
+      <div class="order-head"><h3>填写购票信息</h3><p id="orderPicked">请先选择票档</p></div>
+      <div class="order-grid">
+        <div class="f-field"><label for="oName">你的称呼</label><input id="oName" type="text" placeholder="怎么称呼你" autocomplete="off"></div>
+        <div class="f-field"><label for="oPhone">手机号</label><input id="oPhone" type="tel" inputmode="numeric" maxlength="11" placeholder="11 位手机号" autocomplete="off"></div>
+        <div class="f-field"><label for="oDate">到场日期</label><select id="oDate"><option value="">请选择</option><option>12 月 5 日（周五）</option><option>12 月 6 日（周六）</option><option>12 月 7 日（周日）</option></select></div>
+        <div class="f-field"><label for="oNum">票数</label><select id="oNum"><option>1</option><option>2</option><option>3</option><option>4</option></select></div>
+      </div>
+      <p class="f-error" id="oError" hidden></p>
+      <button class="order-submit" type="submit">确认下单 →</button>
+    </form>
+  </section>
+</main>
+
+<footer>
+  <div class="foot-brand"><span>🏮</span><b>夜市计划</b></div>
+  <p>成都市锦江区东郊记忆北门广场 · 周五至周日 18:00–23:00</p>
+  <span>© 2026 夜市计划 · 单页模板演示</span>
+</footer>
+<div class="toast" id="toast" role="status"></div>
+<div class="success-mask" id="successMask" hidden>
+  <div class="success-card">
+    <div class="success-lantern">🏮</div>
+    <h2>抢票成功！</h2>
+    <p id="successText"></p>
+    <p class="success-code">订单号 <b id="successCode"></b></p>
+    <button id="successClose">今晚见，不见不散</button>
+  </div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

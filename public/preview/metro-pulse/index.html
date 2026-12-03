@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>轨交脉动 · 地铁运营指挥台</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div class="layout">
+<aside class="sidebar" id="sidebar">
+  <div class="logo"><span>🚇</span><div><b>轨交脉动</b><small>METRO PULSE OPS</small></div></div>
+  <nav class="side-nav"><a class="active" href="#overview">◫ 线网总览</a><a href="#map">◎ 线网图</a><a href="#stations">▤ 车站客流</a><a href="#trains">◈ 列车运行</a><a href="#alerts">◷ 应急事件</a></nav>
+  <div class="side-status"><span class="live"></span> 全网正常运行<small>每 10 秒模拟刷新</small></div>
+  <div class="side-user"><span>调</span><div><b>调度 · 小林</b><small>线网指挥中心</small></div></div>
+</aside>
+
+<main class="main">
+<header class="topbar"><button class="hamburger" id="hamburger">☰</button><div><h1>线网运营总览</h1><p id="nowTime">——</p></div><div class="top-right"><button class="icon-btn" id="alertBtn">🔔<span class="badge">3</span></button><div class="avatar">林</div></div></header>
+
+<section id="overview"><div id="kpis" class="kpis"></div></section>
+
+<div class="grid">
+<section id="map" class="panel map-panel">
+  <div class="panel-head"><div><h2>线网运行图</h2><p>点击车站查看实时客流与拥挤度</p></div><div class="legend" id="lineLegend"></div></div>
+  <div class="map-wrap"><svg viewBox="0 0 700 400" aria-label="地铁线网示意图">
+    <rect width="700" height="400" fill="#0a1c2c"/>
+    <g id="gridBg"></g>
+    <g id="metroLines"></g>
+    <g id="metroStations"></g>
+    <g id="trainsMoving"></g>
+  </svg></div>
+  <div class="station-info" id="stationInfo">请选择一个车站查看详情</div>
+</section>
+
+<section class="panel flow-panel">
+  <div class="panel-head"><div><h2>全网客流趋势</h2><p>今日各小时进站量（万人次）</p></div><span class="trend" id="flowTrend">↑ 高峰平稳</span></div>
+  <div class="flow-chart"><svg viewBox="0 0 400 190" preserveAspectRatio="none"><defs><linearGradient id="flowArea" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#4fd1c5" stop-opacity=".4"/><stop offset="1" stop-color="#4fd1c5" stop-opacity="0"/></linearGradient></defs><g id="flowGrid"></g><path id="flowAreaPath" fill="url(#flowArea)"/><path id="flowLine" fill="none" stroke="#4fd1c5" stroke-width="2.5" stroke-linejoin="round"/><g id="flowDots"></g></svg></div>
+  <div class="flow-labels"><span>05</span><span>08</span><span>11</span><span>14</span><span>17</span><span>20</span><span>23</span></div>
+  <div class="flow-stats"><div><span>当前进站</span><b id="flowNow">0</b></div><div><span>全网拥挤</span><b id="crowdNow">0</b></div></div>
+</section>
+
+<section id="stations" class="panel stations-panel">
+  <div class="panel-head"><div><h2>重点车站客流</h2><p>点击车站查看分时拥挤度</p></div></div>
+  <div class="station-list" id="stationList"></div>
+</section>
+
+<section id="trains" class="panel trains-panel">
+  <div class="panel-head"><div><h2>列车运行</h2><p>按线路筛选 · 点击行查看位置</p></div><div class="tabs" id="lineTabs"></div></div>
+  <div class="train-list" id="trainList"></div>
+</section>
+
+<section id="alerts" class="panel alerts-panel">
+  <div class="panel-head"><div><h2>运营事件</h2><p>实时滚动更新</p></div><button class="mini-btn" id="handleAll">一键确认</button></div>
+  <div class="alerts-list" id="alertsList"></div>
+</section>
+
+<section class="panel transfer-panel">
+  <div class="panel-head"><div><h2>换乘方案试算</h2><p>选择起终点估算行程</p></div></div>
+  <div class="transfer-sim"><div class="selects"><select id="fromStation"></select><span>→</span><select id="toStation"></select></div><button class="run-btn" id="planBtn">规划行程</button><div class="plan-result" id="planResult">选择站点后点击规划</div></div>
+</section>
+</div>
+</main>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script src="app.js"></script>
+</body>
+</html>

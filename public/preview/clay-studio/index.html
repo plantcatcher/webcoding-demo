@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>泥土记 · 陶艺工作室</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div class="grain"></div>
+<header class="site-header">
+  <div class="brand"><span class="brand-mark">🏺</span><div><b>泥土记</b><small>CLAY TALES STUDIO</small></div></div>
+  <nav class="nav" id="nav"><a href="#works" class="active">作品</a><a href="#wheel">拉坯体验</a><a href="#story">工作室</a><a href="#booking">预约</a></nav>
+  <button class="hamburger" id="hamburger">☰</button>
+</header>
+
+<main>
+<section class="hero">
+  <div class="hero-copy">
+    <div class="eyebrow">手作陶艺 · 慢下来捏一座城</div>
+    <h1>让手，<br>记住<span>土的形状</span></h1>
+    <p>泥土记是一间开在老巷子里的陶艺工作室。我们用一只拉坯机、一双手，把日常揉进器物里。来坐坐，做一件只属于你的东西。</p>
+    <div class="hero-actions"><a href="#wheel" class="btn-primary">体验拉坯 →</a><a href="#works" class="btn-ghost">看看作品</a></div>
+    <div class="hero-note">🕒 每周二至周日 10:00—20:00 · 需提前预约</div>
+  </div>
+  <div class="hero-art">
+    <div class="wheel-scene">
+      <div class="wheel-head"></div>
+      <div class="pot" id="heroPot"><div class="pot-shine"></div><div class="pot-line l1"></div><div class="pot-line l2"></div><div class="pot-line l3"></div></div>
+      <div class="wheel-plate"><div class="wheel-plate-inner"></div></div>
+      <div class="wheel-base"></div>
+    </div>
+    <div class="clay-label">今日泥料 · 高白陶土</div>
+    <button class="spin-btn" id="spinBtn">🌀 转动拉坯机</button>
+  </div>
+</section>
+
+<section class="section" id="works">
+  <div class="section-head"><div><div class="eyebrow">COLLECTION</div><h2>器物们</h2></div><div class="filters" id="filters"></div></div>
+  <div class="works-grid" id="worksGrid"></div>
+</section>
+
+<section class="wheel-section" id="wheel">
+  <div class="ws-copy"><div class="eyebrow">TRY THE WHEEL</div><h2>来转一次坯</h2><p>选泥料、定器型、调转速，看看一只碗是怎么从泥团里长出来的。</p></div>
+  <div class="ws-sim">
+    <div class="sim-view"><div class="sim-pot" id="simPot"><div class="sim-pot-lip"></div><div class="sim-pot-body"></div></div><div class="sim-shadow"></div></div>
+    <div class="sim-controls">
+      <div class="control-row"><label>器型</label><div class="chip-group" id="shapeChips"><button data-shape="bowl" class="active">碗</button><button data-shape="cup">杯</button><button data-shape="vase">瓶</button><button data-shape="plate">盘</button></div></div>
+      <div class="control-row"><label>泥料</label><div class="chip-group" id="clayChips"><button data-clay="#d9c3ae" class="active">高白陶</button><button data-clay="#b98a6a">红陶</button><button data-clay="#6f7771">灰泥</button></div></div>
+      <div class="control-row"><label>转速</label><input type="range" id="speedRange" min="1" max="5" value="3"/><span id="speedVal">中速</span></div>
+      <button class="run-btn" id="makeBtn">开始拉坯</button>
+      <div class="sim-result" id="simResult">选择器型与泥料后，点击开始拉坯。</div>
+    </div>
+  </div>
+</section>
+
+<section class="section story-section" id="story">
+  <div class="story-art"><div class="shelf"><span>🏺</span><span>🫖</span><span>🥣</span><span>🏺</span><span>🫙</span></div><div class="kiln">🔥 柴窑 · 1280℃</div></div>
+  <div class="story-copy"><div class="eyebrow">OUR STORY</div><h2>一间有三个人的工作室</h2><p>阿泥负责拉坯，小满负责上釉，老周守着那座柴窑。我们不做批量，一个月只出百来件器物。每一只碗的口沿都不一样，就像每个来过这里的人。</p><div class="story-stats"><span><b id="statYears">0</b> 年开窑</span><span><b id="statPieces">0</b> 件手作</span><span><b id="statStudents">0</b> 位学员</span></div></div>
+</section>
+
+<section class="booking-section" id="booking">
+  <div><div class="eyebrow">BOOK A SEAT</div><h2>给自己留一个下午</h2><p>体验课 2 小时，含泥料、工具与烧制，成品约三周后寄出。</p></div>
+  <form class="booking-form" id="bookingForm"><input type="text" id="nameInput" placeholder="怎么称呼你" aria-label="姓名" /><input type="date" id="dateInput" aria-label="日期" /><select id="courseSelect" aria-label="课程"><option value="wheel">拉坯体验 · 128 元</option><option value="glaze">上釉体验 · 98 元</option><option value="family">亲子手作 · 168 元</option></select><button type="submit">预约座位</button><small id="bookingMsg"></small></form>
+</section>
+</main>
+<footer class="footer"><span>© 2026 泥土记 Clay Tales Studio</span><span>手作不易，慢慢来 🏺</span></footer>
+<div class="toast" id="toast" role="status"></div>
+<script src="app.js"></script>
+</body>
+</html>

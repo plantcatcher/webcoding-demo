@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>方寸社 · 棋类俱乐部</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div class="grain"></div>
+<header class="site-header">
+  <div class="brand"><span class="brand-mark">♟️</span><div><b>方寸社</b><small>SQUARE CHESS CLUB</small></div></div>
+  <nav class="nav" id="nav"><a href="#board" class="active">棋盘</a><a href="#puzzles">残局</a><a href="#events">赛事</a><a href="#join">入社</a></nav>
+  <button class="hamburger" id="hamburger">☰</button>
+</header>
+
+<main>
+<section class="hero">
+  <div class="hero-copy">
+    <div class="eyebrow">城市棋类俱乐部 · 每周六聚会</div>
+    <h1>方寸之间，<br><span>落子无悔</span></h1>
+    <p>方寸社是一群爱下棋的人攒起来的小俱乐部。围棋、中国象棋、国际象棋，我们都玩。周末来坐一下午，输赢都不重要。</p>
+    <div class="hero-actions"><a href="#puzzles" class="btn-primary">试试残局 →</a><a href="#events" class="btn-ghost">看看赛事</a></div>
+    <div class="hero-stats"><span><b id="statMembers">0</b> 位社员</span><span><b id="statGames">0</b> 局对弈</span><span><b id="statEvents">0</b> 场赛事</span></div>
+  </div>
+  <div class="hero-art">
+    <div class="board-frame" id="heroBoard"></div>
+    <div class="piece-float p1">♞</div><div class="piece-float p2">♝</div><div class="piece-float p3">♜</div>
+    <div class="hero-badge">每周六 14:00 · 老城区 3 号院</div>
+  </div>
+</section>
+
+<section class="section" id="board">
+  <div class="section-head"><div><div class="eyebrow">PLAY A MOVE</div><h2>落一子试试</h2></div></div>
+  <div class="board-play">
+    <div class="board-wrap"><div class="chess-board" id="playBoard"></div></div>
+    <div class="board-info"><div class="turn-card"><span>当前回合</span><b id="turnLabel">执白</b></div><div class="move-log" id="moveLog"><div class="log-empty">点击格子落子，记录会显示在这里。</div></div><div class="board-actions"><button id="undoBtn">↶ 悔棋</button><button id="resetBtn">↺ 重新开局</button></div><div class="board-tip">💡 白先黑后，轮流落子。同色不能重叠，已有棋子的格子不能再落。</div></div>
+  </div>
+</section>
+
+<section class="section" id="puzzles">
+  <div class="section-head"><div><div class="eyebrow">PUZZLES</div><h2>本周残局</h2></div><div class="puzzle-tabs" id="puzzleTabs"><button data-p="0" class="active">入门</button><button data-p="1">进阶</button><button data-p="2">高手</button></div></div>
+  <div class="puzzle-card">
+    <div class="puzzle-board" id="puzzleBoard"></div>
+    <div class="puzzle-copy"><span class="puzzle-level" id="puzzleLevel">入门</span><h3 id="puzzleTitle">一步将杀</h3><p id="puzzleDesc">白方先行，一步将死黑王。找到那个格子，点击落子。</p><button class="run-btn" id="hintBtn">💡 看提示</button><button class="ghost-btn" id="solveBtn">✓ 我解出来了</button><div class="puzzle-feedback" id="puzzleFeedback">提示会显示在这里。</div></div>
+  </div>
+</section>
+
+<section class="section" id="events">
+  <div class="section-head"><div><div class="eyebrow">EVENTS</div><h2>近期赛事</h2></div><div class="filters" id="eventFilters"></div></div>
+  <div class="events-grid" id="eventsGrid"></div>
+</section>
+
+<section class="join-section" id="join">
+  <div><div class="eyebrow">JOIN US</div><h2>下周来下一局</h2><p>不限水平，带颗棋子就能入社。首次到访免费。</p></div>
+  <form class="join-form" id="joinForm"><input type="text" id="nameInput" placeholder="你的称呼" aria-label="称呼" /><select id="gameSelect" aria-label="棋种"><option value="go">围棋</option><option value="xiangqi">中国象棋</option><option value="chess">国际象棋</option></select><button type="submit">申请入社</button><small id="joinMsg"></small></form>
+</section>
+</main>
+<footer class="footer"><span>© 2026 方寸社 Square Chess Club</span><span>落子无悔，棋子有情 ♟️</span></footer>
+<div class="toast" id="toast" role="status"></div>
+<script src="app.js"></script>
+</body>
+</html>

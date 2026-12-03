@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>声波间 · 独立播客工作室</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div class="noise"></div>
+<header class="site-header">
+  <div class="brand"><span class="brand-mark">🎙️</span><div><b>声波间</b><small>SOUND ROOM STUDIO</small></div></div>
+  <nav class="nav" id="nav"><a href="#episodes" class="active">节目</a><a href="#players">播放器</a><a href="#guests">嘉宾</a><a href="#subscribe">订阅</a></nav>
+  <button class="hamburger" id="hamburger">☰</button>
+</header>
+
+<main>
+<section class="hero">
+  <div class="hero-copy">
+    <div class="eyebrow">独立播客 · 第 4 季正在更新</div>
+    <h1>把耳朵<br>借给<span>好故事</span></h1>
+    <p>这里是声波间。我们聊城市、聊创作、聊那些没被说透的日常。每周三更新，陪你走过一段路。</p>
+    <div class="hero-actions"><button class="btn-primary" id="playHero">▶ 播放最新一期</button><a href="#episodes" class="btn-ghost">浏览节目 →</a></div>
+    <div class="hero-stats"><span><b id="statEpisodes">0</b> 期节目</span><span><b id="statListeners">0</b> 万听众</span><span><b id="statGuests">0</b> 位嘉宾</span></div>
+  </div>
+  <div class="hero-art">
+    <div class="vinyl-wrap"><div class="vinyl" id="vinyl"><div class="vinyl-label"><span>声波间</span><small>EP.42</small></div></div><div class="tonearm"></div></div>
+    <div class="wave-bars" id="heroWave"></div>
+    <div class="floating-tag tag1">每周三更新</div>
+    <div class="floating-tag tag2"> 🎧 用耳朵看世界</div>
+  </div>
+</section>
+
+<section class="player-card" id="players">
+  <div class="pc-left"><div class="pc-cover" id="pcCover">🎧</div><div class="pc-meta"><span>正在播放</span><b id="pcTitle">EP.42 城市漫游者的地图</b><small id="pcDesc">和插画师阿禾聊聊街道记忆</small></div></div>
+  <div class="pc-right"><div class="progress-wrap"><span id="curTime">00:00</span><div class="progress" id="progress" role="slider" tabindex="0" aria-label="播放进度"><i id="progressBar"></i></div><span id="durTime">48:20</span></div><div class="controls"><button id="prevBtn" aria-label="上一期">⏮</button><button class="play-btn" id="playBtn" aria-label="播放暂停">▶</button><button id="nextBtn" aria-label="下一期">⏭</button><div class="speed-group" id="speedGroup"><button data-speed="1" class="active">1×</button><button data-speed="1.25">1.25×</button><button data-speed="1.5">1.5×</button></div><button id="muteBtn" aria-label="静音">🔊</button></div></div>
+</section>
+
+<section class="section" id="episodes">
+  <div class="section-head"><div><div class="eyebrow">EPISODES</div><h2>最新节目</h2></div><div class="filters" id="filters"></div></div>
+  <div class="episode-grid" id="episodeGrid"></div>
+</section>
+
+<section class="section" id="guests">
+  <div class="section-head"><div><div class="eyebrow">VOICES</div><h2>上过节目的人</h2></div></div>
+  <div class="guest-grid" id="guestGrid"></div>
+</section>
+
+<section class="subscribe-section" id="subscribe">
+  <div><div class="eyebrow">STAY TUNED</div><h2>别错过下一期</h2><p>留下邮箱，每周三早上收到更新提醒。</p></div>
+  <form class="subscribe-form" id="subscribeForm"><input type="email" id="emailInput" placeholder="你的邮箱地址" aria-label="邮箱地址" /><button type="submit">订阅更新</button><small id="formMsg"></small></form>
+</section>
+</main>
+<footer class="footer"><span>© 2026 声波间 Sound Room Studio</span><span>用声音，留一点时间给自己 🎙️</span></footer>
+<div class="toast" id="toast" role="status"></div>
+<script src="app.js"></script>
+</body>
+</html>

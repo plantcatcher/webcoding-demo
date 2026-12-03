@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>零碳小铺 · 少一点包装，多一点生活</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;600;700;900&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="leaf-bg" aria-hidden="true"><span>🍃</span><span>🌿</span><span>🍂</span><span>🌱</span></div>
+<header class="top" id="top">
+  <a class="brand" href="#"><span class="brand-mark">🌱</span><span><b>零碳小铺</b><small>ZERO MARKET</small></span></a>
+  <nav id="nav">
+    <a href="#about">我们的坚持</a><a href="#goods">今日鲜货</a><a href="#impact">减碳账本</a><a href="#faq">常见问题</a>
+  </nav>
+  <button class="cart-btn" id="cartBtn" type="button">🛒 购物袋 <b id="cartCount">0</b></button>
+  <button class="burger" id="burger" aria-label="菜单">☰</button>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="kicker">社区里的环保超市 · 第 4 年</p>
+      <h1>少一点包装，<br><em>多一点生活</em>。</h1>
+      <p class="lead">蔬菜不带塑料膜，豆子论斤称，洗衣液可以自带瓶来灌。我们卖的不是「环保贡献」，只是本来就该这样的日常。</p>
+      <div class="hero-btns"><a class="btn primary" href="#goods">逛逛今鲜货</a><a class="btn line" href="#impact">看看减碳账本</a></div>
+      <div class="hero-stats"><div><b data-count="12.8">0</b><span>吨包装被省下</span></div><div><b data-count="3600">0</b><span>位街坊常来</span></div><div><b data-count="98">0</b><span>% 商品可散装</span></div></div>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <div class="sun"></div>
+      <div class="basket">
+        <div class="basket-handle"></div>
+        <div class="basket-body">
+          <div class="veg carrot"><span class="carrot-top"></span></div>
+          <div class="veg tomato"></div>
+          <div class="veg broccoli"></div>
+          <div class="veg leaf"></div>
+          <div class="basket-weave"></div>
+        </div>
+      </div>
+      <div class="float-card fc1"><b>今日散装区</b><span>26 种豆谷 · 按斤称</span></div>
+      <div class="float-card fc2"><b>自带瓶立减</b><span>洗护类 ¥3 / 瓶</span></div>
+      <span class="float-leaf fl1">🍃</span><span class="float-leaf fl2">🌿</span>
+    </div>
+  </section>
+
+  <div class="ticker"><div class="ticker-in">🌱 自带购物袋送种子盲盒 &nbsp;·&nbsp; 每周三「无包装日」全场再减 2 元 &nbsp;·&nbsp; 空瓶回收可抵 1 元 &nbsp;·&nbsp; 本地农场直供，当日采摘当日上架 &nbsp;·&nbsp; </div></div>
+
+  <section class="about" id="about">
+    <div class="sec-head"><div><p class="kicker">WHY ZERO MARKET</p><h2>环保不该是<em>额外负担</em></h2></div><p class="sec-note">省包装 = 省钱<br>我们只是把这笔账算给你看</p></div>
+    <div class="about-grid">
+      <article class="about-card"><span class="a-ico">🥕</span><h3>本地 · 当季</h3><p>60 公里内的农场直供，蔬菜不带塑封膜。叶子蔫了就下架，绝不喷点水继续卖。</p></article>
+      <article class="about-card"><span class="a-ico">⚖️</span><h3>散装 · 按需</h3><p>米面豆谷、干货坚果全部开架散称。买多少称多少，不为「送个罐子」多付钱。</p></article>
+      <article class="about-card"><span class="a-ico">♻️</span><h3>空瓶 · 循环</h3><p>洗护区可以自带瓶灌装，洗干净的旧瓶也能回收抵现。瓶子在我们这里不止活一次。</p></article>
+    </div>
+  </section>
+
+  <section class="shop" id="goods">
+    <div class="sec-head"><div><p class="kicker light">TODAY'S PICKS</p><h2>今日鲜货</h2></div><p class="sec-note">选包装减量方案<br>价格和减碳量实时联动</p></div>
+    <div class="shop-layout">
+      <aside class="shop-side">
+        <h3>按环保标签筛选</h3>
+        <div class="tag-filters" id="tagFilters"></div>
+        <div class="eco-summary">
+          <span>本次已选包装方案预计减碳</span>
+          <b id="sideCarbon">0 g</b>
+          <div class="carbon-bar"><i id="carbonBar"></i></div>
+          <small>目标：一次购物减碳 2000g</small>
+        </div>
+      </aside>
+      <div class="goods-area">
+        <div class="goods-top"><span id="goodsCount"></span><span>价格随包装方案变化 ↓</span></div>
+        <div class="goods-grid" id="goodsGrid"></div>
+        <p class="empty" id="goodsEmpty" hidden>这类标签下今天没有货，换个标签看看吧。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="impact" id="impact">
+    <div class="impact-inner">
+      <div class="impact-copy">
+        <p class="kicker">OUR IMPACT</p>
+        <h2>街坊一起攒下的<em>小账本</em></h2>
+        <p>不是宏大叙事，就是每天少扔几个塑料袋、少送几个一次性瓶子。数字每月公示，来源可查。</p>
+        <div class="impact-stats"><div><b data-count="12.8">0</b><span>吨包装省下</span></div><div><b data-count="8600">0</b><span>个空瓶循环</span></div><div><b data-count="430">0</b><span>位种子银行会员</span></div></div>
+      </div>
+      <div class="impact-chart">
+        <h3>每月省下的包装（kg）</h3>
+        <div class="bars" id="impactBars"></div>
+        <p class="chart-note">数据来自 2026 年 1–6 月门店称重记录 · 每月 5 号更新</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="faq" id="faq">
+    <div class="sec-head"><p class="kicker">GOOD TO KNOW</p><h2>来之前，你可能想问</h2></div>
+    <div class="faq-list" id="faqList"></div>
+  </section>
+</main>
+
+<footer>
+  <div class="foot-brand"><span>🌱</span><b>零碳小铺</b></div>
+  <p>成都市青羊区家园路 6 号 · 每天 09:00 – 20:30 · 周三无包装日</p>
+  <span>© 2026 零碳小铺 · 单页模板演示</span>
+</footer>
+
+<div class="cart-drawer" id="cartDrawer" aria-hidden="true">
+  <div class="cart-head"><h2>我的购物袋 <span id="drawerCount">0 件</span></h2><button id="cartClose" type="button" aria-label="关闭购物袋">×</button></div>
+  <div class="cart-items" id="cartItems"></div>
+  <div class="cart-foot">
+    <div class="cart-metrics"><div><span>合计</span><b id="cartTotal">¥0</b></div><div><span>预计减碳</span><b id="cartCarbon">0 g</b></div></div>
+    <p class="cart-tip" id="cartTip">再选几样散装好物，一起把减碳量攒上去。</p>
+    <button class="checkout" id="checkout" type="button">去结账</button>
+  </div>
+</div>
+<div class="drawer-mask" id="drawerMask" hidden></div>
+<div class="toast" id="toast" role="status"></div>
+<div class="success-mask" id="successMask" hidden>
+  <div class="success-card">
+    <div class="success-leaf">🌱</div>
+    <h2>下单成功！</h2>
+    <p id="successText"></p>
+    <p class="success-code">订单号 <b id="successCode"></b></p>
+    <button id="successClose">好嘞，明天见</button>
+  </div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
