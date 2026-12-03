@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>林屿 · 摄影作品集 · 把光留住的人</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&family=Noto+Serif+SC:wght@700;900&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+<header class="nav" id="nav">
+  <a class="brand" href="#top"><span class="mark">◉</span><span><b>林屿</b><small>LIN YU PHOTOGRAPHY</small></span></a>
+  <nav class="links" id="links"><a href="#works">作品</a><a href="#about">关于</a><a href="#gear">器材</a><a href="#journal">拍摄手记</a><a href="#contact">约拍</a></nav>
+  <button class="menu" id="menu" aria-label="菜单">☰</button>
+  <a href="#contact" class="btn nav-cta">预约拍摄 <span>→</span></a>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="hero-copy">
+    <div class="kicker">📷 杭州 / 上海 · 人像与旅行摄影 · 接单中</div>
+    <h1>我是林屿，<br />一个<em>把光留住</em>的人。</h1>
+    <p class="lede">拍了 9 年照片，还是会在快门按下的那一刻心跳加速。喜欢阴天的柔光、傍晚的侧影，和那些没被摆布的瞬间。</p>
+    <div class="hero-actions"><a href="#works" class="btn btn-main">看看作品 <span>→</span></a><a href="#contact" class="btn btn-outline">聊聊拍摄计划</a></div>
+    <div class="hero-meta"><span>📍 可全国出差</span><span>🎞️ 数码 + 胶片双机位</span><span>✉️ 通常 24h 回复</span></div>
+  </div>
+  <div class="hero-art" aria-label="相机插画">
+    <div class="camera">
+      <div class="cam-top"><div class="dial"></div><div class="hotshoe"></div></div>
+      <div class="cam-body"><div class="grip"></div><div class="lens"><div class="lens-ring"><div class="lens-glass"><div class="lens-flare"></div><div class="lens-reflection"></div></div></div></div><div class="viewfinder"></div><div class="flash"></div><div class="red-light"></div></div>
+    </div>
+    <div class="shutter" id="shutter" aria-hidden="true"></div>
+    <div class="film-strip"><span>LIN YU</span><i></i><i></i><i></i><i></i><i></i><span>35mm</span></div>
+    <button class="click-btn" id="clickBtn">按下快门 📸</button>
+    <div class="hero-caption">“最好的照片，是放回生活里也不违和的那一张。”</div>
+  </div>
+</section>
+
+<section id="works" class="section works-section">
+  <div class="section-head row"><div><span class="eyebrow">// SELECTED WORKS</span><h2>作品集</h2></div><p>按题材筛选，点击作品放大查看（纯 CSS 插画占位，无外部图片）。</p></div>
+  <div class="filters" id="filters"></div>
+  <div class="works-grid" id="worksGrid"></div>
+</section>
+
+<section class="lightbox" id="lightbox"><button class="lb-close" id="lbClose">✕</button><div id="lbContent"></div></section>
+
+<section id="about" class="about-section">
+  <div class="about-inner"><div class="about-art"><div class="frame f1"><span>光</span></div><div class="frame f2"><span>影</span></div><div class="frame f3"><span>瞬</span></div></div>
+  <div class="about-copy"><span class="eyebrow">// ABOUT</span><h2>照片之外，<br />我更在意那天的空气。</h2><p>2017 年开始拍照，从给朋友拍毕业照开始。后来慢慢接商业拍摄，却始终最喜欢纪实类的那一刻——风吹过来、有人笑场、光刚好落在肩膀上。</p><p>我相信好的照片不需要解释太多。它应该让你想起那天的温度、声音，和你当时没说出口的话。</p><div class="about-stats"><div><b>9 年</b><span>拍摄经验</span></div><div><b>186 场</b><span>完成拍摄</span></div><div><b>24 个</b><span>合作品牌</span></div></div></div></div>
+</section>
+
+<section id="gear" class="section gear-section">
+  <div class="section-head"><span class="eyebrow">// GEAR BAG</span><h2>我的器材包</h2></div>
+  <div class="gear-grid" id="gearGrid"></div>
+</section>
+
+<section id="journal" class="section journal-section">
+  <div class="section-head row"><div><span class="eyebrow">// SHOOTING NOTES</span><h2>拍摄手记</h2></div><p>关于光、等待和一些拍摄现场的小事。</p></div>
+  <div class="journal-grid" id="journalGrid"></div>
+</section>
+
+<section id="contact" class="contact-section">
+  <div class="contact-card"><div><span class="eyebrow">// BOOK A SHOOT</span><h2>让我们拍点<br />不一样的。</h2><p>人像、婚礼、品牌、旅行跟拍都可以聊。告诉我时间、地点和你想留下的感觉，剩下的交给我。</p><div class="contact-meta"><span>✉️ hello@linyu.studio</span><span>📱 微信：linyu_film</span></div></div>
+    <form id="contactForm" novalidate>
+      <label>你的称呼<input name="name" placeholder="怎么称呼你？" required /></label>
+      <label>联系方式<input name="contact" placeholder="手机号或邮箱" required /></label>
+      <div class="form-row"><label>拍摄类型<select name="type"><option>个人写真</option><option>情侣 / 婚礼</option><option>品牌商业</option><option>旅行跟拍</option></select></label><label>期望日期<input type="date" name="date" required /></label></div>
+      <label>想拍的感觉<textarea name="note" rows="3" placeholder="比如：阴天、巷子里、自然一点、不要太摆拍……"></textarea></label>
+      <p class="err" id="err" role="alert"></p>
+      <button class="btn btn-main submit" type="submit">发送预约 <span>→</span></button>
+    </form>
+  </div>
+</section>
+</main>
+<footer><div class="brand"><span class="mark">◉</span><span><b>林屿</b><small>LIN YU PHOTOGRAPHY</small></span></div><p>杭州 / 上海 · 可全国出差<br />© 2026 林屿摄影工作室 · 本页为演示模板</p></footer>
+<div class="toast" id="toast" role="status"></div>
+<script src="app.js"></script>
+</body>
+</html>

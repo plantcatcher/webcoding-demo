@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>云途航空 · 航班运行中心</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div class="app">
+<aside class="sidebar" id="sidebar">
+  <div class="logo"><span>✈️</span><div><b>云途航空</b><small>SKYLINE OPS</small></div></div>
+  <nav class="side-nav"><a class="active" href="#overview">◫ 运行总览</a><a href="#map">◎ 航线网络</a><a href="#flights">▤ 航班动态</a><a href="#checkin">☑ 值机看板</a><a href="#weather">◈ 天气影响</a></nav>
+  <div class="side-foot"><div class="status-card"><span class="live"></span> 系统运行正常<small>数据每 10 秒模拟刷新</small></div><div class="user"><span>调</span><div><b>调度员 · 小林</b><small>运行控制中心</small></div></div></div>
+</aside>
+
+<main class="main">
+<header class="topbar"><button class="hamburger" id="hamburger">☰</button><div><h1>运行总览</h1><p id="nowTime">——</p></div><div class="top-actions"><button class="icon-btn" id="refreshBtn" title="刷新数据">↻</button><button class="icon-btn" id="alertBtn" title="告警">🔔<span class="badge">3</span></button><div class="avatar">林</div></div></header>
+
+<section id="overview"><div id="kpis" class="kpis"></div></section>
+
+<div class="grid-main">
+<section id="map" class="panel map-panel">
+  <div class="panel-head"><div><h2>实时航线网络</h2><p>点击航线查看航班详情 · 光点模拟飞行进度</p></div><div class="legend"><span><i class="on-time"></i>正常</span><span><i class="delay"></i>延误</span></div></div>
+  <div class="map-wrap">
+    <svg viewBox="0 0 800 400" preserveAspectRatio="xMidYMid meet" aria-label="航线示意图">
+      <defs><linearGradient id="sea" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#0f2440"/><stop offset="1" stop-color="#0a1a30"/></linearGradient><radialGradient id="glow"><stop stop-color="#4fd1c5" stop-opacity=".5"/><stop offset="1" stop-color="#4fd1c5" stop-opacity="0"/></radialGradient></defs>
+      <rect width="800" height="400" fill="url(#sea)"/>
+      <g fill="#173457" opacity=".7">
+        <path d="M80 90l60-20 50 30-20 50-70 10-40-40z"/><path d="M260 60l90-15 40 45-30 60-80 20-40-55z"/>
+        <path d="M440 80l80-10 60 40-20 60-90 20-50-50z"/><path d="M620 110l80 10 40 50-40 50-90-20z"/>
+        <path d="M120 220l90-20 60 50-30 70-90 20-50-60z"/><path d="M340 210l100-20 70 60-40 80-110 10-40-70z"/>
+        <path d="M580 220l90-10 60 60-40 70-100-10-30-60z"/>
+      </g>
+      <g class="routes" id="routes"></g>
+      <g class="airports" id="airports"></g>
+    </svg>
+  </div>
+  <div class="route-info" id="routeInfo">选择一条航线查看详情</div>
+</section>
+
+<section class="panel side-panel">
+  <div class="panel-head"><div><h2>准点率趋势</h2><p>近 7 日滚动数据</p></div><span class="trend up">↑ 2.4%</span></div>
+  <div class="chart-wrap"><svg viewBox="0 0 400 180" preserveAspectRatio="none"><defs><linearGradient id="area" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#4fd1c5" stop-opacity=".35"/><stop offset="1" stop-color="#4fd1c5" stop-opacity="0"/></linearGradient></defs><g id="chartGrid"></g><path id="chartArea" fill="url(#area)"/><path id="chartLine" fill="none" stroke="#4fd1c5" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><g id="chartDots"></g></svg></div>
+  <div class="chart-labels"><span>11/28</span><span>11/30</span><span>12/02</span><span>今天</span></div>
+  <div class="mini-stats"><div><span>今日航班</span><b id="mFlights">0</b></div><div><span>平均延误</span><b id="mDelay">0 分</b></div><div><span>取消</span><b id="mCancel">0</b></div></div>
+</section>
+
+<section id="flights" class="panel flights-panel">
+  <div class="panel-head"><div><h2>航班动态</h2><p>按状态筛选，点击行展开详情</p></div><div class="tabs" id="flightTabs"></div></div>
+  <div class="table-wrap"><table><thead><tr><th>航班</th><th>航线</th><th>计划</th><th>实际</th><th>状态</th><th>登机口</th></tr></thead><tbody id="flightBody"></tbody></table></div>
+  <div class="flight-detail" id="flightDetail"></div>
+</section>
+
+<section id="checkin" class="panel checkin-panel">
+  <div class="panel-head"><div><h2>值机进度</h2><p>未来 6 小时重点航班</p></div><span class="pill" id="checkinPill">总体 0%</span></div>
+  <div id="checkinList" class="checkin-list"></div>
+</section>
+
+<section id="weather" class="panel weather-panel">
+  <div class="panel-head"><div><h2>天气影响</h2><p>重点机场实时气象</p></div></div>
+  <div id="weatherList" class="weather-list"></div>
+</section>
+</div>
+</main>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script src="app.js"></script>
+</body>
+</html>

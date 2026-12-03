@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>翻页书店 · 一家开在老街上的独立书店</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&family=Noto+Serif+SC:wght@700;900&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+<header class="nav" id="nav">
+  <a class="brand" href="#top"><span class="mark">📖</span><span><b>翻页书店</b><small>PAGE TURNER BOOKS</small></span></a>
+  <nav class="links" id="links"><a href="#shelf">本月书单</a><a href="#map">书店地图</a><a href="#journal">店主手记</a><a href="#card">借阅卡</a></nav>
+  <button class="menu" id="menu" aria-label="菜单">☰</button>
+  <a href="#card" class="btn nav-cta">办张借阅卡 <span>→</span></a>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="hero-copy">
+    <div class="kicker">📚 杭州 · 小河直街 · 开了 7 年的独立书店</div>
+    <h1>在快节奏里，<br />留一个<em>慢慢翻页</em>的下午。</h1>
+    <p class="lede">我们从 2019 年开始卖书、煮咖啡、办读书会。书架上没有畅销榜，只有店主一本本读过、想和你聊聊的书。</p>
+    <div class="hero-actions"><a href="#shelf" class="btn btn-main">看看本月书单 <span>→</span></a><a href="#journal" class="btn btn-outline">读店主手记</a></div>
+    <div class="hero-stats"><div><b>7 年</b><span>独立经营</span></div><div><b>4,200+</b><span>在架书目</span></div><div><b>136 场</b><span>读书会</span></div></div>
+  </div>
+  <div class="hero-art" aria-hidden="true">
+    <div class="bookshelf"><div class="shelf-row r1"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="shelf-row r2"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="shelf-row r3"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+    <div class="open-book"><div class="page left-page"><span>「读书不是为了逃离生活，<br />是为了更结实地站在里面。」</span></div><div class="page right-page"><span>今日推荐<br />《夜晚的潜水艇》</span></div></div>
+    <div class="coffee">☕</div>
+    <div class="plant">🌿</div>
+    <div class="stamp">独立书店<br />SINCE 2019</div>
+  </div>
+</section>
+
+<section id="shelf" class="section shelf-section">
+  <div class="section-head row"><div><span class="eyebrow">// THIS MONTH'S PICKS</span><h2>店主本月书单</h2></div><p>按心情筛选，点书卡查看一句话理由。</p></div>
+  <div class="filters" id="filters"></div>
+  <div class="book-grid" id="bookGrid"></div>
+  <div class="book-note" id="bookNote">选一本书，看看店主为什么推荐它。</div>
+</section>
+
+<section id="map" class="map-section">
+  <div class="map-inner"><div class="map-copy"><span class="eyebrow">// WHERE WE ARE</span><h2>从一间小店，<br />到城市的四个角落</h2><p>我们在杭州开了四家小店。点一点地图上的坐标，看看每家店的样子。</p><div class="shop-list" id="shopList"></div></div>
+  <div class="city-map"><svg viewBox="0 0 480 420" aria-label="杭州四店分布示意">
+    <defs><linearGradient id="water" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d8e9e5"/><stop offset="1" stop-color="#bfdcd6"/></linearGradient></defs>
+    <rect width="480" height="420" rx="16" fill="#f5f0e5"/>
+    <path d="M0 280 Q120 240 220 290 T480 270 L480 420 L0 420Z" fill="url(#water)"/>
+    <path d="M40 60 L160 40 L260 90 L240 200 L120 230 L30 170Z" fill="#e2e6da" opacity=".8"/>
+    <path d="M280 90 L420 70 L450 180 L370 230 L270 190Z" fill="#e6e9dd" opacity=".8"/>
+    <g stroke="#c9cdbf" stroke-width="2" fill="none" opacity=".7"><path d="M0 110 Q220 160 480 100"/><path d="M0 210 Q220 170 480 220"/><path d="M120 0 Q160 210 100 420"/><path d="M330 0 Q300 210 360 420"/></g>
+    <text x="400" y="360" fill="#7d9e96" font-size="14">钱塘江</text>
+    <g id="mapShops"></g>
+  </svg></div></div>
+</section>
+
+<section id="journal" class="section journal-section">
+  <div class="section-head"><span class="eyebrow">// STOREKEEPER'S NOTES</span><h2>店主手记</h2></div>
+  <div class="journal-grid" id="journalGrid"></div>
+</section>
+
+<section id="card" class="card-section">
+  <div class="library-card"><div class="card-copy"><span class="eyebrow">// MEMBERSHIP</span><h2>办一张借阅卡，<br />把书带回家。</h2><p>年费 128 元，每次可借 3 本，借期 30 天。会员读书会免费参加，咖啡九折。</p><div class="card-perks"><span>📚 每次借 3 本</span><span>☕ 咖啡九折</span><span>🎟️ 读书会免费</span></div></div>
+    <form id="cardForm" novalidate>
+      <label>你的称呼<input name="name" placeholder="怎么称呼你？" required /></label>
+      <label>手机号<input name="phone" inputmode="numeric" placeholder="11 位手机号" required /></label>
+      <label>常去的店<select name="shop" id="shopSelect"></select></label>
+      <label>喜欢的书类型<select name="genre"><option>文学小说</option><option>历史人文</option><option>艺术设计</option><option>科普自然</option><option>都看一点</option></select></label>
+      <label class="check"><input type="checkbox" name="agree" /> 我已阅读并同意借阅规则</label>
+      <p class="err" id="err" role="alert"></p>
+      <button class="btn btn-main submit" type="submit">办理借阅卡 <span>→</span></button>
+    </form>
+  </div>
+</section>
+</main>
+<footer><div class="brand"><span class="mark">📖</span><span><b>翻页书店</b><small>PAGE TURNER BOOKS</small></span></div><p>杭州市拱墅区小河直街 38 号 · 每日 10:00—21:00<br />© 2026 翻页书店 · 本页为演示模板</p></footer>
+<div class="toast" id="toast" role="status"></div>
+<script src="app.js"></script>
+</body>
+</html>

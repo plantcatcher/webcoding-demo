@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>阿舟 · 独立开发者 / 一个人做产品</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div class="grid-bg" aria-hidden="true"></div>
+<header class="nav" id="nav">
+  <a class="brand" href="#top"><span class="mark">&lt;/&gt;</span><span><b>阿舟</b><small>INDIE MAKER</small></span></a>
+  <nav class="links" id="links"><a href="#about">关于</a><a href="#work">作品</a><a href="#lab">实验室</a><a href="#writing">写作</a><a href="#contact">联系</a></nav>
+  <button class="menu" id="menu" aria-label="菜单">☰</button>
+  <a href="#contact" class="btn nav-cta">聊聊合作 <span>→</span></a>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="hero-copy">
+    <div class="status"><span class="pulse"></span> 目前在做：第 4 个产品 · 接受远程合作</div>
+    <h1>一个人，<br />也能做出<em>好产品。</em></h1>
+    <p class="lede">你好，我是阿舟。写代码第 9 年，独立开发第 4 年。做小工具、写长文章、录播客，热爱把复杂的事情做简单。这里是我所有的作品和碎碎念。</p>
+    <div class="hero-actions"><a href="#work" class="btn btn-primary">看看我做了什么 <span>→</span></a><a href="#writing" class="btn btn-ghost">读点东西 ↗</a></div>
+    <div class="socials"><span>GitHub 2.4k ★</span><span>X / Twitter 8.6k</span><span> newsletter 1.2k 订阅</span></div>
+  </div>
+  <div class="terminal" aria-label="终端演示">
+    <div class="term-bar"><span class="dots"><i></i><i></i><i></i></span><span>zhou@indie-maker:~/projects</span><span class="term-status">● zsh</span></div>
+    <div class="term-body"><pre id="termLines"></pre><div class="term-input"><span>➜</span><span class="path">~/projects</span><span class="cursor">▋</span></div></div>
+    <div class="term-foot"><span id="termHint">按「重播」再看一次</span><button id="replayBtn">↻ 重播</button></div>
+  </div>
+</section>
+
+<section class="marquee"><div class="marquee-track"><span>SHIP SMALL · SHIP OFTEN</span><span>◆</span><span>做小工具，写长文章</span><span>◆</span><span>一个人也能做出好产品</span><span>◆</span><span>SHIP SMALL · SHIP OFTEN</span><span>◆</span><span>做小工具，写长文章</span><span>◆</span><span>一个人也能做出好产品</span><span>◆</span></div></section>
+
+<section id="about" class="section about">
+  <div class="section-head"><span class="eyebrow">// ABOUT ME</span><h2>关于我的一些事</h2></div>
+  <div class="about-grid">
+    <div class="bio-card"><div class="avatar-code">{ Z }</div><h3>阿舟 / Zhou</h3><p>独立开发者 · 写作者 · 播客主理人。住在中国南方一座海边城市，每天 5:30 起床，先写两小时代码，再写两小时文章。</p><div class="bio-tags"><span>Side Project</span><span>SaaS</span><span>写作</span><span>效率工具</span></div></div>
+    <div class="timeline" id="timeline"></div>
+  </div>
+</section>
+
+<section id="work" class="section work-section">
+  <div class="section-head row"><div><span class="eyebrow">// SELECTED WORK</span><h2>我做的东西</h2></div><p>从工具到内容，点击项目可展开详情。</p></div>
+  <div class="filters" id="filters"></div>
+  <div class="work-grid" id="workGrid"></div>
+  <div class="project-detail" id="detail"><button class="detail-close" id="detailClose">✕</button><div id="detailBody"></div></div>
+</section>
+
+<section id="lab" class="lab-section">
+  <div class="lab-inner"><div class="lab-copy"><span class="eyebrow">// LAB</span><h2>实验室<br />还没做完的 ideas</h2><p>这里存放一些还未完成的小实验。拖动滑杆，看看我现在的精力分配。</p><div class="alloc-rows" id="allocRows"></div></div>
+  <div class="alloc-chart"><div class="donut" id="donut"></div><div class="donut-legend" id="donutLegend"></div></div></div>
+</section>
+
+<section id="writing" class="section writing-section">
+  <div class="section-head row"><div><span class="eyebrow">// WRITING</span><h2>最近写的</h2></div><button class="mini-btn" id="loadMore">加载更多文章 ↓</button></div>
+  <div class="post-list" id="postList"></div>
+</section>
+
+<section id="contact" class="contact-section">
+  <div class="contact-card"><div><span class="eyebrow">// SAY HELLO</span><h2>有想法？<br />一起聊聊。</h2><p>我在寻找有趣的合作、采访和播客嘉宾。也可以只是来打个招呼，我都会认真回。</p><div class="contact-meta"><span>✉️ hi@azhou.dev</span><span>🕐 通常 24 小时内回复</span></div></div>
+    <form id="contactForm" novalidate>
+      <label>你的名字<input name="name" placeholder="怎么称呼你？" required /></label>
+      <label>邮箱<input name="email" type="email" placeholder="name@example.com" required /></label>
+      <label>想聊的事<select name="topic"><option>产品合作</option><option>播客 / 采访</option><option>技术咨询</option><option>只是打个招呼</option></select></label>
+      <label>内容<textarea name="msg" rows="4" placeholder="说说你的想法……" required></textarea></label>
+      <p class="err" id="err" role="alert"></p>
+      <button class="btn btn-primary" type="submit">发送消息 <span>→</span></button>
+    </form>
+  </div>
+</section>
+</main>
+<footer><div class="brand"><span class="mark">&lt;/&gt;</span><span><b>阿舟</b><small>INDIE MAKER</small></span></div><p>Built with HTML + CSS + JS · No frameworks, no trackers.<br />© 2026 阿舟 · 本页为演示模板</p></footer>
+<div class="toast" id="toast" role="status"></div>
+<script src="app.js"></script>
+</body>
+</html>

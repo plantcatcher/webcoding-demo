@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title> Bloom 盛开瑜伽 · 把呼吸还给身体</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;700;900&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+<header class="nav" id="nav">
+  <a class="brand" href="#top"><span class="mark">❀</span><span><b>Bloom</b><small>盛开瑜伽</small></span></a>
+  <nav class="links" id="links"><a href="#philosophy">关于我们</a><a href="#classes">课程</a><a href="#breath">呼吸练习</a><a href="#studio">场馆</a><a href="#book">预约</a></nav>
+  <button class="menu" id="menu" aria-label="菜单">☰</button>
+  <a href="#book" class="btn nav-cta">预约体验课 <span>→</span></a>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="hero-copy">
+    <div class="kicker">◎ 杭州 · 西湖边 · 小班制瑜伽空间</div>
+    <h1>把呼吸，<br />还给<em>身体。</em></h1>
+    <p class="lede">不追求劈叉和倒立，只关心你今天是否睡得好、肩颈是否松。Bloom 是一间安静的瑜伽教室，最多 8 人一班，老师记得每个人的呼吸节奏。</p>
+    <div class="hero-actions"><a href="#book" class="btn btn-main">预约首次体验 <span>→</span></a><a href="#breath" class="btn btn-outline">先做一次呼吸练习</a></div>
+    <div class="hero-note"><span>🧘</span><div><b>首次体验 ¥0</b><small>含体测与一对一呼吸指导 · 约 60 分钟</small></div></div>
+  </div>
+  <div class="hero-art" aria-hidden="true">
+    <div class="halo halo1"></div><div class="halo halo2"></div>
+    <div class="lotus"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><div class="lotus-core"></div></div>
+    <div class="yogi">
+      <div class="h-head"></div><div class="h-bun"></div><div class="h-body"></div>
+      <div class="arm left-arm"></div><div class="arm right-arm"></div>
+      <div class="leg leg-l"></div><div class="leg leg-r"></div>
+    </div>
+    <div class="mat"></div>
+    <div class="petal p1"></div><div class="petal p2"></div><div class="petal p3"></div>
+    <div class="quote-card"><span>“</span><p>瑜伽不是把腿劈开，<br />是把心打开。</p><small>— 创始人 安然</small></div>
+  </div>
+</section>
+
+<section class="ticker"><div class="ticker-track"><span>🌿 本周新增「晨光流瑜伽」周二 7:00 班</span><span>🕯️ 周五晚 19:30 烛光修复课余 3 席</span><span>🍵 课后有温热的桂花乌龙等你</span><span>🌿 本周新增「晨光流瑜伽」周二 7:00 班</span><span>🕯️ 周五晚 19:30 烛光修复课余 3 席</span><span>🍵 课后有温热的桂花乌龙等你</span></div></section>
+
+<section id="philosophy" class="section philosophy">
+  <div class="section-head"><span class="eyebrow">OUR PHILOSOPHY</span><h2>慢一点，<br />才听得见身体的回答。</h2></div>
+  <div class="three-col">
+    <article><span class="num">01</span><h3>小班，不多收一人</h3><p>每班最多 8 人。老师能看见你每一次代偿性的耸肩，也能在你做得好时准确地说出「就是这一下」。</p></article>
+    <article><span class="num">02</span><h3>先呼吸，再体式</h3><p>我们花 15 分钟学习呼吸，再进入体式。因为一段急促的呼吸，会让最漂亮的动作也变成消耗。</p></article>
+    <article><span class="num">03</span><h3>不打卡，不比较</h3><p>这里没有排行榜和镜墙。你的进步只有你自己知道：从爬两层楼喘，到抱着猫睡到天亮。</p></article>
+  </div>
+</section>
+
+<section id="classes" class="section classes-section">
+  <div class="section-head row"><div><span class="eyebrow">CLASSES</span><h2>找到适合你的那堂课</h2></div><p>按水平与目的筛选，点击课程卡可直接带入预约表单。</p></div>
+  <div class="filters" id="filters"></div>
+  <div class="class-grid" id="classGrid"></div>
+</section>
+
+<section id="breath" class="breath-section">
+  <div class="breath-inner">
+    <div class="breath-copy"><span class="eyebrow light">BREATHING ROOM</span><h2>跟我做一次<br />4-7-8 呼吸</h2><p>吸气 4 秒，屏息 7 秒，呼气 8 秒。跟着光环的节奏，重复三轮。点击按钮开始或暂停。</p>
+      <div class="breath-controls"><button class="btn btn-main" id="breathBtn">开始练习 ▶</button><button class="btn btn-outline" id="resetBtn">重置</button></div>
+      <div class="breath-state"><span id="phaseName">准备就绪</span><b id="phaseCount">—</b><small id="cycleCount">已完成 0 / 3 轮</small></div>
+    </div>
+    <div class="breath-art"><div class="breath-ring" id="breathRing"><div class="breath-inner-ring"><span id="breathWord">吸 气</span></div></div><div class="orbit o1"></div><div class="orbit o2"></div></div>
+  </div>
+</section>
+
+<section id="studio" class="section studio-section">
+  <div class="section-head row"><div><span class="eyebrow">THE STUDIO</span><h2>一间有光的教室</h2></div><p>白墙、原木、落地窗与 42 盆绿植。点一点设施标签，看看它们的故事。</p></div>
+  <div class="studio-layout">
+    <div class="room" aria-label="CSS 绘制的瑜伽教室">
+      <div class="window"><div class="sunbeam"></div><div class="plant pl1">🌿</div><div class="plant pl2">🪴</div></div>
+      <div class="wall-shelf">🕯️ 📚 🏺</div>
+      <div class="floor"><div class="mat m1"></div><div class="mat m2"></div><div class="mat m3"></div><div class="mat m4"></div><div class="mat m5"></div></div>
+    </div>
+    <div class="spots" id="spots"></div>
+  </div>
+</section>
+
+<section id="book" class="book-section">
+  <div class="book-card">
+    <div class="book-copy"><span class="eyebrow">FIRST VISIT</span><h2>留一个位置<br />给今天的自己</h2><p>首次体验完全免费。我们会提前一天联系你，确认身体情况和适合的课程强度。</p><div class="book-meta"><span>📍 西湖区北山街 78 号</span><span>🕖 每日 7:00—21:00</span><span>🧘 8 人小班</span></div></div>
+    <form id="bookForm" novalidate>
+      <label>你的称呼<input name="name" placeholder="怎么称呼你？" required /></label>
+      <label>手机号<input name="phone" inputmode="numeric" placeholder="11 位手机号" required /></label>
+      <div class="form-row"><label>想体验的课程<select name="cls" id="clsSelect"></select></label><label>期望日期<input type="date" name="date" required /></label></div>
+      <div class="form-row"><label>时段<select name="time"><option>07:00 晨光</option><option>10:00 上午</option><option>14:00 午后</option><option>19:00 下班后</option></select></label><label>练习经验<select name="level"><option>完全新手</option><option>练过几次</option><option>规律练习中</option></select></label></div>
+      <label>身体情况备注<textarea name="note" rows="2" placeholder="比如：腰椎做过手术 / 孕期 20 周 / 无"></textarea></label>
+      <p class="err" id="err" role="alert"></p>
+      <button class="btn btn-main submit" type="submit">预约免费体验 <span>→</span></button>
+    </form>
+  </div>
+</section>
+</main>
+<footer><div class="brand"><span class="mark">❀</span><span><b>Bloom</b><small>盛开瑜伽</small></span></div><p>杭州市西湖区北山街 78 号 2F · 请提前 10 分钟到馆<br />© 2026 Bloom 盛开瑜伽 · 本页为演示模板</p></footer>
+<div class="toast" id="toast" role="status"></div>
+<script src="app.js"></script>
+</body>
+</html>

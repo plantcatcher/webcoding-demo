@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>回声谷音乐节 2026 · 三天的声音</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;700;900&family=Oswald:wght@500;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+<header class="nav" id="nav">
+  <a class="brand" href="#top"><span class="mark">◉</span><span><b>回声谷</b><small>ECHO VALLEY FEST</small></span></a>
+  <nav class="links" id="links"><a href="#lineup">阵容</a><a href="#stage">舞台</a><a href="#schedule">时间表</a><a href="#info">现场信息</a><a href="#tickets">购票</a></nav>
+  <button class="menu" id="menu" aria-label="菜单">☰</button>
+  <a href="#tickets" class="btn btn-primary nav-cta">立即购票 <span>→</span></a>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="hero-top">
+    <div class="date">09 / 18 — 09 / 20</div><div class="place">杭州 · 良渚 · 回声谷草地</div>
+  </div>
+  <h1 class="fest-title"><span>ECHO</span><span>VALLEY</span><span class="year">2026</span></h1>
+  <p class="fest-sub">三天的声音，一片草地，和二十组值得你站到最后的演出。</p>
+  <div class="hero-actions"><a href="#tickets" class="btn btn-primary">抢早鸟票 <span>→</span></a><a href="#lineup" class="btn btn-outline">查看完整阵容</a></div>
+  <div class="stage-scene" aria-hidden="true">
+    <div class="sky-glow"></div>
+    <div class="beam b1"></div><div class="beam b2"></div><div class="beam b3"></div><div class="beam b4"></div><div class="beam b5"></div>
+    <div class="moon"></div>
+    <div class="stage"><div class="screen"><span>ECHO</span></div><div class="speaker sp-l"></div><div class="speaker sp-r"></div></div>
+    <div class="crowd"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="equalizer" id="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  </div>
+</section>
+
+<section id="lineup" class="section lineup-section">
+  <div class="section-head row"><div><span class="eyebrow">// LINEUP 2026</span><h2>今年的阵容</h2></div><p>点开任意一组，听一段 30 秒的演示（模拟播放器）。</p></div>
+  <div class="day-tabs" id="dayTabs"></div>
+  <div class="artist-grid" id="artistGrid"></div>
+  <div class="player" id="player"><button class="play" id="playBtn">▶</button><div class="track"><b id="trackName">——</b><small id="trackInfo">选择一位艺人开始试听</small><div class="progress"><div id="progressFill"></div></div></div><span class="time" id="playTime">00:00</span></div>
+</section>
+
+<section id="stage" class="stage-section">
+  <div class="stage-inner"><div><span class="eyebrow">// THREE STAGES</span><h2>三座舞台，<br />三种心跳</h2><p>主舞台的烟花、森林舞台的虫鸣、电子帐篷的凌晨三点。你只需要决定：今晚在哪一站。</p></div>
+  <div class="stage-cards" id="stageCards"></div></div>
+</section>
+
+<section id="schedule" class="section schedule-section">
+  <div class="section-head"><span class="eyebrow">// TIMETABLE</span><h2>三天时间表</h2></div>
+  <div class="schedule" id="schedule"></div>
+</section>
+
+<section id="info" class="info-section">
+  <div class="info-inner"><div><span class="eyebrow">// GOOD TO KNOW</span><h2>来之前<br />先看这里</h2><p>草地、雨、人群、和一点点的混乱——这是音乐节的一部分。准备好，就能玩得更好。</p></div>
+  <div class="faq" id="faq"></div></div>
+</section>
+
+<section id="tickets" class="ticket-section">
+  <div class="section-head"><span class="eyebrow">// TICKETS</span><h2>选一张票，草地见</h2></div>
+  <div class="ticket-grid" id="ticketGrid"></div>
+  <p class="ticket-note">※ 所有票种均含入场手环与一份现场地图；儿童 1.2m 以下免票。</p>
+</section>
+</main>
+<footer><div class="brand"><span class="mark">◉</span><span><b>回声谷</b><small>ECHO VALLEY FEST</small></span></div><p>杭州市余杭区良渚文化村 · 2026.09.18—20<br />© 2026 回声谷音乐节 · 本页为演示模板</p></footer>
+<div class="toast" id="toast" role="status"></div>
+<script src="app.js"></script>
+</body>
+</html>

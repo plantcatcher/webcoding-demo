@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>麦秋手作烘焙 · 今天出炉了吗</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&family=Noto+Serif+SC:wght@700;900&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+<header class="nav" id="nav">
+  <a class="brand" href="#top"><span class="mark">🥐</span><span><b>麦秋</b><small>手作烘焙 ATELIER</small></span></a>
+  <nav class="links" id="links"><a href="#today">今日出炉</a><a href="#menu">面包菜单</a><a href="#story">我们的故事</a><a href="#cartAnchor">订单</a></nav>
+  <button class="menu" id="menu" aria-label="菜单">☰</button>
+  <div class="nav-right"><span class="oven-pill" id="ovenPill">🔥 下一炉 00:00</span><button class="cart-btn" id="cartBtn">🛒 <span id="cartCount">0</span></button></div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="hero-copy">
+    <div class="kicker">🥐 杭州 · 拱墅 · 每日现烤 · 当日售完即止</div>
+    <h1>面包要趁热，<br /><em>日子要慢慢。</em></h1>
+    <p class="lede">我们每天只做 300 个面包。没有隔夜货，没有预制面团，只有凌晨四点的面粉、黄油和一台有点旧的烤箱。</p>
+    <div class="hero-actions"><a href="#menu" class="btn btn-main">看看今天有什么 <span>→</span></a><a href="#story" class="btn btn-outline">为什么只做 300 个？</a></div>
+    <div class="hero-facts"><div><b data-count="300">0</b><span>每日限量</span></div><div><b data-count="6">0</b><span>年手工揉面</span></div><div><b data-count="48">0</b><span>小时鲜酵母慢发</span></div></div>
+  </div>
+  <div class="hero-art" aria-hidden="true">
+    <div class="board"><div class="board-title">TODAY'S BAKING</div><div class="board-line"><span>04:00</span><span>揉面</span></div><div class="board-line"><span>07:30</span><span>第一炉</span></div><div class="board-line"><span>10:00</span><span>可颂出炉</span></div><div class="board-line"><span>15:00</span><span>最后一炉</span></div><div class="board-chalk">今日份的幸福<br />正在发酵中 …</div></div>
+    <div class="croissant"><i class="c1"></i><i class="c2"></i><i class="c3"></i><i class="c4"></i><i class="c5"></i></div>
+    <div class="steam s1"></div><div class="steam s2"></div><div class="steam s3"></div>
+    <div class="flour f1"></div><div class="flour f2"></div><div class="flour f3"></div>
+    <div class="price-tag">¥ 18 <small>依然手作</small></div>
+  </div>
+</section>
+
+<section id="today" class="oven-section">
+  <div class="oven-copy"><span class="eyebrow">OVEN TIMER</span><h2>烤箱正在工作</h2><p>下一炉可颂还有多久？倒计时归零时可选购数量会自动补货。</p><div class="oven-status" id="ovenStatus">发酵中 · 面团温度 26℃</div></div>
+  <div class="oven-art"><div class="oven"><div class="oven-top"></div><div class="oven-window"><div class="tray"><div class="bread b1"></div><div class="bread b2"></div><div class="bread b3"></div></div><div class="heat h1"></div><div class="heat h2"></div></div><div class="oven-knobs"><i></i><i></i><i></i></div></div></div>
+  <div class="timer-box"><div class="timer-label">距离下一炉</div><div class="timer" id="timer">00:00:00</div><div class="timer-sub">每日 07:30 / 10:00 / 15:00 三炉</div><button class="mini-btn" id="notifyBtn">🔔 出炉提醒我</button></div>
+</section>
+
+<section id="menu" class="section">
+  <div class="section-head row"><div><span class="eyebrow">THE MENU</span><h2>今天烤这些</h2></div><p>点「加入篮子」即可下单，满 ¥68 同城免配送费。</p></div>
+  <div class="filters" id="filters"></div>
+  <div class="product-grid" id="productGrid"></div>
+</section>
+
+<section id="story" class="story-section">
+  <div class="story-inner"><div class="story-copy"><span class="eyebrow light">OUR STORY</span><h2>为什么<br />只做 300 个？</h2><p>因为揉面要一小时，整形要一小时，发酵要看天气和湿度。多做一百个，就要少睡一小时，而我们希望每个面包都被认真对待。</p><p>老板老周原先是程序员，现在每天凌晨四点起床。他说：代码可以回滚，面团不行。</p><button class="btn btn-outline light-btn" id="storyBtn">读完整故事 →</button><div class="story-extra" id="storyExtra">2019 年在拱墅一间 12㎡ 的车库开始，第一炉只烤了 18 个可颂，卖剩 6 个自己吃了。后来搬到现在的街角店，墙上的烤箱还是当年那台二手货。我们坚持不用预拌粉，不用隔夜面团，卖不完的当天打折清掉，绝不第二天再卖。</div></div>
+  <div class="story-art"><div class="jar j1"><span>面粉</span></div><div class="jar j2"><span>黄油</span></div><div class="jar j3"><span>酵母</span></div><div class="rolling-pin"></div><div class="dough"></div><div class="chef"><div class="chef-hat"></div><div class="chef-face"></div><div class="chef-body"></div></div></div></div>
+</section>
+
+<section class="reviews section"><div class="section-head"><span class="eyebrow">NOTES FROM YOU</span><h2>便签墙上的话</h2></div><div class="notes" id="notes"></div></section>
+
+<section id="cartAnchor" class="cart-section">
+  <div class="cart-card"><div><span class="eyebrow">YOUR BASKET</span><h2>你的面包篮子</h2><p>今日 16:00 前下单，可安排同城当日送达。满 ¥68 免配送费。</p></div>
+    <div class="cart-panel"><div id="cartItems" class="cart-items"><p class="empty">篮子还是空的，去挑几个刚出炉的吧 🥐</p></div><div class="cart-foot"><span>合计 <b id="cartTotal">¥0</b></span><button class="btn btn-main" id="checkoutBtn">去结算 <span>→</span></button></div></div>
+  </div>
+</section>
+</main>
+<footer><div class="brand"><span class="mark">🥐</span><span><b>麦秋</b><small>手作烘焙 ATELIER</small></span></div><p>杭州市拱墅区丽水路 129 号 · 07:00—18:00（售完即止）<br />© 2026 麦秋手作烘焙 · 本页为演示模板</p></footer>
+<div class="cart-drawer" id="drawer"><div class="drawer-head"><b>我的篮子</b><button id="closeDrawer">✕</button></div><div id="drawerItems"></div><div class="drawer-foot"><span>合计 <b id="drawerTotal">¥0</b></span><button class="btn btn-main" id="drawerCheckout">确认下单</button></div></div>
+<div class="overlay" id="overlay"></div>
+<div class="toast" id="toast" role="status"></div>
+<script src="app.js"></script>
+</body>
+</html>

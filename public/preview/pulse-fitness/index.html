@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>脉冲健身 · 训练数据中心</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div class="layout">
+<aside class="sidebar" id="sidebar">
+  <div class="logo"><span>⚡</span><div><b>脉冲健身</b><small>PULSE FITNESS</small></div></div>
+  <nav class="side-nav"><a class="active" href="#overview">◫ 训练总览</a><a href="#radar">◎ 力量分析</a><a href="#heatmap">▦ 打卡热力</a><a href="#schedule">▤ 课程排期</a><a href="#records">◷ 训练记录</a></nav>
+  <div class="side-goal"><span>本月目标</span><b>12 / 16 次</b><div class="bar"><i style="width:75%"></i></div><small>还差 4 次达成 💪</small></div>
+  <div class="side-user"><span>会</span><div><b>会员 · 阿哲</b><small>进阶训练者</small></div></div>
+</aside>
+
+<main class="main">
+<header class="topbar"><button class="hamburger" id="hamburger">☰</button><div><h1>训练总览</h1><p id="todayDate">——</p></div><div class="top-right"><button class="icon-btn" id="notifyBtn">🔔</button><div class="avatar">哲</div></div></header>
+
+<section id="overview"><div id="kpis" class="kpis"></div></section>
+
+<div class="grid">
+<section class="panel chart-panel">
+  <div class="panel-head"><div><h2>训练容量趋势</h2><p>近 8 周总容量（kg）× 组数</p></div><div class="tabs" id="chartTabs"><button class="active" data-t="volume">容量</button><button data-t="duration">时长</button></div></div>
+  <div class="chart-wrap"><svg viewBox="0 0 640 220" preserveAspectRatio="none"><defs><linearGradient id="barGrad" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ff6b4a"/><stop offset="1" stop-color="#ff6b4a" stop-opacity=".15"/></linearGradient></defs><g id="gridLines"></g><g id="bars"></g><path id="linePath" fill="none" stroke="#ffd166" stroke-width="2.5" stroke-linejoin="round"/><g id="lineDots"></g></svg></div>
+  <div class="chart-labels" id="chartLabels"></div>
+  <div id="chartTip" class="chart-tip">悬停柱子查看详细数据</div>
+</section>
+
+<section id="radar" class="panel radar-panel">
+  <div class="panel-head"><div><h2>力量分布雷达</h2><p>点击部位查看详细数据</p></div></div>
+  <div class="radar-wrap"><svg viewBox="0 0 320 300" id="radarSvg"><g id="radarGrid"></g><polygon id="radarShape" points="" fill="rgba(255,107,74,.22)" stroke="#ff6b4a" stroke-width="2"/><g id="radarPoints"></g><g id="radarLabels"></g></svg></div>
+  <div class="radar-info" id="radarInfo">选择雷达图上的部位查看详情</div>
+</section>
+
+<section id="heatmap" class="panel heatmap-panel">
+  <div class="panel-head"><div><h2>打卡热力图</h2><p>过去 12 周 · 颜色越亮练得越狠</p></div><span class="pill" id="streakPill">连续 6 天 🔥</span></div>
+  <div class="heatmap" id="heatmap"></div>
+  <div class="heat-legend"><span>少</span><i></i><i></i><i></i><i></i><span>多</span></div>
+</section>
+
+<section id="schedule" class="panel schedule-panel">
+  <div class="panel-head"><div><h2>本周课程排期</h2><p>点击课程卡片预约</p></div></div>
+  <div class="week-tabs" id="weekTabs"></div>
+  <div class="class-list" id="classList"></div>
+</section>
+
+<section id="records" class="panel records-panel">
+  <div class="panel-head"><div><h2>最近训练记录</h2><p>点击记录查看详情</p></div><button class="mini-btn" id="addBtn">+ 记一笔</button></div>
+  <div id="recordList" class="record-list"></div>
+  <div class="record-detail" id="recordDetail"></div>
+</section>
+
+<section class="panel body-panel">
+  <div class="panel-head"><div><h2>身体数据</h2><p>拖动滑杆记录今日状态</p></div></div>
+  <div id="bodyRows" class="body-rows"></div>
+  <div class="bmi"><div><span>体重</span><b id="weightVal">72 kg</b></div><div><span>身高</span><b>178 cm</b></div><div><span>BMI</span><b id="bmiVal">22.7</b></div></div>
+</section>
+</div>
+</main>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>萤火计划 · 让每个孩子都有灯可读</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&family=Noto+Serif+SC:wght@700;900&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+<header class="nav" id="nav">
+  <a class="brand" href="#top"><span class="mark">🕯️</span><span><b>萤火计划</b><small>HOPE RELAY</small></span></a>
+  <nav class="links" id="links"><a href="#project">项目</a><a href="#impact">改变什么</a><a href="#transparency">透明账本</a><a href="#stories">故事</a><a href="#donate">捐一盏灯</a></nav>
+  <button class="menu" id="menu" aria-label="菜单">☰</button>
+  <a href="#donate" class="btn btn-main nav-cta">捐一盏灯 <span>→</span></a>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="hero-copy">
+    <div class="kicker">✦ 公益众筹 · 第 3 期 · 云南山区乡村小学</div>
+    <h1>一盏灯，<br />可以照亮<em>多少个夜晚？</em></h1>
+    <p class="lede">在云南怒江的11 所乡村小学，还有 640 个孩子没有一盏能写作业的台灯。我们想 adapter 太阳能阅读灯，让他们夜晚的教室也能亮起来。</p>
+    <div class="hero-actions"><a href="#donate" class="btn btn-main">立即捐一盏灯 <span>→</span></a><a href="#transparency" class="btn btn-outline">看看钱去了哪里</a></div>
+    <div class="trust"><span>✅ 公募资格认证</span><span>🔍 每笔支出可查</span><span>📄 季度审计报告</span></div>
+  </div>
+  <div class="hero-art" aria-label="公益插画">
+    <div class="night"><div class="stars" id="stars"></div><div class="moon">🌙</div>
+      <div class="mountain m1"></div><div class="mountain m2"></div><div class="mountain m3"></div>
+      <div class="school"><div class="roof"></div><div class="wall"><div class="win w1"></div><div class="win w2"></div><div class="door"></div></div></div>
+      <div class="lamp"><div class="lamp-head"></div><div class="lamp-neck"></div><div class="lamp-base"></div><div class="light-cone"></div></div>
+      <div class="glow" id="heroGlow"></div>
+    </div>
+    <div class="floating-card fc1"><span>💡</span><div><b>已点亮 3,812 盏</b><small>来自 1,204 位捐赠人</small></div></div>
+    <div class="floating-card fc2"><span>📚</span><div><b>11 所乡村小学</b><small>覆盖 640 个孩子</small></div></div>
+  </div>
+</section>
+
+<section id="project" class="campaign-section">
+  <div class="campaign-card">
+    <div class="campaign-main"><span class="eyebrow">CAMPAIGN PROGRESS</span><h2>本期目标：再点亮 640 盏灯</h2><p>筹款将全部用于太阳能阅读灯的采购、运输与安装。每盏灯 68 元，可为孩子提供每天 4—6 小时的夜间阅读照明。</p><div class="amount"><b id="raised">¥0</b><span> / 目标 ¥43,520</span></div></div>
+    <div class="progress-wrap"><div class="ring" id="ring"><div class="ring-inner"><b id="ringPct">0%</b><small>已完成</small></div></div><div class="progress-side"><div><span>已筹</span><b id="raised2">¥0</b></div><div><span>捐赠人</span><b id="donors">1204 人</b></div><div><span>剩余</span><b id="days">18 天</b></div></div></div>
+  </div>
+  <div class="live-feed"><span class="live-dot"></span><b>刚刚</b><span id="feedText">——</span></div>
+</section>
+
+<section id="impact" class="section impact-section">
+  <div class="section-head"><span class="eyebrow">WHAT CHANGES</span><h2>68 元，具体改变什么？</h2></div>
+  <div class="impact-grid" id="impactGrid"></div>
+</section>
+
+<section id="transparency" class="ledger-section">
+  <div class="ledger-inner"><div class="ledger-copy"><span class="eyebrow light">TRANSPARENT LEDGER</span><h2>每一分钱，<br />都有去处。</h2><p>我们每月公布一次资金流水与项目照片。所有支出附发票编号，可来信索取扫描件。</p><button class="btn btn-outline light-btn" id="ledgerBtn">查看完整账本 ↓</button></div>
+  <div class="ledger-panel"><div class="ledger-tabs" id="ledgerTabs"></div><div class="ledger-list" id="ledgerList"></div></div></div>
+</section>
+
+<section id="stories" class="section stories-section">
+  <div class="section-head row"><div><span class="eyebrow">VOICES</span><h2>灯亮起来以后</h2></div><p>来自老师、孩子与志愿者的真实反馈（虚构演示文案）。</p></div>
+  <div class="stories" id="stories"></div>
+</section>
+
+<section id="donate" class="donate-section">
+  <div class="donate-card"><div class="donate-copy"><span class="eyebrow">LIGHT IT UP</span><h2>捐一盏灯，<br />或一个夜晚。</h2><p>你的捐赠将实时计入上方的进度条。留下名字，我们会把点亮照片寄给你。</p><div class="donate-perks"><span>💡 电子纪念证书</span><span>📷 点灯实景照片</span><span>🧾 可开具捐赠票据</span></div></div>
+    <form id="donateForm" novalidate>
+      <label>选择捐赠档位</label><div class="amounts" id="amounts"></div>
+      <label class="custom-amount">自定义金额（元）<input name="custom" type="number" min="1" placeholder="输入其他金额" /></label>
+      <div class="form-row"><label>你的称呼<input name="name" placeholder="匿名也可以" /></label><label>联系方式<input name="contact" placeholder="手机号或邮箱（选填）" /></label></div>
+      <label class="check"><input type="checkbox" name="anonymous" /> 匿名展示我的名字</label>
+      <p class="err" id="err" role="alert"></p>
+      <button class="btn btn-main submit" type="submit">确认捐赠 <b id="btnAmount">¥68</b> <span>→</span></button>
+    </form>
+  </div>
+</section>
+</main>
+<footer><div class="brand"><span class="mark">🕯️</span><span><b>萤火计划</b><small>HOPE RELAY</small></span></div><p>本页为公益众筹演示模板 · 项目与数据均为虚构<br />© 2026 萤火计划</p></footer>
+<div class="toast" id="toast" role="status"></div>
+<script src="app.js"></script>
+</body>
+</html>

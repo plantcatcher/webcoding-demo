@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>小彩虹儿童成长中心 · 温柔的儿科与成长陪伴</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&family=Noto+Serif+SC:wght@700;900&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+<header class="nav" id="nav">
+  <a class="brand" href="#top"><span class="brand-mark">🌈</span><span><b>小彩虹</b><small>儿童成长中心</small></span></a>
+  <nav class="links" id="links">
+    <a href="#services">服务项目</a><a href="#cloud">今日云朵</a><a href="#growth">成长刻度</a><a href="#team">医生团队</a><a href="#book">预约</a>
+  </nav>
+  <button class="menu" id="menu" aria-label="菜单">☰</button>
+  <a href="#book" class="btn btn-primary nav-cta">预约看诊 <span>→</span></a>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="hero-copy">
+    <div class="kicker"><span class="dot"></span> 杭州 · 滨江 · 儿童友好认证诊室</div>
+    <h1>让看病这件事，<br /><em>变得没那么可怕。</em></h1>
+    <p class="lede">不打针恐吓、不冷冰冰的诊室。我们把问诊变成一场游戏，把白衣变成彩虹色。从新生儿到青春期，陪孩子稳稳长大。</p>
+    <div class="hero-actions"><a href="#book" class="btn btn-primary">预约一次温柔就诊 <span>→</span></a><a href="#cloud" class="btn btn-ghost">看看今天的云朵 ▶</a></div>
+    <div class="stats"><div><b data-count="12">0</b><span>年儿童专科经验</span></div><div><b data-count="8600">0</b><span>个家庭的选择</span></div><div><b data-count="49">0</b><span>分家长口碑评分</span></div></div>
+  </div>
+  <div class="hero-art" aria-hidden="true">
+    <div class="sun"></div>
+    <div class="cloud c1"></div><div class="cloud c2"></div><div class="cloud c3"></div>
+    <div class="rainbow"><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="kid">
+      <div class="head"><span class="hair"></span><span class="eye left"></span><span class="eye right"></span><span class="smile"></span><span class="cheek l"></span><span class="cheek r"></span></div>
+      <div class="body"></div><div class="arm al"></div><div class="arm ar"></div><div class="leg ll"></div><div class="leg lr"></div>
+    </div>
+    <div class="float-card fc1"><span>🩺</span><b>听诊器先听心跳</b><small>不打针，先讲故事</small></div>
+    <div class="float-card fc2"><span>🧸</span><b>小熊陪诊员</b><small>今天值班：团团</small></div>
+  </div>
+</section>
+
+<section class="ticker"><div class="ticker-track"><span>🌤 今日全院无哭声记录已保持 6 天</span><span>🍓 草莓味口服补液盐到货啦</span><span>🎨 三楼绘画角本周主题：我眼中的身体</span><span>🌤 今日全院无哭声记录已保持 6 天</span><span>🍓 草莓味口服补液盐到货啦</span><span>🎨 三楼绘画角本周主题：我眼中的身体</span></div></section>
+
+<section id="services" class="section">
+  <div class="section-head"><div><span class="eyebrow">WHAT WE DO</span><h2>从新生儿到青春期，<br />每一步都有人陪。</h2></div><p>六个专科门诊，一套温柔流程。先安抚，再问诊，最后才是药。</p></div>
+  <div class="service-grid" id="serviceGrid"></div>
+</section>
+
+<section id="cloud" class="cloud-section">
+  <div class="cloud-copy"><span class="eyebrow light">TODAY'S CLOUD</span><h2>今天的心情云朵</h2><p>点一点飘在天上的云，看看预约排队、诊室温度和正在播放的动画。每 6 秒自动更新一次。</p><div class="cloud-stats" id="cloudStats"></div><small class="upd">最近更新 <span id="cloudTime">--:--:--</span></small></div>
+  <div class="cloud-sky" id="cloudSky"></div>
+</section>
+
+<section id="growth" class="section">
+  <div class="section-head"><div><span class="eyebrow">GROWTH</span><h2>成长刻度尺</h2></div><p>拖动滑杆，看看不同月龄的发育里程碑与我们的陪伴建议。</p></div>
+  <div class="growth-box">
+    <div class="growth-left">
+      <div class="age-row"><span>月龄</span><b id="ageVal">24 个月</b></div>
+      <input type="range" id="ageRange" min="0" max="180" value="24" aria-label="月龄" />
+      <div class="age-marks"><span>新生</span><span>1 岁</span><span>3 岁</span><span>6 岁</span><span>15 岁</span></div>
+      <div class="stage-tags" id="stageTags"></div>
+    </div>
+    <div class="growth-right"><div class="ruler" id="ruler"><div class="ruler-fill" id="rulerFill"></div><div class="ruler-marker" id="rulerMarker"></div></div><div class="milestone"><span class="m-icon">🧩</span><div><b id="mTitle">——</b><p id="mDesc">——</p><small id="mTip">——</small></div></div></div>
+  </div>
+</section>
+
+<section id="team" class="section team-section">
+  <div class="section-head"><div><span class="eyebrow">OUR TEAM</span><h2>会讲故事的医生们</h2></div><p>每位医生都有一个孩子专属的绰号，也都有让小朋友主动张开嘴的本事。</p></div>
+  <div class="team-grid" id="teamGrid"></div>
+</section>
+
+<section id="book" class="book-section">
+  <div class="book-card">
+    <div><span class="eyebrow">MAKE A VISIT</span><h2>预约一次<br />不害怕的就诊</h2><p>提交后 30 分钟内会有护士姐姐电话确认。第一次到访赠送小熊贴纸一枚。</p><div class="book-perks"><span>🕑 30 分钟确认</span><span>🧸 首诊小礼物</span><span>🚗 院内免费停车</span></div></div>
+    <form id="bookForm" novalidate>
+      <label>家长称呼<input name="name" placeholder="例如：糖糖妈妈" required /></label>
+      <label>手机号<input name="phone" inputmode="numeric" placeholder="11 位手机号" required /></label>
+      <div class="form-row"><label>孩子月龄<input name="age" type="number" min="0" max="216" placeholder="例如：24" required /></label><label>就诊日期<input name="date" type="date" required /></label></div>
+      <label>想看的方向<select name="dept" id="deptSelect"></select></label>
+      <label>想告诉我们的话<textarea name="note" rows="3" placeholder="比如：孩子怕听诊器，想先见见小熊……"></textarea></label>
+      <p class="form-error" id="formError" role="alert"></p>
+      <button class="btn btn-primary submit" type="submit">送出预约 <span>→</span></button>
+    </form>
+  </div>
+</section>
+</main>
+<footer><div class="brand"><span class="brand-mark">🌈</span><span><b>小彩虹</b><small>儿童成长中心</small></span></div><p>杭州市滨江区江晖路 1818 号 · 周一至周日 8:30—18:00<br />© 2026 小彩虹儿童成长中心 · 本页为演示模板</p></footer>
+<div class="toast" id="toast" role="status"></div>
+<script src="app.js"></script>
+</body>
+</html>
