@@ -1,62 +1,65 @@
 ---
-import { CATEGORIES, KIND_LABELS } from '../consts';
-import type { Template } from '../data/templates';
+import { getLocaleFromUrl, getCopy, urlFor } from '../i18n';
+import { kindLabel } from '../i18n/labels';
+import { displayOf, type Template } from '../data/templates';
 
 interface Props {
   template: Template;
 }
 
+const locale = getLocaleFromUrl(Astro.url);
+const copy = getCopy(locale);
 const { template } = Astro.props;
-const categoryLabel = CATEGORIES[template.category];
+const d = displayOf(template, locale);
 ---
 
 <article
   class="group overflow-hidden rounded-xl border border-slate-200 bg-white transition-shadow hover:shadow-lg"
   data-category={template.category}
   data-kind={template.kind}
-  data-tags={template.tags.join(',')}
+  data-tags={d.tags.join(',')}
   data-style={template.style ?? ''}
-  data-search={`${template.title} ${template.description} ${template.tags.join(' ')}`.toLowerCase()}
+  data-search={`${d.title} ${d.description} ${d.tags.join(' ')}`.toLowerCase()}
 >
-  <a href={`/templates/${template.slug}/`} class="block">
+  <a href={urlFor(`/templates/${template.slug}/`, locale)} class="block">
     <div class="relative aspect-[16/10] overflow-hidden bg-slate-100">
       <img
         src={template.coverUrl}
-        alt={`${template.title} 预览图`}
+        alt={copy.card.coverAlt.replace('{title}', d.title)}
         loading="lazy"
         class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
         onerror="this.style.display='none'"
       />
       <span class="absolute left-2 top-2 rounded-full bg-emerald-500/90 px-2 py-0.5 text-xs font-medium text-white">
-        免费
+        {copy.card.free}
       </span>
       {
         template.kind === 'slides' && (
           <span class="absolute bottom-2 left-2 rounded-full bg-ink/80 px-2 py-0.5 text-xs font-medium text-white backdrop-blur">
-            {template.slides ?? ''} 页幻灯片
+            {copy.card.slidesCount.replace('{count}', String(template.slides ?? ''))}
           </span>
         )
       }
       {
         template.featured && (
           <span class="absolute right-2 top-2 rounded-full bg-amber-400/95 px-2 py-0.5 text-xs font-medium text-amber-950">
-            精选
+            {copy.card.featured}
           </span>
         )
       }
     </div>
     <div class="p-4">
       <div class="flex items-center justify-between gap-2">
-        <h3 class="font-semibold text-ink group-hover:text-brand">{template.title}</h3>
+        <h3 class="font-semibold text-ink group-hover:text-brand">{d.title}</h3>
         <span class="shrink-0 rounded bg-slate-100 px-2 py-0.5 text-xs text-ink-soft">
-          {KIND_LABELS[template.kind]}
+          {kindLabel(template.kind, locale)}
         </span>
       </div>
-      <p class="mt-1.5 line-clamp-2 text-sm text-ink-soft">{template.description}</p>
+      <p class="mt-1.5 line-clamp-2 text-sm text-ink-soft">{d.description}</p>
       {
-        template.tags.length > 0 && (
+        d.tags.length > 0 && (
           <ul class="mt-2.5 flex flex-wrap gap-1.5">
-            {template.tags.slice(0, 4).map((tag) => (
+            {d.tags.slice(0, 4).map((tag) => (
               <li class="rounded-full bg-slate-50 px-2 py-0.5 text-xs text-slate-500 ring-1 ring-slate-200">
                 {tag}
               </li>

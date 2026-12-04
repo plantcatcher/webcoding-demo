@@ -1,0 +1,16 @@
+---
+import TemplateDetailView from '../../../views/TemplateDetailView.astro';
+import { getAllTemplates, type Template } from '../../../data/templates';
+
+export function getStaticPaths() {
+  return getAllTemplates().map((t) => ({ params: { slug: t.slug }, props: { template: t } }));
+}
+
+interface Props {
+  template: Template;
+}
+
+const { template } = Astro.props;
+---
+
+<TemplateDetailView template={template} />

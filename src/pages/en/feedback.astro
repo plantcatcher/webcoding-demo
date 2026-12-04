@@ -1,0 +1,168 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { GITHUB_REPO } from '../../consts';
+import Toast from '../../components/Toast.astro';
+
+const topics = ['Template suggestion', 'Bug report', 'Content corrections', 'Partnership inquiry', 'Other'];
+---
+
+<BaseLayout
+  title="Feedback"
+  description="Tell us which templates you'd like to see, problems you've hit, or ideas for improvement. Every message gets read."
+>
+  <div class="mx-auto grid max-w-6xl gap-10 px-4 py-12 sm:px-6 lg:grid-cols-[1fr_320px]">
+    <section>
+      <span class="text-xs font-semibold uppercase tracking-[.2em] text-brand">Feedback</span>
+      <h1 class="mt-3 text-4xl font-bold tracking-tight text-ink">Your input becomes the next improvement</h1>
+      <p class="mt-4 max-w-2xl text-ink-soft">
+        Tell us which templates you want, what problems you've hit, or anything that would make WebCoding
+        better. Feedback goes straight onto the team's to-do list, and we usually reply within a week.
+      </p>
+
+      <form id="feedback-form" class="mt-8 space-y-5 rounded-2xl border border-slate-200 bg-white p-6 sm:p-8" novalidate>
+        <div>
+          <label for="topic" class="block text-sm font-medium text-ink">Feedback type <span class="text-rose-500">*</span></label>
+          <div class="mt-2 flex flex-wrap gap-2" id="topic-group">
+            {topics.map((t, i) => (
+              <button
+                type="button"
+                data-topic={t}
+                class:list={[
+                  'rounded-full border px-4 py-1.5 text-sm transition-colors',
+                  i === 0 ? 'border-brand bg-brand-soft font-medium text-brand' : 'border-slate-200 text-ink-soft hover:border-brand',
+                ]}
+              >{t}</button>
+            ))}
+          </div>
+        </div>
+
+        <div class="grid gap-5 sm:grid-cols-2">
+          <div>
+            <label for="name" class="block text-sm font-medium text-ink">What should we call you</label>
+            <input id="name" type="text" placeholder="Optional" class="mt-2 w-full rounded-xl border border-slate-200 bg-paper/50 px-4 py-2.5 text-sm outline-none transition-colors focus:border-brand focus:bg-white focus:ring-2 focus:ring-brand/15" />
+          </div>
+          <div>
+            <label for="contact" class="block text-sm font-medium text-ink">Contact info</label>
+            <input id="contact" type="text" placeholder="Email / social handle, optional" class="mt-2 w-full rounded-xl border border-slate-200 bg-paper/50 px-4 py-2.5 text-sm outline-none transition-colors focus:border-brand focus:bg-white focus:ring-2 focus:ring-brand/15" />
+          </div>
+        </div>
+
+        <div>
+          <label for="message" class="block text-sm font-medium text-ink">Details <span class="text-rose-500">*</span></label>
+          <textarea id="message" rows="6" placeholder="e.g. I'd love a therapy-appointment page template / a button is misaligned on mobile in one of the templates…" class="mt-2 w-full resize-y rounded-xl border border-slate-200 bg-paper/50 px-4 py-3 text-sm outline-none transition-colors focus:border-brand focus:bg-white focus:ring-2 focus:ring-brand/15"></textarea>
+          <div class="mt-1 flex justify-between text-xs text-slate-400">
+            <span id="form-error" class="text-rose-500"></span>
+            <span id="char-count">0 / 1000</span>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <button type="submit" class="rounded-full bg-brand px-6 py-2.5 text-sm font-medium text-white transition-colors hover:bg-indigo-700">
+            Generate feedback summary
+          </button>
+          <span class="text-xs text-ink-soft">You can paste the summary into a GitHub Issue, or email it to us directly.</span>
+        </div>
+      </form>
+
+      <div id="result" class="mt-6 hidden rounded-2xl border border-emerald-200 bg-emerald-50/60 p-6">
+        <h2 class="font-semibold text-emerald-900">Feedback summary generated ✓</h2>
+        <p class="mt-1 text-sm text-emerald-800">Copy the content below and paste it into a GitHub Issue or an email.</p>
+        <pre id="result-text" class="mt-4 max-h-72 overflow-auto whitespace-pre-wrap rounded-xl border border-emerald-200 bg-white p-4 text-sm leading-relaxed text-ink-soft"></pre>
+        <div class="mt-4 flex flex-wrap gap-3">
+          <button id="copy-summary" type="button" class="rounded-full bg-ink px-5 py-2 text-sm font-medium text-white hover:opacity-85">Copy summary</button>
+          <a id="github-issue" href="#" target="_blank" rel="noopener" class="rounded-full border border-slate-300 px-5 py-2 text-sm font-medium text-ink hover:border-brand hover:text-brand">Open a GitHub Issue ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <aside class="space-y-5">
+      <div class="rounded-2xl border border-slate-200 bg-white p-6">
+        <h2 class="font-semibold text-ink">Reach us directly</h2>
+        <dl class="mt-4 space-y-3 text-sm">
+          <div>
+            <dt class="text-xs text-slate-400">GitHub Issues</dt>
+            <dd class="mt-0.5"><a href={`${GITHUB_REPO}/issues`} rel="noopener" class="text-brand hover:underline">Open an issue ↗</a></dd>
+          </div>
+          <div>
+            <dt class="text-xs text-slate-400">Email</dt>
+            <dd class="mt-0.5 text-ink-soft">hello@webcoding.com.cn</dd>
+          </div>
+          <div>
+            <dt class="text-xs text-slate-400">Response time</dt>
+            <dd class="mt-0.5 text-ink-soft">Usually 3–7 business days</dd>
+          </div>
+        </dl>
+      </div>
+      <div class="rounded-2xl bg-brand-soft p-6">
+        <h2 class="font-semibold text-ink">What happens to your feedback?</h2>
+        <ol class="mt-4 space-y-3 text-sm text-ink-soft">
+          <li><b class="text-brand">1.</b> The team reads feedback in a weekly batch</li>
+          <li><b class="text-brand">2.</b> Items are prioritized by impact and cost</li>
+          <li><b class="text-brand">3.</b> Progress is published in the changelog</li>
+        </ol>
+      </div>
+    </aside>
+  </div>
+  <Toast />
+</BaseLayout>
+
+<script>
+  const form = document.getElementById('feedback-form') as HTMLFormElement;
+  const message = document.getElementById('message') as HTMLTextAreaElement;
+  const count = document.getElementById('char-count')!;
+  const error = document.getElementById('form-error')!;
+  const result = document.getElementById('result')!;
+  const resultText = document.getElementById('result-text')!;
+  const issueLink = document.getElementById('github-issue') as HTMLAnchorElement;
+  let topic = 'Template suggestion';
+
+  const topicBtns = document.querySelectorAll<HTMLButtonElement>('#topic-group [data-topic]');
+  topicBtns.forEach((btn) => btn.addEventListener('click', () => {
+    topic = btn.dataset.topic ?? 'Template suggestion';
+    topicBtns.forEach((b) => {
+      const active = b === btn;
+      b.classList.toggle('border-brand', active);
+      b.classList.toggle('bg-brand-soft', active);
+      b.classList.toggle('font-medium', active);
+      b.classList.toggle('text-brand', active);
+      b.classList.toggle('border-slate-200', !active);
+    });
+  }));
+
+  message.addEventListener('input', () => {
+    count.textContent = `${message.value.length} / 1000`;
+    error.textContent = '';
+  });
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (message.value.trim().length < 10) {
+      error.textContent = 'Please write at least 10 characters so we understand what you mean.';
+      message.focus();
+      return;
+    }
+    const name = (document.getElementById('name') as HTMLInputElement).value.trim();
+    const contact = (document.getElementById('contact') as HTMLInputElement).value.trim();
+    const summary = [
+      `[${topic}] WebCoding feedback`,
+      '',
+      message.value.trim(),
+      '',
+      `—— ${name || 'Anonymous'}${contact ? ` (${contact})` : ''}`,
+      `Submitted: ${new Date().toLocaleString('en-US')}`,
+    ].join('\n');
+    resultText.textContent = summary;
+    issueLink.href = `https://github.com/plantcatcher/webcoding-demo/issues/new?title=${encodeURIComponent(`[${topic}] User feedback`)}&body=${encodeURIComponent(summary)}`;
+    result.classList.remove('hidden');
+    result.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
+
+  document.getElementById('copy-summary')?.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(resultText.textContent ?? '');
+      window.dispatchEvent(new CustomEvent('webcoding-toast', { detail: 'Feedback summary copied' }));
+    } catch {
+      window.dispatchEvent(new CustomEvent('webcoding-toast', { detail: 'Copy failed — please select the text manually' }));
+    }
+  });
+</script>

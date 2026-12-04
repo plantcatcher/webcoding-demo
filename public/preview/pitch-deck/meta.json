@@ -23,5 +23,16 @@
   "createdAt": "2026-12-02",
   "featured": true,
   "status": "published",
-  "style": "business"
+  "style": "business",
+  "title_en": "Norstar Labs · Fundraising Pitch Deck PPT",
+  "description_en": "A 12-slide fundraising pitch deck in deep-blue investment-banking style: market pain points, product solution, product demo, business model, growth data, customer cases, competitive landscape, team and use of funds. Keyboard navigation, click-to-advance and global overview included.",
+  "tags_en": [
+    "Slides",
+    "Pitch Deck",
+    "Fundraising",
+    "Business Plan",
+    "Deep Blue Tech",
+    "Data Visualization"
+  ],
+  "prompt_en": "Using pure HTML/CSS/JS (no frameworks or build tools, three files: index.html / style.css / app.js, no external resources except Google Fonts, no external images), build a 16:9 browser-based fundraising pitch deck for the fictional company \"Norstar Labs — NORSTAR LABS\", an enterprise AI data-analytics platform, all copy in English, 12 slides total. Overall style: deep-blue investment-banking aesthetic — base #071225, supporting bright blue #5b8cff / teal #38d6d0 / gold #f5c86b, thin borders rgba(146,172,220,.16), DM Sans for numerals + Inter for body text, cover and closing pages with large radial glows and grid textures. Technical requirements: fixed centered stage, slide container width min(100%, (100vh-40px)*16/9) preserving 16:9; all .slide elements absolutely stacked, only .active fades in via opacity/transform; per-slide elements stagger in with .reveal and d1/d2/d3 delays, respecting prefers-reduced-motion. Interactions: bottom control bar with prev/next/page-number/overview buttons; keyboard ← → Space Home End navigation; clicking the left half of a slide goes back, right half advances; G key opens an overview grid for click-to-jump, ESC closes; bottom progress bar grows with page count, page number bottom-right. 12 slides: 1 Cover (brand mark + gradient headline \"Turn Every Byte of Data Into a Growth Engine\" + funding round/amount/date); 2 Agenda (4 chapter cards); 3 Market Pain (three big-number cards: 83% of enterprises can't use their data / 6.4-day decision cycles / $12B market + cyan conclusion bar on the left); 4 Solution (four-step flow: connect data → AI insights → action recommendations → continuous evolution + dual cards for core capabilities / differentiation moats); 5 Product Demo (macOS-style window, user asks \"Why did East region sales drop last Friday?\" + AI answers with root causes and a CSS bar chart + 8 seconds vs 6.4 days comparison); 6 Business Model (three revenue-tier cards — subscription / private deployment / value-added services — with proportion bars + 4 metrics for ARR/growth/renewal/payback); 7 Growth Data (7-quarter ARR gradient bar chart + sidebar for customer count/DAU/NPS); 8 Customer Cases (3 case cards with fictional client names, quotes and outcome tags); 9 Competitive Matrix (three-column comparison table: traditional BI / general-purpose LLMs / Norstar, Norstar column highlighted in teal); 10 Team (4 member cards with circular gradient-letter avatars, names and titles, career highlights); 11 Use of Funds (allocation proportion bars + 18-month three-phase milestone timeline); 12 Closing (\"Together, let's turn data into decision power\" + contact info + thank-you Q&A). Responsive: container scales proportionally on small screens, overview becomes two columns, control bar fixed at bottom."
 }

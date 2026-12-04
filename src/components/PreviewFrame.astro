@@ -1,10 +1,12 @@
 ---
-import { copy } from '../content/copy';
+import { getLocaleFromUrl, getCopy } from '../i18n';
 
 interface Props {
   src: string;
 }
 
+const locale = getLocaleFromUrl(Astro.url);
+const copy = getCopy(locale);
 const { src } = Astro.props;
 const sizes = [
   { key: 'desktop', label: copy.detail.sizes.desktop, width: '100%' },

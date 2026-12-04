@@ -1,0 +1,25 @@
+---
+import CategoryView from '../../../views/CategoryView.astro';
+import { getAllTemplates } from '../../../data/templates';
+import { CATEGORIES, type Category } from '../../../consts';
+
+export function getStaticPaths() {
+  const all = getAllTemplates();
+  return (Object.keys(CATEGORIES) as Category[]).map((cat) => ({
+    params: { category: cat },
+    props: {
+      category: cat,
+      templates: all.filter((t) => t.category === cat),
+    },
+  }));
+}
+
+interface Props {
+  category: Category;
+  templates: ReturnType<typeof getAllTemplates>;
+}
+
+const { category, templates } = Astro.props;
+---
+
+<CategoryView category={category} templates={templates} />

@@ -1,0 +1,133 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { FAQ_EN } from '../../data/site-en';
+import { GITHUB_REPO } from '../../consts';
+
+const toc = [
+  { id: 'start', label: 'Quick start' },
+  { id: 'templates', label: 'Using templates' },
+  { id: 'slides', label: 'Presentations' },
+  { id: 'prompt', label: 'AI prompts' },
+  { id: 'contribute', label: 'Submit a template' },
+  { id: 'faq', label: 'FAQ' },
+];
+---
+
+<BaseLayout
+  title="Documentation"
+  description="WebCoding docs: get started in 3 minutes — download templates, use browser-based slide decks, copy AI prompts and submit your own template."
+>
+  <div class="mx-auto grid max-w-6xl gap-10 px-4 py-12 sm:px-6 lg:grid-cols-[200px_1fr]">
+    <!-- Side table of contents -->
+    <aside class="hidden lg:block">
+      <nav class="sticky top-24 space-y-1" aria-label="Documentation contents">
+        <div class="mb-3 text-xs font-semibold uppercase tracking-widest text-slate-400">Contents</div>
+        {toc.map((t) => (
+          <a href={`#${t.id}`} class="block rounded-lg px-3 py-2 text-sm text-ink-soft transition-colors hover:bg-brand-soft hover:text-brand">
+            {t.label}
+          </a>
+        ))}
+      </nav>
+    </aside>
+
+    <div class="min-w-0 max-w-3xl">
+      <span class="text-xs font-semibold uppercase tracking-[.2em] text-brand">Documentation</span>
+      <h1 class="mt-3 text-4xl font-bold tracking-tight text-ink">Documentation</h1>
+      <p class="mt-4 text-lg text-ink-soft">From download to customization — up and running with WebCoding in 3 minutes.</p>
+
+      <section id="start" class="mt-12 scroll-mt-24">
+        <h2 class="text-2xl font-bold text-ink">Quick start</h2>
+        <p class="mt-3 leading-relaxed text-ink-soft">No account to register, no tools to install.</p>
+        <ol class="mt-5 space-y-3">
+          {[
+            'Open any template detail page and check the live preview first.',
+            'Click "Download ZIP" and unzip it into a folder.',
+            'Double-click index.html inside the folder — the template opens in your browser.',
+          ].map((step, i) => (
+            <li class="flex gap-3 rounded-xl border border-slate-200 bg-white p-4">
+              <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-brand text-sm font-medium text-white">{i + 1}</span>
+              <span class="text-sm text-ink-soft">{step}</span>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section id="templates" class="mt-12 scroll-mt-24">
+        <h2 class="text-2xl font-bold text-ink">Using web templates</h2>
+        <div class="mt-4 space-y-4 leading-relaxed text-ink-soft">
+          <p>Templates are written in plain HTML / CSS / JavaScript with no build step. Just open them in your editor and start editing:</p>
+          <ul class="ml-5 list-disc space-y-2">
+            <li>Edit text: search the HTML for the demo copy and replace it with your own.</li>
+            <li>Change colors: open style.css and edit the CSS variables at the top (e.g. <code class="rounded bg-slate-100 px-1">--color-brand</code>).</li>
+            <li>Add pages: duplicate an HTML file, or add sections inside the existing page.</li>
+          </ul>
+          <p>The preview frame on detail pages switches between desktop, tablet and mobile widths, so you can compare your edits against responsive behavior.</p>
+        </div>
+      </section>
+
+      <section id="slides" class="mt-12 scroll-mt-24">
+        <h2 class="text-2xl font-bold text-ink">Presentation (PPT) templates</h2>
+        <div class="mt-4 rounded-xl border border-indigo-200 bg-indigo-50/60 p-5">
+          <p class="text-sm leading-relaxed text-ink">Browser-based slides can be presented right on the detail page, or downloaded and opened locally.</p>
+          <ul class="mt-3 space-y-2 text-sm text-ink-soft">
+            <li>↔ or spacebar: next / previous page</li>
+            <li>Click the left / right half of the slide: previous / next page</li>
+            <li>Home / End: jump to first / last page</li>
+            <li>G: open the slide overview and jump to any page; Esc closes it</li>
+          </ul>
+        </div>
+        <p class="mt-4 leading-relaxed text-ink-soft">
+          Every PPT template offers two downloads:
+        </p>
+        <ul class="mt-2 list-disc space-y-2 text-ink-soft">
+          <li><strong>Download PPTX</strong>: a standard PowerPoint file you can open in PowerPoint / WPS and edit directly — text, shapes and colors. Layout matches the web version, with built-in fade page transitions and cascading entrance animations (click anywhere during the slideshow and the elements fade in one by one). Interactive quizzes and light effects are web-only and not included.</li>
+          <li><strong>Download web ZIP</strong>: pure HTML/CSS/JS source with full animations and interactivity — ideal for web presentations and AI rebuilds.</li>
+        </ul>
+      </section>
+
+      <section id="prompt" class="mt-12 scroll-mt-24">
+        <h2 class="text-2xl font-bold text-ink">AI rebuild prompts</h2>
+        <p class="mt-3 leading-relaxed text-ink-soft">
+          Every template ships with a prompt written for AI, describing its layout, colors, motion and interaction details. How to use it:
+        </p>
+        <ol class="mt-4 space-y-2 text-ink-soft">
+          <li>1. Click "Copy prompt" on the detail page.</li>
+          <li>2. Paste it into Claude or ChatGPT, adding your specific needs — for example, "change the primary color to our brand green and rewrite the copy for healthcare."</li>
+          <li>3. Let the AI generate the code, save it as the three files, and open it in your browser.</li>
+        </ol>
+      </section>
+
+      <section id="contribute" class="mt-12 scroll-mt-24">
+        <h2 class="text-2xl font-bold text-ink">Submit your own template</h2>
+        <div class="mt-4 rounded-xl border border-slate-200 bg-white p-6">
+          <ol class="space-y-3 text-sm text-ink-soft">
+            <li>1. Fork the <a href={GITHUB_REPO} rel="noopener" class="text-brand hover:underline">GitHub repo</a> and copy <code class="rounded bg-slate-100 px-1">public/preview/_template/</code> into a new directory.</li>
+            <li>2. Build the template with zero-dependency HTML / CSS / JS and fill in meta.json (title, description, category, prompt, etc.).</li>
+            <li>3. Run npm run thumbs locally to generate the cover, and npm run build to confirm the build passes.</li>
+            <li>4. Open a Pull Request — we review it against the <a href="/en/quality/" class="text-brand hover:underline">quality checklist</a>.</li>
+          </ol>
+        </div>
+      </section>
+
+      <section id="faq" class="mt-12 scroll-mt-24">
+        <h2 class="text-2xl font-bold text-ink">Frequently asked questions</h2>
+        <div class="mt-5 space-y-3">
+          {FAQ_EN.map((item) => (
+            <details class="group rounded-xl border border-slate-200 bg-white">
+              <summary class="flex cursor-pointer items-center justify-between gap-4 p-4 text-sm font-medium text-ink marker:hidden">
+                {item.q}
+                <span class="text-slate-400 transition-transform group-open:rotate-45">+</span>
+              </summary>
+              <p class="border-t border-slate-100 px-4 py-4 text-sm leading-relaxed text-ink-soft">{item.a}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+
+      <div class="mt-12 rounded-xl bg-brand-soft p-6 text-center">
+        <p class="text-sm text-ink">Didn't find your answer?</p>
+        <a href="/en/feedback/" class="mt-2 inline-block text-sm font-medium text-brand hover:underline">Tell us on the feedback page →</a>
+      </div>
+    </div>
+  </div>
+</BaseLayout>

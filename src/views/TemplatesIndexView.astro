@@ -1,0 +1,240 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import TemplateCard from '../components/TemplateCard.astro';
+import { getAllTemplates } from '../data/templates';
+import { CATEGORIES, FILTERS, STYLES, type Category, type Style } from '../consts';
+import { getLocaleFromUrl, getCopy } from '../i18n';
+import { categoryLabel, styleLabel, filterLabels } from '../i18n/labels';
+
+const locale = getLocaleFromUrl(Astro.url);
+const copy = getCopy(locale);
+
+const templates = getAllTemplates();
+const cats = [...new Set(templates.map((t) => t.category))];
+// 实际存在模板 styles，按模板数降序
+const styleCounts = new Map<string, number>();
+templates.forEach((t) => {
+  if (t.style) styleCounts.set(t.style, (styleCounts.get(t.style) ?? 0) + 1);
+});
+const usedStyles = [...styleCounts.entries()]
+  .filter(([key]) => key in STYLES)
+  .sort((a, b) => b[1] - a[1])
+  .map(([key, count]) => ({ key, count, label: styleLabel(key as Style, locale) }));
+const kindLabels = filterLabels(locale);
+---
+
+<BaseLayout title={copy.nav.templates}>
+  <section class="mx-auto max-w-6xl px-4 py-12 sm:px-6">
+    <div class="flex flex-wrap items-end justify-between gap-4">
+      <div>
+        <h1 class="text-3xl font-bold text-ink">{copy.sections.allTemplates}</h1>
+        <p class="mt-2 text-sm text-ink-soft">{copy.templatesPage.count.replace('{count}', String(templates.length))}</p>
+      </div>
+      <!-- 搜索框 -->
+      <div class="relative w-full sm:w-72">
+        <svg
+          class="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400"
+          fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"
+        >
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 10.5a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z" />
+        </svg>
+        <input
+          id="search-input"
+          type="search"
+          placeholder={copy.templatesPage.searchPlaceholder}
+          autocomplete="off"
+          class="w-full rounded-full border border-slate-200 bg-white py-2 pl-9 pr-9 text-sm text-ink placeholder:text-slate-400 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20"
+        />
+        <button
+          id="search-clear"
+          type="button"
+          aria-label={copy.templatesPage.clearSearch}
+          class="absolute right-2.5 top-1/2 hidden h-5 w-5 -translate-y-1/2 rounded-full bg-slate-200 text-xs text-slate-500 hover:bg-slate-300"
+        >
+          ✕
+        </button>
+      </div>
+    </div>
+
+    <!-- 类型切换 -->
+    <div class="mt-6 flex flex-wrap items-center gap-2" role="group" aria-label={copy.filter.kind}>
+      {
+        FILTERS.map((f, i) => (
+          <button
+            type="button"
+            data-kind={f.key}
+            class:list={[
+              'kind-btn rounded-full px-4 py-1.5 text-sm transition-colors',
+              i === 0 ? 'bg-ink text-white' : 'bg-slate-100 text-ink-soft hover:bg-slate-200',
+            ]}
+          >
+            {kindLabels[f.key]}
+            <span class="ml-1 opacity-60">
+              {f.key === 'all' ? templates.length : templates.filter((t) => t.kind === f.key).length}
+            </span>
+          </button>
+        ))
+      }
+    </div>
+
+    <!-- 分类筛选 -->
+    <div class="mt-3 flex flex-wrap items-center gap-2" id="filter-bar" role="group" aria-label={copy.filter.hint}>
+      <span class="mr-1 text-xs text-slate-400">{copy.filter.hint}：</span>
+      <button
+        type="button"
+        data-filter="all"
+        class="filter-btn rounded-full bg-brand px-4 py-1.5 text-sm text-white"
+      >
+        {copy.filter.all}
+      </button>
+      {
+        cats.map((c) => (
+          <button
+            type="button"
+            data-filter={c}
+            class="filter-btn rounded-full bg-slate-100 px-4 py-1.5 text-sm text-ink-soft transition-colors hover:bg-slate-200"
+          >
+            {categoryLabel(c as Category, locale)}
+          </button>
+        ))
+      }
+    </div>
+
+    <!-- 风格筛选（仅演示文稿有风格元数据） -->
+    <div class="mt-3 flex flex-wrap items-center gap-2" id="style-bar" role="group" aria-label={copy.filter.styleHint}>
+      <span class="mr-1 text-xs text-slate-400">{copy.filter.styleHint}：</span>
+      <button
+        type="button"
+        data-style="all"
+        class="style-btn rounded-full bg-violet-600 px-3.5 py-1 text-sm text-white"
+      >
+        {copy.filter.allStyles}
+      </button>
+      {
+        usedStyles.map((s) => (
+          <button
+            type="button"
+            data-style={s.key}
+            class="style-btn rounded-full bg-slate-100 px-3.5 py-1 text-sm text-ink-soft transition-colors hover:bg-slate-200"
+          >
+            {s.label}
+            <span class="ml-0.5 opacity-60">{s.count}</span>
+          </button>
+        ))
+      }
+    </div>
+
+    <div class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3" id="template-grid">
+      {templates.map((t) => <TemplateCard template={t} />)}
+    </div>
+    <div id="empty-hint" class="hidden py-12 text-center">
+      <p class="text-ink-soft">{copy.templatesPage.empty}</p>
+      <button id="reset-all" type="button" class="mt-3 rounded-full bg-slate-100 px-4 py-1.5 text-sm text-ink-soft hover:bg-slate-200">
+        {copy.templatesPage.reset}
+      </button>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const btns = document.querySelectorAll<HTMLButtonElement>('.filter-btn');
+  const kindBtns = document.querySelectorAll<HTMLButtonElement>('.kind-btn');
+  const styleBtns = document.querySelectorAll<HTMLButtonElement>('.style-btn');
+  const cards = document.querySelectorAll<HTMLElement>('#template-grid article');
+  const emptyHint = document.getElementById('empty-hint');
+  const searchInput = document.getElementById('search-input') as HTMLInputElement | null;
+  const searchClear = document.getElementById('search-clear');
+  const resetAll = document.getElementById('reset-all');
+  let currentKind = 'all';
+  let currentStyle = 'all';
+  let query = '';
+
+  function activate(btn: HTMLButtonElement, all: NodeListOf<HTMLButtonElement>, activeCls: string[]) {
+    all.forEach((b) => {
+      const active = b === btn;
+      activeCls.forEach((c) => b.classList.toggle(c, active));
+      b.classList.toggle('bg-slate-100', !active);
+      b.classList.toggle('text-ink-soft', !active);
+    });
+  }
+
+  function apply() {
+    const filter = document.querySelector('.filter-btn.bg-brand')?.getAttribute('data-filter') ?? 'all';
+    let visible = 0;
+    cards.forEach((card) => {
+      const matchKind = currentKind === 'all' || card.dataset.kind === currentKind;
+      const matchCat = filter === 'all' || card.dataset.category === filter;
+      // 风格筛选只约束带 style 元数据的模板（slides）；无风格的网页模板在选了具体风格时隐藏
+      const matchStyle =
+        currentStyle === 'all' || card.dataset.style === currentStyle;
+      const matchQuery = !query || (card.dataset.search ?? '').includes(query);
+      const show = matchKind && matchCat && matchStyle && matchQuery;
+      card.classList.toggle('hidden', !show);
+      if (show) visible++;
+    });
+    emptyHint?.classList.toggle('hidden', visible > 0);
+  }
+
+  kindBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      currentKind = btn.dataset.kind ?? 'all';
+      activate(btn, kindBtns, ['bg-ink', 'text-white']);
+      apply();
+    });
+  });
+
+  btns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      activate(btn, btns, ['bg-brand', 'text-white']);
+      apply();
+    });
+  });
+
+  styleBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      currentStyle = btn.dataset.style ?? 'all';
+      activate(btn, styleBtns, ['bg-violet-600', 'text-white']);
+      apply();
+    });
+  });
+
+  // 从 URL ?q= 参数恢复搜索词（首页大搜索框跳转过来）
+  const initialQuery = new URLSearchParams(window.location.search).get('q')?.trim() ?? '';
+  if (initialQuery && searchInput) {
+    searchInput.value = initialQuery;
+    query = initialQuery.toLowerCase();
+    searchClear?.classList.remove('hidden');
+    apply();
+  }
+
+  searchInput?.addEventListener('input', () => {
+    query = searchInput.value.trim().toLowerCase();
+    searchClear?.classList.toggle('hidden', !query);
+    apply();
+  });
+
+  searchClear?.addEventListener('click', () => {
+    if (searchInput) {
+      searchInput.value = '';
+      query = '';
+      searchClear.classList.add('hidden');
+      apply();
+      searchInput.focus();
+    }
+  });
+
+  resetAll?.addEventListener('click', () => {
+    if (searchInput) searchInput.value = '';
+    query = '';
+    searchClear?.classList.add('hidden');
+    currentKind = 'all';
+    currentStyle = 'all';
+    const firstKind = document.querySelector<HTMLButtonElement>('.kind-btn');
+    const firstFilter = document.querySelector<HTMLButtonElement>('.filter-btn');
+    const firstStyle = document.querySelector<HTMLButtonElement>('.style-btn');
+    if (firstKind) activate(firstKind, kindBtns, ['bg-ink', 'text-white']);
+    if (firstFilter) activate(firstFilter, btns, ['bg-brand', 'text-white']);
+    if (firstStyle) activate(firstStyle, styleBtns, ['bg-violet-600', 'text-white']);
+    apply();
+  });
+</script>

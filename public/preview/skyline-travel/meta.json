@@ -3,10 +3,32 @@
   "slug": "skyline-travel",
   "description": "深蓝航空运营仪表盘：SVG 航线图带沿曲线飞行的光点、准点率面积图、航班动态筛选与详情展开、值机进度实时刷新、机场天气卡与告警交互。适合航司、机场、差旅平台、物流调度场景。",
   "category": "dashboard",
-  "tags": ["航空", "仪表盘", "深色主题", "SVG地图", "实时数据", "筛选"],
-  "tech": ["HTML", "CSS", "JS"],
+  "tags": [
+    "航空",
+    "仪表盘",
+    "深色主题",
+    "SVG地图",
+    "实时数据",
+    "筛选"
+  ],
+  "tech": [
+    "HTML",
+    "CSS",
+    "JS"
+  ],
   "prompt": "请用纯 HTML/CSS/JS（不依赖任何框架和构建工具，三个文件：index.html / style.css / app.js，除 Google Fonts 外不引用任何外部资源，所有地图、图标、图表用 SVG/CSS/emoji 绘制）帮我实现一个航空公司运行控制中心仪表盘 demo，全中文，品牌「云途航空 SKYLINE OPS」。气质专业、冷静、有真实监控台的密度感。\n\n【配色与字体】底色 #081521，面板 #0f2333 / #132c3f，线 #1e3d55，主文 #e8f4fb，次要 #7f9db2；主色青 #4fd1c5，辅助蓝 #4b9fe8、琥珀 #f0b35c、红 #ef6a6a、绿 #5ed6a0。全站 Noto Sans SC。\n\n【结构】1）左侧固定侧边栏（224px）：渐变深蓝背景，✈️ logo+中英文品牌，五个导航项（运行总览/航线网络/航班动态/值机看板/天气影响）带 hover 与 active 青色底，底部状态卡「系统运行正常·每 10 秒模拟刷新」绿点脉冲、用户卡「调度员·小林」。860px 以下抽屉式侧栏由汉堡按钮切换。\n2）顶部栏：sticky、毛玻璃，标题「运行总览」+实时时钟，右侧刷新按钮（重播 KPI 与值机数字）、告警按钮（红色 3 角标，点击 toast 列出 2 延误+1 雷雨）、头像。\n3）四张 KPI 卡（今日执飞 1286/平均准点率 89.4%/延误航班 47/在途旅客 182400），每卡右上角径向渐变光晕、数字 easeOutCubic 滚动、底部趋势小字。\n4）主网格：左侧大「实时航线网络」面板——SVG viewBox 800×400 深蓝底、多边形抽象陆地、8 个机场坐标点（北京/上海/广州/成都/西安/杭州/三亚/乌鲁木齐，枢纽大圆+发光圈+文字标签）、6 条二次贝塞尔曲线航线（正常青色/延误琥珀虚线），每条线用 SVG animateMotion+mpath 驱动一个发光圆点沿曲线循环飞行（不同时长与负 begin 模拟不同进度），点击航线在下方信息条显示航班号/起降/状态/进度/高度，点击机场显示进出港架次。右侧「准点率趋势」面板：SVG 网格线+7 日面积渐变折线图+圆点 title 提示，下方三小项统计。\n5）「航班动态」面板：全部/准点/延误/登机中/取消五个 tab，JS 渲染 8 行航班表格（航班号/航线/计划/实际/状态胶囊/登机口），按状态筛选隐藏行，点击行在下方展开详情条（状态说明、登机口、备注）。\n6）「值机进度」面板：四个航班值机百分比条（低于 50% 用琥珀红渐变警告色），顶部总体平均百分比胶囊，每 10 秒随机递增并刷新。\n7）「天气影响」面板：六个机场天气卡（emoji 图标/温度/能见度或风力备注，如三亚雷雨预警、西安小雨）。\n8）全局 toast。\n\n【响应式】1180px KPI 两列、主网格单列；860px 侧栏抽屉化、汉堡按钮出现；560px KPI 两列紧凑、天气单列、面板内边距收窄、表格横向滚动；全程无横向页面滚动（表格内部滚动除外）。\n\n【reduced-motion】prefers-reduced-motion 下所有动画/过渡 .01ms：脉冲点静止、飞行光点隐藏、数字直落终值；数据与交互照常可用。\n\n交互细节：按钮 hover 青色描边、导航 active 态、航线与机场点击反馈、筛选 tab 即时生效、航班行展开详情、刷新与告警 toast、值机每 10 秒模拟递增。",
   "createdAt": "2026-12-04",
   "featured": false,
-  "status": "published"
+  "status": "published",
+  "title_en": "Skyline Air · Flight Operations Center Dashboard",
+  "description_en": "A deep-blue airline operations dashboard: SVG route map with light dots flying along curves, on-time-rate area chart, flight-status filtering with expandable details, live check-in progress refresh, airport weather cards and alert interactions. For airlines, airports, travel platforms and logistics dispatch.",
+  "tags_en": [
+    "Aviation",
+    "Dashboard",
+    "Dark Theme",
+    "SVG Map",
+    "Real-time Data",
+    "Filtering"
+  ],
+  "prompt_en": "Build me an airline operations control center dashboard demo in pure HTML/CSS/JS (no frameworks or build tools; three files: index.html / style.css / app.js; no external resources besides Google Fonts; all maps, icons and charts drawn with SVG/CSS/emoji). All copy in English, brand \"SKYLINE OPS\". The tone is professional, calm, with the density of a real monitoring console.\n\n[Colors & type] Background #081521, panels #0f2333 / #132c3f, lines #1e3d55, primary text #e8f4fb, secondary #7f9db2; primary cyan #4fd1c5, accents blue #4b9fe8, amber #f0b35c, red #ef6a6a, green #5ed6a0. Site-wide font: a clean Latin sans such as Inter.\n\n[Structure] 1) fixed left sidebar (224px): deep-blue gradient background, ✈️ logo + bilingual brand, five nav items (Ops Overview / Route Network / Flight Status / Check-in Board / Weather Impact) with cyan hover and active states; bottom status card \"Systems normal · simulated refresh every 10s\" with pulsing green dot, user card \"Dispatcher · Lin\". Drawer-style sidebar below 860px via hamburger.\n2) top bar: sticky frosted glass, title \"Ops Overview\" + live clock, right refresh button (replays KPI and check-in numbers), alert button (red 3 badge, click toasts 2 delays + 1 thunderstorm), avatar.\n3) four KPI cards (1,286 flights today / 89.4% average on-time rate / 47 delayed flights / 182,400 passengers in transit), each with a radial gradient glow top-right, easeOutCubic counting numbers, small trend line at bottom.\n4) main grid: left large \"Live Route Network\" panel — SVG viewBox 800×400 deep-blue base, abstract polygon landmasses, 8 airport coordinate points (Beijing / Shanghai / Guangzhou / Chengdu / Xi'an / Hangzhou / Sanya / Urumqi — hub large circles + glow rings + text labels), 6 quadratic-bezier route curves (normal cyan / delayed amber dashed), each line driving a glowing dot along the curve via SVG animateMotion+mpath in a loop (different durations and negative begin offsets simulating different progress); clicking a route shows flight no./origin-destination/status/progress/altitude in the info strip below, clicking an airport shows inbound/outbound movements. Right \"On-time Rate Trend\" panel: SVG gridlines + 7-day gradient area line chart + dot title tooltips, three small stats below.\n5) \"Flight Status\" panel: five tabs All / On time / Delayed / Boarding / Cancelled; JS renders an 8-row flight table (flight no. / route / scheduled / actual / status pill / gate), filtering hides rows by status, clicking a row expands a detail strip below (status note, gate, remarks).\n6) \"Check-in Progress\" panel: four flights' check-in percentage bars (below 50% uses amber-red gradient warning colors), overall average percentage pill on top, randomly incrementing and refreshing every 10 seconds.\n7) \"Weather Impact\" panel: six airport weather cards (emoji icon / temperature / visibility or wind notes — e.g. Sanya thunderstorm warning, Xi'an light rain).\n8) global toast.\n\n[Responsive] At 1180px KPIs two columns, main grid single column; at 860px sidebar drawer, hamburger appears; at 560px compact two-column KPIs, weather single column, tighter panel padding, table scrolls horizontally internally; no horizontal page scroll at any width (internal table scrolling excepted).\n\n[reduced-motion] Under prefers-reduced-motion all animations/transitions drop to .01ms: pulsing dots freeze, flying light dots hidden, numbers land instantly; data and interactions remain fully usable.\n\nInteraction details: buttons get cyan outlines on hover, nav active states, route and airport click feedback, filter tabs take effect instantly, flight rows expand details, refresh and alert toasts, check-in percentages simulate increments every 10 seconds."
 }

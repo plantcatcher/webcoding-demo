@@ -1,7 +1,10 @@
 ---
-import { SITE_TITLE, GITHUB_REPO, CATEGORIES } from '../consts';
-import { copy } from '../content/copy';
+import { SITE_TITLE, GITHUB_REPO, CATEGORIES, type Category } from '../consts';
+import { getLocaleFromUrl, getCopy, urlFor } from '../i18n';
+import { categoryLabel } from '../i18n/labels';
 
+const locale = getLocaleFromUrl(Astro.url);
+const copy = getCopy(locale);
 const year = new Date().getFullYear();
 const copyright = copy.footer.copyright.replace('{year}', String(year));
 ---
@@ -24,23 +27,23 @@ const copyright = copy.footer.copyright.replace('{year}', String(year));
       </p>
     </div>
 
-    <nav aria-label={copy.footer.links}>
+    <nav aria-label={copy.footer.linksAria}>
       <div class="text-sm font-medium text-ink">{copy.footer.links}</div>
       <ul class="mt-3 space-y-2 text-sm text-ink-soft">
-        <li><a class="hover:text-brand" href="/templates/">全部模板</a></li>
-        <li><a class="hover:text-brand" href="/templates/#filter-bar">PPT 模板</a></li>
-        <li><a class="hover:text-brand" href="/docs/">使用文档</a></li>
-        <li><a class="hover:text-brand" href="/changelog/">更新日志</a></li>
+        <li><a class="hover:text-brand" href={urlFor('/templates/', locale)}>{copy.footer.allTemplates}</a></li>
+        <li><a class="hover:text-brand" href={urlFor('/templates/#filter-bar', locale)}>{copy.footer.pptTemplates}</a></li>
+        <li><a class="hover:text-brand" href={urlFor('/docs/', locale)}>{copy.footer.docs}</a></li>
+        <li><a class="hover:text-brand" href={urlFor('/changelog/', locale)}>{copy.footer.changelog}</a></li>
       </ul>
     </nav>
 
-    <nav aria-label="资源">
-      <div class="text-sm font-medium text-ink">资源</div>
+    <nav aria-label={copy.footer.resourcesAria}>
+      <div class="text-sm font-medium text-ink">{copy.footer.resources}</div>
       <ul class="mt-3 space-y-2 text-sm text-ink-soft">
-        <li><a class="hover:text-brand" href="/team/">维护团队</a></li>
-        <li><a class="hover:text-brand" href="/quality/">质量承诺</a></li>
-        <li><a class="hover:text-brand" href="/status/">服务状态</a></li>
-        <li><a class="hover:text-brand" href="/feedback/">反馈建议</a></li>
+        <li><a class="hover:text-brand" href={urlFor('/team/', locale)}>{copy.footer.team}</a></li>
+        <li><a class="hover:text-brand" href={urlFor('/quality/', locale)}>{copy.footer.quality}</a></li>
+        <li><a class="hover:text-brand" href={urlFor('/status/', locale)}>{copy.footer.status}</a></li>
+        <li><a class="hover:text-brand" href={urlFor('/feedback/', locale)}>{copy.footer.feedback}</a></li>
         <li><a class="hover:text-brand" href={GITHUB_REPO} rel="noopener">GitHub ↗</a></li>
       </ul>
     </nav>
@@ -49,10 +52,10 @@ const copyright = copy.footer.copyright.replace('{year}', String(year));
       <div class="text-sm font-medium text-ink">{copy.footer.categories}</div>
       <ul class="mt-3 grid grid-cols-2 gap-2 text-sm text-ink-soft">
         {
-          Object.entries(CATEGORIES).map(([key, label]) => (
+          (Object.keys(CATEGORIES) as Category[]).map((key) => (
             <li>
-              <a class="hover:text-brand" href={`/categories/${key}/`}>
-                {label}
+              <a class="hover:text-brand" href={urlFor(`/categories/${key}/`, locale)}>
+                {categoryLabel(key, locale)}
               </a>
             </li>
           ))

@@ -23,5 +23,16 @@
   "createdAt": "2026-12-02",
   "featured": false,
   "status": "published",
-  "style": "academic"
+  "style": "academic",
+  "title_en": "Understanding Climate Change · Lecture Deck",
+  "description_en": "A bright classroom-styled 10-page general-education lecture deck on climate change: learning objectives, concept comparison, a temperature trend chart, causes and impacts, two clickable interactive quiz questions, an action guide, and a class summary. Ideal for teaching, training, and science communication.",
+  "tags_en": [
+    "Slides",
+    "Lecture",
+    "Education",
+    "Science",
+    "Interactive Quiz",
+    "Data Charts"
+  ],
+  "prompt_en": "Using pure HTML/CSS/JS (no frameworks or build tools, three files: index.html / style.css / app.js, no external resources except Google Fonts, no external images, charts and the earth illustration drawn with CSS/SVG), build a 16:9 browser-based general-education lecture slide deck on \"Understanding Climate Change\", all copy in English, 10 slides total. Style: bright classroom — paper-white background #fdfbf6, ink-green #2e8b70, blue #3a7bbd, orange #e08a3c, red #e2604f, rounded cards, generous whitespace, DM Sans throughout, friendly and clear. Technical requirements: stage fixed and centered maintaining 16:9, slides absolutely positioned and stacked with only .active visible, .reveal staggered entrances, respecting prefers-reduced-motion; bottom console with previous/next/page-number/overview buttons, keyboard ← → Space Home End navigation, clicking left/right halves turns pages, G key opens an overview grid, ESC closes it, bottom progress bar. Slide contents: 1) Cover (left large title \"Understanding Climate Change\" + right pure-CSS earth: green sphere + landmass shapes + rotating dashed orbit + floating bubbles); 2) Learning objectives (three objective cards + a sticky-note hint); 3) Concept comparison (weather vs climate as two contrast cards, listing timescale/characteristics/examples + a one-line memory hook at the bottom); 4) Interactive quiz one \"Which sentence is about climate?\" (4 option buttons with instant correct/incorrect color and copy feedback, clicking options must not trigger page turns); 5) Temperature trend (SVG line chart 1880-2024 rising curve + grid lines + three data cards +1.2℃/per decade/2015); 6) Main causes (three cards: fossil fuels 73% / deforestation 11% / agriculture & livestock 10% + an IPCC source footnote); 7) Real-world impacts (three cards: extreme heat / sea-level rise / food & ecosystems + a cause-effect chain banner); 8) Interactive quiz two \"Which of these is climate adaptation?\" (again 4 options with instant feedback + a hint line: mitigation reduces causes, adaptation responds to impacts); 9) What we can do (two-column lists individual actions / collective actions + a quote); 10) Class summary (three-sentence summary cards + a dashed-box homework assignment + thank you for listening). Responsive: proportional scaling on small screens, overview in two columns."
 }

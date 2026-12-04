@@ -15,6 +15,11 @@ const metaSchema = z.object({
   prompt: z.string(),
   /** 视觉风格大类，仅 slides 模板使用，用于风格筛选 */
   style: z.string().optional(),
+  /** 英文翻译（可选）：英文站点优先使用，缺省时回退中文 */
+  title_en: z.string().optional(),
+  description_en: z.string().optional(),
+  tags_en: z.array(z.string()).optional(),
+  prompt_en: z.string().optional(),
   createdAt: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
   featured: z.boolean().default(false),
   status: z.enum(['published', 'draft']).default('published'),
@@ -76,4 +81,29 @@ export function getRelated(template: Template, limit = 3): Template[] {
 
 export function getTemplatesByKind(kind: Template['kind']): Template[] {
   return getAllTemplates().filter((t) => t.kind === kind);
+}
+
+import type { Locale } from '../i18n';
+
+export interface LocalizedTemplateFields {
+  title: string;
+  description: string;
+  tags: string[];
+  prompt: string;
+  /** 该模板是否有完整英文翻译 */
+  translated: boolean;
+}
+
+/** 按语言取模板文案：英文站优先 _en 字段，缺失时回退中文 */
+export function displayOf(t: Template, locale: Locale): LocalizedTemplateFields {
+  if (locale === 'zh') {
+    return { title: t.title, description: t.description, tags: t.tags, prompt: t.prompt, translated: false };
+  }
+  return {
+    title: t.title_en ?? t.title,
+    description: t.description_en ?? t.description,
+    tags: t.tags_en ?? t.tags,
+    prompt: t.prompt_en ?? t.prompt,
+    translated: Boolean(t.title_en && t.prompt_en),
+  };
 }

@@ -23,5 +23,16 @@
   "createdAt": "2026-12-02",
   "featured": true,
   "status": "published",
-  "style": "artistic"
+  "style": "artistic",
+  "title_en": "Lin Jian · Design Portfolio Deck",
+  "description_en": "A warm-white editorial-style 9-page designer portfolio deck: cover, about me, capability matrix, three complete project case studies, working method, client testimonials and contact — all visuals drawn in pure CSS, with keyboard and overview-grid navigation.",
+  "tags_en": [
+    "Pitch Deck",
+    "Portfolio",
+    "Personal Intro",
+    "Warm Editorial",
+    "Designer",
+    "Case Studies"
+  ],
+  "prompt_en": "Build me a 16:9 browser-based designer portfolio slide deck in pure HTML/CSS/JS (no frameworks or build tools; three files: index.html / style.css / app.js; no external resources besides Google Fonts, no external images — all visuals drawn with CSS/SVG). The fictional designer is \"Lin Jian\", positioned as a brand designer and digital experience designer. All copy in English, 9 slides total.\n\nOverall style: warm-white editorial — paper background #f4f1ea, cards #fffdf8, ink #1e1c18, terracotta orange #d96f4a, olive green #718268; DM Sans for Latin text paired with an elegant serif for display headlines; 1px hairline borders, generous whitespace, restrained typography.\n\nTechnical requirements: the stage is fixed and centered; the slide container keeps 16:9; all .slide elements are absolutely positioned and stacked, only the .active slide fades in; .reveal/d1/d2/d3 staged entrance animations; respect prefers-reduced-motion.\n\nInteractions: bottom console with previous/next/page-number/overview; keyboard ← → Space Home End navigation; clicking the left/right half of a slide goes back/forward; G opens the overview grid for jump-to-slide, ESC closes; bottom progress bar.\n\nSlide content: 1) Cover (left — giant serif headline \"Hi, I'm Lin Jian.\"; right — a pure-CSS portrait poster: olive arc, warm sun, a giant \"JIAN\" glyph, three rotating floating tags Brand/Motion/Digital); 2) About me (long personal statement + four stat cards 07/32/14/09); 3) Capability matrix (four left-color-bar cards: Brand Identity / Digital Experience / Motion Design / Creative Direction, each with an English label); 4–6) Three project case studies (each slide: a pure-CSS visual poster filling the left half, project info on the right) — Shan-Hai Teahouse rebrand (red circle + vertical \"Shan-Hai\" lettering), Lightkeeper Camera (CSS camera graphic + \"Lightkeeper\" lettering), Flow focus app (CSS phone mockup) — each with services / year / outcome stats; 7) Working method (Listen → Explore → Refine → Deliver, four circular numbered steps + connecting lines); 8) Client testimonials (three quote cards with big decorative quotation marks + attributions); 9) Closing slide (dark background #1e1c18 + giant faded \"JIAN\" backdrop character + \"Got an idea? Let's talk.\" + email/website/social contact lines).\n\nResponsive: the container scales proportionally on small screens; the overview becomes two columns."
 }

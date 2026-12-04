@@ -1,0 +1,461 @@
+// English mirror of site.ts — same export shapes, _EN suffixes.
+// Member names/initials stay in their original form; everything user-facing is English.
+
+export interface Member {
+  name: string;
+  role: string;
+  initial: string;
+  color: string;
+  bio: string;
+  focus: string[];
+}
+
+export const TEAM_EN: Member[] = [
+  {
+    name: 'zayn',
+    role: 'Core maintainer',
+    initial: 'Z',
+    color: 'from-indigo-500 to-blue-500',
+    bio: 'Works on the day-to-day upkeep of WebCoding, making sure every template gets the care it deserves.',
+    focus: ['Site maintenance'],
+  },
+  {
+    name: '板牙',
+    role: 'Core maintainer',
+    initial: '板',
+    color: 'from-cyan-500 to-teal-500',
+    bio: 'Works on the day-to-day upkeep of WebCoding, with a close eye on template quality and user experience.',
+    focus: ['Site maintenance'],
+  },
+  {
+    name: '星球小捕手',
+    role: 'Core maintainer',
+    initial: '星',
+    color: 'from-rose-400 to-orange-400',
+    bio: 'Works on the day-to-day upkeep of WebCoding, helping share well-made templates with more people.',
+    focus: ['Site maintenance'],
+  },
+  {
+    name: '志安',
+    role: 'Core maintainer',
+    initial: '志',
+    color: 'from-violet-500 to-fuchsia-500',
+    bio: 'Works on the day-to-day upkeep of WebCoding, treating every content update with care.',
+    focus: ['Site maintenance'],
+  },
+];
+
+export interface ChangelogEntry {
+  version: string;
+  date: string;
+  title: string;
+  summary: string;
+  changes: { type: 'New' | 'Improved' | 'Fixed'; text: string }[];
+}
+
+export const CHANGELOG_EN: ChangelogEntry[] = [
+  {
+    version: 'v2.9.0',
+    date: '2026-12-04',
+    title: '102 templates: science, culture and operations scenarios filled in',
+    summary:
+      'Five lifestyle & culture sites (astronomy, calligraphy, pet adoption, zero-carbon grocery, night market), two operations dashboards (metro, hotel), plus a podcast, a pottery studio and a chess club.',
+    changes: [
+      { type: 'New', text: '星图天文社 (astronomy club): CSS starfield with meteors, moon-phase toggle, constellation SVG lines, stargazing session booking' },
+      { type: 'New', text: '墨痕书法工作室 (calligraphy studio): CSS brush-stroke animation, font-style switching, seal stamping, course enrollment' },
+      { type: 'New', text: '爪印领养站 (pet adoption): CSS cat & dog illustrations, criteria filters, multi-step adoption application and story wall' },
+      { type: 'New', text: '零碳小铺 (zero-carbon grocery): eco-label filters, packaging reduction tied to price and carbon savings, shopping cart' },
+      { type: 'New', text: '霓虹夜市 (neon night market): CSS lantern stalls, stall map filtering, stamp collecting, schedule and ticket tiers' },
+      { type: 'New', text: '轨交脉动运营台 (metro operations): SVG three-line interchange network with running trains, station passenger flow, trip estimator' },
+      { type: 'New', text: '栖点酒店收益台 (hotel revenue): layered room-status board, occupancy ring, dynamic pricing calculator, service tickets' },
+      { type: 'New', text: '声波间播客 (podcast): spinning vinyl with waveform bars, simulated player, episode filtering and subscription validation' },
+      { type: 'New', text: '泥土记陶艺 (pottery studio): CSS pottery wheel with spinning pots, shape/clay/speed linked simulator, booking form' },
+      { type: 'New', text: '方寸社棋类俱乐部 (chess club): interactive board with moves and undo, endgame hints, tournament filtering and membership' },
+    ],
+  },
+  {
+    version: 'v2.8.0',
+    date: '2026-12-04',
+    title: '92 templates: lifestyle services and IoT scenarios filled in',
+    summary:
+      'Five lifestyle services (smart home, floristry, theater troupe, recycling, traditional Chinese medicine), two operations dashboards (EV charging, smart farm), plus camping rental, legal consulting and an indie band.',
+    changes: [
+      { type: 'New', text: '栖屋 · 智能家居 (smart home): pure CSS house cross-section scene switching, energy slider with live statistics' },
+      { type: 'New', text: '花叙 · 花艺工作室 (floristry studio): CSS bouquet illustrations, arrangement builder linked to price, shopping cart' },
+      { type: 'New', text: '码头剧社 (theater troupe): retro poster style, opening stage curtain, play carousel and flipping character cards' },
+      { type: 'New', text: '绿循 · 城市回收 (city recycling): SVG drag-and-drop waste sorting, points calculator linked to recycling spots' },
+      { type: 'New', text: '本草堂 · 中医馆 (TCM clinic): constitution quiz with report, clickable SVG acupoints, appointment booking' },
+      { type: 'New', text: '脉冲充电运营中心 (EV charging ops): pulsing station map dots, charger-linked dashboard, peak/off-peak pricing calculator' },
+      { type: 'New', text: '野行营地 (camping rental): CSS tent & campfire scene, gear list and availability calendar linked booking' },
+      { type: 'New', text: '知衡法律工作室 (law firm): service-linked fee estimation, case filtering, consultation booking form' },
+      { type: 'New', text: '知田智慧农场 (smart farm): SVG greenhouse cross-section, sensor curves, irrigation valve control' },
+      { type: 'New', text: '潮汐电台 · 独立乐队 (indie band): CSS spinning vinyl, simulated player, tour city filtering' },
+    ],
+  },
+  {
+    version: 'v2.7.0',
+    date: '2026-12-04',
+    title: '82 templates: more lifestyle and data scenarios',
+    summary:
+      'Six lifestyle scenarios (pediatric care, yoga, bakery, charity crowdfunding, bookstore, music festival), two portfolios (developer, photography) and two data dashboards (aviation, fitness).',
+    changes: [
+      { type: 'New', text: '小彩虹 · 儿童成长中心 (children’s center): pure CSS rainbow characters, mood cloud board, month-by-month growth ruler' },
+      { type: 'New', text: 'Bloom 盛开瑜伽 (yoga studio): eight-petal lotus breathing animation, 4-7-8 breathing trainer, class filtering and booking' },
+      { type: 'New', text: '麦秋手作烘焙 (artisan bakery): pure CSS croissants and oven, fresh-batch countdown restocking, full cart drawer' },
+      { type: 'New', text: '阿舟 · 独立开发者作品集 (indie developer portfolio): terminal typewriter, project detail overlays, energy-allocation ring chart' },
+      { type: 'New', text: '回声谷音乐节 (music festival): CSS stage lighting with jumping crowd, three-day lineup switching, simulated player' },
+      { type: 'New', text: '云途航空运行中心 (aviation ops): SVG flight paths with moving dots, on-time rate trends, live check-in progress' },
+      { type: 'New', text: '萤火计划公益众筹 (charity crowdfunding): animated progress ring with donation stream, transparent ledger, donation tiers' },
+      { type: 'New', text: '翻页书店 (bookstore): CSS bookshelves with opening books, SVG four-store map, library card signup' },
+      { type: 'New', text: '脉冲健身仪表盘 (fitness dashboard): strength radar, 12-week check-in heatmap, class booking linked to BMI' },
+      { type: 'New', text: '林屿摄影作品集 (photography portfolio): CSS DSLR camera with shutter flash, lightbox, booking form' },
+    ],
+  },
+  {
+    version: 'v2.6.0',
+    date: '2026-12-03',
+    title: '72 templates: industry coverage now essentially complete',
+    summary:
+      'Three dashboards for logistics, property management and campus administration; landing pages for four high-demand industries — wedding photography, pets, tea drinks and dental care; e-commerce, portfolio and blog categories expanded.',
+    changes: [
+      { type: 'New', text: '疾风 · 物流配送监控台 (logistics monitoring): SVG delivery map with flowing parcels, live shipment stream linked to KPIs' },
+      { type: 'New', text: '悦邻 · 物业管理看板 (property management): interactive work-order flow, inspection calendar, payment trends' },
+      { type: 'New', text: '博雅 · 校园教务仪表盘 (campus administration): full-week timetable popover cards, live approval statuses' },
+      { type: 'New', text: '白纱纪 · 婚纱摄影 (wedding photography): falling petal rain, flippable availability calendar, style-filtered galleries' },
+      { type: 'New', text: '爪爪 · 宠物生活馆 (pet care): pure CSS blinking, tail-wagging orange cat, live boarding vacancy, three-level price estimator' },
+      { type: 'New', text: '茶浪 · 新中式茶饮 (modern tea drinks): milk-tea cup hover restyling, store queue pipeline board' },
+      { type: 'New', text: '皓齿 · 口腔诊所 (dental clinic): five-step SVG implant cross-section, whitening before/after slider, three-level appointment booking' },
+      { type: 'New', text: '一盏 · 手作茶器电商 (handcrafted teaware): 6 vessel shapes × glaze variants in pure CSS, full shopping cart' },
+      { type: 'New', text: '方糖 · UI/UX 工作室 (design studio): four-way linked quote calculator, three-phase case study presentation' },
+      { type: 'New', text: '远行笔记 · 旅行博客 (travel blog): 20-province SVG footprint map with linked filtering, mountain parallax' },
+    ],
+  },
+  {
+    version: 'v2.5.0',
+    date: '2026-12-03',
+    title: '33 web templates: a big expansion of dashboards',
+    summary:
+      'Three new data dashboards and seven industry landing pages, e-commerce, portfolio and blog templates, covering fresh grocery, restaurant chains, kids coding, gyms and other high-demand scenarios.',
+    changes: [
+      { type: 'New', text: '鲜丰 · 生鲜电商运营看板 (fresh grocery ops): live order stream linked to KPIs, dual-line chart crosshair, donut hover focus' },
+      { type: 'New', text: '星云 · SaaS 产品指标仪表盘 (SaaS metrics): segmented MRR area chart, growth funnel, searchable customer table' },
+      { type: 'New', text: '山房 · 连锁餐饮门店经营看板 (restaurant chain): full multi-store data linkage, foot-traffic heatmap, negative-review keyword cloud' },
+      { type: 'New', text: '蜀味堂 · 川湘菜馆落地页 (Sichuan restaurant): pure CSS hotpot illustration, categorized menu pricing, reservation validation' },
+      { type: 'New', text: '云栖 · 山间民宿落地页 (mountain lodge): layered mountain mouse parallax, live weekend price estimation, room scene illustrations' },
+      { type: 'New', text: '星火编程 · 少儿编程培训落地页 (kids coding): code typewriter demo, age-group course tabs, trial class booking' },
+      { type: 'New', text: '铁馆 FITLAB · 健身房落地页 (gym): pure CSS barbell animation, BMI gauge, check-in heatmap' },
+      { type: 'New', text: '果然鲜 · 水果生鲜电商 (fruit e-commerce): 11 pure CSS fruits, full cart with three-step checkout, flash-sale countdown' },
+      { type: 'New', text: '筑间 · 建筑事务所作品集 (architecture firm): inertial cursor follow, magazine-style staggered grid, detail drawer' },
+      { type: 'New', text: '巷子深 · 美食探店博客 (food review blog): three-axis radar scoring, pure CSS food map linked to rankings' },
+    ],
+  },
+  {
+    version: 'v2.4.0',
+    date: '2026-12-03',
+    title: 'Template search and style filtering live',
+    summary: '52 templates no longer hard to browse: keyword search plus filtering across 16 visual styles.',
+    changes: [
+      { type: 'New', text: 'Template search box: real-time matching by name, description and tags, with one-click clear' },
+      { type: 'New', text: 'Style filtering: 16 style families including business, academic, Chinese, wabi-sabi, neon, retro and geometric' },
+      { type: 'New', text: 'Type, category, style and search combine freely, with one-click reset when nothing matches' },
+    ],
+  },
+  {
+    version: 'v2.3.0',
+    date: '2026-12-03',
+    title: '30 PPT templates: three classic design movements',
+    summary: 'Bauhaus, Memphis and Art Deco — three canonical movements in design history, all in the gallery.',
+    changes: [
+      { type: 'New', text: 'Bauhaus workshop intro: red-yellow-blue primaries with circle/triangle/square composition, 10 constructivist pages' },
+      { type: 'New', text: 'Memphis creative studio: five candy colors, bold black outlines and terrazzo texture, 10 maximalist pages' },
+      { type: 'New', text: 'Art Deco awards ceremony: deep green-black with golden sunbursts and stepped borders, 10 Gatsby-luxe pages' },
+    ],
+  },
+  {
+    version: 'v2.2.0',
+    date: '2026-12-03',
+    title: '27 PPT templates: wabi-sabi, botanical plates, film noir',
+    summary: 'Third batch of the style series: a Japanese wabi-sabi brand manual, a botanical-plate science talk, and a noir screenplay pitch.',
+    changes: [
+      { type: 'New', text: 'Wabi-sabi teahouse brand book: earth tones, enso circles and asymmetric negative space, 10 brand-guideline pages' },
+      { type: 'New', text: 'Botanical-plate science lecture: Latin names, specimen labels and pure CSS hand-drawn leaves, 10 natural-history pages' },
+      { type: 'New', text: 'Film-noir screenplay pitch: venetian-blind light and shadow, typewriter pages, standard screenplay format, 10 noir pages' },
+    ],
+  },
+  {
+    version: 'v2.1.0',
+    date: '2026-12-03',
+    title: '24 PPT templates: three more in the style series',
+    summary: 'Three new visual languages — vintage newspaper, pixel games and vaporwave — covering retro nostalgia and subculture aesthetics.',
+    changes: [
+      { type: 'New', text: 'Vintage-newspaper annual review: aged paper, multi-column layout and drop caps, 10 old-press pages' },
+      { type: 'New', text: 'Pixel-game project pitch: box-shadow pixel art, HP bars and Famicom menus, 10 8-bit pages' },
+      { type: 'New', text: 'Vaporwave music project: striped sunsets, grid horizons and Win95 dialogs, 10 retro-futurist pages' },
+    ],
+  },
+  {
+    version: 'v2.0.0',
+    date: '2026-12-03',
+    title: 'PPT templates pass 20: introducing the style series',
+    summary:
+      'The first templates designed around visual style rather than scenario: Song-dynasty ink, cyberpunk and minimal black-and-white — one scenario, several aesthetics.',
+    changes: [
+      { type: 'New', text: 'Chinese-style culture lecture: rice-paper texture, vertical calligraphy, cinnabar seals and pure CSS mountains, 10 Song-aesthetic pages' },
+      { type: 'New', text: 'Cyberpunk tech talk: glitch typography, scanlines and terminal HUD elements, 10 hardcore-futurist pages' },
+      { type: 'New', text: 'Minimal black-and-white design share: Swiss international-style grid — zero color, zero radius, zero shadow, 10 pages' },
+    ],
+  },
+  {
+    version: 'v1.9.0',
+    date: '2026-12-03',
+    title: 'PPT templates expanded to 18',
+    summary: 'New decks for medical care quality, K12 courseware and startup competitions — broader industry coverage.',
+    changes: [
+      { type: 'New', text: 'Medical care quality report: clean clinical style with incident fishbone diagram, satisfaction trends, PDCA plan — 10 pages' },
+      { type: 'New', text: 'K12 teaching courseware: playful classroom style with character practice grids, text analysis and interactive task cards — 10 pages' },
+      { type: 'New', text: 'Startup competition pitch: youthful clashing colors with loop model diagram, pilot data and funding plan — 10 pages' },
+    ],
+  },
+  {
+    version: 'v1.8.0',
+    date: '2026-12-03',
+    title: 'PPT templates expanded to 15',
+    summary: 'New decks for thesis proposals, event planning and bid proposals, rounding out academic and business scenarios.',
+    changes: [
+      { type: 'New', text: 'Thesis proposal: fresh academic blue-and-white with research timeline, technical roadmap and 16-week Gantt chart — 10 pages' },
+      { type: 'New', text: 'Event planning: neon night-festival style with venue map, three-day lineup and sponsorship tier comparison — 10 pages' },
+      { type: 'New', text: 'Bid proposal: premium consulting style with needs insight, core strategy, case studies and phased pricing — 10 pages' },
+    ],
+  },
+  {
+    version: 'v1.7.0',
+    date: '2026-12-03',
+    title: 'PPT templates expanded to 12',
+    summary: 'New decks for government reports, investment research and project retrospectives — high-frequency reporting scenarios.',
+    changes: [
+      { type: 'New', text: 'Government work report: stately red-and-gold with metrics overview, public services, business environment and quarterly deployment — 10 pages' },
+      { type: 'New', text: 'Investment research report: dense financial-research layout with technology comparison, industry-chain breakdown and profit forecast — 10 pages' },
+      { type: 'New', text: 'Project retrospective: engineering blueprint style with dual-track Gantt chart, pitfall analysis and SOP documentation — 10 pages' },
+    ],
+  },
+  {
+    version: 'v1.6.0',
+    date: '2026-12-02',
+    title: 'PPT templates expanded to 9',
+    summary: 'New decks for product launches, year-end summaries and corporate training — more high-frequency office scenarios.',
+    changes: [
+      { type: 'New', text: 'Product launch: pure-black minimalist big-type tech style with product reveal, spec comparison and pricing — 10 pages' },
+      { type: 'New', text: 'Year-end summary: warm editorial magazine style with annual overview, project deep-dives and skill growth — 10 pages' },
+      { type: 'New', text: 'Corporate training: fresh teaching-card style with communication models, scenario drills and exercises — 10 pages' },
+    ],
+  },
+  {
+    version: 'v1.5.0',
+    date: '2026-12-02',
+    title: 'Three new presentation templates',
+    summary: 'Quarterly reports, thesis defense and marketing plans — the PPT collection doubles to 6 decks.',
+    changes: [
+      { type: 'New', text: 'Quarterly work report: bright business blue-and-white with KPI cards, OKRs and risk warnings — 10 pages' },
+      { type: 'New', text: 'Thesis defense: academic dark-green serif style with literature review tables, technical roadmap and experiment charts — 10 pages' },
+      { type: 'New', text: 'Brand marketing plan: coral-pink and bright-yellow magazine style with communication cadence, channel matrix and budget allocation — 10 pages' },
+      { type: 'Improved', text: 'All three decks support online preview, ZIP download, editable PPTX download and AI rebuild prompts' },
+    ],
+  },
+  {
+    version: 'v1.4.2',
+    date: '2026-12-02',
+    title: 'PPTX downloads now include slideshow animations',
+    summary: 'Downloaded PPTX files ship with fade page transitions and cascading entrance animations, matching the web experience.',
+    changes: [
+      { type: 'New', text: 'Automatic fade transitions between pages (works in both PowerPoint and WPS)' },
+      { type: 'New', text: 'Elements fade in one after another in drawing order — one click auto-plays the whole page' },
+      { type: 'Improved', text: 'All animations use the standard PowerPoint format, so elements remain fully editable in WPS' },
+    ],
+  },
+  {
+    version: 'v1.4.1',
+    date: '2026-12-02',
+    title: 'PPT templates now offer PPTX downloads',
+    summary: 'All three decks now ship as editable PowerPoint files you can modify directly in WPS / PowerPoint.',
+    changes: [
+      { type: 'New', text: 'Every PPT template has a "Download PPTX" button producing a native editable file' },
+      { type: 'Improved', text: 'PPT detail pages keep the web ZIP download alongside, for different use cases' },
+      { type: 'Improved', text: 'Docs and FAQ updated to explain the difference between PPTX and web versions' },
+    ],
+  },
+  {
+    version: 'v1.4.0',
+    date: '2026-12-02',
+    title: 'Presentation templates launch',
+    summary: 'A new presentation category, starting with 3 interactive browser-based slide decks.',
+    changes: [
+      { type: 'New', text: 'Three PPT templates: fundraising pitch, design portfolio and open-course lecture' },
+      { type: 'New', text: 'Slides support keyboard navigation, click-to-flip, overview jumping and progress indication' },
+      { type: 'New', text: 'Template list supports filtering by web / PPT type' },
+    ],
+  },
+  {
+    version: 'v1.3.0',
+    date: '2026-12-02',
+    title: 'Template count passes 20',
+    summary: 'Filling in high-frequency scenarios: flight monitoring, café ordering, podcasts and courses.',
+    changes: [
+      { type: 'New', text: 'Six new scenario templates covering lifestyle services and content creation' },
+      { type: 'Improved', text: 'Cover generation script unified to 1200×750, doubling as social share images' },
+    ],
+  },
+  {
+    version: 'v1.2.0',
+    date: '2026-11-28',
+    title: 'Site trust system completed',
+    summary: 'Public team page, changelog, quality standards, roadmap and service status.',
+    changes: [
+      { type: 'New', text: 'Team introduction, changelog, documentation center and FAQ pages' },
+      { type: 'New', text: 'Quality pledge and public roadmap' },
+      { type: 'Improved', text: 'Unified site-wide navigation and footer information architecture' },
+    ],
+  },
+  {
+    version: 'v1.1.0',
+    date: '2026-11-28',
+    title: 'Template delivery upgraded',
+    summary: 'Every template now ships with both a ZIP download and an AI rebuild prompt.',
+    changes: [
+      { type: 'New', text: 'One-click AI prompt copying, ready for Claude / ChatGPT rebuilds' },
+      { type: 'New', text: 'Automatic ZIP packaging that excludes metadata and cover files' },
+      { type: 'Fixed', text: 'Preview iframe overflowing the viewport width on mobile' },
+    ],
+  },
+  {
+    version: 'v1.0.0',
+    date: '2026-11-28',
+    title: 'WebCoding officially launches',
+    summary: 'A completely free template gallery where everything can be previewed and downloaded.',
+    changes: [{ type: 'New', text: 'First 8 templates, category browsing, online preview and GitHub source' }],
+  },
+];
+
+export interface FaqItem {
+  q: string;
+  a: string;
+}
+
+export const FAQ_EN: FaqItem[] = [
+  {
+    q: 'Is WebCoding really completely free?',
+    a: 'Yes. Every template can be previewed online, downloaded as a ZIP and used for free — no sign-up, no payment. Templates are released under the MIT license by default: modification and commercial use are allowed, no attribution required.',
+  },
+  {
+    q: 'What is inside the downloaded ZIP?',
+    a: 'Web templates contain index.html / style.css / app.js (some templates differ slightly) — just unzip and double-click index.html to open it. PPT templates contain the source of browser-based slide decks you can flip through. All assets are bundled; no build tools needed.',
+  },
+  {
+    q: 'How do I use the AI rebuild prompt?',
+    a: 'Click "Copy prompt" on a template detail page, paste it into Claude, ChatGPT or another AI coding tool, then add your brand colors, copy and industry details — the AI will generate fresh code in the same style.',
+  },
+  {
+    q: 'Can I use these templates in commercial projects?',
+    a: 'Yes. Templates are MIT-licensed by default and fine for commercial projects. If a template directory contains its own LICENSE file, that takes precedence. The copy and brand names in templates are for demonstration only — replace them with your own content.',
+  },
+  {
+    q: 'Can PPT templates be edited in PowerPoint / WPS?',
+    a: 'Yes. Every PPT template detail page has a "Download PPTX" button. The file is standard PowerPoint format — open it in PowerPoint or WPS and edit text, shapes and colors directly. Layout and colors match the web preview, and it includes fade page transitions plus cascading entrance animations: click once during the slideshow and every element on the page fades in automatically. Interactive quizzes and light effects are web-only; download the web ZIP if you need those.',
+  },
+  {
+    q: 'How do I submit my own template?',
+    a: 'In the GitHub repo, create a template following the _template directory conventions, fill in meta.json and open a Pull Request. We review against our quality checklist before publishing — see the "Submit a template" section in the docs.',
+  },
+  {
+    q: 'How often are templates updated?',
+    a: 'We ship content updates at least once a week, usually on weekends. Check the changelog and public roadmap for the exact cadence.',
+  },
+];
+
+export interface QualityItem {
+  title: string;
+  description: string;
+  icon: string;
+  checks: string[];
+}
+
+export const QUALITY_EN: QualityItem[] = [
+  {
+    title: 'Zero dependencies, runs anywhere',
+    icon: '⚙️',
+    description: 'Every template must run standalone — no build tools, no private CDNs.',
+    checks: ['Double-click the HTML to preview', 'No external resources beyond fonts', 'Automatically verified by the build script'],
+  },
+  {
+    title: 'Fits every device',
+    icon: '📐',
+    description: 'From a 375px phone to a 4K desktop, the layout must not break.',
+    checks: ['No breakage from 375px up', 'Manually checked at major breakpoints', 'Usable with touch and keyboard alike'],
+  },
+  {
+    title: 'Detail and accessibility',
+    icon: '🔍',
+    description: 'Visuals that hold up when you zoom in, interactions that work for everyone.',
+    checks: ['Semantic HTML structure', 'Keyboard reachable with visible focus', 'Respects reduced-motion preferences'],
+  },
+  {
+    title: 'Documented and rebuildable',
+    icon: '📝',
+    description: 'Templates must not only work — AI and humans alike must be able to read and modify them.',
+    checks: ['Complete AI rebuild prompt', 'Clear file structure', 'Realistic scenario copy'],
+  },
+];
+
+export interface RoadmapItem {
+  quarter: string;
+  status: 'done' | 'active' | 'soon' | 'later';
+  title: string;
+  items: string[];
+}
+
+export const ROADMAP_EN: RoadmapItem[] = [
+  {
+    quarter: '2026 Q3',
+    status: 'done',
+    title: 'Lay the foundation',
+    items: ['Template registry and automated builds', 'Online preview and ZIP downloads', 'One-click AI prompt copying'],
+  },
+  {
+    quarter: '2026 Q4',
+    status: 'active',
+    title: 'Content growth and trust building',
+    items: ['Template count past 20', 'Presentation category launched', 'Docs, team, quality and status pages made public'],
+  },
+  {
+    quarter: '2027 Q1',
+    status: 'soon',
+    title: 'Smarter discovery',
+    items: ['Keyword and tag search', 'Filtering by color / scenario', 'Template favorites'],
+  },
+  {
+    quarter: '2027 Q2',
+    status: 'later',
+    title: 'Community co-creation',
+    items: ['User submissions and ratings', 'Template showcase wall', 'PPTX packaging support for community templates'],
+  },
+];
+
+export interface Service {
+  name: string;
+  status: 'operational' | 'degraded' | 'maintenance';
+  uptime: string;
+  note: string;
+}
+
+export const SERVICES_EN: Service[] = [
+  { name: 'Website & page access', status: 'operational', uptime: '99.98%', note: 'Accelerated by a global CDN' },
+  { name: 'Template live preview', status: 'operational', uptime: '99.95%', note: 'Static iframe sandbox' },
+  { name: 'ZIP download service', status: 'operational', uptime: '100%', note: 'Static files served directly' },
+  { name: 'Build & release pipeline', status: 'operational', uptime: '99.9%', note: 'Automated build on every commit' },
+];
+
+export const HOSTING_EN = {
+  provider: 'Static hosting + CDN',
+  region: 'Global edge nodes',
+  build: 'Astro static site generation',
+  updated: '2026-12-02',
+};

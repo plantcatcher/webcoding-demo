@@ -1,10 +1,12 @@
 ---
-import { copy } from '../content/copy';
+import { getLocaleFromUrl, getCopy } from '../i18n';
 
 interface Props {
   prompt: string;
 }
 
+const locale = getLocaleFromUrl(Astro.url);
+const copy = getCopy(locale);
 const { prompt } = Astro.props;
 ---
 
@@ -12,6 +14,7 @@ const { prompt } = Astro.props;
   type="button"
   id="copy-prompt-btn"
   data-prompt={prompt}
+  data-copied-msg={copy.detail.copied}
   class="inline-flex items-center gap-1.5 rounded-full bg-brand px-4 py-2 text-sm font-medium text-white shadow-sm transition-colors hover:bg-indigo-700"
 >
   <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -36,6 +39,6 @@ const { prompt } = Astro.props;
       document.execCommand('copy');
       ta.remove();
     }
-    (window as any).showToast?.('已复制提示词，粘贴到 AI 即可复刻');
+    (window as any).showToast?.(btn.getAttribute('data-copied-msg') ?? 'copied');
   });
 </script>

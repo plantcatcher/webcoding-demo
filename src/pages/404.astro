@@ -1,6 +1,10 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { copy } from '../content/copy';
+import { getLocaleFromUrl, getCopy, urlFor } from '../i18n';
+
+// Astro 对所有未命中路径渲染这一个 404 页；按 URL 前缀判断显示哪种语言
+const locale = getLocaleFromUrl(Astro.url);
+const copy = getCopy(locale);
 ---
 
 <BaseLayout title={copy.notFound.title}>
@@ -9,7 +13,7 @@ import { copy } from '../content/copy';
     <h1 class="mt-4 text-2xl font-bold text-ink">{copy.notFound.title}</h1>
     <p class="mt-3 text-ink-soft">{copy.notFound.body}</p>
     <a
-      href="/"
+      href={urlFor('/', locale)}
       class="mt-8 inline-block rounded-full bg-brand px-6 py-2.5 text-sm font-medium text-white hover:bg-indigo-700"
     >
       {copy.notFound.back}

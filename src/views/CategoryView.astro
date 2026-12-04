@@ -1,0 +1,36 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import TemplateGrid from '../components/TemplateGrid.astro';
+import { getAllTemplates } from '../data/templates';
+import type { Category } from '../consts';
+import { getLocaleFromUrl, getCopy, urlFor } from '../i18n';
+import { categoryLabel } from '../i18n/labels';
+
+interface Props {
+  category: Category;
+  templates: ReturnType<typeof getAllTemplates>;
+}
+
+const locale = getLocaleFromUrl(Astro.url);
+const copy = getCopy(locale);
+const { category, templates } = Astro.props;
+const label = categoryLabel(category, locale);
+const title = locale === 'en' ? `${label} ${copy.categoryPage.titleSuffix}` : `${label}${copy.categoryPage.titleSuffix}`;
+const description = copy.categoryPage.description.replace('{label}', label);
+---
+
+<BaseLayout title={title} description={description}>
+  <section class="mx-auto max-w-6xl px-4 py-12 sm:px-6">
+    <nav class="mb-5 text-sm text-ink-soft" aria-label={copy.categoryPage.breadcrumb}>
+      <a href={urlFor('/templates/', locale)} class="hover:text-brand">{copy.nav.templates}</a>
+      <span class="mx-2 text-slate-300">/</span>
+      <span class="text-ink">{label}</span>
+    </nav>
+    <h1 class="text-3xl font-bold text-ink">{label}</h1>
+    <p class="mt-2 text-sm text-ink-soft">{copy.categoryPage.count.replace('{count}', String(templates.length))}</p>
+
+    <div class="mt-8">
+      <TemplateGrid templates={templates} />
+    </div>
+  </section>
+</BaseLayout>

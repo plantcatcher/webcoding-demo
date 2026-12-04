@@ -3,10 +3,32 @@
   "slug": "podcast-room",
   "description": "紫色暗调独立播客节目站：旋转黑胶与声波柱、模拟播放器（播放暂停/切集/进度/倍速/静音）、节目分类筛选、嘉宾卡与邮箱订阅校验。适合播客、音频节目、内容创作者。",
   "category": "landing",
-  "tags": ["播客", "音频", "落地页", "播放器", "内容订阅", "暗色主题"],
-  "tech": ["HTML", "CSS", "JS"],
+  "tags": [
+    "播客",
+    "音频",
+    "落地页",
+    "播放器",
+    "内容订阅",
+    "暗色主题"
+  ],
+  "tech": [
+    "HTML",
+    "CSS",
+    "JS"
+  ],
   "prompt": "请用纯 HTML/CSS/JS（不依赖任何框架和构建工具，三个文件：index.html / style.css / app.js，除 Google Fonts 外不引用任何外部资源，所有插画、波形、图标用 CSS/SVG/emoji 绘制）帮我实现一个独立播客工作室节目站 demo，全中文，品牌「声波间 SOUND ROOM STUDIO」。气质年轻、独立、有夜间录音棚的氛围，不要企业官网风。\n\n【配色与字体】底色 #141019，面板 #1e1825 / #261f2f，线 #3a2e44，主文 #f4eef7，次要 #a99bb4；主色紫 #b18cff，辅助粉 #ff8ab3、琥珀 #f0b35c、绿 #7ed3a5。全站 Noto Sans SC，页面叠一层 SVG feTurbulence 噪点纹理（opacity .22，pointer-events none）。\n\n【结构】1）顶部导航：🎙️ logo+中英文品牌，节目/播放器/嘉宾/订阅四个锚点导航，hover 与 active 紫色；640px 以下汉堡菜单。\n2）Hero 双栏：左侧 eyebrow「独立播客·第4季正在更新」、超大标题「把耳朵借给好故事」（「好故事」用紫粉渐变文字）、简介、播放最新一期主按钮+浏览节目链接、三项数据（42 期节目/18 万听众/36 位嘉宾，数字滚动）；右侧 CSS 黑胶唱片（repeating-radial-gradient 纹理、紫粉渐变 label 写品牌与 EP.42、播放时 8 秒一圈旋转）、唱臂、底部 26 根 CSS 声波柱（错相位高低起伏）、两个浮动标签。\n3）播放器卡：左侧封面渐变方块+当前节目标题与简介；右侧进度条（可点击跳转、键盘方向键微调）、时间显示、上一期/播放/下一期、1×/1.25×/1.5× 倍速、静音按钮；播放状态联动黑胶旋转与声波柱动画。\n4）「最新节目」区：全部/创作/城市/故事/人物/艺术标签筛选，六张节目卡（期号/标签/标题/简介/日期/时长/收听），点击卡片切换播放器并自动播放。\n5）「上过节目的人」区：四张嘉宾卡（emoji 头像渐变圆/姓名/身份），点击 toast 嘉宾身份。\n6）订阅区：邮箱输入与校验（正则校验，成功提示绿色、失败粉色）、订阅按钮 toast。\n7）页脚与全局 toast。\n\n【响应式】960px Hero 单列、节目两列、嘉宾两列、播放器单列、订阅区单列；640px 导航抽屉化、节目单列、黑胶缩至 260px、播放器卡内边距收窄；375px 标题缩至 40px 不破版；全程无页面横向滚动。\n\n【reduced-motion】prefers-reduced-motion 下所有动画/过渡 .01ms：黑胶不转、声波柱静止、数字直落终值；播放器逻辑照常可用。\n\n交互细节：播放/暂停、切集、进度点击与方向键、倍速、静音、节目标签筛选、节目卡播放、嘉宾 toast、邮箱校验。\n\n【视觉细节补充】黑胶使用 repeating-radial-gradient 每 8px 一圈纹路，外圈有深黑阴影与内圈微高光，播放时以 8 秒一圈匀速旋转、暂停时 animation-play-state:paused 保持当前角度；唱臂用 110px 渐变长条加 28px 圆形转轴，旋转 28 度搭在唱片上。26 根声波柱高度在 8—42px 间错相位起伏，animation-delay 按 i%8 错开、duration 按 i%5 变化，仅播放时运行。节目卡 hover 上浮 4px 并出现紫色描边与深阴影，当前播放卡「收听」变为「⏸ 播放中」。订阅输入框 focus 时紫色描边，成功提示用绿色小字显示在表单下方。所有按钮均可键盘聚焦并有 2px 紫色外框。",
   "createdAt": "2026-12-04",
   "featured": false,
-  "status": "published"
+  "status": "published",
+  "title_en": "Sound Room · Indie Podcast Studio",
+  "description_en": "A purple dark-mode indie podcast site: spinning vinyl and waveform bars, a simulated player (play/pause, episode switching, seek, playback speed, mute), show-category filtering, guest cards and validated email signup. For podcasts, audio shows and content creators.",
+  "tags_en": [
+    "Podcast",
+    "Audio",
+    "Landing Page",
+    "Player",
+    "Subscription",
+    "Dark Theme"
+  ],
+  "prompt_en": "Build me an indie podcast studio site demo in pure HTML/CSS/JS (no frameworks or build tools; three files: index.html / style.css / app.js; no external resources besides Google Fonts; all illustrations, waveforms and icons drawn with CSS/SVG/emoji). All copy in English, brand \"SOUND ROOM STUDIO\". The vibe is young, independent, after-hours recording studio — not a corporate homepage.\n\n[Colors & type] Background #141019, panels #1e1825 / #261f2f, lines #3a2e44, primary text #f4eef7, secondary #a99bb4; primary purple #b18cff, accents pink #ff8ab3, amber #f0b35c, green #7ed3a5. Site-wide font: a clean Latin sans such as Inter. Overlay a SVG feTurbulence grain texture across the page (opacity .22, pointer-events none).\n\n[Structure] 1) Top nav: 🎙️ logo + brand name; four anchor links — Shows / Player / Guests / Subscribe — hover and active states in purple; hamburger menu below 640px.\n2) Hero, two columns: left — eyebrow \"INDIE PODCAST · SEASON 4 IN PROGRESS\", oversized headline \"Lend your ears to a good story\" (\"good story\" in a purple-pink gradient), intro copy, a play-latest-episode primary button + browse-shows link, three stats (42 episodes / 180k listeners / 36 guests, numbers count up); right — a CSS vinyl record (repeating-radial-gradient grooves, purple-pink gradient label with brand and EP.42, rotating one revolution per 8 seconds while playing), a tonearm, 26 CSS waveform bars along the bottom (phase-offset rise and fall), two floating tags.\n3) Player card: left — gradient cover square + current episode title and description; right — seek bar (click to jump, arrow keys for fine adjustment), time display, previous/play/next, 1×/1.25×/1.5× speed, mute button; play state drives the vinyl rotation and waveform animation.\n4) \"Latest Episodes\" section: filter chips All / Creative / City / Stories / People / Art; six episode cards (number / tag / title / description / date / duration / listen button); clicking a card switches the player to that episode and auto-plays.\n5) \"Past Guests\" section: four guest cards (emoji avatar on gradient circle / name / role); clicking fires a toast with the guest's role.\n6) Subscribe section: email input with validation (regex; success message in green, failure in pink), subscribe button toast.\n7) Footer and a global toast.\n\n[Responsive] At 960px: hero single column, episodes two columns, guests two columns, player single column, subscribe single column. At 640px: nav becomes a drawer, episodes single column, vinyl shrinks to 260px, player card padding tightens. At 375px the headline shrinks to 40px without breaking layout; no horizontal page scroll at any width.\n\n[reduced-motion] Under prefers-reduced-motion all animations/transitions drop to .01ms: the vinyl doesn't spin, waveform bars freeze, numbers jump straight to final values; player logic remains fully usable.\n\nInteraction details: play/pause, episode switching, seek-click and arrow keys, playback speed, mute, episode tag filtering, episode-card playback, guest toast, email validation.\n\n[Visual detail notes] The vinyl uses repeating-radial-gradient with one groove every 8px, deep black shadow around the outer rim and a subtle inner highlight; while playing it rotates at a constant 8s per revolution, and when paused animation-play-state:paused holds the current angle. The tonearm is a 110px gradient bar with a 28px circular pivot, rotated 28 degrees resting on the record. The 26 waveform bars range 8–42px in phase-offset heights, animation-delay staggered by i%8, duration varied by i%5, running only while playing. Episode cards lift 4px on hover with a purple outline and deep shadow; the currently playing card's \"Listen\" becomes \"⏸ Now Playing\". The subscribe input shows a purple outline on focus; the success hint is small green text below the form. All buttons are keyboard-focusable with a 2px purple outer ring."
 }

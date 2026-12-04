@@ -3,10 +3,32 @@
   "slug": "pulse-fitness",
   "description": "橙紫暗色的健身数据仪表盘：训练容量柱线切换图、SVG 力量六维雷达、12 周打卡热力图、一周课程排期预约、训练记录详情、体重体脂滑杆联动 BMI。适合健身房会员中心、运动 App、个人训练追踪。",
   "category": "dashboard",
-  "tags": ["健身", "仪表盘", "深色主题", "SVG图表", "热力图", "预约"],
-  "tech": ["HTML", "CSS", "JS"],
+  "tags": [
+    "健身",
+    "仪表盘",
+    "深色主题",
+    "SVG图表",
+    "热力图",
+    "预约"
+  ],
+  "tech": [
+    "HTML",
+    "CSS",
+    "JS"
+  ],
   "prompt": "请用纯 HTML/CSS/JS（不依赖任何框架和构建工具，三个文件：index.html / style.css / app.js，除 Google Fonts 外不引用任何外部资源，所有图表用 SVG/CSS 绘制）帮我实现一个个人健身数据仪表盘 demo，全中文，品牌「脉冲健身 PULSE FITNESS」。气质是运动 App 的暗色高能感，数据密度真实但不混乱。\n\n【配色与字体】底色 #111015，面板 #1a1920 / #22212a，线 #302e3b，主文 #f3f0f6，次要 #918d9f；主色橙 #ff6b4a，辅助黄 #ffd166、紫 #a78bfa、青 #5eead4、绿 #86efac。全站 Noto Sans SC。\n\n【结构】1）左侧固定栏（216px）：渐变深色，⚡ logo+中英文品牌，五个导航（训练总览/力量分析/打卡热力/课程排期/训练记录）hover 与 active 橙色底，底部月目标卡「12/16 次」带渐变进度条、用户卡「会员·阿哲」。860px 以下抽屉化。\n2）顶栏：sticky 毛玻璃，标题+今日日期，右侧通知铃（toast 今日训练提醒）与头像。\n3）四张 KPI 卡（本月训练 12 次/累计容量 48620kg/本周时长 245 分/连续打卡 6 天），数字滚动，右上角径向渐变光晕。\n4）主网格：左「训练容量趋势」面板——SVG 柱状图 8 周数据+黄色折线与圆点，容量/时长两个 tab 切换重绘（不同数据与单位），虚线网格、悬停柱子 toast 具体周数据、底部增长说明；右「力量分布雷达」——SVG 六边形网格与轴线，胸82/背91/腿68/肩74/手臂79/核心86 六维多边形橙色半透明填充，六个可点击数据点显示单项训练重量详情。\n5）「打卡热力图」面板：12 周×7 天共 84 个 14px 小方格，五级橙色深浅，周末随机权重不同，点击格子 toast 显示第几周周几练了几次，底部图例与「连续 6 天🔥」胶囊。\n6）「本周课程排期」面板：周一到周日 tab（默认今天），JS 渲染当天课程（晨间燃脂/午间瑜伽/力量进阶/搏击操/普拉提/杠铃力量/动感单车/户外跑团），时间/教练/时长/余位、点击预约切换已预约状态（绿色边框）并 toast，可取消。\n7）「最近训练记录」面板：四条记录（上肢力量/间歇跑/下肢力量/瑜伽拉伸）带图标、日期、容量、点击展开详细组数配速；「+ 记一笔」toast。\n8）「身体数据」面板：体重/体脂/睡眠三条滑杆实时更新数值，体重联动顶部 bmi 数值（身高 178cm）。\n9）全局 toast。\n\n【响应式】1180px KPI 两列、主网格单列；860px 侧栏抽屉化、汉堡出现；560px KPI 两列紧凑、面板内边距收窄、热力图内部横向滚动、BMI 数字缩小；全程无页面横向滚动。\n\n【reduced-motion】prefers-reduced-motion 下所有动画/过渡 .01ms、数字直落终值；交互照常可用。\n\n交互细节：按钮 hover 描边、tab 切换重绘、雷达点/热力格/柱状图/课程/记录全部可点击并给出反馈，侧栏导航 active 态。",
   "createdAt": "2026-12-04",
   "featured": false,
-  "status": "published"
+  "status": "published",
+  "title_en": "Pulse Fitness · Personal Training Dashboard",
+  "description_en": "An orange-purple dark fitness dashboard: training-volume chart with bar/line toggle, SVG six-axis strength radar, 12-week check-in heatmap, weekly class schedule with booking, workout log details, and weight/body-fat sliders linked to BMI. For gym member portals, sports apps and personal training trackers.",
+  "tags_en": [
+    "Fitness",
+    "Dashboard",
+    "Dark Theme",
+    "SVG Charts",
+    "Heatmap",
+    "Booking"
+  ],
+  "prompt_en": "Build me a personal fitness data dashboard demo in pure HTML/CSS/JS (no frameworks or build tools; three files: index.html / style.css / app.js; no external resources besides Google Fonts; all charts drawn with SVG/CSS). All copy in English, brand \"PULSE FITNESS\". The feel is a high-energy dark sports app — real data density without clutter.\n\n[Colors & type] Background #111015, panels #1a1920 / #22212a, lines #302e3b, primary text #f3f0f6, secondary #918d9f; primary orange #ff6b4a, accents yellow #ffd166, purple #a78bfa, teal #5eead4, green #86efac. Site-wide font: a clean Latin sans such as Inter.\n\n[Structure] 1) Fixed left sidebar (216px): dark gradient, ⚡ logo + brand name, five nav items (Training Overview / Strength Analysis / Check-in Heat / Class Schedule / Workout Log) with orange hover and active states; bottom monthly-goal card \"12/16 sessions\" with gradient progress bar, user card \"Member · A-Zhe\". Drawer-style below 860px.\n2) Top bar: sticky frosted glass, title + today's date, notification bell on the right (toast with today's training reminder) and avatar.\n3) Four KPI cards (12 sessions this month / 48,620kg total volume / 245 min this week / 6-day streak) with counting numbers and a radial gradient glow top-right.\n4) Main grid: left — \"Training Volume Trend\" panel: SVG bar chart of 8 weeks + yellow line with dots, two tabs Volume/Duration that redraw with different data and units, dashed gridlines, hovering a bar toasts the specific week, growth note at bottom. Right — \"Strength Distribution Radar\": SVG hexagonal grid with axes, six-axis polygon (chest 82 / back 91 / legs 68 / shoulders 74 / arms 79 / core 86) filled translucent orange, six clickable data points showing per-lift weight details.\n5) \"Check-in Heatmap\" panel: 12 weeks × 7 days = 84 small 14px squares in five shades of orange, weekends weighted differently at random; clicking a cell toasts which week/day and how many sessions; legend at bottom plus a \"6-day streak 🔥\" pill.\n6) \"This Week's Classes\" panel: Monday–Sunday tabs (defaulting to today), JS renders the day's classes (Morning Burn / Midday Yoga / Strength Progression / Cardio Boxing / Pilates / Barbell Power / Spin / Outdoor Run Club) with time/coach/duration/spots-left; clicking book toggles the booked state (green border) with toast, cancellable.\n7) \"Recent Workouts\" panel: four entries (Upper Body Strength / Interval Run / Lower Body Strength / Yoga & Stretch) with icon, date, volume, click-to-expand detailed sets and pace; \"+ Log one\" toast.\n8) \"Body Metrics\" panel: weight/body-fat/sleep sliders updating values live, weight linked to the BMI figure at top (height 178cm).\n9) Global toast.\n\n[Responsive] At 1180px: KPI two columns, main grid single column. At 860px: sidebar drawer, hamburger appears. At 560px: compact two-column KPIs, tighter panel padding, heatmap scrolls internally, BMI number shrinks; no horizontal page scroll at any width.\n\n[reduced-motion] Under prefers-reduced-motion all animations/transitions drop to .01ms and numbers land instantly; interactions remain fully usable.\n\nInteraction details: button hover outlines, tab switching redraws, radar points/heatmap cells/bars/classes/log entries all clickable with feedback, sidebar nav active state."
 }

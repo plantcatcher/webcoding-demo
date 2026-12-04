@@ -1,12 +1,14 @@
 ---
 import TemplateCard from './TemplateCard.astro';
 import type { Template } from '../data/templates';
-import { copy } from '../content/copy';
+import { getLocaleFromUrl, getCopy } from '../i18n';
 
 interface Props {
   templates: Template[];
 }
 
+const locale = getLocaleFromUrl(Astro.url);
+const copy = getCopy(locale);
 const { templates } = Astro.props;
 ---
 

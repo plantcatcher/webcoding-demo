@@ -1,0 +1,174 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PreviewFrame from '../components/PreviewFrame.astro';
+import CopyPromptButton from '../components/CopyPromptButton.astro';
+import Toast from '../components/Toast.astro';
+import TemplateCard from '../components/TemplateCard.astro';
+import { getRelated, displayOf, type Template } from '../data/templates';
+import { GITHUB_REPO, SITE_TITLE } from '../consts';
+import { getLocaleFromUrl, getCopy, urlFor } from '../i18n';
+import { categoryLabel, kindLabel } from '../i18n/labels';
+
+interface Props {
+  template: Template;
+}
+
+const locale = getLocaleFromUrl(Astro.url);
+const copy = getCopy(locale);
+
+const { template } = Astro.props;
+const d = displayOf(template, locale);
+const related = getRelated(template);
+const githubSrc = `${GITHUB_REPO}/tree/main/public/preview/${template.slug}`;
+const previewHint = template.kind === 'slides' ? copy.detail.slidesHint : null;
+const catLabel = categoryLabel(template.category, locale);
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareSourceCode',
+  name: d.title,
+  description: d.description,
+  codeRepository: GITHUB_REPO,
+  programmingLanguage: template.tech,
+  isAccessibleForFree: true,
+  license: 'https://opensource.org/licenses/MIT',
+  author: { '@type': 'Organization', name: SITE_TITLE },
+};
+---
+
+<BaseLayout
+  title={`${d.title} - ${copy.detail.titleSuffix}`}
+  description={d.description}
+  ogImage={template.coverUrl}
+  jsonLd={jsonLd}
+>
+  <div class="mx-auto max-w-6xl px-4 py-10 sm:px-6">
+    <!-- 面包屑 -->
+    <nav class="mb-5 text-sm text-ink-soft" aria-label={copy.detail.breadcrumb}>
+      <a href={urlFor('/templates/', locale)} class="hover:text-brand">{copy.nav.templates}</a>
+      <span class="mx-2 text-slate-300">/</span>
+      <a href={urlFor(`/categories/${template.category}/`, locale)} class="hover:text-brand">
+        {catLabel}
+      </a>
+      <span class="mx-2 text-slate-300">/</span>
+      <span class="text-ink">{d.title}</span>
+    </nav>
+
+    <!-- 标题区 -->
+    <div class="flex flex-wrap items-start justify-between gap-4">
+      <div>
+        <h1 class="text-3xl font-bold text-ink">{d.title}</h1>
+        <p class="mt-2 max-w-2xl text-ink-soft">{d.description}</p>
+        <div class="mt-3 flex flex-wrap items-center gap-2 text-xs">
+          <span class="rounded-full bg-emerald-50 px-2.5 py-1 font-medium text-emerald-700 ring-1 ring-emerald-200">{copy.detail.free}</span>
+          <a
+            href={urlFor(`/categories/${template.category}/`, locale)}
+            class="rounded-full bg-slate-100 px-2.5 py-1 text-ink-soft hover:bg-slate-200"
+          >
+            {catLabel}
+          </a>
+          <span class="rounded-full bg-indigo-50 px-2.5 py-1 font-medium text-brand ring-1 ring-indigo-200">
+            {kindLabel(template.kind, locale)}{template.kind === 'slides' && template.slides ? ` · ${template.slides} ${copy.detail.slidesUnit}` : ''}
+          </span>
+          {d.tags.map((tag) => (
+            <span class="rounded-full bg-slate-50 px-2.5 py-1 text-slate-500 ring-1 ring-slate-200">
+              {tag}
+            </span>
+          ))}
+        </div>
+      </div>
+      <div class="flex flex-wrap gap-2.5">
+        {
+          template.pptxUrl && (
+            <a
+              href={template.pptxUrl}
+              download
+              class="inline-flex items-center gap-1.5 rounded-full bg-emerald-600 px-4 py-2 text-sm font-medium text-white shadow-sm transition-colors hover:bg-emerald-700"
+            >
+              {copy.detail.downloadPptx} <span class="text-xs opacity-80">{copy.detail.pptxEditable}</span>
+            </a>
+          )
+        }
+        <a
+          href={template.zipUrl}
+          download
+          class:list={[
+            'inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-sm font-medium transition-opacity hover:opacity-85',
+            template.pptxUrl
+              ? 'border border-slate-300 bg-white text-ink hover:border-ink'
+              : 'bg-ink text-white',
+          ]}
+        >
+          ↓ {template.pptxUrl ? copy.detail.downloadWebZip : copy.detail.download}
+        </a>
+        <a
+          href={githubSrc}
+          rel="noopener"
+          class="inline-flex items-center gap-1.5 rounded-full border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-ink transition-colors hover:border-brand hover:text-brand"
+        >
+          {copy.detail.source} ↗
+        </a>
+      </div>
+    </div>
+
+    {
+      template.pptxUrl && (
+        <div class="mt-5 flex flex-wrap items-start gap-3 rounded-xl border border-emerald-200 bg-emerald-50/60 p-4 text-sm text-emerald-900">
+          <span class="text-lg">📄</span>
+          <p class="flex-1 leading-relaxed" set:html={copy.detail.pptxNote} />
+        </div>
+      )
+    }
+
+    <!-- 预览 -->
+    <div class="mt-8">
+      {previewHint && (
+        <p class="mb-2 flex items-center gap-2 text-xs text-brand">
+          <span class="inline-block h-1.5 w-1.5 rounded-full bg-brand"></span>{previewHint}
+        </p>
+      )}
+      <PreviewFrame src={template.previewUrl} />
+    </div>
+
+    <!-- 提示词 -->
+    <section class="mt-10">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-xl font-bold text-ink">{copy.detail.prompt}</h2>
+          <p class="mt-1 text-sm text-ink-soft">{copy.detail.promptHint}</p>
+        </div>
+        <CopyPromptButton prompt={d.prompt} />
+      </div>
+      <pre class="mt-4 max-h-72 overflow-y-auto whitespace-pre-wrap rounded-xl border border-slate-200 bg-white p-5 text-sm leading-relaxed text-ink-soft">{d.prompt}</pre>
+    </section>
+
+    <!-- 技术栈 -->
+    {
+      template.tech.length > 0 && (
+        <section class="mt-8">
+          <h2 class="text-xl font-bold text-ink">{copy.detail.tech}</h2>
+          <ul class="mt-3 flex gap-2">
+            {template.tech.map((t) => (
+              <li class="rounded-lg bg-slate-100 px-3 py-1.5 text-sm text-ink-soft">{t}</li>
+            ))}
+          </ul>
+        </section>
+      )
+    }
+
+    <!-- 相关推荐 -->
+    {
+      related.length > 0 && (
+        <section class="mt-12">
+          <h2 class="mb-5 text-xl font-bold text-ink">{copy.sections.related}</h2>
+          <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {related.map((t) => (
+              <TemplateCard template={t} />
+            ))}
+          </div>
+        </section>
+      )
+    }
+  </div>
+  <Toast />
+</BaseLayout>
