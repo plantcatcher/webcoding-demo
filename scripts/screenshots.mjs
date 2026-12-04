@@ -61,15 +61,16 @@ try {
   const page = await browser.newPage({ viewport: { width: 1200, height: 750 } });
 
   for (const { dir, slug } of targets) {
-    await page.goto(`${BASE}/preview/${slug}/index.html`, { waitUntil: 'networkidle' });
-    await page.waitForTimeout(600); // 等动效进入稳定帧
+    await page.goto(`${BASE}/preview/${slug}/index.html`, { waitUntil: 'load', timeout: 20000 });
+    await page.waitForTimeout(1800); // 等字体与动效进入稳定帧
     await page.screenshot({ path: join(previewDir, dir, 'cover.png') });
     console.log(`[thumbs] ${slug}/cover.png`);
   }
 
   // 站点默认 OG 图：首页 Hero
   await page.setViewportSize({ width: 1200, height: 630 });
-  await page.goto(`${BASE}/`, { waitUntil: 'networkidle' });
+  await page.goto(`${BASE}/`, { waitUntil: 'load', timeout: 20000 });
+  await page.waitForTimeout(1200);
   await page.screenshot({ path: join(root, 'public', 'og-default.png') });
   console.log('[thumbs] og-default.png');
 

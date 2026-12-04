@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kotoba Dojo 言葉道場 · Japanese Learning, One Round at a Time</title>
+  <meta name="description" content="A midnight-dojo Japanese study dojo: interactive gojūon chart, spaced flashcards, instant-feedback quizzes and a JLPT roadmap.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@500;600;700;900&family=Noto+Sans+JP:wght@400;500;700&family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ============ NAV ============ -->
+  <header class="nav" id="nav">
+    <a class="brand" href="#top">
+      <span class="brand-stamp" aria-hidden="true">道</span>
+      <span class="brand-word">
+        <span class="brand-title">Kotoba Dojo</span>
+        <span class="brand-sub">言葉道場 · train your words</span>
+      </span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#kana">五十音 <small>Gojūon</small></a>
+      <a href="#cards">単語 <small>Flashcards</small></a>
+      <a href="#quiz">演習 <small>Quiz</small></a>
+      <a href="#roadmap">進路 <small>Roadmap</small></a>
+    </nav>
+    <div class="nav-actions">
+      <button class="roma-toggle" id="romaToggle" aria-pressed="true" title="Toggle rōmaji">
+        <span class="roma-pill"><span class="roma-dot"></span></span>
+        <span class="roma-label">Rōmaji</span>
+      </button>
+      <button class="icon-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <div class="mobile-menu" id="mobileMenu" hidden>
+      <a href="#kana">五十音 · Gojūon chart</a>
+      <a href="#cards">単語 · Flashcards</a>
+      <a href="#quiz">演習 · Quiz rounds</a>
+      <a href="#sentence">例文解剖 · Sentence anatomy</a>
+      <a href="#roadmap">進路 · JLPT roadmap</a>
+    </div>
+  </header>
+
+  <!-- ============ HERO ============ -->
+  <section class="hero" id="top">
+    <div class="hero-sun" aria-hidden="true"></div>
+    <div class="hero-inner">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-line"></span>真夜中の道場へようこそ</p>
+        <h1 class="hero-title">
+          <span class="hero-line">言葉を、</span>
+          <span class="hero-line"><em>鍛える。</em></span>
+        </h1>
+        <p class="hero-lede">
+          A midnight dojo for Japanese learners. Drill the gojūon by ear,
+          flip vocabulary cards until they stick, and spar with quiz rounds —
+          one clean habit at a time.
+        </p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#kana">始めよう <span class="btn-arrow">→</span></a>
+          <a class="btn btn-ghost" href="#quiz">腕試し <span class="btn-note">3-minute quiz</span></a>
+        </div>
+        <dl class="hero-stats" id="heroStats">
+          <div><dt data-stat="kana">46</dt><dd>かな drilled</dd></div>
+          <div><dt data-stat="words">0</dt><dd>words mastered</dd></div>
+          <div><dt data-stat="streak">0</dt><dd>quiz streak</dd></div>
+        </dl>
+      </div>
+
+      <!-- Word of the day flip card -->
+      <div class="hero-card-wrap">
+        <div class="wotd" id="wotd" tabindex="0" role="button" aria-label="Word of the day card — activate to flip">
+          <div class="wotd-face wotd-front">
+            <span class="wotd-tag">今日の言葉 · word of the day</span>
+            <span class="wotd-kana" id="wotdKana">しぶい</span>
+            <span class="wotd-kanji" id="wotdKanji">渋い</span>
+            <span class="wotd-hint">tap to flip ⟲</span>
+            <span class="wotd-seal" aria-hidden="true">言</span>
+          </div>
+          <div class="wotd-face wotd-back">
+            <span class="wotd-roma" id="wotdRoma">shibui</span>
+            <span class="wotd-gloss" id="wotdGloss">“understatedly cool” — refined, restrained taste</span>
+            <p class="wotd-example" id="wotdExample">彼の趣味は実に渋い。</p>
+            <p class="wotd-example-en" id="wotdExampleEn">His taste is genuinely understated.</p>
+            <button class="mini-btn" id="wotdSpeak" type="button">🔊 listen</button>
+          </div>
+        </div>
+        <div class="hero-card-shadow" aria-hidden="true"></div>
+      </div>
+    </div>
+    <div class="hero-marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>習うより慣れろ</span><span>・</span><span>Practice over theory</span><span>・</span>
+        <span>継続は力なり</span><span>・</span><span>Consistency is power</span><span>・</span>
+        <span>一日一語</span><span>・</span><span>One word a day</span><span>・</span>
+        <span>習うより慣れろ</span><span>・</span><span>Practice over theory</span><span>・</span>
+        <span>継続は力なり</span><span>・</span><span>Consistency is power</span><span>・</span>
+        <span>一日一語</span><span>・</span><span>One word a day</span><span>・</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ KANA CHART ============ -->
+  <section class="section kana-section" id="kana">
+    <header class="section-head">
+      <p class="eyebrow"><span class="eyebrow-line"></span>第一课 · The first kata</p>
+      <h2 class="section-title">五十音図 <span class="title-en">The Gojūon Chart</span></h2>
+      <p class="section-lede">Every sound in Japanese lives on this grid. Hover a cell to feel its weight, tap to hear it spoken aloud.</p>
+    </header>
+
+    <div class="kana-controls" role="tablist" aria-label="Kana tables">
+      <button class="kana-tab active" role="tab" aria-selected="true" data-tab="seion">清音 <small>seion</small></button>
+      <button class="kana-tab" role="tab" aria-selected="false" data-tab="dakuten">濁音 <small>dakuten</small></button>
+      <button class="kana-tab" role="tab" aria-selected="false" data-tab="yoon">拗音 <small>yōon</small></button>
+      <button class="script-switch" id="scriptSwitch" aria-pressed="false" title="Switch hiragana / katakana">
+        <span class="script-a">あ</span><span class="script-swap">⇄</span><span class="script-k">ア</span>
+      </button>
+    </div>
+
+    <div class="kana-board">
+      <div class="kana-grid" id="kanaGrid" aria-live="polite"></div>
+      <aside class="kana-detail" id="kanaDetail">
+        <div class="kana-detail-empty" id="kanaDetailEmpty">
+          <span class="detail-ghost">あ</span>
+          <p>Tap any kana — hear it, see its reading, pin it to memory.</p>
+        </div>
+        <div class="kana-detail-body" id="kanaDetailBody" hidden>
+          <div class="detail-glyph-row">
+            <span class="detail-glyph" id="detailGlyph">あ</span>
+            <span class="detail-kata" id="detailKata">ア</span>
+          </div>
+          <div class="detail-roma" id="detailRoma">a</div>
+          <div class="detail-meta">
+            <span id="detailRow">vowel row</span>
+            <span class="dot-sep">·</span>
+            <span id="detailType">seion</span>
+          </div>
+          <p class="detail-tip" id="detailTip">Open your mouth fully — like the “a” in “father”.</p>
+          <div class="detail-actions">
+            <button class="mini-btn" id="detailSpeak" type="button">🔊 hear it</button>
+            <button class="mini-btn ghost" id="detailNext" type="button">next →</button>
+          </div>
+        </div>
+      </aside>
+    </div>
+    <p class="kana-progress"><span id="kanaHeard">0</span> / <span id="kanaTotal">46</span> sounds heard — <span id="kanaPraise">the dojo is listening.</span></p>
+  </section>
+
+  <!-- ============ FLASHCARDS ============ -->
+  <section class="section cards-section" id="cards">
+    <header class="section-head">
+      <p class="eyebrow"><span class="eyebrow-line"></span>第二课 · Word drilling</p>
+      <h2 class="section-title">単語稽古 <span class="title-en">Vocabulary Flashcards</span></h2>
+      <p class="section-lede">Flip the card, grade yourself honestly. Words you know leave the deck; words you miss come back for another round.</p>
+    </header>
+
+    <div class="deck-layout">
+      <aside class="deck-side">
+        <div class="filter-block">
+          <h3 class="filter-title">JLPT level</h3>
+          <div class="chip-row" id="levelChips">
+            <button class="chip active" data-level="all">All</button>
+            <button class="chip" data-level="N5">N5</button>
+            <button class="chip" data-level="N4">N4</button>
+          </div>
+        </div>
+        <div class="filter-block">
+          <h3 class="filter-title">Theme</h3>
+          <div class="chip-row" id="themeChips">
+            <button class="chip active" data-theme="all">All</button>
+            <button class="chip" data-theme="daily">日常 · daily</button>
+            <button class="chip" data-theme="food">食 · food</button>
+            <button class="chip" data-theme="travel">旅 · travel</button>
+            <button class="chip" data-theme="emotion">心 · feelings</button>
+          </div>
+        </div>
+        <div class="deck-meter">
+          <div class="deck-meter-head">
+            <span>Deck progress</span>
+            <span id="deckCount">0 / 0</span>
+          </div>
+          <div class="meter-track"><div class="meter-fill" id="deckFill"></div></div>
+          <p class="deck-note" id="deckNote">Master a card twice to retire it.</p>
+        </div>
+      </aside>
+
+      <div class="deck-stage">
+        <div class="fcard" id="fcard" tabindex="0" role="button" aria-label="Flashcard — activate to flip">
+          <div class="fcard-face fcard-front">
+            <span class="fcard-level" id="fcLevel">N5</span>
+            <span class="fcard-word" id="fcWord">食べる</span>
+            <span class="fcard-kana" id="fcKana">たべる</span>
+            <span class="fcard-roma" id="fcRoma">taberu</span>
+            <span class="fcard-hint">click or press space to flip</span>
+          </div>
+          <div class="fcard-face fcard-back">
+            <span class="fcard-pos" id="fcPos">verb · godan</span>
+            <span class="fcard-gloss" id="fcGloss">to eat</span>
+            <p class="fcard-example" id="fcExample">毎朝七時にパンを食べる。</p>
+            <p class="fcard-example-en" id="fcExampleEn">I eat bread at seven every morning.</p>
+            <button class="mini-btn" id="fcSpeak" type="button">🔊 listen</button>
+          </div>
+        </div>
+
+        <div class="deck-actions">
+          <button class="grade-btn miss" id="gradeMiss" type="button">
+            <span class="grade-key">←</span> まだ <small>missed it</small>
+          </button>
+          <button class="grade-btn know" id="gradeKnow" type="button">
+            <span class="grade-key">→</span> 覚えた <small>got it</small>
+          </button>
+        </div>
+        <p class="deck-empty" id="deckEmpty" hidden>🎉 全滅制覇 — this deck is cleared. Change filters or reset for another round.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ QUIZ ============ -->
+  <section class="section quiz-section" id="quiz">
+    <header class="section-head">
+      <p class="eyebrow"><span class="eyebrow-line"></span>第三课 · Sparring</p>
+      <h2 class="section-title">演習試合 <span class="title-en">Quiz Rounds</span></h2>
+      <p class="section-lede">Ten questions per round. Answer fast, build a streak — miss once and the streak dies with honor.</p>
+    </header>
+
+    <div class="quiz-arena">
+      <div class="quiz-intro" id="quizIntro">
+        <div class="quiz-belt" aria-hidden="true">帯</div>
+        <h3>Choose your round</h3>
+        <div class="quiz-modes">
+          <button class="mode-card" data-mode="kana">
+            <span class="mode-jp">仮名</span>
+            <span class="mode-name">Kana reading</span>
+            <span class="mode-desc">Which romaji matches this kana?</span>
+          </button>
+          <button class="mode-card" data-mode="vocab">
+            <span class="mode-jp">語彙</span>
+            <span class="mode-name">Vocabulary</span>
+            <span class="mode-desc">What does this word mean?</span>
+          </button>
+          <button class="mode-card" data-mode="mixed">
+            <span class="mode-jp">混合</span>
+            <span class="mode-name">Mixed bout</span>
+            <span class="mode-desc">Kana, vocab, listening — anything goes.</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="quiz-live" id="quizLive" hidden>
+        <div class="quiz-hud">
+          <span class="hud-item">Q <b id="qNum">1</b>/10</span>
+          <span class="hud-item streak" id="qStreakWrap">連勝 ×<b id="qStreak">0</b></span>
+          <div class="hud-timer"><div class="hud-timer-fill" id="qTimerFill"></div></div>
+        </div>
+        <div class="quiz-question" id="qPrompt">
+          <span class="q-label" id="qLabel">Which reading matches…</span>
+          <span class="q-main" id="qMain">き</span>
+          <button class="mini-btn" id="qListen" type="button" hidden>🔊 play sound</button>
+        </div>
+        <div class="quiz-options" id="qOptions"></div>
+        <div class="quiz-feedback" id="qFeedback" aria-live="polite"></div>
+      </div>
+
+      <div class="quiz-result" id="quizResult" hidden>
+        <div class="result-ring" id="resultRing">
+          <span class="result-score" id="resultScore">0</span>
+          <span class="result-total">/ 10</span>
+        </div>
+        <h3 class="result-title" id="resultTitle">白帯 · white belt</h3>
+        <p class="result-note" id="resultNote">Every master was once a beginner. Step back in.</p>
+        <div class="result-actions">
+          <button class="btn btn-primary" id="quizAgain" type="button">もう一度 <span class="btn-arrow">↺</span></button>
+          <button class="btn btn-ghost" id="quizModes" type="button">change round</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SENTENCE ANATOMY ============ -->
+  <section class="section sentence-section" id="sentence">
+    <header class="section-head">
+      <p class="eyebrow"><span class="eyebrow-line"></span>第四课 · Read the bones</p>
+      <h2 class="section-title">例文解剖 <span class="title-en">Sentence Anatomy</span></h2>
+      <p class="section-lede">Hover each colored block of the sentence — particles, verbs and nouns reveal their job in the machine.</p>
+    </header>
+
+    <div class="sentence-stage">
+      <div class="sentence-line" id="sentenceLine"></div>
+      <div class="sentence-detail" id="sentenceDetail">
+        <span class="sd-pos" id="sdPos">—</span>
+        <p class="sd-note" id="sdNote">Hover or tap a block above to dissect it.</p>
+      </div>
+      <div class="sentence-nav">
+        <button class="mini-btn ghost" id="sentPrev" type="button">← prev</button>
+        <span id="sentIndex">1 / 4</span>
+        <button class="mini-btn ghost" id="sentNext" type="button">next →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ROADMAP ============ -->
+  <section class="section roadmap-section" id="roadmap">
+    <header class="section-head">
+      <p class="eyebrow"><span class="eyebrow-line"></span>第五课 · The long road</p>
+      <h2 class="section-title">修行の道 <span class="title-en">The JLPT Roadmap</span></h2>
+      <p class="section-lede">From your first あ to effortless novels — five belts, roughly nine hundred hours. Walk at your own pace.</p>
+    </header>
+
+    <div class="road-line">
+      <div class="road-track" aria-hidden="true"><div class="road-fill" id="roadFill"></div></div>
+      <ol class="road-steps" id="roadSteps">
+        <li class="road-step" data-hours="0–150h">
+          <span class="step-belt belt-n5">N5</span>
+          <h3>五十音と挨拶 <span>Kana &amp; greetings</span></h3>
+          <p>Master both kana systems, survive introductions, order food without pointing.</p>
+          <ul><li>~800 words</li><li>~100 kanji</li><li>basic particles</li></ul>
+        </li>
+        <li class="road-step" data-hours="150–300h">
+          <span class="step-belt belt-n4">N4</span>
+          <h3>日常会話 <span>Everyday talk</span></h3>
+          <p>Follow slow conversations about daily life — weather, plans, small complaints.</p>
+          <ul><li>~1,500 words</li><li>~300 kanji</li><li>て-forms everywhere</li></ul>
+        </li>
+        <li class="road-step" data-hours="300–550h">
+          <span class="step-belt belt-n3">N3</span>
+          <h3>橋を渡る <span>Crossing the bridge</span></h3>
+          <p>The famous wall. Native content starts cracking open — manga, vlogs, simple news.</p>
+          <ul><li>~3,700 words</li><li>~650 kanji</li><li>reading stamina</li></ul>
+        </li>
+        <li class="road-step" data-hours="550–900h">
+          <span class="step-belt belt-n2">N2</span>
+          <h3>流暢の入り口 <span>Fluency’s gate</span></h3>
+          <p>Work-ready Japanese. Novels without a dictionary on every page, meetings without panic.</p>
+          <ul><li>~6,000 words</li><li>~1,000 kanji</li><li>nuance &amp; register</li></ul>
+        </li>
+        <li class="road-step" data-hours="900h+">
+          <span class="step-belt belt-n1">N1</span>
+          <h3>道場破り <span>Dojo-breaking</span></h3>
+          <p>Abstract essays, keigo minefields, wordplay. The road continues — it always does.</p>
+          <ul><li>~10,000 words</li><li>~2,000 kanji</li><li>lifelong polish</li></ul>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span class="brand-stamp" aria-hidden="true">道</span>
+        <div>
+          <p class="footer-title">Kotoba Dojo 言葉道場</p>
+          <p class="footer-line">稽古は毎日、一歩ずつ。 — Practice daily, one step at a time.</p>
+        </div>
+      </div>
+      <nav class="footer-nav" aria-label="Footer">
+        <a href="#kana">五十音</a>
+        <a href="#cards">単語</a>
+        <a href="#quiz">演習</a>
+        <a href="#roadmap">進路</a>
+      </nav>
+      <p class="footer-copy">© 2026 Kotoba Dojo · audio via your browser’s speech synthesis · no accounts, no tracking — just reps.</p>
+    </div>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
