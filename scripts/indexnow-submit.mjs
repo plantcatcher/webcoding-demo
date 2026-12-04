@@ -17,7 +17,8 @@ const xml = await (await fetch(`https://${HOST}/sitemap-0.xml`)).text();
 const urls = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
 console.log(`[indexnow] sitemap URL 数: ${urls.length}`);
 
-const res = await fetch('https://api.indexnow.org/indexnow', {
+// 注意：api.indexnow.org 对新密钥有验证延迟常返回 403，用 Bing 官方端点更稳
+const res = await fetch('https://www.bing.com/indexnow', {
   method: 'POST',
   headers: { 'Content-Type': 'application/json; charset=utf-8' },
   body: JSON.stringify({
@@ -27,4 +28,4 @@ const res = await fetch('https://api.indexnow.org/indexnow', {
     urlList: urls,
   }),
 });
-console.log(`[indexnow] 提交结果: HTTP ${res.status}（200=已接收，202=已收到待验证密钥）`);
+console.log(`[indexnow] 提交结果: HTTP ${res.status}（200=已接收）`);
