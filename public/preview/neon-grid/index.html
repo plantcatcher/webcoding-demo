@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Neon Grid — Synthwave Wallpaper Synthesizer</title>
+<meta name="description" content="A procedural synthwave wallpaper synthesizer. Blend striped suns, infinite grids, chrome type and neon palettes — then export pixel-perfect wallpapers up to 4K.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Monoton&family=Orbitron:wght@500;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ============ NAV ============ -->
+<header class="nav" id="topnav">
+  <a class="nav-brand" href="#top" aria-label="Neon Grid home">
+    <svg class="nav-logo" viewBox="0 0 40 40" aria-hidden="true">
+      <defs>
+        <linearGradient id="lg-sun" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#ffd319"/>
+          <stop offset="1" stop-color="#ff2975"/>
+        </linearGradient>
+      </defs>
+      <circle cx="20" cy="17" r="9.5" fill="url(#lg-sun)"/>
+      <rect x="8" y="15.6" width="24" height="1.6" fill="#0b0213"/>
+      <rect x="8" y="19.2" width="24" height="2.1" fill="#0b0213"/>
+      <rect x="8" y="23.2" width="24" height="2.7" fill="#0b0213"/>
+      <path d="M2 33 L14 27.5 L26 27.5 L38 33" fill="none" stroke="#00e5ff" stroke-width="1.6"/>
+      <path d="M6 36 L15 30.5 L25 30.5 L34 36" fill="none" stroke="#00e5ff" stroke-width="1.2" opacity=".6"/>
+    </svg>
+    <span class="nav-wordmark">NEON<em>GRID</em></span>
+  </a>
+  <nav class="nav-links" id="navLinks">
+    <a href="#gallery">Gallery</a>
+    <a href="#synth">Synthesizer</a>
+    <a href="#export">Export</a>
+  </nav>
+  <div class="nav-right">
+    <button class="btn btn-chrome btn-sm" id="navRandom" type="button">Randomize</button>
+    <button class="nav-burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <div class="nav-menu" id="navMenu" hidden>
+    <a href="#gallery">Gallery</a>
+    <a href="#synth">Synthesizer</a>
+    <a href="#export">Export</a>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="top">
+  <div class="hero-stage">
+    <canvas id="heroCanvas" aria-hidden="true"></canvas>
+    <div class="scanlines" aria-hidden="true"></div>
+    <div class="vignette" aria-hidden="true"></div>
+  </div>
+  <div class="hero-inner">
+    <p class="hero-eyebrow"><span class="eyebrow-tick"></span>SYNTHWAVE WALLPAPER SYNTHESIZER · EST. 1986</p>
+    <h1 class="chrome-xl" data-text="NEON GRID">NEON GRID</h1>
+    <p class="hero-tagline">Every sunset you never lived through, rendered live in your browser.
+      Tune the sun, ride the grid, press the chrome — then drive it home at 4K.</p>
+    <div class="hero-cta">
+      <a class="btn btn-neon" href="#synth">Open the Synthesizer</a>
+      <button class="btn btn-ghost" id="heroRandom" type="button">Roll a new seed</button>
+    </div>
+    <ul class="hero-stats" aria-label="Quick facts">
+      <li><strong>5</strong><span>neon palettes</span></li>
+      <li><strong>12+</strong><span>live controls</span></li>
+      <li><strong>4K</strong><span>PNG export</span></li>
+      <li><strong>0</strong><span>images, all code</span></li>
+    </ul>
+  </div>
+  <a class="hero-scrollcue" href="#gallery" aria-label="Scroll to the gallery">
+    <span class="cue-line"></span>SCROLL
+  </a>
+</section>
+
+<main>
+<!-- ============ GALLERY ============ -->
+<section class="section reveal" id="gallery">
+  <div class="section-head">
+    <div>
+      <p class="eyebrow">CURATED TRANSMISSIONS</p>
+      <h2 class="chrome-md" data-text="The Gallery">The Gallery</h2>
+    </div>
+    <p class="section-note">Eight presets, rendered live. Every thumbnail is a real running engine —
+      suns pulse, grids flow, stars blink. Click one to load it into the Synthesizer.</p>
+  </div>
+  <div class="gallery-grid" id="galleryGrid"></div>
+</section>
+
+<!-- ============ SYNTHESIZER ============ -->
+<section class="section reveal" id="synth">
+  <div class="section-head">
+    <div>
+      <p class="eyebrow">THE MAIN DECK</p>
+      <h2 class="chrome-md" data-text="Synthesizer">Synthesizer</h2>
+    </div>
+    <p class="section-note">Your scene, your rules. Every control re-renders the engine in real time —
+      and the seed travels in the URL, so you can share the exact sunset.</p>
+  </div>
+
+  <div class="synth-layout">
+    <!-- Preview stage -->
+    <div class="stage-panel">
+      <div class="stage-wrap">
+        <canvas id="previewCanvas"></canvas>
+        <div class="scanlines stage-scan" aria-hidden="true"></div>
+        <div class="drive-badge" id="driveBadge" hidden>
+          <span class="drive-dot"></span>DRIVE MODE · <b id="driveSpeed">88</b> MPH
+        </div>
+      </div>
+      <div class="stage-actions">
+        <button class="btn btn-neon btn-drive" id="btnDrive" type="button" aria-pressed="false">
+          <svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+          <span>Drive Mode</span>
+        </button>
+        <button class="btn btn-ghost" id="btnPause" type="button" aria-pressed="false">
+          <svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M6 5h4v14H6zM14 5h4v14h-4z" fill="currentColor"/></svg>
+          <span>Pause frame</span>
+        </button>
+        <button class="btn btn-ghost" id="btnReseed" type="button">Reseed</button>
+        <button class="btn btn-ghost" id="btnShare" type="button">Copy share link</button>
+      </div>
+    </div>
+
+    <!-- Control console -->
+    <div class="console-panel">
+      <div class="console-chrome-strip" aria-hidden="true"></div>
+
+      <div class="ctl-group">
+        <h3 class="ctl-title">Palette</h3>
+        <div class="palette-row" id="paletteRow" role="radiogroup" aria-label="Color palette"></div>
+      </div>
+
+      <div class="ctl-group">
+        <h3 class="ctl-title">Sun</h3>
+        <label class="ctl-slider">
+          <span class="ctl-label">Size <output id="outSunSize">1.00×</output></span>
+          <input type="range" id="ctlSunSize" min="0.5" max="1.6" step="0.01" value="1">
+        </label>
+        <label class="ctl-slider">
+          <span class="ctl-label">Altitude <output id="outSunY">100%</output></span>
+          <input type="range" id="ctlSunY" min="0" max="100" step="1" value="62">
+        </label>
+      </div>
+
+      <div class="ctl-group">
+        <h3 class="ctl-title">Grid</h3>
+        <label class="ctl-slider">
+          <span class="ctl-label">Flow speed <output id="outGridSpeed">1.0×</output></span>
+          <input type="range" id="ctlGridSpeed" min="0" max="3" step="0.1" value="1">
+        </label>
+        <label class="ctl-slider">
+          <span class="ctl-label">Density <output id="outGridDensity">1.0×</output></span>
+          <input type="range" id="ctlGridDensity" min="0.5" max="2" step="0.1" value="1">
+        </label>
+        <label class="ctl-slider">
+          <span class="ctl-label">Glow <output id="outGlow">60%</output></span>
+          <input type="range" id="ctlGlow" min="0" max="100" step="1" value="60">
+        </label>
+      </div>
+
+      <div class="ctl-group">
+        <h3 class="ctl-title">Elements</h3>
+        <div class="toggle-grid">
+          <label class="toggle"><input type="checkbox" id="ctlMountains" checked><span class="tg-track"><span class="tg-knob"></span></span>Mountains</label>
+          <label class="toggle"><input type="checkbox" id="ctlCity" checked><span class="tg-track"><span class="tg-knob"></span></span>City skyline</label>
+          <label class="toggle"><input type="checkbox" id="ctlPalms" checked><span class="tg-track"><span class="tg-knob"></span></span>Palm trees</label>
+          <label class="toggle"><input type="checkbox" id="ctlComet" checked><span class="tg-track"><span class="tg-knob"></span></span>Comet</label>
+          <label class="toggle"><input type="checkbox" id="ctlLightning"><span class="tg-track"><span class="tg-knob"></span></span>Lightning</label>
+          <label class="toggle"><input type="checkbox" id="ctlVhs"><span class="tg-track"><span class="tg-knob"></span></span>VHS damage</label>
+        </div>
+      </div>
+
+      <div class="ctl-group">
+        <h3 class="ctl-title">Chrome badge</h3>
+        <label class="toggle toggle-wide"><input type="checkbox" id="ctlBadgeOn" checked><span class="tg-track"><span class="tg-knob"></span></span>Render text into the scene</label>
+        <input class="text-input" id="ctlBadgeText" type="text" maxlength="18" value="NEON DRIVE" placeholder="Type up to 18 characters" aria-label="Badge text">
+        <p class="ctl-hint">Rendered in italic chrome with a floor reflection. Best in ALL CAPS.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ EXPORT ============ -->
+<section class="section reveal" id="export">
+  <div class="section-head">
+    <div>
+      <p class="eyebrow">TAKE IT HOME</p>
+      <h2 class="chrome-md" data-text="Export Bay">Export Bay</h2>
+    </div>
+    <p class="section-note">The engine re-renders your exact scene — same seed, same sun, same palms —
+      off-screen at full resolution and hands you a lossless PNG.</p>
+  </div>
+
+  <div class="export-grid">
+    <article class="export-card">
+      <div class="export-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/><line x1="10.5" y1="18.6" x2="13.5" y2="18.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </div>
+      <h3>Phone</h3>
+      <p class="export-res">1080 × 1920</p>
+      <p class="export-desc">Tall crop for lock screens. The sun stays centered; the grid runs deep.</p>
+      <button class="btn btn-neon btn-sm dl" type="button" data-w="1080" data-h="1920">Download PNG</button>
+    </article>
+    <article class="export-card export-featured">
+      <div class="export-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="13" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9 21h6M12 17v4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </div>
+      <h3>Desktop</h3>
+      <p class="export-res">2560 × 1440</p>
+      <p class="export-desc">The classic QHD monitor fill. Balanced composition, zero upscale artifacts.</p>
+      <button class="btn btn-neon btn-sm dl" type="button" data-w="2560" data-h="1440">Download PNG</button>
+    </article>
+    <article class="export-card">
+      <div class="export-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M4 5h16v10H4z" fill="none" stroke="currentColor" stroke-width="1.6" transform="translate(0,1)"/><path d="M8 21h8M12 16v5M6.5 8.5l2 2m0-2l-2 2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+      </div>
+      <h3>Ultra 4K</h3>
+      <p class="export-res">3840 × 2160</p>
+      <p class="export-desc">Maximum chrome. Big screens, print crops, and pixel-peepers welcome.</p>
+      <button class="btn btn-neon btn-sm dl" type="button" data-w="3840" data-h="2160">Download PNG</button>
+    </article>
+  </div>
+  <p class="export-note">Tip: pause on a frame you love first — the export captures the grid exactly where it is,
+    comet streak and all. Text badge and VHS finish are baked in.</p>
+</section>
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <span class="nav-wordmark">NEON<em>GRID</em></span>
+      <p>A love letter to the decade that never ended. Every pixel on this page is drawn in code —
+        no photographs were harmed, or used, at all.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Console</h4>
+      <a href="#gallery">Curated gallery</a>
+      <a href="#synth">Synthesizer deck</a>
+      <a href="#export">Export bay</a>
+    </div>
+    <div class="footer-col">
+      <h4>Signal</h4>
+      <button type="button" class="footer-btn" id="footRandom">Randomize scene</button>
+      <button type="button" class="footer-btn" id="footShare">Copy share link</button>
+    </div>
+    <div class="footer-col">
+      <h4>Specs</h4>
+      <span>HTML · CSS · Canvas</span>
+      <span>Zero dependencies</span>
+      <span>Zero tracking</span>
+    </div>
+  </div>
+  <div class="footer-base">
+    <span>© 2026 Neon Grid Systems</span>
+    <span class="footer-tape">SIDE A · CHROME PLATED · 90 MIN</span>
+  </div>
+</footer>
+
+<button class="totop" id="toTop" type="button" aria-label="Back to top" hidden>
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5l7 7-1.5 1.5L13 9v10h-2V9l-4.5 4.5L5 12z" fill="currentColor"/></svg>
+</button>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="app.js"></script>
+</body>
+</html>

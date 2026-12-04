@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aurora Flow — Procedural Gradient Wallpaper Studio</title>
+<meta name="description" content="Aurora Flow is a procedural gradient wallpaper studio. Browse a curated gallery of flowing mesh gradients, tune them live in the studio, and download crisp PNGs sized exactly for your device.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ambient page-level glow washes -->
+<div class="ambient" aria-hidden="true">
+  <div class="ambient-blob ambient-blob--peach"></div>
+  <div class="ambient-blob ambient-blob--mint"></div>
+  <div class="ambient-blob ambient-blob--lavender"></div>
+</div>
+
+<!-- ============ NAV ============ -->
+<header class="nav" id="nav">
+  <div class="nav-inner">
+    <a class="brand" href="#top" aria-label="Aurora Flow home">
+      <svg class="brand-mark" viewBox="0 0 32 32" width="30" height="30" aria-hidden="true">
+        <defs>
+          <radialGradient id="lg-a" cx="35%" cy="30%" r="80%">
+            <stop offset="0%" stop-color="#ffd29d"/>
+            <stop offset="45%" stop-color="#b39dfb"/>
+            <stop offset="100%" stop-color="#74d7c8"/>
+          </radialGradient>
+        </defs>
+        <circle cx="16" cy="16" r="13" fill="none" stroke="url(#lg-a)" stroke-width="2.4"/>
+        <circle cx="16" cy="16" r="5.2" fill="url(#lg-a)"/>
+        <path d="M4 20 Q 10 14 16 18 T 28 17" fill="none" stroke="url(#lg-a)" stroke-width="1.6" stroke-linecap="round" opacity=".8"/>
+      </svg>
+      <span class="brand-text">
+        <span class="brand-name">Aurora Flow</span>
+        <span class="brand-sub">gradient wallpaper studio</span>
+      </span>
+    </a>
+
+    <nav class="nav-links" aria-label="Sections">
+      <a href="#gallery">Gallery</a>
+      <a href="#studio">Studio</a>
+      <a href="#download">Download</a>
+    </nav>
+
+    <a class="nav-cta" href="#studio">Open the studio</a>
+
+    <button class="nav-burger" id="navBurger" aria-label="Open menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <div class="nav-menu" id="navMenu" hidden>
+    <a href="#gallery">Gallery</a>
+    <a href="#studio">Studio</a>
+    <a href="#download">Download</a>
+    <a href="#studio" class="nav-menu-cta">Open the studio</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ============ HERO ============ -->
+  <section class="hero">
+    <canvas class="hero-canvas" id="heroCanvas" aria-hidden="true"></canvas>
+    <div class="hero-veil" aria-hidden="true"></div>
+
+    <div class="hero-inner">
+      <p class="hero-eyebrow"><span class="eyebrow-rule"></span>Procedural gradient wallpaper studio</p>
+      <h1 class="hero-title">Walls of light,<br><em>painted by math.</em></h1>
+      <p class="hero-lede">
+        Aurora Flow grows every wallpaper live in your browser — drifting fields of color,
+        blended like mist, seeded like a fingerprint. Tune one until it feels like yours,
+        then take it home in pixel-perfect resolution.
+      </p>
+
+      <div class="hero-actions">
+        <a class="btn btn--primary" href="#gallery">Browse the gallery</a>
+        <a class="btn btn--ghost" href="#studio">Remix in the studio</a>
+      </div>
+
+      <div class="hero-stats" role="list">
+        <div class="stat" role="listitem">
+          <span class="stat-num" id="statPresets">12</span>
+          <span class="stat-label">curated gradients</span>
+        </div>
+        <div class="stat" role="listitem">
+          <span class="stat-num">&infin;</span>
+          <span class="stat-label">seed variations</span>
+        </div>
+        <div class="stat" role="listitem">
+          <span class="stat-num">4K</span>
+          <span class="stat-label">crisp PNG export</span>
+        </div>
+        <div class="stat" role="listitem">
+          <span class="stat-num">0</span>
+          <span class="stat-label">images shipped</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- daily wallpaper ribbon -->
+    <button class="daily-chip" id="dailyChip" type="button">
+      <span class="daily-chip-dot" aria-hidden="true"></span>
+      <span class="daily-chip-text">
+        <strong>Wallpaper of the day</strong>
+        <span id="dailyChipName">—</span>
+      </span>
+      <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M5 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+  </section>
+
+  <!-- ============ GALLERY ============ -->
+  <section class="section gallery-section" id="gallery">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div>
+          <p class="eyebrow">The collection</p>
+          <h2 class="section-title">Twelve skies, <em>alive in miniature.</em></h2>
+        </div>
+        <p class="section-note">
+          Every card is a live render — the same engine that paints your download.
+          Use <kbd>&larr;</kbd> <kbd>&rarr;</kbd> to wander, click to open one in the studio.
+        </p>
+      </div>
+
+      <div class="mood-filter reveal" id="moodFilter" role="tablist" aria-label="Filter by mood">
+        <button class="chip is-active" data-mood="all" type="button">All</button>
+        <button class="chip" data-mood="warm" type="button">Warm</button>
+        <button class="chip" data-mood="cool" type="button">Cool</button>
+        <button class="chip" data-mood="vivid" type="button">Vivid</button>
+        <button class="chip" data-mood="soft" type="button">Soft</button>
+      </div>
+
+      <div class="gallery-grid" id="galleryGrid"><!-- cards injected by JS --></div>
+    </div>
+  </section>
+
+  <!-- ============ STUDIO ============ -->
+  <section class="section studio-section" id="studio">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div>
+          <p class="eyebrow">The studio</p>
+          <h2 class="section-title">Bend the light <em>until it's yours.</em></h2>
+        </div>
+        <p class="section-note">Everything reacts in real time. Your last mix is remembered for next visit.</p>
+      </div>
+
+      <div class="studio reveal">
+        <!-- preview column -->
+        <div class="studio-stage">
+          <div class="device-toggle" role="tablist" aria-label="Preview device">
+            <button class="device-btn is-active" data-device="phone" type="button" role="tab" aria-selected="true">
+              <svg viewBox="0 0 14 18" width="11" height="14" aria-hidden="true"><rect x="1" y="1" width="12" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="1.4"/><line x1="5.5" y1="2.8" x2="8.5" y2="2.8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+              Phone
+            </button>
+            <button class="device-btn" data-device="desktop" type="button" role="tab" aria-selected="false">
+              <svg viewBox="0 0 20 15" width="16" height="12" aria-hidden="true"><rect x="1" y="1" width="18" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.4"/><line x1="7" y1="14" x2="13" y2="14" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+              Desktop
+            </button>
+          </div>
+
+          <div class="device-frame device-frame--phone" id="deviceFrame">
+            <div class="device-notch" aria-hidden="true"></div>
+            <canvas id="studioCanvas" class="studio-canvas"></canvas>
+            <div class="device-screen-ui" aria-hidden="true">
+              <div class="ui-clock" id="uiClock">9:41</div>
+              <div class="ui-date" id="uiDate">Friday, December 5</div>
+            </div>
+          </div>
+
+          <div class="seed-row">
+            <div class="seed-box">
+              <span class="seed-label">seed</span>
+              <code class="seed-value" id="seedValue">—</code>
+            </div>
+            <button class="icon-btn" id="copySeedBtn" type="button" title="Copy seed" aria-label="Copy seed">
+              <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M11 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v5a2 2 0 0 0 2 2h1" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </button>
+            <button class="btn btn--shuffle" id="shuffleBtn" type="button">
+              <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M1 4h3l4 8h3m0 0 2 2m-2-2 2-2M1 12h3l1.2-2.4M9.8 6.4 11 4h4m0 0-2-2m2 2-2 2" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Shuffle seed
+            </button>
+          </div>
+        </div>
+
+        <!-- controls column -->
+        <div class="studio-controls">
+          <div class="control-block">
+            <div class="control-head">
+              <h3>Preset</h3>
+              <span class="control-hint" id="currentPresetName">Peach Sorbet</span>
+            </div>
+            <div class="preset-strip" id="presetStrip"><!-- preset dots injected --></div>
+          </div>
+
+          <div class="control-block">
+            <div class="control-head">
+              <h3>Hue drift</h3>
+              <output class="control-out" id="hueOut">0&deg;</output>
+            </div>
+            <input type="range" id="hueSlider" min="-180" max="180" step="1" value="0" aria-label="Hue shift in degrees">
+            <p class="control-caption">Rotate the whole palette around the color wheel.</p>
+          </div>
+
+          <div class="control-block">
+            <div class="control-head">
+              <h3>Complexity</h3>
+              <output class="control-out" id="complexityOut">6 blobs</output>
+            </div>
+            <input type="range" id="complexitySlider" min="3" max="11" step="1" value="6" aria-label="Number of color blobs">
+            <p class="control-caption">How many drifting color masses weave the mesh.</p>
+          </div>
+
+          <div class="control-block">
+            <div class="control-head">
+              <h3>Softness</h3>
+              <output class="control-out" id="blurOut">55%</output>
+            </div>
+            <input type="range" id="blurSlider" min="0" max="100" step="1" value="55" aria-label="Blur softness">
+            <p class="control-caption">Melt the edges — low keeps shapes, high is pure mist.</p>
+          </div>
+
+          <div class="control-block">
+            <div class="control-head">
+              <h3>Grain</h3>
+              <output class="control-out" id="grainOut">18%</output>
+            </div>
+            <input type="range" id="grainSlider" min="0" max="100" step="1" value="18" aria-label="Film grain amount">
+            <p class="control-caption">Fine film grain keeps gradients band-free on big screens.</p>
+          </div>
+
+          <div class="control-block control-block--row">
+            <div>
+              <h3 class="inline-h">Motion</h3>
+              <p class="control-caption">Let the field drift, or freeze a perfect frame.</p>
+            </div>
+            <button class="switch is-on" id="motionSwitch" type="button" role="switch" aria-checked="true" aria-label="Toggle animation">
+              <span class="switch-knob"></span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PALETTE + DOWNLOAD ============ -->
+  <section class="section export-section" id="download">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div>
+          <p class="eyebrow">Take it home</p>
+          <h2 class="section-title">Your palette, <em>your pixels.</em></h2>
+        </div>
+        <p class="section-note">Exports are re-rendered off-screen at full resolution — never an upscale.</p>
+      </div>
+
+      <div class="export-grid reveal">
+        <!-- palette card -->
+        <div class="export-card palette-card">
+          <div class="export-card-head">
+            <h3>Extracted palette</h3>
+            <span class="export-card-sub">tap a swatch to copy</span>
+          </div>
+          <div class="swatches" id="swatches"><!-- swatches injected --></div>
+          <p class="palette-note">Five dominant tones sampled from the current mix — drop them straight into your design tokens.</p>
+        </div>
+
+        <!-- download card -->
+        <div class="export-card download-card">
+          <div class="export-card-head">
+            <h3>Download PNG</h3>
+            <span class="export-card-sub">rendered fresh for each size</span>
+          </div>
+          <div class="res-list" id="resList">
+            <button class="res-row" type="button" data-w="1290" data-h="2796" data-label="iphone-15-pro-max">
+              <span class="res-icon" aria-hidden="true">
+                <svg viewBox="0 0 14 20" width="11" height="16"><rect x="1" y="1" width="12" height="18" rx="3" fill="none" stroke="currentColor" stroke-width="1.5"/><line x1="5.5" y1="3" x2="8.5" y2="3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+              </span>
+              <span class="res-text">
+                <strong>iPhone</strong>
+                <span>1290 &times; 2796 &middot; 19.5:9</span>
+              </span>
+              <span class="res-go">PNG</span>
+            </button>
+            <button class="res-row" type="button" data-w="1170" data-h="2532" data-label="iphone-15">
+              <span class="res-icon" aria-hidden="true">
+                <svg viewBox="0 0 14 20" width="11" height="16"><rect x="1" y="1" width="12" height="18" rx="3" fill="none" stroke="currentColor" stroke-width="1.5"/><line x1="5.5" y1="3" x2="8.5" y2="3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+              </span>
+              <span class="res-text">
+                <strong>iPhone compact</strong>
+                <span>1170 &times; 2532 &middot; 19.5:9</span>
+              </span>
+              <span class="res-go">PNG</span>
+            </button>
+            <button class="res-row" type="button" data-w="2560" data-h="1440" data-label="desktop-qhd">
+              <span class="res-icon" aria-hidden="true">
+                <svg viewBox="0 0 22 16" width="18" height="13"><rect x="1" y="1" width="20" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><line x1="8" y1="15" x2="14" y2="15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+              </span>
+              <span class="res-text">
+                <strong>Desktop QHD</strong>
+                <span>2560 &times; 1440 &middot; 16:9</span>
+              </span>
+              <span class="res-go">PNG</span>
+            </button>
+            <button class="res-row" type="button" data-w="3840" data-h="2160" data-label="desktop-4k">
+              <span class="res-icon" aria-hidden="true">
+                <svg viewBox="0 0 22 16" width="18" height="13"><rect x="1" y="1" width="20" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><line x1="8" y1="15" x2="14" y2="15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+              </span>
+              <span class="res-text">
+                <strong>Desktop 4K</strong>
+                <span>3840 &times; 2160 &middot; 16:9</span>
+              </span>
+              <span class="res-go">PNG</span>
+            </button>
+          </div>
+          <p class="download-note" id="downloadNote">Rendering happens locally. Nothing ever leaves your browser.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <div class="footer-brand">
+        <svg viewBox="0 0 32 32" width="24" height="24" aria-hidden="true">
+          <circle cx="16" cy="16" r="13" fill="none" stroke="#b39dfb" stroke-width="2.4"/>
+          <circle cx="16" cy="16" r="5.2" fill="#ffd29d"/>
+        </svg>
+        <div>
+          <strong>Aurora Flow</strong>
+          <p>Procedural wallpapers, grown in the browser. No stock photography, no upscaling — just math, light and a seed you can keep.</p>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Studio</h4>
+        <a href="#gallery">Gallery</a>
+        <a href="#studio">Customize</a>
+        <a href="#download">Download</a>
+      </div>
+      <div class="footer-col">
+        <h4>Craft</h4>
+        <span>Mesh gradients on canvas</span>
+        <span>Seeded &amp; reproducible</span>
+        <span>Grain-safe gradients</span>
+      </div>
+    </div>
+    <div class="wrap footer-base">
+      <span>&copy; 2026 Aurora Flow</span>
+      <span>No trackers. No accounts. Just light.</span>
+    </div>
+  </footer>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<button class="to-top" id="toTop" aria-label="Back to top" hidden>
+  <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 13V3M3.5 7.5 8 3l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</button>
+
+<script src="app.js"></script>
+</body>
+</html>

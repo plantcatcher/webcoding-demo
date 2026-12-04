@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sumi Atelier — Generative Ink-Wash Wallpapers in the Spirit of Ma</title>
+<meta name="description" content="A quiet studio that composes Japanese ink-wash wallpapers procedurally — layered ink mountains, one-breath ensō circles, mist and negative space — exportable as phone, desktop and 4K PNGs.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Zen+Kaku+Gothic+New:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="grain-veil" aria-hidden="true"></div>
+
+<!-- ============ NAV ============ -->
+<header class="nav" id="nav">
+  <a class="brand" href="#top">
+    <svg class="brand-mark" viewBox="0 0 32 32" width="30" height="30" aria-hidden="true">
+      <circle cx="16" cy="16" r="11.5" fill="none" stroke="currentColor" stroke-width="2.6"
+        stroke-linecap="round" stroke-dasharray="68 6" transform="rotate(-84 16 16)"/>
+      <rect x="23.4" y="23.4" width="5.4" height="5.4" fill="#b4442c" rx="0.6"/>
+    </svg>
+    <span class="brand-word">Sumi <em>Atelier</em></span>
+  </a>
+  <nav class="nav-links" aria-label="Primary">
+    <a href="#collection">Collection</a>
+    <a href="#atelier">Atelier</a>
+    <a href="#download">Download</a>
+  </nav>
+  <div class="nav-kana" aria-hidden="true">すみのアトリエ</div>
+  <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+</header>
+<div class="mobile-menu" id="mobileMenu" hidden>
+  <a href="#collection">Collection</a>
+  <a href="#atelier">Atelier</a>
+  <a href="#download">Download</a>
+</div>
+
+<main id="top">
+
+  <!-- ============ HERO ============ -->
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-rule"></span>An ink studio for quiet screens</p>
+        <h1 class="hero-title">Negative space,<br><em>rendered in ink.</em></h1>
+        <p class="hero-lede">Sumi Atelier composes ink-wash wallpapers procedurally — layered mountain
+          ranges in graded ink, an ensō drawn in a single breath, mist that holds the empty centre.
+          Every piece is generated on your device, and every one is yours alone.</p>
+        <div class="hero-actions">
+          <a class="btn btn-solid" href="#atelier">Open the atelier</a>
+          <a class="btn btn-ghost" href="#collection">Browse the seasons</a>
+        </div>
+        <ul class="hero-notes">
+          <li><strong>10</strong> curated compositions</li>
+          <li><strong>∞</strong> seeds, deterministic</li>
+          <li><strong>3</strong> export resolutions</li>
+        </ul>
+      </div>
+
+      <figure class="hero-stage">
+        <div class="hero-frame">
+          <canvas id="heroCanvas" width="640" height="800" aria-label="Generative ink-wash painting"></canvas>
+          <span class="frame-corner tl"></span><span class="frame-corner tr"></span>
+          <span class="frame-corner bl"></span><span class="frame-corner br"></span>
+        </div>
+        <button class="seal-chip" id="heroSeal" title="Redraw in a new breath" aria-label="Redraw hero painting with a new seed">
+          <span class="seal-box" aria-hidden="true">sumi</span>
+        </button>
+        <figcaption class="hero-caption">No. 00 — <span id="heroCaption">Ink studies, drawn as you watch</span></figcaption>
+      </figure>
+
+      <div class="hero-vertical" aria-hidden="true">
+        <span class="vtext">まあな場所へ</span>
+        <span class="vtext-en">toward a place of ma</span>
+      </div>
+    </div>
+    <div class="hairline" aria-hidden="true"></div>
+  </section>
+
+  <!-- ============ COLLECTION ============ -->
+  <section class="section collection" id="collection">
+    <header class="section-head reveal">
+      <p class="eyebrow"><span class="eyebrow-rule"></span>The seasonal collection</p>
+      <h2 class="section-title">Ten compositions,<br><em>curated by season and hour.</em></h2>
+      <p class="section-lede">Each piece is a tuned recipe — a seed, a paper, a weight of ink.
+        Open any of them in the atelier and it becomes a starting point, never a cage.</p>
+    </header>
+    <div class="gallery" id="gallery" role="list"></div>
+  </section>
+
+  <!-- ============ ATELIER ============ -->
+  <section class="section atelier" id="atelier">
+    <div class="hairline" aria-hidden="true"></div>
+    <header class="section-head reveal">
+      <p class="eyebrow"><span class="eyebrow-rule"></span>The atelier</p>
+      <h2 class="section-title">Grind the ink <em>yourself.</em></h2>
+      <p class="section-lede">Adjust the density of the ink, the proportion of silence, the paper beneath.
+        The painting answers immediately — nothing here is a photograph.</p>
+    </header>
+
+    <div class="atelier-grid">
+      <!-- Preview -->
+      <div class="preview-col reveal">
+        <div class="preview-frame" id="previewFrame">
+          <div class="preview-zoom" id="previewZoom">
+            <canvas id="mainCanvas" width="720" height="900" aria-label="Your ink composition preview"></canvas>
+          </div>
+          <span class="frame-corner tl"></span><span class="frame-corner tr"></span>
+          <span class="frame-corner bl"></span><span class="frame-corner br"></span>
+        </div>
+        <div class="preview-meta">
+          <span id="compositionName">Unnamed composition</span>
+          <span class="preview-seed">seed <output id="seedOut">—</output></span>
+        </div>
+        <div class="preview-toggles">
+          <label class="switch">
+            <input type="checkbox" id="toggleBreath" checked>
+            <span class="switch-track" aria-hidden="true"></span>
+            <span class="switch-label">Breathing motion</span>
+          </label>
+          <label class="switch">
+            <input type="checkbox" id="toggleHaiku" checked>
+            <span class="switch-track" aria-hidden="true"></span>
+            <span class="switch-label">Verse layer</span>
+          </label>
+        </div>
+        <p class="preview-verse" id="versePreview" aria-live="polite"></p>
+      </div>
+
+      <!-- Controls -->
+      <div class="controls-col reveal">
+        <div class="control-block">
+          <h3 class="control-title">Ink &amp; silence</h3>
+          <div class="control-row">
+            <label for="inkDensity">Ink density <output id="inkOut">62%</output></label>
+            <input type="range" id="inkDensity" min="20" max="100" value="62" step="1">
+            <div class="range-hints"><span>dilute</span><span>lampblack</span></div>
+          </div>
+          <div class="control-row">
+            <label for="emptySpace">Empty space <output id="spaceOut">55%</output></label>
+            <input type="range" id="emptySpace" min="10" max="90" value="55" step="1">
+            <div class="range-hints"><span>crowded</span><span>silent</span></div>
+          </div>
+          <div class="control-row">
+            <span class="control-label" id="compLabel">Composition weight</span>
+            <div class="segmented" role="group" aria-labelledby="compLabel" id="compSeg">
+              <button type="button" data-comp="left">left</button>
+              <button type="button" data-comp="centre" class="active">centre</button>
+              <button type="button" data-comp="right">right</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="control-block">
+          <h3 class="control-title">Paper</h3>
+          <div class="paper-row" id="paperRow" role="radiogroup" aria-label="Paper colour">
+            <button type="button" class="paper-swatch active" data-paper="kinari" role="radio" aria-checked="true">
+              <span class="swatch" style="--sw:#f3ecdd"></span>kinari · unbleached
+            </button>
+            <button type="button" class="paper-swatch" data-paper="hakucha" role="radio" aria-checked="false">
+              <span class="swatch" style="--sw:#efe7d4"></span>hakucha · white tea
+            </button>
+            <button type="button" class="paper-swatch" data-paper="ai" role="radio" aria-checked="false">
+              <span class="swatch" style="--sw:#1d2536"></span>ai · indigo night
+            </button>
+            <button type="button" class="paper-swatch" data-paper="sumi" role="radio" aria-checked="false">
+              <span class="swatch" style="--sw:#17171a"></span>sumi · reversed ink
+            </button>
+          </div>
+        </div>
+
+        <div class="control-block">
+          <h3 class="control-title">Elements</h3>
+          <div class="element-grid" id="elementGrid">
+            <label class="check"><input type="checkbox" data-el="enso" checked><span class="check-box" aria-hidden="true"></span>ensō circle</label>
+            <label class="check"><input type="checkbox" data-el="moon"><span class="check-box" aria-hidden="true"></span>the moon</label>
+            <label class="check"><input type="checkbox" data-el="birds" checked><span class="check-box" aria-hidden="true"></span>distant birds</label>
+            <label class="check"><input type="checkbox" data-el="boat"><span class="check-box" aria-hidden="true"></span>a lone boat</label>
+            <label class="check"><input type="checkbox" data-el="branch" checked><span class="check-box" aria-hidden="true"></span>plum branch</label>
+            <label class="check"><input type="checkbox" data-el="water"><span class="check-box" aria-hidden="true"></span>still water</label>
+          </div>
+        </div>
+
+        <div class="control-block">
+          <h3 class="control-title">The seed</h3>
+          <div class="seed-row">
+            <input type="text" id="seedInput" inputmode="text" spellcheck="false" autocomplete="off"
+              placeholder="a word or number" aria-label="Seed value">
+            <button class="btn btn-ghost btn-small" id="seedDice" type="button">cast a new seed</button>
+          </div>
+          <p class="control-note">The same seed always paints the same picture. A word, a date, a name — anything becomes ink.</p>
+        </div>
+
+        <div class="control-block">
+          <h3 class="control-title">Verse</h3>
+          <div class="seed-row">
+            <button class="btn btn-ghost btn-small" id="verseDice" type="button">compose another verse</button>
+          </div>
+          <p class="control-note">A one-line verse in the spirit of haiku, letterpress-set into the empty space. It is painted into the exported image.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SEAL ============ -->
+  <section class="section sealmaker">
+    <div class="hairline" aria-hidden="true"></div>
+    <div class="seal-grid reveal">
+      <div class="seal-copy">
+        <p class="eyebrow"><span class="eyebrow-rule"></span>The signature seal</p>
+        <h2 class="section-title">Stamp it <em>as your own.</em></h2>
+        <p class="section-lede">In the ateliers of Edo, a finished painting received its seal — a small red
+          square pressed where the silence allowed it. Yours is generated from the seed itself:
+          a one-of-one lattice of strokes, carved in vermilion.</p>
+        <button class="btn btn-ghost" id="sealRegen" type="button">carve another seal</button>
+      </div>
+      <div class="seal-stage">
+        <canvas id="sealCanvas" width="220" height="220" aria-label="Your generated signature seal"></canvas>
+        <p class="seal-caption">carved from the current seed · shu-iro vermilion</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ DOWNLOAD ============ -->
+  <section class="section download" id="download">
+    <div class="hairline" aria-hidden="true"></div>
+    <header class="section-head reveal">
+      <p class="eyebrow"><span class="eyebrow-rule"></span>Take it with you</p>
+      <h2 class="section-title">One painting, <em>three frames.</em></h2>
+      <p class="section-lede">The composition is re-rendered at full resolution offscreen — never upscaled —
+        with its verse and seal painted in. PNG, lossless, no watermark, no account.</p>
+    </header>
+    <div class="dl-row reveal">
+      <article class="dl-card">
+        <div class="dl-shape phone" aria-hidden="true"></div>
+        <h3>Phone</h3>
+        <p class="dl-dims">1290 × 2796</p>
+        <p class="dl-note">iPhone Pro Max class, tall enough for the mist to breathe.</p>
+        <button class="btn btn-solid btn-small" data-dl="phone" type="button">Download PNG</button>
+      </article>
+      <article class="dl-card">
+        <div class="dl-shape desktop" aria-hidden="true"></div>
+        <h3>Desktop</h3>
+        <p class="dl-dims">2560 × 1440</p>
+        <p class="dl-note">QHD landscape — the composition rebalances for the wide frame.</p>
+        <button class="btn btn-solid btn-small" data-dl="desktop" type="button">Download PNG</button>
+      </article>
+      <article class="dl-card">
+        <div class="dl-shape fourk" aria-hidden="true"></div>
+        <h3>4K</h3>
+        <p class="dl-dims">3840 × 2160</p>
+        <p class="dl-note">Every fibre of the paper grain survives at print scale.</p>
+        <button class="btn btn-solid btn-small" data-dl="fourk" type="button">Download PNG</button>
+      </article>
+    </div>
+    <p class="dl-status" id="dlStatus" role="status" aria-live="polite"></p>
+  </section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <svg class="brand-mark" viewBox="0 0 32 32" width="24" height="24" aria-hidden="true">
+        <circle cx="16" cy="16" r="11.5" fill="none" stroke="currentColor" stroke-width="2.6"
+          stroke-linecap="round" stroke-dasharray="68 6" transform="rotate(-84 16 16)"/>
+        <rect x="23.4" y="23.4" width="5.4" height="5.4" fill="#b4442c" rx="0.6"/>
+      </svg>
+      <span class="brand-word">Sumi <em>Atelier</em></span>
+    </div>
+    <p class="footer-line">Ma is not emptiness. It is the space that lets the ink mean something.</p>
+    <div class="footer-vertical" aria-hidden="true">しずけさ</div>
+    <div class="footer-base">
+      <span>© 2026 Sumi Atelier</span>
+      <span>Every painting generated on your device · nothing uploaded, nothing tracked</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="app.js"></script>
+</body>
+</html>

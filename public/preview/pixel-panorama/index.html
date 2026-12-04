@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pixel Panorama — Procedural Pixel-Art Landscape Wallpapers</title>
+<meta name="description" content="A retro arcade wallpaper foundry. Procedurally generated pixel-art landscapes rendered live on canvas — mix scenes, times of day and weather layers, then export crisp wallpapers for phone, desktop and ultrawide.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23120b2e'/%3E%3Crect x='2' y='10' width='3' height='3' fill='%23ff7b6b'/%3E%3Crect x='5' y='7' width='3' height='6' fill='%23ffd166'/%3E%3Crect x='8' y='9' width='3' height='4' fill='%237bd8c0'/%3E%3Crect x='11' y='5' width='3' height='8' fill='%23a78bfa'/%3E%3C/svg%3E">
+</head>
+<body>
+
+<!-- ============ ARCADE BOOT OVERLAY ============ -->
+<div class="boot" id="boot" aria-hidden="true">
+  <div class="boot-inner">
+    <div class="boot-logo">
+      <span class="boot-logo-big">PIXEL</span>
+      <span class="boot-logo-big accent">PANORAMA</span>
+    </div>
+    <div class="boot-lines" id="bootLines"></div>
+    <div class="boot-bar"><div class="boot-bar-fill" id="bootBarFill"></div></div>
+    <div class="boot-press" id="bootPress">PRESS START</div>
+  </div>
+</div>
+
+<!-- scanlines over everything -->
+<div class="scanlines" aria-hidden="true"></div>
+
+<!-- ============ NAV ============ -->
+<header class="nav" id="nav">
+  <div class="nav-inner">
+    <a class="brand" href="#top">
+      <svg class="brand-mark" width="26" height="26" viewBox="0 0 16 16" aria-hidden="true">
+        <rect width="16" height="16" fill="#120b2e"/>
+        <rect x="2" y="10" width="3" height="3" fill="#ff7b6b"/>
+        <rect x="5" y="7" width="3" height="6" fill="#ffd166"/>
+        <rect x="8" y="9" width="3" height="4" fill="#7bd8c0"/>
+        <rect x="11" y="5" width="3" height="8" fill="#a78bfa"/>
+      </svg>
+      <span class="brand-word">PIXEL<span class="brand-dim">PANORAMA</span></span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#gallery">CARTRIDGES</a>
+      <a href="#mixer">MIXER</a>
+      <a href="#download">EXPORT</a>
+    </nav>
+    <div class="nav-right">
+      <span class="coin-credit" id="coinCredit">CREDIT 00</span>
+      <button class="btn btn-small" id="navRandom" type="button" title="Jump to a random scene">RANDOMIZE</button>
+    </div>
+    <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+  <div class="nav-mobile" id="navMobile" hidden>
+    <a href="#gallery">CARTRIDGES</a>
+    <a href="#mixer">MIXER</a>
+    <a href="#download">EXPORT</a>
+    <button class="btn btn-small" id="navRandomMobile" type="button">RANDOMIZE</button>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="top">
+  <canvas class="hero-canvas" id="heroCanvas" aria-hidden="true"></canvas>
+  <div class="hero-shade" aria-hidden="true"></div>
+  <div class="hero-inner">
+    <p class="eyebrow"><span class="blink-slow">▮</span> PROCEDURAL WALLPAPER FOUNDRY · V1.4</p>
+    <h1 class="hero-title">
+      <span class="hero-line">EVERY PIXEL</span>
+      <span class="hero-line hero-line-accent">A DIFFERENT</span>
+      <span class="hero-line">HORIZON.</span>
+    </h1>
+    <p class="hero-sub">
+      Pixel Panorama grows entire landscapes from a single number — layered parallax ranges,
+      drifting clouds, mirrored lakes and weather you can switch on like DIP toggles.
+      Rendered live on canvas, exported razor-sharp at any resolution. No two seeds alike.
+    </p>
+    <div class="hero-actions">
+      <button class="btn btn-primary" id="heroPlay" type="button">
+        <span class="btn-led" aria-hidden="true"></span><span id="heroPlayLabel">PAUSE WORLD</span>
+      </button>
+      <a class="btn" href="#mixer">OPEN THE MIXER</a>
+    </div>
+    <div class="hero-stats" role="list">
+      <div class="stat" role="listitem"><span class="stat-num" id="statSeeds">0</span><span class="stat-label">seeds shuffled this visit</span></div>
+      <div class="stat" role="listitem"><span class="stat-num">8</span><span class="stat-label">curated cartridges</span></div>
+      <div class="stat" role="listitem"><span class="stat-num">4</span><span class="stat-label">time-of-day palettes</span></div>
+      <div class="stat" role="listitem"><span class="stat-num">8</span><span class="stat-label">weather &amp; sky layers</span></div>
+    </div>
+  </div>
+  <div class="hero-marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span>INSERT COIN</span><span>·</span><span>HI-SCORE 999999</span><span>·</span><span>1UP</span><span>·</span><span>NO TWO SEEDS ALIKE</span><span>·</span><span>16-BIT SKIES</span><span>·</span><span>INSERT COIN</span><span>·</span><span>HI-SCORE 999999</span><span>·</span><span>1UP</span><span>·</span><span>NO TWO SEEDS ALIKE</span><span>·</span><span>16-BIT SKIES</span><span>·</span>
+    </div>
+  </div>
+</section>
+
+<main>
+
+<!-- ============ HOW IT WORKS STRIP ============ -->
+<section class="howto wrap reveal">
+  <div class="howto-grid">
+    <div class="howto-item">
+      <div class="howto-num">01</div>
+      <h3>PICK A CARTRIDGE</h3>
+      <p>Eight curated biomes — alpine neon, ember dunes, midnight skylines. Every thumbnail is a living render, not a picture.</p>
+    </div>
+    <div class="howto-item">
+      <div class="howto-num">02</div>
+      <h3>TUNE THE MIXER</h3>
+      <p>Flip weather layers like DIP switches, slide the pixel grain from fine to chunky, reroll the seed until the horizon feels right.</p>
+    </div>
+    <div class="howto-item">
+      <div class="howto-num">03</div>
+      <h3>EXPORT A WALLPAPER</h3>
+      <p>One click re-renders your scene offscreen at wallpaper resolution — nearest-neighbour sharp, zero antialiasing, pure pixels.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CARTRIDGE GALLERY ============ -->
+<section class="section wrap" id="gallery">
+  <div class="section-head reveal">
+    <p class="eyebrow">SLOT A CARTRIDGE</p>
+    <h2>The Collection<span class="cursor-blink">_</span></h2>
+    <p class="section-sub">Eight seeded worlds, each playing live in its shell. Click one to load it into the mixer — settings, palette and seed included.</p>
+  </div>
+  <div class="cart-grid" id="cartGrid"></div>
+</section>
+
+<!-- ============ SCENE MIXER ============ -->
+<section class="section wrap" id="mixer">
+  <div class="section-head reveal">
+    <p class="eyebrow">CONTROL DECK</p>
+    <h2>Scene Mixer<span class="cursor-blink">_</span></h2>
+    <p class="section-sub">Your landscape is a recipe: a biome, a sky, a handful of weather layers and one magic number. Tweak anything — the preview never stops breathing.</p>
+  </div>
+
+  <div class="mixer-grid reveal">
+    <!-- preview -->
+    <div class="mixer-stage">
+      <div class="crt">
+        <canvas id="mixerCanvas" aria-label="Live pixel landscape preview"></canvas>
+        <div class="crt-glass" aria-hidden="true"></div>
+        <div class="crt-hud">
+          <span class="hud-chip" id="hudScene">NEON ALPS</span>
+          <span class="hud-chip" id="hudTime">DUSK</span>
+          <span class="hud-chip" id="hudSeed">SEED 000000</span>
+        </div>
+      </div>
+      <div class="stage-controls">
+        <button class="btn btn-primary" id="mixerPlay" type="button">
+          <span class="btn-led" aria-hidden="true"></span><span id="mixerPlayLabel">PAUSE</span>
+        </button>
+        <button class="btn" id="mixerRandom" type="button" title="Reroll everything">
+          <svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M5 3h6v2h2v6h-2v2H5v-2H3V5h2V3zm1 2v6h4V5H6z"/></svg>
+          REROLL WORLD
+        </button>
+        <button class="btn" id="mixerScreenshot" type="button" title="Download the current frame as-is">QUICK SNAP</button>
+      </div>
+      <p class="stage-note">Animation drives the parallax, water shimmer, star twinkle and weather. Pause any time — export always grabs the exact frame you see.</p>
+    </div>
+
+    <!-- control panel -->
+    <div class="panel mixer-panel">
+      <div class="panel-head">
+        <span class="panel-screw" aria-hidden="true"></span>
+        <span class="panel-title">DIP CONTROL PANEL</span>
+        <span class="panel-screw" aria-hidden="true"></span>
+      </div>
+
+      <div class="ctrl-group">
+        <h4 class="ctrl-label">BIOME</h4>
+        <div class="seg-grid" id="segBiome" role="group" aria-label="Biome"></div>
+      </div>
+
+      <div class="ctrl-group">
+        <h4 class="ctrl-label">TIME OF DAY</h4>
+        <div class="seg-grid seg-time" id="segTime" role="group" aria-label="Time of day"></div>
+      </div>
+
+      <div class="ctrl-group">
+        <h4 class="ctrl-label">SKY &amp; WEATHER LAYERS</h4>
+        <div class="switch-grid" id="switchGrid"></div>
+      </div>
+
+      <div class="ctrl-group">
+        <div class="ctrl-label-row">
+          <h4 class="ctrl-label">PIXEL GRAIN</h4>
+          <span class="ctrl-readout" id="grainReadout">4 px</span>
+        </div>
+        <input type="range" id="grainSlider" min="2" max="8" step="1" value="4" aria-label="Pixel grain size">
+        <div class="range-ends"><span>fine</span><span>chunky</span></div>
+      </div>
+
+      <div class="ctrl-group">
+        <div class="ctrl-label-row">
+          <h4 class="ctrl-label">WORLD SEED</h4>
+          <span class="ctrl-readout" id="seedReadout">000000</span>
+        </div>
+        <div class="seed-row">
+          <input type="text" id="seedInput" inputmode="numeric" maxlength="9" spellcheck="false" aria-label="World seed number">
+          <button class="btn btn-small" id="seedDice" type="button" title="Random seed">
+            <svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 2h10v12H3V2zm2 2v2h2V4H5zm4 0v2h2V4H9zM5 8v2h2V8H5zm4 0v2h2V8H9zm-4 2v2h2v-2H5zm4 0v2h2v-2H9z" opacity=".0"/><rect x="2" y="2" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="5" y="5" width="2" height="2" fill="currentColor"/><rect x="9" y="5" width="2" height="2" fill="currentColor"/><rect x="7" y="7" width="2" height="2" fill="currentColor"/><rect x="5" y="9" width="2" height="2" fill="currentColor"/><rect x="9" y="9" width="2" height="2" fill="currentColor"/></svg>
+            ROLL
+          </button>
+        </div>
+        <p class="ctrl-hint">Same seed, same world. Type any number to revisit a horizon you loved.</p>
+      </div>
+
+      <div class="ctrl-group palette-group">
+        <h4 class="ctrl-label">ACTIVE PALETTE</h4>
+        <div class="palette-strip" id="paletteStrip" aria-hidden="true"></div>
+        <p class="ctrl-hint" id="paletteHint">Dusk — the arcade golden hour.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DOWNLOAD ============ -->
+<section class="section wrap" id="download">
+  <div class="section-head reveal">
+    <p class="eyebrow">PRINT YOUR HORIZON</p>
+    <h2>Export Wallpaper<span class="cursor-blink">_</span></h2>
+    <p class="section-sub">Your exact frame, re-rendered offscreen at full wallpaper resolution. Pixels stay hard-edged — we scale with nearest-neighbour, never blur.</p>
+  </div>
+
+  <div class="dl-grid reveal">
+    <article class="dl-card panel">
+      <div class="dl-icon" aria-hidden="true">
+        <svg width="34" height="34" viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" fill="none" stroke="currentColor" stroke-width="2"/><rect x="9" y="4" width="6" height="12" fill="currentColor" opacity=".35"/><rect x="10" y="18" width="4" height="2" fill="currentColor"/></svg>
+      </div>
+      <h3>PHONE</h3>
+      <p class="dl-res">1080 × 1920</p>
+      <p class="dl-desc">Portrait crop for lock screens. The engine recentres the horizon so nothing important falls off the edge.</p>
+      <button class="btn btn-primary dl-btn" type="button" data-res="phone">DOWNLOAD PNG</button>
+    </article>
+
+    <article class="dl-card panel featured">
+      <div class="dl-badge">POPULAR</div>
+      <div class="dl-icon" aria-hidden="true">
+        <svg width="34" height="34" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="13" fill="none" stroke="currentColor" stroke-width="2"/><rect x="4" y="6" width="16" height="9" fill="currentColor" opacity=".35"/><rect x="9" y="17" width="6" height="2" fill="currentColor"/><rect x="6" y="19" width="12" height="2" fill="currentColor"/></svg>
+      </div>
+      <h3>DESKTOP</h3>
+      <p class="dl-res">2560 × 1440</p>
+      <p class="dl-desc">QHD landscape for monitors and laptops. The classic 16:9 frame the scenes were composed for.</p>
+      <button class="btn btn-primary dl-btn" type="button" data-res="desktop">DOWNLOAD PNG</button>
+    </article>
+
+    <article class="dl-card panel">
+      <div class="dl-icon" aria-hidden="true">
+        <svg width="34" height="34" viewBox="0 0 24 24"><rect x="1" y="6" width="22" height="10" fill="none" stroke="currentColor" stroke-width="2"/><rect x="3" y="8" width="18" height="6" fill="currentColor" opacity=".35"/><rect x="8" y="16" width="8" height="2" fill="currentColor"/><rect x="5" y="18" width="14" height="2" fill="currentColor"/></svg>
+      </div>
+      <h3>ULTRAWIDE</h3>
+      <p class="dl-res">3440 × 1440</p>
+      <p class="dl-desc">21:9 for the wide-load battlestation. Parallax layers stretch — the panorama earns its name.</p>
+      <button class="btn btn-primary dl-btn" type="button" data-res="ultrawide">DOWNLOAD PNG</button>
+    </article>
+
+    <article class="dl-card panel">
+      <div class="dl-icon" aria-hidden="true">
+        <svg width="34" height="34" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="12" fill="none" stroke="currentColor" stroke-width="2"/><rect x="4" y="7" width="16" height="8" fill="currentColor" opacity=".35"/><path d="M12 17v3M8 21h8" stroke="currentColor" stroke-width="2"/><rect x="17" y="2" width="5" height="2" fill="currentColor"/></svg>
+      </div>
+      <h3>4K UHD</h3>
+      <p class="dl-res">3840 × 2160</p>
+      <p class="dl-desc">Maximum density for big screens. Still the same honest pixels — just more of them, perfectly crisp.</p>
+      <button class="btn btn-primary dl-btn" type="button" data-res="uhd">DOWNLOAD PNG</button>
+    </article>
+  </div>
+
+  <div class="dl-status panel" id="dlStatus" hidden>
+    <span class="dl-status-led" aria-hidden="true"></span>
+    <span id="dlStatusText">Rendering…</span>
+  </div>
+</section>
+
+<!-- ============ MANUAL / FOOTER-ISH FLAVOR ============ -->
+<section class="section wrap reveal">
+  <div class="manual panel">
+    <div class="panel-head">
+      <span class="panel-screw" aria-hidden="true"></span>
+      <span class="panel-title">OPERATOR'S MANUAL</span>
+      <span class="panel-screw" aria-hidden="true"></span>
+    </div>
+    <div class="manual-cols">
+      <div>
+        <h4>WHY SEEDS?</h4>
+        <p>A seed is a compressed world. Number <em>40217</em> will always grow the same ridgelines, the same constellations, the same cloud cover — on any machine, at any resolution. Found a horizon you love? Write the seed on a sticky note like it's 1994.</p>
+      </div>
+      <div>
+        <h4>THE RENDERER</h4>
+        <p>Everything is drawn into a tiny low-resolution buffer — as few as 160×90 pixels — then magnified with nearest-neighbour sampling. No textures, no images, no antialiasing. Just integer math, sines and stubborn squares.</p>
+      </div>
+      <div>
+        <h4>A RUMOUR</h4>
+        <p>Arcade cabinets hide things. Veterans say a certain ten-key sequence from a certain 1986 game still unlocks a palette nobody was supposed to see. We can neither confirm nor deny.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <div class="brand">
+        <svg class="brand-mark" width="26" height="26" viewBox="0 0 16 16" aria-hidden="true">
+          <rect width="16" height="16" fill="#120b2e"/>
+          <rect x="2" y="10" width="3" height="3" fill="#ff7b6b"/>
+          <rect x="5" y="7" width="3" height="6" fill="#ffd166"/>
+          <rect x="8" y="9" width="3" height="4" fill="#7bd8c0"/>
+          <rect x="11" y="5" width="3" height="8" fill="#a78bfa"/>
+        </svg>
+        <span class="brand-word">PIXEL<span class="brand-dim">PANORAMA</span></span>
+      </div>
+      <p>Procedural pixel-art landscapes, rendered live in your browser. No images were harmed — or used — in the making of these horizons.</p>
+      <p class="footer-fine">Assembled under a flickering CRT. 100% squares, 0% jaggies-we-didn't-mean.</p>
+    </div>
+    <div class="footer-col">
+      <h5>CABINET</h5>
+      <a href="#gallery">Cartridges</a>
+      <a href="#mixer">Scene mixer</a>
+      <a href="#download">Export</a>
+    </div>
+    <div class="footer-col">
+      <h5>SERVICE MANUAL</h5>
+      <a href="#mixer" id="footReroll">Reroll the world</a>
+      <a href="#top" id="footBoot">Replay boot sequence</a>
+      <a href="#top">Back to attract mode</a>
+    </div>
+    <div class="footer-col footer-hiscore">
+      <h5>HI-SCORE TABLE</h5>
+      <ol class="hiscore-list">
+        <li><span>AAA</span><span>999999</span></li>
+        <li><span>PIX</span><span>402170</span></li>
+        <li><span>CRT</span><span>160090</span></li>
+        <li><span>YOU</span><span id="hiscoreYou">000000</span></li>
+      </ol>
+    </div>
+  </div>
+  <div class="wrap footer-base">
+    <span>© 2026 Pixel Panorama Foundry</span>
+    <span class="footer-tag">NO TRACKERS · NO COOKIES · JUST SQUARES</span>
+  </div>
+</footer>
+
+<!-- toast -->
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
