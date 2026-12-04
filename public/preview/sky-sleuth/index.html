@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sky Sleuth — Constellation Detective Quiz</title>
+  <meta name="description" content="Sky Sleuth is an embeddable connect-the-stars quiz component: trace real constellations on a midnight star map, beat the clock, and collect the lore of the night sky.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="starfield" id="starfield" aria-hidden="true"></div>
+  <div class="glow glow-a" aria-hidden="true"></div>
+  <div class="glow glow-b" aria-hidden="true"></div>
+
+  <div class="page">
+    <header class="hero">
+      <div class="hero-inner">
+        <span class="hero-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 4.5 12 6.8l4.5-2.3M12 6.8v5l-5.5 2.9M12 11.8l5.5 2.9M6.5 14.7v4.8M17.5 14.7v4.8"/><circle cx="7.5" cy="4.5" r="1.2"/><circle cx="16.5" cy="4.5" r="1.2"/><circle cx="12" cy="6.8" r="1.2"/><circle cx="12" cy="11.8" r="1.2"/><circle cx="6.5" cy="14.7" r="1.2"/><circle cx="17.5" cy="14.7" r="1.2"/><circle cx="6.5" cy="19.5" r="1.2"/><circle cx="17.5" cy="19.5" r="1.2"/></svg>
+        </span>
+        <span class="hero-eyebrow">Sky Sleuth · Constellation Detective</span>
+        <h1>Trace the night sky, one star at a time.</h1>
+        <p class="hero-sub">An embeddable connect-the-stars quiz: tap the true bright stars in order, light up six real constellations, dodge the decoys — and learn the lore hidden in every shape.</p>
+      </div>
+    </header>
+
+    <main>
+      <section class="quiz-card" id="quizCard" aria-label="Sky Sleuth constellation quiz">
+        <div class="quiz-hud">
+          <div class="hud-group hud-left">
+            <div class="hud-stat">
+              <span class="hud-label">Score</span>
+              <b class="hud-num" id="hudScore">0</b>
+            </div>
+            <div class="hud-combo" id="hudCombo" hidden>
+              <span class="combo-x" id="comboX">×1.0</span>
+              <span class="combo-label">combo</span>
+            </div>
+          </div>
+          <div class="hud-mid">
+            <span class="hud-level" id="hudLevel">Level 1 / 6</span>
+            <div class="hud-progress" role="progressbar" aria-label="Run progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="runProgress"><i id="runProgressBar"></i></div>
+          </div>
+          <div class="hud-group hud-right">
+            <div class="hud-stat hud-time" id="hudTimeWrap">
+              <span class="hud-label" id="hudTimeLabel">Time</span>
+              <b class="hud-num" id="hudTime">0:00</b>
+            </div>
+            <button type="button" class="hint-btn" id="hintBtn" disabled>
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.4 1.1 2.2h5c0-.8.4-1.6 1.1-2.2A6 6 0 0 0 12 3z"/></svg>
+              Hint <span class="hint-count" id="hintCount">2</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="clue-strip" id="clueStrip">
+          <div class="clue-shape" id="clueShape" aria-hidden="true"></div>
+          <div class="clue-text">
+            <p class="clue-eyebrow" id="clueEyebrow">Next constellation</p>
+            <h2 class="clue-name" id="clueName">—</h2>
+            <p class="clue-note" id="clueNote">Find its bright stars in order.</p>
+          </div>
+        </div>
+
+        <div class="board-wrap" id="boardWrap">
+          <svg class="board" id="board" viewBox="0 0 600 440" role="application" aria-label="Star map — find the constellation stars in order"></svg>
+          <p class="sr-only" aria-live="polite" id="liveStatus"></p>
+
+          <!-- start screen -->
+          <div class="overlay overlay-start" id="startScreen">
+            <div class="start-inner">
+              <p class="overlay-eyebrow">Six constellations · one night sky</p>
+              <h2 class="start-title">Choose your sky</h2>
+              <div class="diff-row" id="diffRow">
+                <button type="button" class="diff-card" data-diff="novice">
+                  <span class="diff-stars" aria-hidden="true">✦</span>
+                  <b>Novice</b>
+                  <span class="diff-desc">Faint guide lines &amp; the next star whispers</span>
+                  <span class="diff-best" data-best="novice">No best yet</span>
+                </button>
+                <button type="button" class="diff-card" data-diff="standard">
+                  <span class="diff-stars" aria-hidden="true">✦✦</span>
+                  <b>Standard</b>
+                  <span class="diff-desc">Pure stargazing — you, the sky, and memory</span>
+                  <span class="diff-best" data-best="standard">No best yet</span>
+                </button>
+                <button type="button" class="diff-card" data-diff="expert">
+                  <span class="diff-stars" aria-hidden="true">✦✦✦</span>
+                  <b>Expert</b>
+                  <span class="diff-desc">Crowded decoys and a 45-second fuse per sky</span>
+                  <span class="diff-best" data-best="expert">No best yet</span>
+                </button>
+              </div>
+              <p class="start-footnote">Scores are saved on this device. Tap stars in the right order — wrong stars cost 25 points.</p>
+            </div>
+          </div>
+
+          <!-- end screen -->
+          <div class="overlay overlay-end" id="endScreen" hidden>
+            <div class="end-inner">
+              <p class="overlay-eyebrow" id="endDiffLabel">Standard run</p>
+              <h2 class="end-title">Night complete</h2>
+              <div class="end-score-row">
+                <span class="end-score" id="endScore">0</span>
+                <span class="end-best-tag" id="endBestTag" hidden>New best!</span>
+              </div>
+              <p class="end-best-line" id="endBestLine">Best on this difficulty: —</p>
+              <div class="end-stats" id="endStats">
+                <div class="end-stat"><span>Accuracy</span><b id="statAcc">—</b></div>
+                <div class="end-stat"><span>Total time</span><b id="statTime">—</b></div>
+                <div class="end-stat"><span>Best combo</span><b id="statCombo">—</b></div>
+                <div class="end-stat"><span>Stars traced</span><b id="statStars">—</b></div>
+              </div>
+              <ul class="end-levels" id="endLevels"></ul>
+              <div class="end-actions">
+                <button type="button" class="btn-primary" id="replayBtn">Play again</button>
+                <button type="button" class="btn-ghost" id="changeDiffBtn">Change difficulty</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- fact card -->
+          <div class="fact-card" id="factCard" hidden>
+            <div class="fact-inner" role="dialog" aria-modal="false" aria-labelledby="factName">
+              <div class="fact-shape" id="factShape" aria-hidden="true"></div>
+              <p class="fact-eyebrow" id="factEyebrow">Constellation traced</p>
+              <h3 class="fact-name" id="factName">Orion</h3>
+              <p class="fact-body" id="factBody"></p>
+              <div class="fact-foot">
+                <span class="fact-progress" id="factProgress">1 of 6</span>
+                <button type="button" class="btn-primary fact-next" id="factNextBtn">Next constellation →</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="features" aria-label="Component features">
+        <div class="feature">
+          <span class="feature-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          </span>
+          <h3>Three difficulty skies</h3>
+          <p>Novice nudges, pure-memory standard, or expert skies crowded with decoy stars and a per-level countdown.</p>
+        </div>
+        <div class="feature">
+          <span class="feature-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16.5 9.5 9l4.5 5.5L20 6.5"/><path d="M4 20.5h16"/></svg>
+          </span>
+          <h3>Combo scoring</h3>
+          <p>Base points × combo multiplier × speed bonus — with penalties for wrong stars and reveal hints.</p>
+        </div>
+        <div class="feature">
+          <span class="feature-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5.5 12 4l7 1.5V12c0 5-3.5 8-7 9-3.5-1-7-4-7-9z"/><path d="m9 12 2 2 4-4.5"/></svg>
+          </span>
+          <h3>Real sky shapes</h3>
+          <p>Orion, the Big Dipper, Cassiopeia, Cygnus, Scorpius and Leo — laid out from true bright-star positions.</p>
+        </div>
+        <div class="feature">
+          <span class="feature-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4c1 2.4 2 3.6 4.5 4.5C14 9.4 13 10.6 12 13c-1-2.4-2-3.6-4.5-4.5C10 7.6 11 6.4 12 4z"/><path d="M18.5 13c.6 1.4 1.2 2 2.5 2.5-1.3.5-1.9 1.1-2.5 2.5-.6-1.4-1.2-2-2.5-2.5 1.3-.5 1.9-1.1 2.5-2.5z"/><path d="M5 13c.6 1.4 1.2 2 2.5 2.5C6.2 16 5.6 16.6 5 18c-.6-1.4-1.2-2-2.5-2.5C3.8 15 4.4 14.4 5 13z"/></svg>
+          </span>
+          <h3>Sky lore included</h3>
+          <p>Every traced constellation unlocks a short field note — myth, observation tricks, and the stories behind the stars.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <p>Sky Sleuth — an embeddable quiz component. 6 constellations · zero dependencies · high scores stay in your browser.</p>
+    </footer>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>

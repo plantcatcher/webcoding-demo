@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Cosmos Notes — a field journal of the night sky. Essays on planets, constellations and deep-sky objects, written for people who look up.">
+  <title>Cosmos Notes · A field journal of the night sky</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;1,400;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="starfield" aria-hidden="true">
+    <div class="sf-layer sf1"></div>
+    <div class="sf-layer sf2"></div>
+    <div class="nebula neb-a"></div>
+    <div class="nebula neb-b"></div>
+  </div>
+
+  <header class="topnav" id="topnav">
+    <a class="brand" href="#top" aria-label="Cosmos Notes home">
+      <svg class="brand-star" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+        <circle cx="20" cy="20" r="9" stroke="currentColor" stroke-width="1.6"/>
+        <circle cx="20" cy="20" r="3" fill="#e8b45a"/>
+        <path d="M20 2v6M20 32v6M2 20h6M32 20h6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+        <ellipse cx="20" cy="20" rx="17" ry="6.5" stroke="#8b7bd8" stroke-width="1" opacity=".65" transform="rotate(-18 20 20)"/>
+      </svg>
+      <span class="brand-text">
+        <b>Cosmos Notes</b>
+        <i>A field journal of the night sky</i>
+      </span>
+    </a>
+
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#tonight">Tonight</a>
+      <a href="#essays">Essays</a>
+      <a href="#bortle">Dark skies</a>
+      <a href="#newsletter">The letter</a>
+    </nav>
+
+    <div class="nav-right">
+      <a class="nav-cta" href="#bortle">Measure your sky</a>
+      <button class="burger" id="burger" aria-label="Menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <div class="mobile-menu" id="mobileMenu" hidden>
+    <a href="#tonight">Tonight</a>
+    <a href="#essays">Essays</a>
+    <a href="#bortle">Dark skies</a>
+    <a href="#newsletter">The letter</a>
+  </div>
+
+  <main id="top">
+
+    <!-- ============ HERO + OBJECT OF THE NIGHT ============ -->
+    <section class="hero" id="tonight">
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow reveal">Vol. IX · Notes from the eyepiece</p>
+          <h1 class="hero-title reveal">The sky is a library<br><em class="amber">written in light.</em></h1>
+          <p class="hero-sub reveal">Cosmos Notes is an independent journal for naked-eye stargazers and small-telescope owners — essays on what is actually overhead tonight, how to find it, and why it matters. No jargon without translation, no photographs that Photoshop the sky.</p>
+          <div class="hero-stats reveal">
+            <div class="stat"><b>84</b><span>essays in the archive</span></div>
+            <div class="stat"><b>9,400</b><span>readers of the weekly letter</span></div>
+            <div class="stat"><b>0</b><span>trackers or ads</span></div>
+          </div>
+          <form class="hero-form reveal" id="heroForm" novalidate>
+            <label class="sr-only" for="heroEmail">Email address</label>
+            <div class="field">
+              <input type="email" id="heroEmail" name="email" placeholder="you@example.com" autocomplete="email" aria-describedby="heroMsg">
+              <button type="submit">Get the sky briefing</button>
+            </div>
+            <p class="form-msg" id="heroMsg" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+
+        <!-- Object of the Night rotation card -->
+        <aside class="otn reveal" aria-label="Object of the night">
+          <div class="otn-card" id="otnCard">
+            <div class="otn-top">
+              <span class="otn-label">Object of the night</span>
+              <span class="otn-date" id="otnDate"></span>
+            </div>
+            <div class="otn-art" id="otnArt" aria-hidden="true"></div>
+            <div class="otn-body">
+              <div class="otn-name-row">
+                <h2 class="otn-name" id="otnName"></h2>
+                <span class="otn-kind" id="otnKind"></span>
+              </div>
+              <p class="otn-line" id="otnLine"></p>
+              <dl class="otn-facts">
+                <div><dt>Naked eye</dt><dd id="otnNaked"></dd></div>
+                <div><dt>Best window</dt><dd id="otnWindow"></dd></div>
+                <div><dt>Look for it</dt><dd id="otnWhere"></dd></div>
+              </dl>
+              <div class="otn-nav">
+                <button class="otn-btn" id="otnPrev" aria-label="Previous object">←</button>
+                <div class="otn-dots" id="otnDots"></div>
+                <button class="otn-btn" id="otnNext" aria-label="Next object">→</button>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ============ TONIGHT'S SKY BRIEFING ============ -->
+    <section class="briefing reveal" aria-label="Tonight's sky briefing">
+      <div class="brief-inner">
+        <div class="brief-head">
+          <p class="kicker violet">Tonight's sky</p>
+          <h2>The briefing <span class="brief-sub">· computed from today's date, northern mid-latitudes</span></h2>
+        </div>
+        <div class="brief-grid">
+          <div class="brief-cell">
+            <div class="brief-moon"><svg id="moonSvg" viewBox="0 0 60 60" aria-hidden="true"><defs><radialGradient id="moonHi" cx="38%" cy="34%"><stop offset="0%" stop-color="#f4eede"/><stop offset="100%" stop-color="#c9bfa4"/></radialGradient></defs><circle cx="30" cy="30" r="21" fill="rgba(244,238,222,.08)"/><g id="moonShape"></g></svg></div>
+            <div><span class="brief-k">Moon</span><b id="briefMoon"></b><small id="briefMoonSub"></small></div>
+          </div>
+          <div class="brief-cell">
+            <span class="brief-k">Venus</span><b id="briefVenus"></b><small id="briefVenusSub"></small>
+          </div>
+          <div class="brief-cell">
+            <span class="brief-k">Best hour</span><b>22:00 – 01:00</b><small>the sky fully dark, the air cooled and steady</small>
+          </div>
+          <div class="brief-cell">
+            <span class="brief-k">One thing to try</span><b id="briefTry"></b><small>no equipment needed, just ten minutes of patience</small>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ESSAYS ============ -->
+    <section class="essays" id="essays">
+      <div class="section-head reveal">
+        <div>
+          <p class="kicker violet">From the journal</p>
+          <h2>Essays &amp; field notes</h2>
+        </div>
+        <p class="section-note">Eight pieces, sorted by what they are about and how much sky-craft they assume.</p>
+      </div>
+
+      <div class="controls reveal">
+        <div class="chips" id="chips" role="tablist" aria-label="Filter by topic">
+          <button class="chip on" data-tag="all" role="tab" aria-selected="true">All</button>
+          <button class="chip" data-tag="planets" role="tab" aria-selected="false">Planets</button>
+          <button class="chip" data-tag="constellations" role="tab" aria-selected="false">Constellations</button>
+          <button class="chip" data-tag="deep-sky" role="tab" aria-selected="false">Deep sky</button>
+          <button class="chip" data-tag="observing" role="tab" aria-selected="false">Observing</button>
+        </div>
+        <div class="ctrl-right">
+          <div class="level-select">
+            <label for="levelSelect">Level</label>
+            <select id="levelSelect" aria-label="Filter by difficulty">
+              <option value="all">Any level</option>
+              <option value="Beginner">Beginner</option>
+              <option value="Intermediate">Intermediate</option>
+              <option value="Advanced">Advanced</option>
+            </select>
+          </div>
+          <div class="search-field">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/><path d="m16.5 16.5 4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            <input type="search" id="searchInput" placeholder="Search essays…" aria-label="Search essays">
+            <button class="clear-btn" id="clearSearch" aria-label="Clear search" hidden>×</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid" id="grid" aria-live="polite"></div>
+
+      <div class="empty" id="empty" hidden>
+        <div class="empty-art" aria-hidden="true">
+          <svg viewBox="0 0 120 80" fill="none">
+            <circle cx="60" cy="40" r="26" stroke="#8b7bd8" stroke-width="1.5" opacity=".5"/>
+            <circle cx="60" cy="40" r="4" fill="#e8b45a"/>
+            <path d="M60 6v8M60 66v8M26 40h8M86 40h8" stroke="#8b7bd8" stroke-width="1.5" stroke-linecap="round" opacity=".5"/>
+            <path d="M22 64 38 52" stroke="#e8b45a" stroke-width="1.5" stroke-linecap="round" opacity=".7"/>
+          </svg>
+        </div>
+        <h3>Nothing in this corner of the sky.</h3>
+        <p>Try widening the search, or clear the filters and browse the whole archive.</p>
+        <button class="ghost-btn" id="resetFilters">Clear filters</button>
+      </div>
+    </section>
+
+    <!-- ============ BORTLE SCALE ============ -->
+    <section class="bortle" id="bortle">
+      <div class="bortle-inner">
+        <div class="bortle-copy reveal">
+          <p class="kicker violet">The Bortle scale</p>
+          <h2>How dark is <em class="amber">your</em> sky?</h2>
+          <p class="bortle-lede">Astronomers grade night-sky quality on the Bortle scale, from class 1 — a pristine high-desert night where the Milky Way casts shadows — to class 9, the washed-out glow over a city center. Drag the slider and watch the sky change.</p>
+          <div class="bortle-slider-row">
+            <span class="bortle-end">1 · pristine</span>
+            <input type="range" id="bortleSlider" min="1" max="9" step="1" value="4" aria-label="Bortle dark-sky class, 1 darkest to 9 brightest">
+            <span class="bortle-end">9 · city core</span>
+          </div>
+          <div class="bortle-readout">
+            <div class="bortle-class-line">
+              <span class="bortle-num" id="bortleNum">4</span>
+              <div>
+                <b id="bortleName"></b>
+                <span class="bortle-limit" id="bortleLimit"></span>
+              </div>
+            </div>
+            <p class="bortle-advice" id="bortleAdvice"></p>
+            <div class="bortle-marks" id="bortleMarks" role="group" aria-label="Jump to a Bortle class"></div>
+          </div>
+        </div>
+        <div class="bortle-sky-wrap reveal">
+          <div class="bortle-sky" id="bortleSky">
+            <canvas id="skyCanvas" aria-hidden="true"></canvas>
+            <div class="mw-band" id="mwBand" aria-hidden="true"></div>
+            <div class="lp-glow" id="lpGlow" aria-hidden="true"></div>
+            <div class="sky-horizon" aria-hidden="true"></div>
+            <div class="sky-caption" id="skyCaption"></div>
+          </div>
+          <p class="sky-note">An impressionistic rendering — the real thing is always better.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ QUIZ ============ -->
+    <section class="quizband reveal" aria-label="Observing quiz">
+      <div class="quiz-inner">
+        <div class="quiz-head">
+          <p class="kicker violet">Sky-craft check</p>
+          <h2>Sixty seconds of observing lore</h2>
+          <p class="quiz-sub">Three questions a working stargazer should be able to answer without thinking.</p>
+        </div>
+        <div class="quiz-card" id="quizCard">
+          <div class="quiz-progress"><span id="quizCount">0 of 3 answered</span><i id="quizBar"></i></div>
+          <div id="quizQuestions"></div>
+          <div class="quiz-score" id="quizScore" hidden>
+            <p class="qs-num" id="qsNum"></p>
+            <p class="qs-verdict" id="qsVerdict"></p>
+            <button class="ghost-btn" id="quizRetry">Try again</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ NEWSLETTER ============ -->
+    <section class="newsletter reveal" id="newsletter">
+      <div class="nl-inner">
+        <p class="kicker violet">The Sunday Sky</p>
+        <h2>One letter a week,<br>timed to the evening sky.</h2>
+        <p class="nl-sub">What is up, where to look, and one small fact worth repeating at dinner. Written on Sundays, read in four minutes.</p>
+        <form class="nl-form" id="nlForm" novalidate>
+          <label class="sr-only" for="nlEmail">Email address</label>
+          <div class="field">
+            <input type="email" id="nlEmail" placeholder="you@example.com" autocomplete="email" aria-describedby="nlMsg">
+            <button type="submit">Subscribe</button>
+          </div>
+          <p class="form-msg" id="nlMsg" role="status" aria-live="polite"></p>
+        </form>
+        <div class="nl-success" id="nlSuccess" hidden>
+          <span class="nl-check" aria-hidden="true">✓</span>
+          <p><b>You're on the list.</b> The next briefing goes out Sunday before dusk.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="brand small" href="#top">
+          <svg class="brand-star" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+            <circle cx="20" cy="20" r="9" stroke="currentColor" stroke-width="1.6"/>
+            <circle cx="20" cy="20" r="3" fill="#e8b45a"/>
+            <path d="M20 2v6M20 32v6M2 20h6M32 20h6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+            <ellipse cx="20" cy="20" rx="17" ry="6.5" stroke="#8b7bd8" stroke-width="1" opacity=".65" transform="rotate(-18 20 20)"/>
+          </svg>
+          <span class="brand-text"><b>Cosmos Notes</b><i>A field journal of the night sky</i></span>
+        </a>
+        <p>An independent magazine for people who keep looking up. Every distance checked, every direction walked outside first.</p>
+        <p class="foot-meta">Written under a Bortle 4 sky in the Chiltern Hills, England.</p>
+      </div>
+      <div class="foot-col">
+        <h4>Essays</h4>
+        <a href="#essays" data-filter="planets">Planets</a>
+        <a href="#essays" data-filter="constellations">Constellations</a>
+        <a href="#essays" data-filter="deep-sky">Deep sky</a>
+        <a href="#essays" data-filter="observing">Observing</a>
+      </div>
+      <div class="foot-col">
+        <h4>The journal</h4>
+        <a href="#tonight">Object of the night</a>
+        <a href="#bortle">The Bortle scale</a>
+        <a href="#newsletter">The Sunday Sky</a>
+        <a href="#top">Archive</a>
+      </div>
+      <div class="foot-col">
+        <h4>Elsewhere</h4>
+        <a href="#top">RSS feed</a>
+        <a href="#top">Colophon</a>
+        <a href="#top">Reading list</a>
+        <a href="#top">Write to the editor</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <p>© 2026 Cosmos Notes. Printed nowhere, read everywhere.</p>
+      <p>No trackers. No cookies. Just starlight.</p>
+    </div>
+  </footer>
+
+  <!-- ============ READER DRAWER ============ -->
+  <div class="reader" id="reader" hidden>
+    <div class="reader-mask" data-close></div>
+    <article class="reader-panel" role="dialog" aria-modal="true" aria-labelledby="readerTitle">
+      <button class="reader-close" data-close aria-label="Close article">×</button>
+      <div class="reader-progress"><i id="readerProgress"></i></div>
+      <div class="reader-body" id="readerBody"></div>
+    </article>
+  </div>
+
+  <button class="to-top" id="toTop" aria-label="Back to top" hidden>↑</button>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

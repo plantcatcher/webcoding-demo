@@ -1,0 +1,461 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stellarpath · Learn the 88 constellations, one night at a time</title>
+  <meta name="description" content="Stellarpath turns the night sky into a learning path. Trace constellations with your cursor, flip myth cards, and let spaced repetition make the 88 constellations stick.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700;9..144,900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ================= NAV ================= -->
+  <header class="topnav" id="topnav">
+    <div class="nav-inner">
+      <a class="brand" href="#top" aria-label="Stellarpath home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40" fill="none">
+            <rect x="2" y="2" width="36" height="36" rx="11" fill="#241d5e"/>
+            <path d="M10 27l6-9 5 6 9-13" stroke="#63e9c6" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="10" cy="27" r="2.4" fill="#ffd98a"/>
+            <circle cx="16" cy="18" r="2" fill="#ffd98a"/>
+            <circle cx="21" cy="24" r="2" fill="#ffd98a"/>
+            <circle cx="30" cy="11" r="2.6" fill="#ffd98a"/>
+          </svg>
+        </span>
+        <span class="brand-word">Stellarpath</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#path" class="nav-link">The Path</a>
+        <a href="#cards" class="nav-link">Flashcards</a>
+        <a href="#method" class="nav-link">Method</a>
+        <a href="#reviews" class="nav-link">Reviews</a>
+        <a href="#pricing" class="nav-link">Pricing</a>
+      </nav>
+      <div class="nav-right">
+        <a class="nav-login" href="#pricing">Log in</a>
+        <a class="btn btn-primary btn-sm" href="#cta">Start free</a>
+        <button class="nav-burger" id="navBurger" aria-label="Open menu" aria-expanded="false" aria-controls="mnav">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mnav" id="mnav" hidden>
+    <a href="#path">The Path</a>
+    <a href="#cards">Flashcards</a>
+    <a href="#method">Method</a>
+    <a href="#reviews">Reviews</a>
+    <a href="#pricing">Pricing</a>
+    <a class="btn btn-primary" href="#cta">Start free</a>
+  </div>
+
+  <main id="top">
+
+    <!-- ================= HERO ================= -->
+    <section class="hero" id="hero">
+      <canvas class="hero-sky" id="skyCanvas" aria-hidden="true"></canvas>
+      <div class="hero-horizon" aria-hidden="true"></div>
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <span class="kicker-pill reveal">
+            <span class="kicker-star" aria-hidden="true">✦</span>
+            <span>Tonight's sky is waiting</span>
+          </span>
+          <h1 class="hero-title reveal">
+            Learn the <em>88 constellations</em>,<br>
+            one night at a time.
+          </h1>
+          <p class="hero-sub reveal">Stellarpath turns the sky into a curriculum — myth-first flashcards, real-sky spotting missions, and review sessions timed to the moment you'd forget. Sweep the sky behind you: the stars answer.</p>
+          <div class="hero-cta reveal">
+            <a class="btn btn-primary btn-lg" href="#cta">Begin the first night</a>
+            <a class="btn btn-ghost btn-lg" href="#path">Walk the zodiac <span aria-hidden="true">↓</span></a>
+          </div>
+          <p class="hero-hint reveal">Free to start · 10 minutes a night · Works under city skies</p>
+
+          <div class="hero-stats reveal" aria-label="Stellarpath in numbers">
+            <div class="hstat">
+              <b><span class="count" data-to="88">0</span></b>
+              <span>constellations mapped</span>
+            </div>
+            <div class="hstat">
+              <b><span class="count" data-to="12" data-suffix="k">0</span></b>
+              <span>night learners</span>
+            </div>
+            <div class="hstat">
+              <b><span class="count" data-to="4.9" data-decimals="1">0</span><span class="star">★</span></b>
+              <span>App Store rating</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- CSS phone mockup -->
+        <div class="phone-wrap reveal">
+          <div class="phone" aria-hidden="true">
+            <div class="phone-notch"></div>
+            <div class="phone-screen">
+              <div class="scr-status"><span>21:47</span><span class="scr-dots"><i></i><i></i><i></i></span></div>
+              <div class="scr-head">
+                <span class="scr-appname">Stellarpath</span>
+                <span class="scr-night">Night 12</span>
+              </div>
+              <div class="scr-card">
+                <div class="scr-card-sky">
+                  <svg viewBox="0 0 200 120" fill="none">
+                    <path d="M58 22L100 46l-8 30M100 46l42-16M92 76l-34 26M92 76l46 22" stroke="#63e9c6" stroke-width="1.4" stroke-linecap="round" opacity=".85"/>
+                    <circle cx="58" cy="22" r="4" fill="#ffd98a"/>
+                    <circle cx="100" cy="46" r="3" fill="#ffd98a"/>
+                    <circle cx="142" cy="30" r="4" fill="#ffd98a"/>
+                    <circle cx="92" cy="76" r="2.6" fill="#ffd98a"/>
+                    <circle cx="58" cy="102" r="3.4" fill="#ffd98a"/>
+                    <circle cx="138" cy="98" r="3.4" fill="#ffd98a"/>
+                    <circle cx="118" cy="14" r="1.4" fill="#fff" opacity=".7"/>
+                    <circle cx="30" cy="60" r="1.2" fill="#fff" opacity=".5"/>
+                    <circle cx="168" cy="62" r="1.3" fill="#fff" opacity=".55"/>
+                  </svg>
+                </div>
+                <div class="scr-card-body">
+                  <span class="scr-tag">Winter sky</span>
+                  <b>Orion, the Hunter</b>
+                  <p>Three belt stars in a row — the easiest anchor in the whole sky.</p>
+                </div>
+              </div>
+              <div class="scr-progress">
+                <span>Card 3 of 12</span>
+                <div class="scr-bar"><i style="width:25%"></i></div>
+              </div>
+              <div class="scr-actions">
+                <span class="scr-btn dim">Still faint</span>
+                <span class="scr-btn lit">I found it ✦</span>
+              </div>
+            </div>
+            <div class="phone-glare"></div>
+          </div>
+          <span class="phone-orbit" aria-hidden="true"></span>
+        </div>
+      </div>
+      <p class="sky-hint" id="skyHint">Move your cursor across the sky — or tap a cluster of stars</p>
+    </section>
+
+    <!-- ================= ZODIAC PATH ================= -->
+    <section class="section" id="path">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">The path</span>
+          <h2>Twelve mileposts along the zodiac</h2>
+          <p class="section-sub">Your first season follows the ecliptic — the sun's own road. Tap any sign to meet it; the rest unlock as the Earth turns.</p>
+        </div>
+
+        <div class="zodiac-wrap reveal">
+          <div class="zodiac-track" id="zodiacTrack" role="listbox" aria-label="Zodiac constellations">
+            <div class="zodiac-line" aria-hidden="true"></div>
+            <!-- nodes injected by JS -->
+          </div>
+          <article class="zodiac-detail" id="zodiacDetail" aria-live="polite">
+            <div class="zd-glyph" id="zdGlyph" aria-hidden="true">♈</div>
+            <div class="zd-body">
+              <div class="zd-toprow">
+                <h3 id="zdName">Aries</h3>
+                <span class="zd-latin" id="zdLatin">the Ram</span>
+                <span class="zd-season" id="zdSeason">Best in November</span>
+              </div>
+              <p id="zdIntro">A modest little zig-zag of stars — but it once marked the spring equinox itself, the zero-point of the whole ancient sky.</p>
+              <span class="zd-tip" id="zdTip">Tap any sign along the path to preview its story.</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= FLASHCARDS ================= -->
+    <section class="section cards-section" id="cards">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Myth-first flashcards</span>
+          <h2>Stories first. Shapes second. Names stick.</h2>
+          <p class="section-sub">Every card leads with the myth or the trick that makes a pattern unforgettable. Flip a few — this is exactly how the app teaches.</p>
+        </div>
+
+        <div class="flip-grid" id="flipGrid">
+          <div class="flip-card reveal" tabindex="0" role="button" aria-pressed="false" aria-label="Flip the Orion card">
+            <div class="flip-inner">
+              <div class="flip-face flip-front">
+                <svg class="fc-sky" viewBox="0 0 220 190" fill="none" aria-hidden="true">
+                  <path d="M64 30L110 68l-10 40M110 68l48-24M100 108l-40 34M100 108l50 30" stroke="#63e9c6" stroke-width="1.6" stroke-linecap="round"/>
+                  <path d="M86 84l14 5 13 4" stroke="#ffd98a" stroke-width="3.2" stroke-linecap="round"/>
+                  <circle cx="64" cy="30" r="5" fill="#ffd98a"/>
+                  <circle cx="110" cy="68" r="3.4" fill="#ffd98a"/>
+                  <circle cx="158" cy="44" r="5" fill="#ffd98a"/>
+                  <circle cx="100" cy="108" r="3" fill="#ffd98a"/>
+                  <circle cx="86" cy="84" r="2.6" fill="#fff"/>
+                  <circle cx="100" cy="89" r="2.6" fill="#fff"/>
+                  <circle cx="113" cy="93" r="2.6" fill="#fff"/>
+                  <circle cx="60" cy="142" r="4" fill="#ffd98a"/>
+                  <circle cx="150" cy="138" r="4" fill="#ffd98a"/>
+                </svg>
+                <b class="fc-name">Orion</b>
+                <span class="fc-sub">the Hunter · winter</span>
+                <span class="fc-flip-hint">Tap to flip ✦</span>
+              </div>
+              <div class="flip-face flip-back">
+                <span class="fc-back-tag">The myth</span>
+                <p class="fc-story">A boastful hunter who claimed he could kill any beast on Earth — so a tiny scorpion was sent to humble him. The two never share the sky: when Scorpius rises, Orion flees below the horizon.</p>
+                <p class="fc-tip"><b>Spotting tip:</b> follow the belt's three stars down-left and you'll hit Sirius, the brightest star in the night sky.</p>
+                <span class="fc-flip-hint">Tap to flip back</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="flip-card reveal" tabindex="0" role="button" aria-pressed="false" aria-label="Flip the Cassiopeia card">
+            <div class="flip-inner">
+              <div class="flip-face flip-front">
+                <svg class="fc-sky" viewBox="0 0 220 190" fill="none" aria-hidden="true">
+                  <path d="M40 118L78 72l34 34 36-46 34 58" stroke="#63e9c6" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                  <circle cx="40" cy="118" r="4" fill="#ffd98a"/>
+                  <circle cx="78" cy="72" r="4.6" fill="#ffd98a"/>
+                  <circle cx="112" cy="106" r="3.8" fill="#ffd98a"/>
+                  <circle cx="148" cy="60" r="4.6" fill="#ffd98a"/>
+                  <circle cx="182" cy="118" r="4" fill="#ffd98a"/>
+                </svg>
+                <b class="fc-name">Cassiopeia</b>
+                <span class="fc-sub">the Vain Queen · autumn</span>
+                <span class="fc-flip-hint">Tap to flip ✦</span>
+              </div>
+              <div class="flip-face flip-back">
+                <span class="fc-back-tag">The myth</span>
+                <p class="fc-story">A queen who boasted she was lovelier than the sea nymphs. As punishment she was chained to her throne and flung into the sky — doomed to circle the pole, sometimes hanging upside down.</p>
+                <p class="fc-tip"><b>Spotting tip:</b> look for a big lazy W (or M) opposite the Big Dipper. It's up all year in the north.</p>
+                <span class="fc-flip-hint">Tap to flip back</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="flip-card reveal" tabindex="0" role="button" aria-pressed="false" aria-label="Flip the Cygnus card">
+            <div class="flip-inner">
+              <div class="flip-face flip-front">
+                <svg class="fc-sky" viewBox="0 0 220 190" fill="none" aria-hidden="true">
+                  <path d="M110 30v118M110 92L52 60M110 92l58-32" stroke="#63e9c6" stroke-width="1.6" stroke-linecap="round"/>
+                  <circle cx="110" cy="30" r="4.8" fill="#ffd98a"/>
+                  <circle cx="110" cy="70" r="3" fill="#ffd98a"/>
+                  <circle cx="110" cy="92" r="3.6" fill="#ffd98a"/>
+                  <circle cx="110" cy="120" r="3" fill="#ffd98a"/>
+                  <circle cx="110" cy="148" r="4.4" fill="#ffd98a"/>
+                  <circle cx="52" cy="60" r="4" fill="#ffd98a"/>
+                  <circle cx="168" cy="60" r="4" fill="#ffd98a"/>
+                </svg>
+                <b class="fc-name">Cygnus</b>
+                <span class="fc-sub">the Swan · summer</span>
+                <span class="fc-flip-hint">Tap to flip ✦</span>
+              </div>
+              <div class="flip-face flip-back">
+                <span class="fc-back-tag">The myth</span>
+                <p class="fc-story">Zeus disguised as a swan, some say — or Orpheus set among the stars as the bird he became. Either way it flies down the Milky Way with wings outstretched, the great Northern Cross.</p>
+                <p class="fc-tip"><b>Spotting tip:</b> its tail star Deneb forms the Summer Triangle with Vega and Altair — three bright anchors overhead in July.</p>
+                <span class="fc-flip-hint">Tap to flip back</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="flip-card reveal" tabindex="0" role="button" aria-pressed="false" aria-label="Flip the Ursa Major card">
+            <div class="flip-inner">
+              <div class="flip-face flip-front">
+                <svg class="fc-sky" viewBox="0 0 220 190" fill="none" aria-hidden="true">
+                  <path d="M42 52l36 18 30 8 30-6M78 70l6 40 34 4 20-36M118 114l60 40M138 78l52 34" stroke="#63e9c6" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                  <circle cx="42" cy="52" r="4" fill="#ffd98a"/>
+                  <circle cx="78" cy="70" r="3.6" fill="#ffd98a"/>
+                  <circle cx="108" cy="78" r="3.4" fill="#ffd98a"/>
+                  <circle cx="138" cy="72" r="3.6" fill="#ffd98a"/>
+                  <circle cx="84" cy="110" r="3.2" fill="#ffd98a"/>
+                  <circle cx="118" cy="114" r="3.2" fill="#ffd98a"/>
+                  <circle cx="178" cy="154" r="4.2" fill="#ffd98a"/>
+                  <circle cx="190" cy="112" r="3.8" fill="#ffd98a"/>
+                </svg>
+                <b class="fc-name">Ursa Major</b>
+                <span class="fc-sub">the Great Bear · spring</span>
+                <span class="fc-flip-hint">Tap to flip ✦</span>
+              </div>
+              <div class="flip-face flip-back">
+                <span class="fc-back-tag">The myth</span>
+                <p class="fc-story">Callisto, a nymph transformed into a bear by a jealous goddess, nearly shot by her own hunter son — until Zeus snatched them both into the sky. She circles the pole forever, never setting.</p>
+                <p class="fc-tip"><b>Spotting tip:</b> extend the two outer bowl stars of the Dipper five times — the next bright star is Polaris, due north.</p>
+                <span class="fc-flip-hint">Tap to flip back</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= METHOD ================= -->
+    <section class="section method-section" id="method">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">The method</span>
+          <h2>Spaced repetition, pointed at the sky</h2>
+          <p class="section-sub">Memory research says you'll forget a new constellation within days — unless you meet it again at exactly the right moment. Stellarpath schedules that moment for you.</p>
+        </div>
+
+        <div class="method-steps">
+          <article class="mstep reveal">
+            <span class="mstep-num">01</span>
+            <span class="mstep-icon" aria-hidden="true">🏛️</span>
+            <h3>Meet the myth</h3>
+            <p>A two-minute story card: the hunter, the swan, the chained queen. Narrative is the glue your visual memory is missing.</p>
+          </article>
+          <span class="mstep-arrow" aria-hidden="true">
+            <svg viewBox="0 0 80 24"><path d="M2 12h70" stroke="currentColor" stroke-width="2.4" stroke-dasharray="5 6" stroke-linecap="round"/><path d="M64 5l9 7-9 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          <article class="mstep reveal">
+            <span class="mstep-num">02</span>
+            <span class="mstep-icon" aria-hidden="true">🔭</span>
+            <h3>Spot it outside</h3>
+            <p>Tonight's mission is one real constellation in your real sky — adjusted for your hemisphere, season and light pollution.</p>
+          </article>
+          <span class="mstep-arrow" aria-hidden="true">
+            <svg viewBox="0 0 80 24"><path d="M2 12h70" stroke="currentColor" stroke-width="2.4" stroke-dasharray="5 6" stroke-linecap="round"/><path d="M64 5l9 7-9 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          <article class="mstep reveal">
+            <span class="mstep-num">03</span>
+            <span class="mstep-icon" aria-hidden="true">🌙</span>
+            <h3>Review on schedule</h3>
+            <p>Each pattern returns right before it fades — a night later, then three, then a week — until it's yours for good.</p>
+          </article>
+        </div>
+
+        <div class="interval-strip reveal">
+          <div class="is-head">
+            <div>
+              <h3>One constellation, four encounters</h3>
+              <p>Watch how each successful recall pushes the next review further out. Hover a node.</p>
+            </div>
+            <span class="is-legend"><i></i> review night</span>
+          </div>
+          <div class="is-track">
+            <div class="is-line" aria-hidden="true"></div>
+            <div class="is-node" tabindex="0" data-tip="First recall — the very next night"><span>Night 1</span><small>meet</small></div>
+            <div class="is-node" tabindex="0" data-tip="Second recall — three nights later"><span>Night 3</span><small>recall</small></div>
+            <div class="is-node" tabindex="0" data-tip="Third recall — a week later"><span>Night 7</span><small>solid</small></div>
+            <div class="is-node" tabindex="0" data-tip="Fourth recall — three weeks later"><span>Night 21</span><small>yours</small></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= REVIEWS ================= -->
+    <section class="section reviews-section" id="reviews">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Night learners</span>
+          <h2>People who finally learned the sky</h2>
+        </div>
+      </div>
+      <div class="review-marquee" id="reviewMarquee">
+        <div class="review-track" id="reviewTrack"></div>
+      </div>
+    </section>
+
+    <!-- ================= PRICING ================= -->
+    <section class="section" id="pricing">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Pricing</span>
+          <h2>Cheaper than a telescope you never use</h2>
+          <div class="billing" id="billing">
+            <button class="bill-side active" id="billMonthly" type="button">Monthly</button>
+            <button class="bill-switch" id="billSwitch" type="button" role="switch" aria-checked="false" aria-label="Toggle annual billing"><i></i></button>
+            <button class="bill-side" id="billAnnual" type="button">Annual <span class="save-tag">Save 40%</span></button>
+          </div>
+        </div>
+        <div class="plans" id="plans"></div>
+        <p class="plans-note" id="plansNote">Prices in USD. Cancel anytime — the sky isn't going anywhere.</p>
+      </div>
+    </section>
+
+    <!-- ================= CTA ================= -->
+    <section class="cta-section" id="cta">
+      <div class="container">
+        <div class="cta-panel reveal">
+          <span class="cta-star" aria-hidden="true">✦</span>
+          <h2>The sky you grew up under<br>is still up there</h2>
+          <p>Join 12,000 learners re-learning the constellations one night at a time. First seven nights free — no card, no telescope required.</p>
+          <form class="cta-form" id="ctaForm" novalidate>
+            <div class="cta-field">
+              <input type="email" id="ctaEmail" placeholder="you@example.com" autocomplete="email" aria-label="Email address" aria-describedby="ctaMsg">
+              <button type="submit" class="btn btn-primary btn-lg" id="ctaBtn">Start night one</button>
+            </div>
+            <p class="cta-msg" id="ctaMsg" role="status"></p>
+          </form>
+          <div class="cta-success" id="ctaSuccess" hidden>
+            <span class="cs-emoji" aria-hidden="true">🌟</span>
+            <div>
+              <b>You're on the path!</b>
+              <p>Check your inbox — tonight's constellation is already picked for you.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="footer">
+      <div class="container foot-grid">
+        <div class="foot-brand">
+          <a class="brand" href="#top">
+            <span class="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 40 40" fill="none">
+                <rect x="2" y="2" width="36" height="36" rx="11" fill="#241d5e"/>
+                <path d="M10 27l6-9 5 6 9-13" stroke="#63e9c6" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="10" cy="27" r="2.4" fill="#ffd98a"/>
+                <circle cx="16" cy="18" r="2" fill="#ffd98a"/>
+                <circle cx="21" cy="24" r="2" fill="#ffd98a"/>
+                <circle cx="30" cy="11" r="2.6" fill="#ffd98a"/>
+              </svg>
+            </span>
+            <span class="brand-word">Stellarpath</span>
+          </a>
+          <p>The constellation app that teaches the sky the way humans actually remember it — through stories, one clear night at a time.</p>
+          <div class="foot-social" aria-label="Social links">
+            <a href="#" aria-label="Stellarpath on X">𝕏</a>
+            <a href="#" aria-label="Stellarpath on Instagram">◎</a>
+            <a href="#" aria-label="Stellarpath on YouTube">▶</a>
+          </div>
+        </div>
+        <div class="foot-col">
+          <h4>Product</h4>
+          <a href="#path">The Path</a>
+          <a href="#cards">Flashcards</a>
+          <a href="#pricing">Pricing</a>
+          <a href="#">Sky calendar</a>
+        </div>
+        <div class="foot-col">
+          <h4>Learn</h4>
+          <a href="#">Constellation of the week</a>
+          <a href="#">Naked-eye guides</a>
+          <a href="#">For classrooms</a>
+          <a href="#">Blog</a>
+        </div>
+        <div class="foot-col">
+          <h4>Company</h4>
+          <a href="#">About</a>
+          <a href="#">Dark-sky pledge</a>
+          <a href="#">Press kit</a>
+          <a href="#">Contact</a>
+        </div>
+      </div>
+      <div class="foot-copy">
+        <span>© 2026 Stellarpath Inc. · A fictional product demo</span>
+        <span class="foot-legal"><a href="#">Privacy</a><a href="#">Terms</a><a href="#">Cookies</a></span>
+      </div>
+    </footer>
+  </main>
+
+  <button class="to-top" id="toTop" aria-label="Back to top" type="button">↑</button>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

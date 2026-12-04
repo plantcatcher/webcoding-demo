@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OrbitBoard · Solar System Learning Dashboard</title>
+<meta name="description" content="OrbitBoard — a deep-space learning dashboard for the solar system: live orrery, planet compare lab, scale calculator, daily quiz and a sortable planetary data table.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="stars" aria-hidden="true"></div>
+<div class="app">
+  <aside class="sidebar" id="sidebar" aria-label="Primary">
+    <a class="brand" href="#" aria-label="OrbitBoard home">
+      <span class="logo" aria-hidden="true">
+        <svg viewBox="0 0 40 40" width="36" height="36">
+          <circle cx="20" cy="20" r="6.5" fill="#ffd98a"/>
+          <circle cx="20" cy="20" r="6.5" fill="none" stroke="#0a0f22" stroke-width="1.4" opacity=".5"/>
+          <ellipse cx="20" cy="20" rx="15.5" ry="6" fill="none" stroke="#8fb4ff" stroke-width="1.6" transform="rotate(-22 20 20)"/>
+          <circle cx="32.6" cy="14.6" r="3" fill="#6ea8ff"/>
+        </svg>
+      </span>
+      <span class="brand-txt">OrbitBoard<small>SOLAR SYSTEM OS</small></span>
+    </a>
+
+    <nav class="side-nav">
+      <span class="nav-cap">Mission</span>
+      <a href="#orrery" class="active"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><circle cx="12" cy="12" r="8.4"/></svg>Orrery</a>
+      <a href="#compare"><svg viewBox="0 0 24 24"><path d="M7 20V9M12 20V4M17 20v-8"/><path d="M4 20h16"/></svg>Compare Lab</a>
+      <a href="#scale"><svg viewBox="0 0 24 24"><circle cx="7.5" cy="16.5" r="3.5"/><circle cx="17" cy="8" r="4.5"/></svg>Scale Lab</a>
+      <a href="#quiz"><svg viewBox="0 0 24 24"><circle cx="12" cy="10.5" r="6.5"/><path d="M9 20l3-2.6L15 20v-3.4M9 16.6V20"/></svg>Daily Quiz</a>
+      <a href="#data"><svg viewBox="0 0 24 24"><path d="M5 5h14M5 12h14M5 19h14"/><path d="M9 3.5v17"/></svg>Data Table</a>
+    </nav>
+
+    <div class="side-foot">
+      <div class="streak">
+        <span class="streak-flame">🔥</span>
+        <div><b><span id="sideStreak">0</span>-day streak</b><small>Answer today's orbit quiz</small></div>
+      </div>
+      <div class="user-card">
+        <span class="avatar" aria-hidden="true">CD</span>
+        <div><b>Cadet Nova</b><small>Rank <span class="mono">Explorer</span></small></div>
+        <button class="icon-mini" id="profileBtn" aria-label="Account menu">⋯</button>
+      </div>
+    </div>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open navigation">☰</button>
+      <div class="greet">
+        <h1>Mission control, Cadet Nova</h1>
+        <p id="todayLine">—</p>
+      </div>
+      <div class="top-actions">
+        <span class="countdown" title="Moons orbiting Jupiter"><span class="pulse"></span><b class="mono">95</b>&nbsp;moons of Jupiter</span>
+        <button class="icon-btn bell" id="bellBtn" aria-label="Notifications">🔔<i class="dot"></i></button>
+        <span class="avatar avatar-sm" aria-hidden="true">CD</span>
+      </div>
+    </header>
+
+    <main class="content">
+      <section class="summary-grid" aria-label="Mission stats">
+        <article class="card stat-card">
+          <div class="stat-top"><span class="skill-ico tint-blue">🪐</span><div><h2>Worlds explored</h2><small>Click planets in the orrery</small></div></div>
+          <div class="stat-nums"><b class="mono" id="statWorlds">0</b><span>/ 8</span></div>
+          <div class="world-dots" id="worldDots"></div>
+        </article>
+        <article class="card stat-card">
+          <div class="stat-top"><span class="skill-ico tint-orange">🔥</span><div><h2>Quiz streak</h2><small>One correct answer a day</small></div></div>
+          <div class="stat-nums"><b class="mono" id="statStreak">0</b><span>days</span></div>
+          <p class="stat-note" id="streakNote">Answer today's question to ignite your streak.</p>
+        </article>
+        <article class="card stat-card">
+          <div class="stat-top"><span class="skill-ico tint-cyan">🎯</span><div><h2>Answer accuracy</h2><small>Every answer you have ever given</small></div></div>
+          <div class="stat-nums"><b class="mono" id="statAcc">—</b><span id="accCount"></span></div>
+          <p class="stat-note" id="accNote">No answers logged yet.</p>
+        </article>
+      </section>
+
+      <section class="card orrery-card" id="orrery">
+        <div class="card-head">
+          <div>
+            <h2>The Orrery</h2>
+            <p>Eight worlds in real relative motion — click a planet to inspect it</p>
+          </div>
+          <div class="orrery-controls">
+            <div class="seg" id="speedSeg" role="group" aria-label="Orbit speed">
+              <button data-s="0.5">0.5×</button>
+              <button data-s="1" class="active">1×</button>
+              <button data-s="2">2×</button>
+              <button data-s="4">4×</button>
+            </div>
+            <button class="icon-btn pause-btn" id="pauseBtn" aria-label="Pause orrery">⏸</button>
+          </div>
+        </div>
+        <div class="orrery-grid">
+          <div class="orrery-stage">
+            <svg id="orrerySvg" viewBox="0 0 640 640" role="img" aria-label="Animated model of the eight planets orbiting the Sun"></svg>
+          </div>
+          <aside class="detail" id="detailPanel" aria-live="polite"></aside>
+        </div>
+      </section>
+
+      <section class="card compare-card" id="compare">
+        <div class="card-head">
+          <div>
+            <h2>Compare lab</h2>
+            <p>Pick two worlds — bars are normalised to the larger value</p>
+          </div>
+          <div class="cmp-selectors">
+            <select id="cmpA" aria-label="First planet"></select>
+            <span class="vs mono">VS</span>
+            <select id="cmpB" aria-label="Second planet"></select>
+          </div>
+        </div>
+        <div class="cmp-body" id="cmpBody"></div>
+      </section>
+
+      <div class="two-col">
+        <section class="card scale-card" id="scale">
+          <div class="card-head">
+            <div>
+              <h2>If Earth were…</h2>
+              <p>Shrink Earth and everything scales with it</p>
+            </div>
+            <span class="pill cyan">Scale lab</span>
+          </div>
+          <div class="scale-inputs">
+            <div class="scale-row">
+              <label class="scale-lab" for="scaleNum">Earth diameter</label>
+              <input type="number" id="scaleNum" class="mono" min="1" max="150" step="1" value="24" aria-label="Earth diameter value">
+              <select id="scaleUnit" aria-label="Unit">
+                <option value="cm" selected>cm</option>
+                <option value="in">in</option>
+                <option value="mm">mm</option>
+              </select>
+            </div>
+            <input type="range" id="scaleRange" min="1" max="150" step="1" value="24" aria-label="Earth diameter slider">
+            <p class="scale-note" id="scaleAnalogy">—</p>
+          </div>
+          <div class="scale-list" id="scaleList"></div>
+        </section>
+
+        <section class="card quiz-card" id="quiz">
+          <div class="card-head">
+            <div>
+              <h2>Daily orbit quiz</h2>
+              <p id="quizSub">One question a day keeps the vacuum away</p>
+            </div>
+            <span class="pill" id="quizStatePill">Unanswered</span>
+          </div>
+          <h3 class="quiz-q" id="quizQ">—</h3>
+          <div class="quiz-opts" id="quizOpts"></div>
+          <div class="quiz-feedback" id="quizFeedback" hidden></div>
+          <div class="quiz-foot">
+            <span class="quiz-meta mono" id="quizMeta"></span>
+            <button class="ghost-btn" id="quizNext">New question</button>
+          </div>
+        </section>
+      </div>
+
+      <section class="card moons-card" id="moons">
+        <div class="card-head">
+          <div>
+            <h2>Moon count</h2>
+            <p>Confirmed natural satellites per planet</p>
+          </div>
+          <span class="pill mint" id="moonTotal">—</span>
+        </div>
+        <div class="moon-chart" id="moonChart"></div>
+      </section>
+
+      <section class="card table-card" id="data">
+        <div class="card-head">
+          <div>
+            <h2>Planetary data</h2>
+            <p>Mean values · click a column header to sort</p>
+          </div>
+          <span class="pill">8 worlds</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Planet</th>
+                <th><button class="sort-btn" data-key="distAU">Dist. (AU) <span>↕</span></button></th>
+                <th><button class="sort-btn" data-key="diamKm">Diameter (km) <span>↕</span></button></th>
+                <th><button class="sort-btn" data-key="mass">Mass (10²⁴ kg) <span>↕</span></button></th>
+                <th><button class="sort-btn" data-key="gravity">Gravity (m/s²) <span>↕</span></button></th>
+                <th><button class="sort-btn" data-key="dayH">Day length <span>↕</span></button></th>
+                <th><button class="sort-btn" data-key="yearD">Year length <span>↕</span></button></th>
+                <th><button class="sort-btn" data-key="moons">Moons <span>↕</span></button></th>
+              </tr>
+            </thead>
+            <tbody id="dataRows"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <footer class="page-foot">Distances are mean semi-major axes · OrbitBoard is a fictional learning dashboard template.</footer>
+    </main>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="app.js"></script>
+</body>
+</html>

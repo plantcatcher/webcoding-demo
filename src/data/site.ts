@@ -55,6 +55,19 @@ export interface ChangelogEntry {
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    version: 'v3.3.0',
+    date: '2026-12-04',
+    title: '模板总数达 127 个，天体与星座学习专题上线',
+    summary: '4 套天文学习场景的全英文模板：星座学习 App 落地页、太阳系行星仪表盘、星座连线认星游戏组件、天文科普博客，覆盖认星、行星知识、连线测验与深度阅读四条学习路径。',
+    changes: [
+      { type: '新增', text: 'Stellarpath 星座学习 App 落地页：鼠标邻近感应点亮的交互星野、黄道十二宫进路图、3D 翻转神话卡、定价平滑变形' },
+      { type: '新增', text: 'Orbit Board 太阳系行星仪表盘：可调速动态太阳系仪、双行星四维度对比、尺度换算器、每日一题 streak' },
+      { type: '新增', text: 'Sky Sleuth 星座连线认星游戏：6 个真实星座按序点星连线、三档难度、连击计分 + 干扰星、过关冷知识卡' },
+      { type: '新增', text: 'Cosmos Notes 天文科普博客：Bortle 暗空等级互动尺、每日天体卡、内嵌光年换算器的阅读抽屉、三条件组合筛选' },
+      { type: '修复', text: '验收脚本改用 load 等待并降级容错，修复字体加载导致的 networkidle 假性超时' },
+    ],
+  },
+  {
     version: 'v3.2.0',
     date: '2026-12-04',
     title: '模板总数达 122 个，英语学习专题上线',

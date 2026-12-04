@@ -48,7 +48,18 @@ for (const slug of slugs) {
 
   for (const vp of [{ width: 1280, height: 800 }, { width: 375, height: 812 }]) {
     await page.setViewportSize(vp);
-    await page.goto(pathToFileURL(join(dir, 'index.html')).href, { waitUntil: 'networkidle' });
+    // 用 load 而非 networkidle：Google Fonts 的多子集字体加载会让 networkidle 超时（与 screenshots.mjs 同款修复）
+    // load 偶发也会因字体连接挂起而超时——降级 domcontentloaded 继续检查，不因单个模板中断整批
+    try {
+      await page.goto(pathToFileURL(join(dir, 'index.html')).href, { waitUntil: 'load', timeout: 15000 });
+    } catch {
+      try {
+        await page.goto(pathToFileURL(join(dir, 'index.html')).href, { waitUntil: 'domcontentloaded', timeout: 10000 });
+      } catch {
+        problems.push('页面加载超时');
+        continue;
+      }
+    }
     await page.waitForTimeout(1200);
     const overflow = await page.evaluate(
       () => document.documentElement.scrollWidth - document.documentElement.clientWidth,

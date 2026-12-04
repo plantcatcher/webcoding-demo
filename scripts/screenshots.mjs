@@ -61,7 +61,17 @@ try {
   const page = await browser.newPage({ viewport: { width: 1200, height: 750 } });
 
   for (const { dir, slug } of targets) {
-    await page.goto(`${BASE}/preview/${slug}/index.html`, { waitUntil: 'load', timeout: 20000 });
+    // load 偶发因字体 CDN 连接挂起而超时——降级 domcontentloaded 继续截屏，不因单个模板中断整批
+    try {
+      await page.goto(`${BASE}/preview/${slug}/index.html`, { waitUntil: 'load', timeout: 20000 });
+    } catch {
+      try {
+        await page.goto(`${BASE}/preview/${slug}/index.html`, { waitUntil: 'domcontentloaded', timeout: 10000 });
+      } catch {
+        console.warn(`[thumbs] ${slug} 页面加载超时，跳过`);
+        continue;
+      }
+    }
     await page.waitForTimeout(1800); // 等字体与动效进入稳定帧
     await page.screenshot({ path: join(previewDir, dir, 'cover.png') });
     console.log(`[thumbs] ${slug}/cover.png`);
