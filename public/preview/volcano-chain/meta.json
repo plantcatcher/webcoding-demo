@@ -1,0 +1,40 @@
+{
+  "title": "Volcano Chain · Pacific Ring of Fire Explorer",
+  "slug": "volcano-chain",
+  "description": "环太平洋火山带交互探索站：暗色黑曜石风格落地页，真实 Leaflet + Esri World Imagery 卫星瓦片地图（免费免 key，需联网，离线自动降级），12 座真实火山精确坐标（富士山/樱岛/皮纳图博/喀拉喀托/圣海伦斯/基拉韦厄等），状态着色发光图钉（活跃火山带脉冲光环）、状态+类型双维筛选（列表与地图同步过滤）、火山详情面板含喷发时间轴与 12 火山海拔对比 SVG 柱图（切换时动画重绘）、地图 flyTo 飞行联动、纯 CSS 喷发火山插画与上升火星粒子、滚动数字统计、火山类型科普卡片区。适合地理科普、教育出版、自然纪录片类落地页。",
+  "category": "landing",
+  "tags": [
+    "火山",
+    "地理",
+    "地图",
+    "Leaflet",
+    "科普",
+    "筛选",
+    "暗色",
+    "英文"
+  ],
+  "tech": [
+    "HTML",
+    "CSS",
+    "JS",
+    "Leaflet",
+    "OpenStreetMap"
+  ],
+  "prompt": "Build a single-page interactive \"Pacific Ring of Fire volcano explorer\" for a fictional educational publication called \"Volcano Chain\" using only index.html / style.css / app.js with no frameworks or build tools. External dependencies allowed: Google Fonts and Leaflet 1.9.4 via unpkg CDN only. Everything else self-contained — no external images, all illustration in CSS/SVG. All copy in English. THEME: moody obsidian/ash dark theme — deep charcoal backgrounds, lava orange/red accents for active volcanoes, amber for restless, cool slate for dormant, glowing ember particles rising in the hero, a pure-CSS erupting volcano illustration (dark cone silhouette, glowing crater, drifting ash clouds, animated lava lines). CONTENT: 12 real volcanoes with accurate coordinates around the Pacific Ring of Fire — Mount Fuji, Sakurajima, Mount Pinatubo, Taal, Mount Merapi, Krakatoa, Mount St. Helens, Kīlauea, Popocatépetl, Cotopaxi, Mount Ruapehu, Villarrica — each with elevation, volcano type (stratovolcano/shield/caldera/complex), last eruption year, status (active/restless/dormant), a 2–3 sentence blurb with genuinely interesting facts (Pinatubo 1991 cooled global climate, Krakatoa 1883 heard 4,800km away, etc.), and an eruption timeline. CORE INTERACTION: filter bar with status chips + type filtering + live count; split view with a scrollable volcano card list (status-colored accent bars) on the left and a sticky Leaflet map on the right using the free keyless Esri World Imagery satellite tile layer at https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}, initialized on the Pacific (center around [15, 160], zoom 2–3). Markers are Leaflet divIcons: glowing CSS pins colored by status, active ones pulsing. Pin popups styled dark with name/stats and a 'View profile' button scrolling to the detail panel. Hover and click sync bidirectionally between list and map; selecting a volcano flies the map with flyTo then opens the popup. Filtering updates list and map simultaneously with pop-in animations and a dashed empty state. DETAIL PANEL: country kicker, serif name, status badge, factual blurb, 6-stat grid (elevation/type/last eruption/status/first recorded eruption/VEI), a horizontal eruption-years dot timeline, and an SVG bar chart comparing all 12 volcanoes' elevations with the selected one highlighted, animating on switch. CRITICAL OFFLINE RESILIENCE: check typeof L === 'undefined' before touching Leaflet — if the CDN failed, render a styled fallback panel in the map container and the rest of the page must work with zero console errors; attach a tileerror handler that fails quietly. ALSO: a 'Reading the ring' section with 3–4 explainer cards (stratovolcano vs shield vs caldera, the Ring of Fire, how VEI works, what restless means), count-up hero stats consistent with the dataset, dark footer with small-print disclaimer 'Educational demo template — eruption data simplified'. RESPONSIVE: no horizontal overflow at 375px or 1280px, breakpoints ~960px/~640px. REDUCED MOTION: under prefers-reduced-motion disable all animations, count-ups settle instantly, flyTo becomes instant setView.",
+  "createdAt": "2026-12-05",
+  "featured": false,
+  "status": "published",
+  "title_en": "Volcano Chain · Pacific Ring of Fire Explorer",
+  "description_en": "An interactive explorer of the Pacific Ring of Fire in a moody obsidian dark theme: real Leaflet map on free keyless Esri World Imagery satellite tiles (offline falls back to a styled panel), 12 real volcanoes at accurate coordinates (Fuji, Sakurajima, Pinatubo, Krakatoa, St. Helens, Kīlauea…), status-colored glowing pins with pulse rings on active volcanoes, dual status/type filtering synced between list and map, a detail panel with an eruption timeline and an animated SVG elevation comparison across all 12 volcanoes, map flyTo choreography, a pure-CSS erupting volcano hero with rising ember particles, count-up stats and geology explainer cards. Ideal for geography education, science publishing and nature-documentary landing pages.",
+  "tags_en": [
+    "Volcanoes",
+    "Geography",
+    "Map",
+    "Leaflet",
+    "Education",
+    "Filtering",
+    "Dark",
+    "English"
+  ],
+  "prompt_en": "Build a single-page interactive \"Pacific Ring of Fire volcano explorer\" for a fictional educational publication called \"Volcano Chain\" using only index.html / style.css / app.js with no frameworks or build tools. External dependencies allowed: Google Fonts and Leaflet 1.9.4 via unpkg CDN only. Everything else self-contained — no external images, all illustration in CSS/SVG. All copy in English. THEME: moody obsidian/ash dark theme — deep charcoal backgrounds, lava orange/red accents for active volcanoes, amber for restless, cool slate for dormant, glowing ember particles rising in the hero, a pure-CSS erupting volcano illustration. CONTENT: 12 real volcanoes with accurate coordinates — Mount Fuji, Sakurajima, Pinatubo, Taal, Merapi, Krakatoa, St. Helens, Kīlauea, Popocatépetl, Cotopaxi, Ruapehu, Villarrica — each with elevation, type, last eruption, status, factual blurb and eruption timeline. CORE: status/type filter chips + live count; split view — scrollable card list left, sticky Leaflet map right on Esri World Imagery tiles, Pacific-centered; glowing status-colored divIcon pins pulsing when active; dark popups with a 'View profile' button; bidirectional hover/click sync; flyTo on select; simultaneous list+map filtering with pop-in animation and empty state. DETAIL PANEL: kicker, name, badge, blurb, 6-stat grid, eruption-years dot timeline, animated SVG elevation comparison across all 12. OFFLINE: typeof L check with styled fallback and zero console errors, quiet tileerror handler. ALSO: geology explainer cards, count-up stats, dark footer with disclaimer. RESPONSIVE down to 375px with no horizontal overflow. REDUCED MOTION: all animations off, instant count-ups, setView instead of flyTo."
+}

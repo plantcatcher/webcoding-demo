@@ -1,0 +1,40 @@
+{
+  "title": "Capital Sprint · Click-the-Capital Map Quiz",
+  "slug": "capital-sprint",
+  "description": "首都定位冲刺测验游戏：在真实 Leaflet 世界地图上点击首都位置，按大圆距离计分（50km 内满分 1000，指数衰减），10 回合冲刺制 + 倒计时条 + 连击火焰 ×1.5 倍加成，三档难度影响题库与限时（简单 15s/中等 10s/困难 7s），点击后正确答案绿钉+玩家猜测珊瑚钉+虚线连线动画、俏皮点评文案（\"Wrong hemisphere, friend.\"），终局成绩单含 S/A/B/C/D 评级、逐回合明细、最近/最远点击点评、localStorage 个人最佳纪录。明亮游戏秀美学（珊瑚/紫/阳光黄+奶油底）、Web Audio 合成音效（可降级）、纯 CSS 彩带庆祝。与 atlas-trivia 完全不同的产品和视觉。适合教育、儿童地理、测验嵌入组件。",
+  "category": "component",
+  "tags": [
+    "测验",
+    "地理",
+    "地图",
+    "Leaflet",
+    "游戏",
+    "首都",
+    "计时",
+    "英文"
+  ],
+  "tech": [
+    "HTML",
+    "CSS",
+    "JS",
+    "Leaflet",
+    "OpenStreetMap"
+  ],
+  "prompt": "Build a single-page fast-paced geography quiz game called \"Capital Sprint\" — players click capital cities' locations on a real interactive world map — using only index.html / style.css / app.js with no frameworks. Allowed externals: Google Fonts and Leaflet 1.9.4 via unpkg only; all decoration in CSS/SVG; all copy in English. THEME: bright playful game-show aesthetic — coral/violet/sunshine on warm cream, chunky rounded display font, floating CSS pins/flags/dashed arcs in the hero. GAME DATA: 24 capitals across three difficulty tiers with accurate coordinates — Easy (Paris, London, Tokyo, Cairo, Ottawa, Canberra, Brasília, Beijing), Medium (Nairobi, Bangkok, Buenos Aires, Warsaw, Ankara, Jakarta, Mexico City, New Delhi), Hard (Ulaanbaatar, Tashkent, Windhoek, Reykjavík, Astana, Antananarivo, Asunción, Kathmandu). MAP: free keyless Esri World Street Map tiles at https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}, game map maxZoom 6 starting zoom 2–3. GAME FLOW: start overlay with three difficulty buttons → 3-2-1 countdown → 10 rounds; each round the HUD shows round N/10, target capital + country hint, an animated countdown timer bar turning red under 3s (Easy 15s / Medium 10s / Hard 7s per round), streak flame, running score. Player clicks the map → compute great-circle distance in km → score: within 50km = 1000 bullseye, then decaying (e.g. round(1000 × e^(−distance/1500))); reveal with correct green pin + player coral pin + dashed polyline between, result toast with distance, points and cheeky lines; streaks of 3+ correct add ×1.5 multiplier; timeout = 0 points with reveal. END-OF-GAME report card: letter grade S/A/B/C/D, animated total score, per-round breakdown, best/worst callouts, personal best per difficulty persisted in localStorage with a ribbon, play-again reshuffle. FEEDBACK: pin drop bounce, pure-CSS confetti burst on bullseye, score pop animations, optional Web Audio synthesized sounds wrapped in try/catch. KEYBOARD accessible start/restart; clean state machine idle → countdown → playing → reveal → finished. CRITICAL OFFLINE RESILIENCE: typeof L === 'undefined' check — if the CDN failed render a styled fallback (globe SVG + message) in the game area and the rest of the page must render with zero console errors; quiet tileerror handler. ALSO: punchy hero with stats consistent with implementation, a 'How it works' rules strip (scoring math, streak multiplier, timing, tiers), footer small print 'All distances are great-circle estimates — educational demo template'. RESPONSIVE: no horizontal overflow at 375px or 1280px. REDUCED MOTION: all animations off, no bouncing pins, instant map moves.",
+  "createdAt": "2026-12-05",
+  "featured": false,
+  "status": "published",
+  "title_en": "Capital Sprint · Click-the-Capital Map Quiz",
+  "description_en": "A fast-paced click-the-capital quiz played on a real interactive world map: great-circle distance scoring (bullseye within 50 km = 1000 pts, exponential decay), 10-round sprints with countdown timer bars, streak flames with ×1.5 multiplier, three difficulty tiers driving both the capital pool and time limits, juicy reveal animations (correct pin vs your guess joined by a dashed arc, cheeky commentary), an end-of-game report card with S–D grades, per-round breakdown and localStorage personal bests. Bright game-show aesthetic — completely distinct product from atlas-trivia. Ideal for education, kids' geography and quiz embeds.",
+  "tags_en": [
+    "Quiz",
+    "Geography",
+    "Map",
+    "Leaflet",
+    "Game",
+    "Capitals",
+    "Timer",
+    "English"
+  ],
+  "prompt_en": "Build a single-page fast-paced geography quiz game called \"Capital Sprint\" — clicking capital cities on a real interactive world map — with only index.html / style.css / app.js, no frameworks. Externals: Google Fonts + Leaflet 1.9.4 via unpkg only; CSS/SVG decoration; English copy. THEME: bright playful game-show, coral/violet/sunshine on cream. DATA: 24 capitals in three tiers with accurate coordinates. MAP: Esri World Street Map tiles, maxZoom 6. FLOW: difficulty picker → 3-2-1 countdown → 10 rounds with timer bar (15/10/7s by tier), streak ×1.5 multiplier, distance-decay scoring with 50km bullseyes, reveal with dual pins + dashed arc + cheeky lines, timeout reveals. REPORT CARD: S–D grade, animated total, per-round breakdown, localStorage personal bests, reshuffled replay. FEEDBACK: pin bounce, CSS confetti, score pops, optional Web Audio in try/catch. Keyboard accessible, clean state machine. OFFLINE: typeof L check with styled fallback, zero console errors. ALSO: hero stats, rules strip, footer disclaimer. RESPONSIVE to 375px. REDUCED MOTION: animations off, instant map moves."
+}

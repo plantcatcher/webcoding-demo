@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Monsoon Atlas — A Seasonal Rainfall Explorer of Asia</title>
+<meta name="description" content="A slow-journalism scrollytelling atlas of Asia's monsoon, month by month, city by city.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ============ NAV ============ -->
+<header class="nav" id="nav">
+  <div class="nav-inner">
+    <a class="brand" href="#top">
+      <svg class="brand-mark" viewBox="0 0 48 32" aria-hidden="true">
+        <path class="cloud" d="M12 18c-4 0-7-3-7-7 0-3.6 2.8-6.6 6.4-7C13 2 15.8 1 18.5 1 23 1 26.7 3.7 28 7.4c.9-.3 1.9-.5 3-.5 5 0 9 4 9 9 0 .6-.1 1.2-.2 1.8H12z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+        <line x1="14" y1="22" x2="12" y2="29" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        <line x1="23" y1="22" x2="21" y2="29" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        <line x1="32" y1="22" x2="30" y2="29" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      <span class="brand-word">Monsoon&nbsp;Atlas</span>
+    </a>
+    <nav class="nav-links" id="navLinks" aria-label="Sections">
+      <a href="#explorer" data-spy="explorer">The Explorer</a>
+      <a href="#city" data-spy="city">Cities</a>
+      <a href="#science" data-spy="science">How It Works</a>
+    </nav>
+    <button class="nav-burger" id="navBurger" aria-label="Open menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="top">
+  <div class="rain-field" id="rainField" aria-hidden="true"></div>
+  <div class="hero-inner">
+    <div class="hero-copy">
+      <p class="hero-kicker">A seasonal atlas of the Asian monsoon</p>
+      <h1 class="hero-title">A fifth of humanity waits for <em>the same cloud.</em></h1>
+      <p class="hero-sub">Every year, the Indian Ocean exhales and three billion lives tilt toward the sky. Follow the rain month by month through eight cities along the monsoon arc — from the flood-season locals of Mumbai to the cloud-caught ridges of Cherrapunji.</p>
+      <div class="hero-stats">
+        <div class="stat">
+          <span class="stat-num" data-count="8">0</span>
+          <span class="stat-label">cities on the arc</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num" data-count="11000" data-prefix="~">0</span>
+          <span class="stat-label">mm in Cherrapunji's wettest years</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num" data-count="4">0</span>
+          <span class="stat-label">months of deluge</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <div class="hero-cloud">
+        <div class="hc-sun"></div>
+        <div class="hc-body">
+          <span class="hc-puff p1"></span>
+          <span class="hc-puff p2"></span>
+          <span class="hc-puff p3"></span>
+          <span class="hc-base"></span>
+        </div>
+        <div class="hc-drops">
+          <i style="--d:0s;--x:8%"></i><i style="--d:.3s;--x:22%"></i><i style="--d:.65s;--x:36%"></i>
+          <i style="--d:.15s;--x:50%"></i><i style="--d:.5s;--x:64%"></i><i style="--d:.85s;--x:78%"></i>
+          <i style="--d:.4s;--x:90%"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-scrollhint">scroll</div>
+</section>
+
+<!-- ============ EXPLORER ============ -->
+<section class="explorer" id="explorer">
+  <div class="section-head">
+    <p class="eyebrow">The seasonal explorer</p>
+    <h2 class="section-title serif">Twelve months, <em>one great breathing.</em></h2>
+    <p class="section-sub">Scrub the year, or press play and watch the monsoon pulse across the map. Every circle is a city; its size and depth of teal is that month's rain.</p>
+  </div>
+
+  <div class="scrubber-block">
+    <div class="scrubber-bar">
+      <button class="play-btn" id="playBtn" aria-label="Play the year">
+        <svg class="ic-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+        <svg class="ic-pause" viewBox="0 0 24 24"><path d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor"/></svg>
+      </button>
+      <div class="scrubber-track" id="scrubberTrack" role="slider" aria-label="Month scrubber" aria-valuemin="0" aria-valuemax="11" tabindex="0">
+        <div class="scrubber-fill" id="scrubberFill"></div>
+        <div class="scrubber-thumb" id="scrubberThumb"></div>
+        <div class="scrubber-chips" id="scrubberChips"></div>
+      </div>
+      <div class="scrubber-readout"><span class="sr-month serif" id="srMonth">January</span><span class="sr-year-note" id="srNote"></span></div>
+    </div>
+  </div>
+
+  <div class="explorer-grid">
+    <div class="map-col">
+      <div class="map-wrap" id="mapWrap">
+        <div id="map" class="map"></div>
+        <div class="map-fallback" id="mapFallback" hidden>
+          <svg viewBox="0 0 48 32" width="72" aria-hidden="true">
+            <path d="M12 18c-4 0-7-3-7-7 0-3.6 2.8-6.6 6.4-7C13 2 15.8 1 18.5 1 23 1 26.7 3.7 28 7.4c.9-.3 1.9-.5 3-.5 5 0 9 4 9 9 0 .6-.1 1.2-.2 1.8H12z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+            <line x1="14" y1="22" x2="12" y2="29" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            <line x1="23" y1="22" x2="21" y2="29" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            <line x1="32" y1="22" x2="30" y2="29" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <p>Map tiles need an internet connection.</p>
+        </div>
+        <div class="map-legend">
+          <span class="lg-label">monthly rainfall</span>
+          <span class="lg-dot d1"></span><span class="lg-txt">dry</span>
+          <span class="lg-dot d2"></span><span class="lg-txt">wet</span>
+          <span class="lg-dot d3"></span><span class="lg-txt">deluge</span>
+        </div>
+      </div>
+    </div>
+    <div class="list-col">
+      <div class="list-head">
+        <h3 class="serif">Eight cities, one sky</h3>
+        <span class="list-month-tag" id="listMonthTag">in January</span>
+      </div>
+      <ul class="city-list" id="cityList"></ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CITY DETAIL ============ -->
+<section class="city-detail-section" id="city">
+  <div class="section-head">
+    <p class="eyebrow">City dossier</p>
+    <h2 class="section-title serif">The rain, <em>up close.</em></h2>
+  </div>
+  <div class="detail-card" id="detailCard">
+    <div class="detail-head">
+      <div class="detail-titleblock">
+        <h3 class="detail-name serif" id="dName">—</h3>
+        <p class="detail-meta" id="dMeta">—</p>
+      </div>
+      <div class="detail-annual">
+        <span class="da-num serif" id="dAnnual">—</span>
+        <span class="da-label">mm per year</span>
+      </div>
+    </div>
+    <p class="detail-blurb" id="dBlurb">—</p>
+    <div class="detail-notes" id="dNotes"></div>
+    <div class="detail-chart-wrap">
+      <div class="chart-title"><span id="dChartMonth">Monthly rainfall</span><span class="chart-unit">mm / month</span></div>
+      <svg class="detail-chart" id="detailChart" viewBox="0 0 720 260" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Monthly rainfall bar chart"></svg>
+      <div class="chart-months" id="chartMonths"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SCIENCE ============ -->
+<section class="science" id="science">
+  <div class="section-head">
+    <p class="eyebrow">The mechanics</p>
+    <h2 class="section-title serif">How the monsoon <em>works.</em></h2>
+    <p class="section-sub">A monsoon is not a storm. It is a season-long reversal of the wind — the largest regular weather event on Earth.</p>
+  </div>
+  <div class="science-grid">
+    <article class="sci-card">
+      <div class="sci-art">
+        <svg viewBox="0 0 200 120">
+          <rect x="0" y="70" width="90" height="50" fill="#b98a4e" opacity=".85"/>
+          <rect x="90" y="70" width="110" height="50" fill="#2a7a8c"/>
+          <path d="M30 60 q10 -18 20 0 M55 62 q8 -14 16 0" stroke="#c96f4a" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <path d="M120 55 q10 -10 20 0 M150 52 q10 -10 20 0" stroke="#8fd0c8" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <path d="M95 30 q25 -18 60 -8" stroke="#e9c46a" stroke-width="3.5" fill="none" stroke-linecap="round" marker-end="url(#arrw)"/>
+          <defs><marker id="arrw" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 z" fill="#e9c46a"/></marker></defs>
+          <text x="24" y="100" font-size="11" fill="#4a2c16">hot land</text>
+          <text x="110" y="100" font-size="11" fill="#d8f0ec">cool sea</text>
+        </svg>
+      </div>
+      <h3 class="serif">Land heats faster than sea</h3>
+      <p>In spring the Asian landmass warms far quicker than the Indian Ocean. Hot air rises over the continent, pressure drops, and the ocean's humid air is pulled inland — the engine of the whole season.</p>
+    </article>
+    <article class="sci-card">
+      <div class="sci-art">
+        <svg viewBox="0 0 200 120">
+          <circle cx="100" cy="60" r="38" fill="#2a7a8c"/>
+          <path d="M100 22 a38 38 0 0 1 0 76 z" fill="#3a99a8"/>
+          <line x1="40" y1="60" x2="160" y2="60" stroke="#e9c46a" stroke-width="2.5" stroke-dasharray="6 5"/>
+          <path d="M100 96 q0 10 0 14 M92 104 l8 8 8 -8" stroke="#e9c46a" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" transform="rotate(180 100 106)"/>
+          <text x="148" y="30" font-size="10" fill="#e9c46a">ITCZ</text>
+          <path d="M150 36 q-6 6 -12 10" stroke="#e9c46a" stroke-width="1.5" fill="none"/>
+        </svg>
+      </div>
+      <h3 class="serif">The ITCZ migrates north</h3>
+      <p>The Intertropical Convergence Zone — the belt where trade winds meet and air rises — slides north with the summer sun. Wherever it parks, rain follows in sheets. Its retreat in autumn ends the season.</p>
+    </article>
+    <article class="sci-card">
+      <div class="sci-art">
+        <svg viewBox="0 0 200 120">
+          <path d="M30 90 q40 -30 80 -18" stroke="#8fd0c8" stroke-width="3" fill="none" stroke-linecap="round" marker-end="url(#arrw2)"/>
+          <path d="M170 100 q-45 8 -85 -6" stroke="#c96f4a" stroke-width="3" fill="none" stroke-linecap="round" stroke-dasharray="7 6"/>
+          <defs><marker id="arrw2" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 z" fill="#8fd0c8"/></marker></defs>
+          <text x="26" y="70" font-size="11" fill="#8fd0c8">SW · wet summer</text>
+          <text x="96" y="112" font-size="11" fill="#c96f4a">NE · dry winter</text>
+        </svg>
+      </div>
+      <h3 class="serif">Two monsoons, not one</h3>
+      <p>The southwest monsoon drenches most of Asia from June to September. In winter the wind reverses — the dry northeast monsoon — yet it still picks up Bay of Bengal moisture and feeds second rainy seasons in Sri Lanka and southern India.</p>
+    </article>
+    <article class="sci-card">
+      <div class="sci-art">
+        <svg viewBox="0 0 200 120">
+          <path d="M0 110 L80 110 L130 40 L200 110 Z" fill="#3d6b52"/>
+          <path d="M118 52 L130 40 L142 52" stroke="#e8f4f0" stroke-width="2.5" fill="none"/>
+          <ellipse cx="40" cy="30" rx="30" ry="14" fill="#8fb8c9"/>
+          <path d="M55 40 q20 14 36 4" stroke="#8fd0c8" stroke-width="3" fill="none" stroke-linecap="round" marker-end="url(#arrw3)"/>
+          <defs><marker id="arrw3" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 z" fill="#8fd0c8"/></marker></defs>
+          <line x1="128" y1="26" x2="124" y2="38" stroke="#8fd0c8" stroke-width="2" stroke-linecap="round"/>
+          <line x1="142" y1="32" x2="138" y2="44" stroke="#8fd0c8" stroke-width="2" stroke-linecap="round"/>
+          <line x1="156" y1="44" x2="152" y2="56" stroke="#8fd0c8" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <h3 class="serif">Why Cherrapunji drowns</h3>
+      <p>Moist Bay of Bengal air funnels up a canyon of lowlands and strikes the Khasi Hills head-on. Forced abruptly upward — orographic lift — it cools and unloads nearly everything it carries onto a single ridgeline.</p>
+    </article>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="f-brand">
+      <svg viewBox="0 0 48 32" width="40" aria-hidden="true">
+        <path d="M12 18c-4 0-7-3-7-7 0-3.6 2.8-6.6 6.4-7C13 2 15.8 1 18.5 1 23 1 26.7 3.7 28 7.4c.9-.3 1.9-.5 3-.5 5 0 9 4 9 9 0 .6-.1 1.2-.2 1.8H12z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+        <line x1="14" y1="22" x2="12" y2="29" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        <line x1="23" y1="22" x2="21" y2="29" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        <line x1="32" y1="22" x2="30" y2="29" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      <p class="f-word serif">Monsoon Atlas</p>
+      <p class="f-tag">A slow journal of the season that feeds a continent.</p>
+    </div>
+    <div class="f-col">
+      <p class="f-head">Explore</p>
+      <a href="#explorer">The seasonal explorer</a>
+      <a href="#city">City dossiers</a>
+      <a href="#science">How the monsoon works</a>
+    </div>
+    <div class="f-col">
+      <p class="f-head">The arc</p>
+      <a href="#city" data-city-link="0">Mumbai</a>
+      <a href="#city" data-city-link="1">Cherrapunji</a>
+      <a href="#city" data-city-link="4">Manila</a>
+      <a href="#city" data-city-link="6">Colombo</a>
+    </div>
+  </div>
+  <div class="f-smallprint">
+    <p>Rainfall figures are illustrative climatological estimates — educational demo template.</p>
+    <p>© <span id="year">2026</span> Monsoon Atlas. Crafted in the long rain.</p>
+  </div>
+</footer>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

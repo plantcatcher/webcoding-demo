@@ -1,0 +1,40 @@
+{
+  "title": "Monsoon Atlas · Seasonal Rainfall Explorer",
+  "slug": "monsoon-atlas",
+  "description": "亚洲季风降雨慢新闻交互图集： teal 雨洗色调编辑排版，核心为逐月季节探索器——12 月份时间轴可点击/拖拽/自动播放（每秒一月循环），Leaflet + Esri World Topo 真实地图上 8 座季风弧线城市（孟买/乞拉朋齐/曼谷/胡志明/马尼拉/达卡/科伦坡/仰光，精确坐标与符合气候实际的逐月降雨数据）以 circleMarker 圆圈随当月雨量缩放变色——干季小碧玉点→雨季深 teal 脉冲大圆，季风在地图上逐年涨落的脉动动画是核心体验；右侧城市列表每行内嵌 SVG 迷你降雨 sparkline 并随月份实时更新数值；城市详情面板含慢新闻口吻文案（乞拉朋齐活树根桥、孟买淹水的本地火车、马尼拉 habagat）与随月份联动的全年降雨柱图；纯 CSS 雨滴动画 hero、季风原理科普卡片（海陆温差/ITCZ/地形抬升）。适合气候教育、编辑地理类站点。",
+  "category": "landing",
+  "tags": [
+    "季风",
+    "气候",
+    "地图",
+    "Leaflet",
+    "慢新闻",
+    "时间轴",
+    "降雨",
+    "英文"
+  ],
+  "tech": [
+    "HTML",
+    "CSS",
+    "JS",
+    "Leaflet",
+    "OpenStreetMap"
+  ],
+  "prompt": "Build a single-page slow-journalism interactive seasonal rainfall explorer called \"Monsoon Atlas\" using only index.html / style.css / app.js with no frameworks. Allowed externals: Google Fonts (serif display + clean body) and Leaflet 1.9.4 via unpkg only; all decoration in CSS/SVG; all copy in English. THEME: teal/jade rain-washed editorial palette, contemplative mood, animated pure-CSS rain streaks in the hero, editorial serif italic headline like 'A fifth of humanity waits for the same cloud.' CONTENT: 8 cities along Asia's monsoon arc with accurate coordinates and realistic monthly rainfall data (12 values each, mm): Mumbai, Cherrapunji (among the wettest places on Earth), Bangkok, Ho Chi Minh City, Manila, Dhaka, Colombo (double monsoon peaks), Yangon — each with population, monsoon onset month, annual total, and an atmospheric editorial blurb with real texture (Cherrapunji's living root bridges, Mumbai's flooding local trains, Bangkok's khlongs, Manila's habagat). CORE — the seasonal explorer: a month scrubber of 12 segments (Jan–Dec), clickable/draggable, plus play/pause auto-advancing one month per second in a loop; split view with a sticky Leaflet map left (free keyless Esri World Topo tiles at https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}, centered ~[18, 95] zoom 4) where each city is an L.circleMarker whose radius and color scale with that month's rainfall — small jade dots in dry months growing to big deep-teal pulsing circles at peak monsoon, smoothly interpolated while scrubbing/playing; right panel lists all 8 cities each with a tiny inline SVG sparkline of its 12-month profile, live-updating current-month values, rows clickable to focus map and open detail. Everything — map circles, sparkline month markers, detail chart — stays in sync. CITY DETAIL PANEL: serif name, country, population, slow-journalism blurb, full-year SVG rainfall bar chart animating as months scrub with monsoon months in a shaded band and the current month highlighted, annual total and onset/retreat notes. CRITICAL OFFLINE RESILIENCE: typeof L === 'undefined' check — render a styled fallback (rain-cloud SVG + message) in the map container if the CDN fails, zero console errors everywhere else, quiet tileerror handler. ALSO: hero with count-up stats consistent with the dataset, a 'How the monsoon works' section with 3–4 explainer cards and simple SVG diagrams (land-sea temperature differential, ITCZ shift, southwest vs northeast monsoon, orographic lift at the Khasi Hills), deep-teal footer with small print 'Rainfall figures are illustrative climatological estimates — educational demo template'. RESPONSIVE: no horizontal overflow at 375px or 1280px. REDUCED MOTION: all animations off, instant scrubs and count-ups.",
+  "createdAt": "2026-12-05",
+  "featured": false,
+  "status": "published",
+  "title_en": "Monsoon Atlas · Seasonal Rainfall Explorer",
+  "description_en": "A slow-journalism interactive atlas of Asia's monsoon in rain-washed teal editorial style: the centerpiece is a month-by-month seasonal explorer — a clickable/draggable 12-month scrubber with autoplay — driving a real Leaflet map (free keyless Esri World Topo tiles, styled fallback offline) where 8 monsoon-arc cities (Mumbai, Cherrapunji, Bangkok, Ho Chi Minh City, Manila, Dhaka, Colombo, Yangon — accurate coordinates, realistic monthly rainfall) pulse as circle markers scaling with each month's rain, so the monsoon visibly swells and retreats across the map. The city list carries live inline SVG sparklines, and detail panels pair slow-journalism copy (living root bridges, flooding Mumbai locals, Manila's habagat) with year rainfall charts synced to the scrubber. Pure-CSS rain hero, monsoon-mechanics explainer cards, count-up stats. Ideal for climate education and editorial geography sites.",
+  "tags_en": [
+    "Monsoon",
+    "Climate",
+    "Map",
+    "Leaflet",
+    "Slow Journalism",
+    "Timeline",
+    "Rainfall",
+    "English"
+  ],
+  "prompt_en": "Build a single-page slow-journalism interactive seasonal rainfall explorer called \"Monsoon Atlas\" with only index.html / style.css / app.js, no frameworks. Externals: Google Fonts + Leaflet 1.9.4 via unpkg only; CSS/SVG decoration; English copy. THEME: teal/jade rain-washed editorial, CSS rain streaks, serif italics. CONTENT: 8 monsoon-arc cities with accurate coordinates and realistic monthly rainfall — Mumbai, Cherrapunji, Bangkok, Ho Chi Minh City, Manila, Dhaka, Colombo, Yangon — each with population, onset month, annual total, atmospheric blurb. CORE: 12-month clickable/draggable scrubber with play/pause autoplay; sticky Leaflet map left on Esri World Topo tiles centered ~[18, 95] zoom 4; city circleMarkers scaling radius/color with the month's rainfall, smoothly interpolated; right list with inline SVG sparklines and live values; rows focus map and open detail; everything synced. DETAIL PANEL: serif name, blurb, full-year SVG bar chart animating with the scrub, shaded monsoon band, totals and onset notes. OFFLINE: typeof L check, styled fallback, zero console errors, quiet tileerror. ALSO: count-up hero stats, monsoon-mechanics explainer cards with SVG diagrams, footer disclaimer. RESPONSIVE to 375px. REDUCED MOTION: animations off, instant everything."
+}

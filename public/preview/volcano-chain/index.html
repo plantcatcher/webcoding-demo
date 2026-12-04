@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Volcano Chain — An Interactive Explorer of the Pacific Ring of Fire</title>
+<meta name="description" content="Twelve of the Pacific Ring of Fire's most storied volcanoes — their tempers, their records, and the ground truth of living beside them.">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;0,9..144,900;1,9..144,500;1,9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ============ NAV ============ -->
+<header class="nav" id="siteNav">
+  <div class="nav-inner">
+    <a href="#top" class="brand" aria-label="Volcano Chain home">
+      <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+        <path d="M20 4 L29 22 L25 22 L31 36 L9 36 L15 22 L11 22 Z" fill="url(#brandGrad)"/>
+        <path d="M20 4 C18.5 8 21.5 10 20 14 C22.5 12 24 9 20 4 Z" fill="#ffd6a0"/>
+        <defs>
+          <linearGradient id="brandGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#ff7a3c"/>
+            <stop offset="1" stop-color="#b3202e"/>
+          </linearGradient>
+        </defs>
+      </svg>
+      <span class="brand-word">Volcano<em>Chain</em></span>
+    </a>
+    <nav class="nav-links" id="navLinks" aria-label="Sections">
+      <a href="#explorer" data-spy="explorer">Explorer</a>
+      <a href="#profile" data-spy="profile">Profile</a>
+      <a href="#guide" data-spy="guide">Reading the Ring</a>
+    </nav>
+    <button class="nav-burger" id="navBurger" aria-label="Toggle navigation" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="top">
+  <div class="hero-glow hero-glow-a"></div>
+  <div class="hero-glow hero-glow-b"></div>
+  <div class="ember-field" aria-hidden="true">
+    <span class="ember" style="--ex:8%;  --ed:9s;  --edl:0s;   --es:5px"></span>
+    <span class="ember" style="--ex:16%; --ed:12s; --edl:2.5s; --es:3px"></span>
+    <span class="ember" style="--ex:27%; --ed:10s; --edl:5s;   --es:4px"></span>
+    <span class="ember" style="--ex:41%; --ed:14s; --edl:1s;   --es:3px"></span>
+    <span class="ember" style="--ex:52%; --ed:9s;  --edl:3.5s; --es:5px"></span>
+    <span class="ember" style="--ex:63%; --ed:11s; --edl:6s;   --es:3px"></span>
+    <span class="ember" style="--ex:72%; --ed:13s; --edl:0.8s; --es:4px"></span>
+    <span class="ember" style="--ex:84%; --ed:10s; --edl:4s;   --es:5px"></span>
+    <span class="ember" style="--ex:93%; --ed:12s; --edl:2s;   --es:3px"></span>
+  </div>
+
+  <div class="hero-inner">
+    <div class="hero-copy">
+      <p class="pill"><span class="pill-dot"></span>Field guide &middot; Pacific Ring of Fire</p>
+      <h1>Fire has an address.<br><span class="headline-accent">Twelve of them, in fact.</span></h1>
+      <p class="hero-sub">Volcano Chain is an interactive field guide to twelve of the most storied volcanoes on the Pacific Ring of Fire — their tempers, their eruption records, and the ground truth of living beside a mountain that is not finished yet.</p>
+      <div class="hero-ctas">
+        <a href="#explorer" class="btn btn-primary">Explore the chain
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v9m0 0l-3.5-3.5M8 12l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a href="#guide" class="btn btn-ghost">Read the field notes</a>
+      </div>
+      <dl class="hero-stats">
+        <div class="hstat"><dt>Volcanoes profiled</dt><dd><span class="count" data-count="12">0</span></dd></div>
+        <div class="hstat"><dt>Combined elevation</dt><dd><span class="count" data-count="31.2" data-decimals="1">0</span><small>km</small></dd></div>
+        <div class="hstat"><dt>Countries on the ring</dt><dd><span class="count" data-count="8">0</span></dd></div>
+        <div class="hstat"><dt>Years of eruption record</dt><dd><span class="count" data-count="681">0</span></dd></div>
+      </dl>
+    </div>
+
+    <div class="hero-art" aria-hidden="true">
+      <svg class="volcano-svg" viewBox="0 0 520 560">
+        <defs>
+          <radialGradient id="skyGlow" cx="50%" cy="38%" r="60%">
+            <stop offset="0%" stop-color="#4a1508"/>
+            <stop offset="45%" stop-color="#1c0d12"/>
+            <stop offset="100%" stop-color="#0b0b10" stop-opacity="0"/>
+          </radialGradient>
+          <radialGradient id="craterGlow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#ffd9a0"/>
+            <stop offset="35%" stop-color="#ff8c42"/>
+            <stop offset="70%" stop-color="#e0451f" stop-opacity=".55"/>
+            <stop offset="100%" stop-color="#e0451f" stop-opacity="0"/>
+          </radialGradient>
+          <linearGradient id="coneGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#2c2530"/>
+            <stop offset="60%" stop-color="#1a1520"/>
+            <stop offset="100%" stop-color="#100c14"/>
+          </linearGradient>
+          <linearGradient id="lavaGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#ffd9a0"/>
+            <stop offset="35%" stop-color="#ff8c42"/>
+            <stop offset="100%" stop-color="#c2241c"/>
+          </linearGradient>
+          <linearGradient id="groundGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#17121b"/>
+            <stop offset="100%" stop-color="#0a080d"/>
+          </linearGradient>
+        </defs>
+
+        <rect x="0" y="0" width="520" height="560" fill="url(#skyGlow)"/>
+
+        <!-- drifting ash clouds -->
+        <g class="smoke smoke-1"><ellipse cx="255" cy="128" rx="52" ry="22" fill="#3a3238" opacity=".8"/><ellipse cx="228" cy="140" rx="34" ry="16" fill="#453a40" opacity=".65"/><ellipse cx="284" cy="138" rx="30" ry="14" fill="#322b31" opacity=".7"/></g>
+        <g class="smoke smoke-2"><ellipse cx="300" cy="86" rx="40" ry="17" fill="#423840" opacity=".6"/><ellipse cx="268" cy="96" rx="28" ry="12" fill="#382f36" opacity=".55"/></g>
+        <g class="smoke smoke-3"><ellipse cx="215" cy="60" rx="32" ry="13" fill="#4a4046" opacity=".45"/></g>
+
+        <!-- eruption glow -->
+        <circle class="crater-pulse" cx="260" cy="205" r="72" fill="url(#craterGlow)"/>
+
+        <!-- sparks -->
+        <g class="sparks">
+          <circle class="spark sp1" cx="252" cy="196" r="3" fill="#ffd9a0"/>
+          <circle class="spark sp2" cx="266" cy="190" r="2.4" fill="#ff8c42"/>
+          <circle class="spark sp3" cx="258" cy="200" r="2" fill="#ffb36b"/>
+          <circle class="spark sp4" cx="246" cy="192" r="2.2" fill="#ff8c42"/>
+          <circle class="spark sp5" cx="272" cy="198" r="1.8" fill="#ffd9a0"/>
+        </g>
+
+        <!-- cone -->
+        <path d="M260 196 L150 470 L370 470 Z" fill="url(#coneGrad)"/>
+        <path d="M260 196 L236 470 L150 470 Z" fill="#0f0b13" opacity=".55"/>
+
+        <!-- crater rim -->
+        <path d="M236 210 Q260 192 284 210 Q276 216 260 216 Q244 216 236 210 Z" fill="url(#lavaGrad)"/>
+
+        <!-- lava channels -->
+        <path class="lava-flow lf1" d="M252 212 C246 260 224 300 206 350 C196 382 192 420 188 468" fill="none" stroke="url(#lavaGrad)" stroke-width="5" stroke-linecap="round"/>
+        <path class="lava-flow lf2" d="M268 212 C276 252 292 296 300 340 C306 380 312 424 316 468" fill="none" stroke="url(#lavaGrad)" stroke-width="4" stroke-linecap="round"/>
+        <path class="lava-flow lf3" d="M260 214 C258 240 252 268 250 300" fill="none" stroke="#ffd9a0" stroke-width="2.4" stroke-linecap="round"/>
+
+        <!-- ground -->
+        <path d="M0 470 Q130 456 260 470 Q390 484 520 470 L520 560 L0 560 Z" fill="url(#groundGrad)"/>
+        <path class="lava-pool" d="M160 478 Q260 470 360 478 Q330 490 260 490 Q190 490 160 478 Z" fill="url(#lavaGrad)" opacity=".8"/>
+        <ellipse cx="260" cy="482" rx="120" ry="10" fill="#ff8c42" opacity=".14"/>
+      </svg>
+    </div>
+  </div>
+
+  <div class="hero-fade"></div>
+</section>
+
+<!-- ============ EXPLORER ============ -->
+<section class="explorer" id="explorer">
+  <div class="section-head">
+    <p class="kicker">The interactive explorer</p>
+    <h2>Twelve mountains, <em>one burning arc</em></h2>
+    <p class="section-sub">Filter by temper or by type, then pick a card or a pin. The list, the map and the profile below all stay in sync.</p>
+  </div>
+
+  <div class="filter-bar">
+    <div class="chip-row" role="group" aria-label="Filter by status">
+      <button class="chip is-on" data-filter-group="status" data-filter-value="all">All</button>
+      <button class="chip chip-active-status" data-filter-group="status" data-filter-value="active">Active</button>
+      <button class="chip chip-restless" data-filter-group="status" data-filter-value="restless">Restless</button>
+      <button class="chip chip-dormant" data-filter-group="status" data-filter-value="dormant">Dormant</button>
+    </div>
+    <div class="chip-row" role="group" aria-label="Filter by type">
+      <button class="chip chip-type is-on" data-filter-group="type" data-filter-value="all">All types</button>
+      <button class="chip chip-type" data-filter-group="type" data-filter-value="stratovolcano">Stratovolcano</button>
+      <button class="chip chip-type" data-filter-group="type" data-filter-value="shield">Shield</button>
+      <button class="chip chip-type" data-filter-group="type" data-filter-value="caldera">Caldera</button>
+    </div>
+    <p class="filter-count" id="filterCount" aria-live="polite">Showing 12 of 12</p>
+  </div>
+
+  <div class="explorer-grid">
+    <div class="volcano-list" id="volcanoList" tabindex="0" aria-label="Volcano list"></div>
+    <div class="map-col">
+      <div class="map-wrap">
+        <div id="map" role="application" aria-label="Map of the twelve volcanoes"></div>
+      </div>
+      <p class="map-hint">Click a pin for a quick brief — “View profile” jumps to the full dossier below.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROFILE ============ -->
+<section class="profile" id="profile">
+  <article class="profile-card" id="profileCard">
+    <header class="profile-head">
+      <div>
+        <p class="profile-kicker" id="pKicker">Japan</p>
+        <h3 class="profile-name" id="pName">Mount Fuji</h3>
+      </div>
+      <span class="status-badge" id="pStatus">dormant</span>
+    </header>
+
+    <p class="profile-blurb" id="pBlurb"></p>
+
+    <div class="stat-grid" id="pStats"></div>
+
+    <div class="timeline-block">
+      <div class="block-label"><span>Recent eruption timeline</span><span class="block-note" id="pTimelineNote"></span></div>
+      <div class="timeline" id="pTimeline"></div>
+    </div>
+
+    <div class="chart-block">
+      <div class="block-label"><span>Elevation against the chain</span><span class="block-note">metres above sea level</span></div>
+      <svg class="elev-chart" id="pChart" viewBox="0 0 640 190" preserveAspectRatio="none" role="img" aria-label="Bar chart comparing volcano elevations"></svg>
+    </div>
+  </article>
+</section>
+
+<!-- ============ GUIDE ============ -->
+<section class="guide" id="guide">
+  <div class="section-head">
+    <p class="kicker">Reading the ring</p>
+    <h2>Field notes for the <em>fire-literate</em></h2>
+    <p class="section-sub">Four short primers to make the map legible — what the shapes mean, what the numbers mean, and why geologists use the word “restless” with a straight face.</p>
+  </div>
+  <div class="guide-grid">
+    <article class="guide-card">
+      <div class="guide-icon">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6 L40 40 L8 40 Z" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><path d="M24 6 L24 40 M18 20 L30 20 M14 30 L34 30" stroke="currentColor" stroke-width="1.4" opacity=".5"/></svg>
+      </div>
+      <h3>Shapes of fire</h3>
+      <p><strong>Stratovolcanoes</strong> — Fuji, Merapi, Cotopaxi — are steep cones of layered lava and ash: beautiful, symmetrical, and prone to violent blasts. <strong>Shield volcanoes</strong> like Kīlauea spread fluid lava into broad, gentle slopes. <strong>Calderas</strong> such as Taal are what remain when a mountain erupts so hard its roof caves in, leaving a crater that floods with rain or sea.</p>
+    </article>
+    <article class="guide-card">
+      <div class="guide-icon">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="17" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M13 18 Q24 12 35 18 M11 28 Q24 34 37 28" fill="none" stroke="currentColor" stroke-width="1.6" opacity=".6"/><circle cx="33" cy="15" r="3" fill="currentColor"/></svg>
+      </div>
+      <h3>The Ring of Fire</h3>
+      <p>Around the Pacific, oceanic plates dive beneath continents and neighbouring plates along a 40,000 km horseshoe of subduction zones. The sinking rock melts and feeds magma upward — which is why roughly 75% of Earth’s volcanoes and 90% of its earthquakes line this single, smouldering rim.</p>
+    </article>
+    <article class="guide-card">
+      <div class="guide-icon">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="30" width="6" height="12" rx="1" fill="currentColor" opacity=".4"/><rect x="17" y="24" width="6" height="18" rx="1" fill="currentColor" opacity=".55"/><rect x="26" y="17" width="6" height="25" rx="1" fill="currentColor" opacity=".75"/><rect x="35" y="9" width="6" height="33" rx="1" fill="currentColor"/></svg>
+      </div>
+      <h3>What VEI measures</h3>
+      <p>The Volcanic Explosivity Index runs from 0 to 8, scoring eruptions by ejected volume, plume height and duration. Each step up is roughly ten times the material of the one before: a gentle Hawaiian fountain might be VEI 1, Pinatubo 1991 was VEI 6, and a VEI 8 is a civilisation-scale event no human has ever witnessed.</p>
+    </article>
+    <article class="guide-card">
+      <div class="guide-icon">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 34 L16 26 L22 31 L30 18 L34 22 L40 10" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 40 H40" stroke="currentColor" stroke-width="1.6" opacity=".5"/><circle cx="30" cy="18" r="2.6" fill="currentColor"/></svg>
+      </div>
+      <h3>Reading “restless”</h3>
+      <p>Volcanologists rarely say a mountain is safe or doomed — they speak of <em>unrest</em>. A restless volcano shows swarms of small earthquakes, swelling ground, warming crater lakes or changing gas. Sometimes unrest fades quietly for decades. Sometimes, as at Pinatubo in 1991, it is the only warning a mountain ever gives.</p>
+    </article>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <a href="#top" class="brand">
+        <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+          <path d="M20 4 L29 22 L25 22 L31 36 L9 36 L15 22 L11 22 Z" fill="#ff7a3c"/>
+        </svg>
+        <span class="brand-word">Volcano<em>Chain</em></span>
+      </a>
+      <p>An interactive field guide to twelve volcanoes of the Pacific Ring of Fire — built for the curious, the cautious, and everyone who has ever watched a mountain breathe.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Explore</h4>
+      <a href="#explorer">The chain</a>
+      <a href="#profile">Volcano profiles</a>
+      <a href="#guide">Field notes</a>
+    </div>
+    <div class="footer-col">
+      <h4>Highlights</h4>
+      <a href="#explorer">Krakatoa, 1883</a>
+      <a href="#explorer">Pinatubo, 1991</a>
+      <a href="#explorer">Kīlauea, 1983–2018</a>
+    </div>
+    <div class="footer-col">
+      <h4>Colophon</h4>
+      <a href="#top">Satellite tiles by Esri</a>
+      <a href="#top">Maps by Leaflet</a>
+      <a href="#top">Type by Fraunces &amp; Inter</a>
+    </div>
+  </div>
+  <div class="footer-strip">
+    <p>Educational demo template — eruption data simplified. Dates and volumes are approximations for illustration, not a hazard assessment.</p>
+    <p>© 2026 Volcano Chain. The mountains, of course, belong to no one.</p>
+  </div>
+</footer>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

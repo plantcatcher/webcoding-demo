@@ -1,0 +1,40 @@
+{
+  "title": "Chokepoint Watch · Maritime Trade Atlas",
+  "slug": "chokepoint-watch",
+  "description": "全球航运咽喉要道交互地图仪表盘：深海海军蓝运营风，真实 Leaflet + Esri World Ocean 海洋瓦片（免费免 key，需联网，离线自动降级），9 大真实航运咽喉精确坐标（霍尔木兹/苏伊士/曼德/马六甲/巴拿马/博斯普鲁斯/直布罗陀/多佛/丹麦海峡），风险等级着色锚点图钉（critical 脉冲）、运河/天然海峡 + 风险双维筛选（列表与地图同步）、详情\"简报\"面板含真实历史事件文案（长赐号堵船、巴拿马干旱限吃水等）、9 海峡日通行量对比 SVG 横条图动画、\"如果关闭\"绕行影响条（好望角绕行天数与成本）、地图 flyTo 联动、滚动数字统计、瓶颈经济学科普卡片。适合物流、地缘分析、贸易解读类站点。",
+  "category": "dashboard",
+  "tags": [
+    "航运",
+    "地理",
+    "地图",
+    "Leaflet",
+    "贸易",
+    "筛选",
+    "暗色",
+    "英文"
+  ],
+  "tech": [
+    "HTML",
+    "CSS",
+    "JS",
+    "Leaflet",
+    "OpenStreetMap"
+  ],
+  "prompt": "Build a single-page interactive \"maritime chokepoints atlas\" dashboard for a fictional trade-intelligence publication called \"Chokepoint Watch\" using only index.html / style.css / app.js with no frameworks or build tools. External dependencies allowed: Google Fonts and Leaflet 1.9.4 via unpkg CDN only. Everything else self-contained — no external images, all decoration in CSS/SVG. All copy in English. THEME: deep-sea navy operations dashboard with editorial polish — navy/teal palette, coral red for critical risk, amber for high, teal for moderate, animated CSS wave/contour background in the hero. CONTENT: 9 real chokepoints with accurate coordinates — Strait of Hormuz, Suez Canal, Bab el-Mandeb, Strait of Malacca, Panama Canal, Bosporus, Strait of Gibraltar, Dover Strait, Danish Straits — each with plausible stats: share of global trade or oil, vessels per day/year, narrowest width in km, connecting seas, opening year for canals, a 2–3 sentence editorial explainer with real history (Ever Given 2021, Panama drought draft restrictions 2023–24, Hormuz tanker tensions, Malacca piracy history), and a bottleneck risk rating. CORE: filter chips (canal/natural strait + risk rating) with live count; split view — scrollable chokepoint cards left (risk-colored accent bars) and sticky Leaflet map right using the free keyless Esri Ocean basemap at https://server.arcgisonline.com/ArcGIS/rest/services/Ocean/World_Ocean_Base/MapServer/tile/{z}/{y}/{x}, centered ~[25, 30] zoom 2–3. Anchor/waypoint divIcon pins colored by risk, critical ones pulsing; popups with headline stat and a 'Read the briefing' button scrolling to the detail panel; bidirectional hover/click sync; flyTo on select; simultaneous list+map filtering with pop-in animation and dashed empty state. DETAIL 'briefing' PANEL: region kicker, name, risk badge, editorial explainer, stat grid (trade share/vessels per year/narrowest width/draft limit/opened/alternate route with extra miles and days), a comparative SVG horizontal bar chart of vessels-per-day across all 9 with the selected highlighted animating on switch, plus an 'if it closes' impact strip (detour route, added days, added cost). CRITICAL OFFLINE RESILIENCE: check typeof L === 'undefined' before touching Leaflet — if the CDN failed, render a styled fallback (compass/anchor SVG + message) and the rest of the page must work with zero console errors; quiet tileerror handler. ALSO: hero with count-up stats consistent with the data, an 'Anatomy of a bottleneck' section with 3–4 explainer cards (canal vs strait economics, depth vs width, Cape of Good Hope detour math ~10 days, war-risk insurance premiums), deepest-navy footer with small print 'Educational demo template — figures are illustrative estimates'. RESPONSIVE: no horizontal overflow at 375px or 1280px. REDUCED MOTION: all animations off, instant count-ups, setView instead of flyTo.",
+  "createdAt": "2026-12-05",
+  "featured": false,
+  "status": "published",
+  "title_en": "Chokepoint Watch · Maritime Trade Atlas",
+  "description_en": "An interactive atlas of the world's great shipping chokepoints as a deep-navy operations dashboard: real Leaflet map on the free keyless Esri Ocean basemap (offline falls back to a styled panel), 9 real straits and canals at accurate coordinates (Hormuz, Suez, Bab el-Mandeb, Malacca, Panama, Bosporus, Gibraltar, Dover, Danish Straits), risk-colored anchor pins pulsing when critical, dual canal/strait + risk filtering synced between list and map, briefing panels with real history (the Ever Given grounding, Panama's drought draft restrictions), an animated SVG vessels-per-day comparison, 'if it closes' detour-impact strips, map flyTo choreography, count-up stats and bottleneck-economics explainer cards. Ideal for logistics, geopolitics and trade-explainer sites.",
+  "tags_en": [
+    "Shipping",
+    "Geography",
+    "Map",
+    "Leaflet",
+    "Trade",
+    "Filtering",
+    "Dark",
+    "English"
+  ],
+  "prompt_en": "Build a single-page interactive \"maritime chokepoints atlas\" dashboard for a fictional trade-intelligence publication called \"Chokepoint Watch\" using only index.html / style.css / app.js, no frameworks. Allowed externals: Google Fonts and Leaflet 1.9.4 via unpkg only; all decoration in CSS/SVG; all copy in English. THEME: deep-sea navy operations dashboard, coral/amber/teal risk colors, animated hero waves. CONTENT: 9 real chokepoints with accurate coordinates (Hormuz, Suez, Bab el-Mandeb, Malacca, Panama, Bosporus, Gibraltar, Dover, Danish Straits) with plausible stats — trade share, vessels/day, narrowest width, opening year, real-history editorial explainers, risk ratings. CORE: canal/strait + risk filter chips with live count; card list left, sticky Leaflet map right on the Esri Ocean basemap tiles; risk-colored anchor divIcon pins pulsing when critical; popups with 'Read the briefing' button; bidirectional hover sync; flyTo on select; synced filtering with pop-in and empty state. DETAIL PANEL: kicker, name, badge, explainer, stat grid, animated SVG vessels-per-day comparison across all 9, 'if it closes' impact strip. OFFLINE: typeof L check with styled fallback, zero console errors, quiet tileerror handler. ALSO: count-up hero stats, bottleneck-economics explainer cards, navy footer with disclaimer. RESPONSIVE down to 375px. REDUCED MOTION: animations off, instant stats, setView instead of flyTo."
+}

@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Capital Sprint — the click-the-capital map race</title>
+<meta name="description" content="A fast, playful geography sprint: click as close as you can to the world's capital cities before the clock runs out.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ============ NAV ============ -->
+<header class="nav">
+  <a class="nav-brand" href="#top">
+    <svg class="brand-pin" viewBox="0 0 32 32" aria-hidden="true">
+      <path d="M16 2C10.5 2 6 6.5 6 12c0 7.5 10 18 10 18s10-10.5 10-18c0-5.5-4.5-10-10-10z" fill="#ff5d5d"/>
+      <rect x="11.5" y="7" width="9" height="6.5" rx="1" fill="#fff"/>
+      <rect x="11.5" y="7" width="4" height="6.5" fill="#6d5bd0"/>
+      <circle cx="18.5" cy="10.2" r="1.4" fill="#ffc93c"/>
+      <line x1="16" y1="13.5" x2="16" y2="17" stroke="#fff" stroke-width="1.4"/>
+    </svg>
+    <span class="brand-word">Capital <em>Sprint</em></span>
+  </a>
+  <button class="nav-burger" id="navBurger" aria-label="Open menu" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+  <nav class="nav-links" id="navLinks">
+    <a href="#play" class="nav-link">Play</a>
+    <a href="#rules" class="nav-link">Rules</a>
+    <a href="#report" class="nav-link" id="navReportLink">Report card</a>
+    <a href="#play" class="nav-cta">Start sprinting</a>
+  </nav>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="top">
+  <div class="hero-shapes" aria-hidden="true">
+    <div class="shape shape-pin s1">📍</div>
+    <div class="shape shape-flag s2">🚩</div>
+    <div class="shape shape-flag s3">🏳️</div>
+    <div class="shape shape-globe s4">🌍</div>
+    <div class="shape shape-pin s5">📍</div>
+    <svg class="shape-arc a1" viewBox="0 0 200 100" fill="none"><path d="M5 95 Q100 -30 195 80" stroke="#6d5bd0" stroke-width="3" stroke-dasharray="10 9" stroke-linecap="round"/></svg>
+    <svg class="shape-arc a2" viewBox="0 0 200 100" fill="none"><path d="M5 10 Q100 120 195 20" stroke="#ff5d5d" stroke-width="3" stroke-dasharray="10 9" stroke-linecap="round"/></svg>
+  </div>
+  <div class="hero-inner">
+    <p class="hero-kicker">⏱️ The 10-round click-the-map race</p>
+    <h1 class="hero-title">How close can you<br>click to <span class="accent">Paris</span>?</h1>
+    <p class="hero-sub">The capital of France is out there somewhere — but so is the clock. Pin-drop your guess on the map, score big for proximity, and keep your streak blazing across a 10-capital sprint.</p>
+    <div class="hero-actions">
+      <a href="#play" class="btn btn-big btn-coral">Start sprinting 🏁</a>
+      <a href="#rules" class="btn btn-big btn-ghost">How scoring works</a>
+    </div>
+    <ul class="hero-stats">
+      <li><strong>24</strong><span>capitals</span></li>
+      <li><strong>3</strong><span>difficulty tiers</span></li>
+      <li><strong>7–15s</strong><span>per round</span></li>
+      <li><strong>10</strong><span>rounds a sprint</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ GAME ============ -->
+<section class="game-section" id="play">
+  <div class="game-card">
+    <div class="game-head">
+      <h2 class="section-title">The sprint track</h2>
+      <div class="game-sound-row">
+        <button class="sound-toggle" id="soundToggle" aria-pressed="true" title="Toggle sound">
+          <span class="sound-on">🔊</span><span class="sound-off">🔇</span> sound
+        </button>
+      </div>
+    </div>
+
+    <!-- HUD -->
+    <div class="hud" id="hud" hidden>
+      <div class="hud-row hud-row-top">
+        <div class="hud-round"><span class="hud-label">Round</span> <strong id="hudRound">1/10</strong></div>
+        <div class="hud-target" id="hudTarget">
+          <span class="hud-label">Click as close as you can to…</span>
+          <strong class="target-capital" id="targetCapital">—</strong>
+          <span class="target-country" id="targetCountry">—</span>
+        </div>
+        <div class="hud-score">
+          <div class="hud-streak" id="hudStreak" title="Streak: 3+ close clicks in a row unlock a ×1.5 bonus"><span class="flame" id="streakFlame">🔥</span><span id="streakCount">0</span></div>
+          <div class="hud-points"><span class="hud-label">Score</span> <strong id="hudScore">0</strong></div>
+        </div>
+      </div>
+      <div class="hud-timer" role="timer" aria-label="Time left in round">
+        <div class="hud-timer-bar" id="timerBar"></div>
+        <span class="hud-timer-num" id="timerNum">10.0</span>
+      </div>
+    </div>
+
+    <!-- MAP AREA -->
+    <div class="map-wrap" id="mapWrap">
+      <div id="map" class="game-map" aria-label="World map — click to place your guess"></div>
+
+      <!-- Start overlay -->
+      <div class="overlay overlay-start" id="startOverlay">
+        <div class="overlay-panel">
+          <h3 class="overlay-title">Pick a difficulty 🌎</h3>
+          <p class="overlay-sub">10 capitals per sprint. Click the map where you think each one lives.</p>
+          <div class="diff-grid" role="group" aria-label="Choose difficulty">
+            <button class="diff-btn diff-easy" data-diff="easy">
+              <span class="diff-emoji">🌱</span>
+              <span class="diff-name">Easy</span>
+              <span class="diff-desc">Famous capitals · 15 seconds a round</span>
+            </button>
+            <button class="diff-btn diff-med" data-diff="medium">
+              <span class="diff-emoji">🧭</span>
+              <span class="diff-name">Medium</span>
+              <span class="diff-desc">Bigger world · 10 seconds a round</span>
+            </button>
+            <button class="diff-btn diff-hard" data-diff="hard">
+              <span class="diff-emoji">🌋</span>
+              <span class="diff-name">Hard</span>
+              <span class="diff-desc">Deep cuts · 7 seconds a round</span>
+            </button>
+          </div>
+          <div class="pb-row" id="pbRow" aria-live="polite"></div>
+          <p class="overlay-kbd">Tip: press <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> to pick a difficulty, <kbd>Space</kbd> for next round.</p>
+        </div>
+      </div>
+
+      <!-- Countdown overlay -->
+      <div class="overlay overlay-count" id="countOverlay" hidden>
+        <div class="count-num" id="countNum">3</div>
+      </div>
+
+      <!-- Reveal toast -->
+      <div class="reveal-toast" id="revealToast" hidden aria-live="polite">
+        <div class="reveal-head">
+          <span class="reveal-dist" id="revealDist">—</span>
+          <span class="reveal-pts" id="revealPts">+0</span>
+        </div>
+        <p class="reveal-quip" id="revealQuip">—</p>
+        <button class="btn btn-small btn-violet" id="nextBtn">Next round →</button>
+      </div>
+
+      <!-- Report card overlay -->
+      <div class="overlay overlay-report" id="reportOverlay" hidden>
+        <div class="report-panel" id="report">
+          <div class="report-top">
+            <div class="report-grade-wrap">
+              <div class="report-grade" id="reportGrade">A</div>
+              <div class="report-grade-label" id="reportGradeLabel">Sharp shooter</div>
+              <div class="report-pb-ribbon" id="pbRibbon" hidden>🏅 New personal best!</div>
+            </div>
+            <div class="report-score-wrap">
+              <div class="report-score-num" id="reportScore">0</div>
+              <div class="report-score-label">total points</div>
+              <div class="report-meta" id="reportMeta">—</div>
+            </div>
+          </div>
+          <div class="report-stats" id="reportStats"></div>
+          <div class="report-rounds" id="reportRounds"></div>
+          <div class="report-actions">
+            <button class="btn btn-big btn-coral" id="againBtn">Play again 🔁</button>
+            <button class="btn btn-big btn-ghost" id="changeDiffBtn">Change difficulty</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Offline fallback -->
+      <div class="overlay overlay-offline" id="offlineOverlay" hidden>
+        <div class="overlay-panel">
+          <svg class="offline-globe" viewBox="0 0 120 120" aria-hidden="true">
+            <circle cx="60" cy="60" r="52" fill="#6d5bd0" opacity="0.12"/>
+            <circle cx="60" cy="60" r="44" fill="none" stroke="#6d5bd0" stroke-width="3"/>
+            <ellipse cx="60" cy="60" rx="20" ry="44" fill="none" stroke="#6d5bd0" stroke-width="2.5"/>
+            <ellipse cx="60" cy="60" rx="38" ry="44" fill="none" stroke="#6d5bd0" stroke-width="2" opacity="0.5"/>
+            <line x1="16" y1="60" x2="104" y2="60" stroke="#6d5bd0" stroke-width="2.5"/>
+            <path d="M22 40 Q60 52 98 40" fill="none" stroke="#6d5bd0" stroke-width="2"/>
+            <path d="M22 80 Q60 68 98 80" fill="none" stroke="#6d5bd0" stroke-width="2"/>
+            <path d="M60 8c-6 10-9 20-10 28M60 8c6 10 9 20 10 28" stroke="#ff5d5d" stroke-width="2.5" fill="none"/>
+            <circle cx="60" cy="8" r="5" fill="#ff5d5d"/>
+            <circle cx="88" cy="40" r="4" fill="#ffc93c"/>
+            <circle cx="35" cy="72" r="4" fill="#ffc93c"/>
+          </svg>
+          <h3 class="overlay-title">The map didn't make it 😢</h3>
+          <p class="overlay-sub">Map tiles need an internet connection — the quiz needs the map to play. Check your connection and reload the page. The rules below still work offline!</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ RULES ============ -->
+<section class="rules" id="rules">
+  <h2 class="section-title center">How it works</h2>
+  <p class="section-sub">Scoring is pure proximity physics: closer click, bigger points.</p>
+  <div class="rules-grid">
+    <article class="rule-card">
+      <div class="rule-icon">🎯</div>
+      <h3>Distance is everything</h3>
+      <p>Each round starts at <strong>1,000 points</strong>. We measure the great-circle distance from your click to the capital. Inside <strong>50 km</strong> — bullseye, full marks! After that, points decay exponentially: <code>1000 × e^(−km/1500)</code>. Clicking 700 km off still earns ~600.</p>
+    </article>
+    <article class="rule-card">
+      <div class="rule-icon">🔥</div>
+      <h3>Streak multiplier</h3>
+      <p>Nail three <strong>close clicks in a row</strong> (within 1,000 km counts as a hit) and your streak ignites — every hit after that earns a <strong>×1.5 bonus</strong>. Miss or time out and the flame goes cold.</p>
+    </article>
+    <article class="rule-card">
+      <div class="rule-icon">⏱️</div>
+      <h3>Race the clock</h3>
+      <p>Every round is timed: <strong>15s</strong> on Easy, <strong>10s</strong> on Medium, just <strong>7s</strong> on Hard. Run out of time and the round scores zero — but we'll still show you where the capital was hiding.</p>
+    </article>
+    <article class="rule-card">
+      <div class="rule-icon">🌋</div>
+      <h3>Tiered capitals</h3>
+      <p><strong>Easy</strong> draws from world-famous capitals, <strong>Medium</strong> widens the net, <strong>Hard</strong> goes deep. Each sprint is 10 rounds shuffled from that tier's pool — a couple of repeats can sneak in. Grade S needs 85%+ of a perfect 10,000.</p>
+    </article>
+  </div>
+</section>
+
+<!-- ============ REPORT ANCHOR / FOOTER ============ -->
+<section class="note-strip" id="report">
+  <p>🗺️ <strong>Practice note:</strong> all distances are great-circle estimates — this is an educational demo template, not a survey instrument. Your best score per difficulty is saved right here in your browser, never sent anywhere.</p>
+</section>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <span class="footer-brand">📍 Capital Sprint</span>
+    <span class="footer-copy">© 2026 Capital Sprint template — made for geography classrooms, trivia nights and speedy clickers.</span>
+  </div>
+</footer>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
