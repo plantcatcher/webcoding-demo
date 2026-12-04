@@ -55,6 +55,18 @@ export interface ChangelogEntry {
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    version: 'v3.5.0',
+    date: '2026-12-05',
+    title: '模板总数达 143 个，音乐播放器专题上线',
+    summary: '4 套全英文音乐播放器模板，全部基于 Web Audio API 程序化实时合成音频——零音频文件、每一首曲子真的可以被听见：深色流媒体播放器、Lofi 自习电台、复古磁带随身听、华丽乙烯基歌词唱机，覆盖流媒体、氛围伴学、复古硬件与卡拉 OK 四种听歌场景。',
+    changes: [
+      { type: '新增', text: 'Resonance 深色流媒体播放器：实时频谱可视化、程序化专辑封面、歌单队列/随机/循环、键盘快捷键' },
+      { type: '新增', text: 'Loft Radio 温暖 Lofi 自习电台：纯 CSS 雨夜房间场景、雨声/咖啡馆/炉火/黑胶四声道环境混音器、番茄钟渐弱' },
+      { type: '新增', text: 'Neon Deck 复古磁带随身听：可弹出的 CSS 卡带、转轮随进度转移、10 段均衡器真实改变音色、VU 电平表' },
+      { type: '新增', text: 'Aurelia 乙烯基歌词唱机：唱臂起落动画、逐行高亮同步歌词、点歌词跳转播放、唱片进度环' },
+    ],
+  },
+  {
     version: 'v3.4.0',
     date: '2026-12-05',
     title: '模板总数达 135 个，视频平台专题上线',

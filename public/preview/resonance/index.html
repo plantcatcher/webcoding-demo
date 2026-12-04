@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Resonance — Immersive Streaming Player</title>
+<meta name="description" content="Resonance is a dark, immersive streaming music player with eight fully synthesized original tracks.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="bg-glow" aria-hidden="true">
+  <div class="blob blob-a"></div>
+  <div class="blob blob-b"></div>
+  <div class="blob blob-c"></div>
+</div>
+
+<div class="app">
+
+  <!-- ===== Sidebar ===== -->
+  <aside class="sidebar" id="sidebar">
+    <div class="side-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="26" height="26"><circle cx="16" cy="16" r="4.5" fill="none" stroke="#7c5cff" stroke-width="2.6"/><circle cx="16" cy="16" r="9.5" fill="none" stroke="#22d3ee" stroke-width="1.6" opacity=".7"/><circle cx="16" cy="16" r="14" fill="none" stroke="#7c5cff" stroke-width="1" opacity=".35"/></svg>
+        </div>
+        <div class="brand-word">Resonance<span class="brand-dot">.</span></div>
+      </div>
+
+      <nav class="side-nav" aria-label="Main">
+        <p class="side-label">Menu</p>
+        <button class="nav-item active" data-nav="home">
+          <svg viewBox="0 0 24 24" class="ico"><path d="M3 11.5 12 4l9 7.5v7a1.5 1.5 0 0 1-1.5 1.5H14v-6h-4v6H4.5A1.5 1.5 0 0 1 3 18.5z"/></svg>
+          <span>Home</span>
+        </button>
+        <button class="nav-item" data-nav="browse">
+          <svg viewBox="0 0 24 24" class="ico"><circle cx="12" cy="12" r="8.5" fill="none" stroke-width="2" stroke="currentColor"/><path d="m15.5 8.5-2 5-5 2 2-5z" fill="currentColor" stroke="none"/></svg>
+          <span>Browse</span>
+        </button>
+        <button class="nav-item" data-nav="library">
+          <svg viewBox="0 0 24 24" class="ico"><path d="M5 4h3v16H5zM10 4h3v16h-3zM15 5.5l3-.7 3.4 14.5-3 .7z"/></svg>
+          <span>Library</span>
+        </button>
+        <button class="nav-item" data-nav="radio">
+          <svg viewBox="0 0 24 24" class="ico"><rect x="3" y="9" width="18" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8.5" cy="14.5" r="2.4" fill="currentColor" stroke="none"/><path d="M14 13h4M14 16h4M5.5 9 15 4.5" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+          <span>Radio</span>
+        </button>
+      </nav>
+
+      <div class="side-playlists">
+        <div class="side-label-row">
+          <p class="side-label">Playlists</p>
+          <button class="mini-btn" id="addPlaylistBtn" title="New playlist" aria-label="Create playlist">+</button>
+        </div>
+        <div id="playlistList"></div>
+      </div>
+
+      <div class="side-profile">
+        <div class="avatar" aria-hidden="true">NX</div>
+        <div class="profile-meta">
+          <strong>Nova Reyes</strong>
+          <span>Premium · Hi-Fi</span>
+        </div>
+        <button class="mini-btn" id="settingsBtn" title="Settings" aria-label="Settings">
+          <svg viewBox="0 0 24 24" class="ico-sm"><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M19 12a7 7 0 0 0-.1-1.2l2-1.5-2-3.4-2.3 1a7 7 0 0 0-2-1.2L14.2 3h-4l-.4 2.7a7 7 0 0 0-2 1.2l-2.3-1-2 3.4 2 1.5a7 7 0 0 0 0 2.4l-2 1.5 2 3.4 2.3-1a7 7 0 0 0 2 1.2l.4 2.7h4l.4-2.7a7 7 0 0 0 2-1.2l2.3 1 2-3.4-2-1.5A7 7 0 0 0 19 12z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+        </button>
+      </div>
+    </div>
+  </aside>
+  <div class="side-scrim" id="sideScrim" aria-hidden="true"></div>
+
+  <!-- ===== Main ===== -->
+  <main class="main" id="main">
+    <header class="topbar glass">
+      <button class="mini-btn burger" id="burger" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+      <div class="search-wrap">
+        <svg viewBox="0 0 24 24" class="ico-sm"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="2"/></svg>
+        <input type="search" id="searchInput" placeholder="Search tracks, artists, genres…" aria-label="Search catalog">
+      </div>
+      <div class="top-actions">
+        <button class="chip-btn" id="helpBtn" aria-label="Keyboard shortcuts">
+          <svg viewBox="0 0 24 24" class="ico-sm"><path d="M9.5 9a2.5 2.5 0 1 1 3.6 2.24c-.9.42-1.1 1-1.1 1.76v.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="17.4" r="1.3" fill="currentColor"/></svg>
+          <span class="chip-label">Shortcuts</span>
+        </button>
+        <button class="chip-btn accent" id="likedBtn" aria-label="Show liked tracks">
+          <svg viewBox="0 0 24 24" class="ico-sm"><path d="M12 20s-7-4.35-9.2-8.2C1 8.5 3 5 6.4 5c2 0 3.4 1.1 4.1 2.3h3c.7-1.2 2.1-2.3 4.1-2.3C21 5 23 8.5 21.2 11.8 19 15.65 12 20 12 20z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+          <span class="chip-label">Liked</span>
+        </button>
+      </div>
+    </header>
+
+    <div class="main-scroll">
+      <!-- Now Playing hero -->
+      <section class="hero glass" id="hero">
+        <div class="hero-art-wrap">
+          <canvas id="heroArt" width="520" height="520" aria-label="Generative album artwork"></canvas>
+          <div class="art-ring" aria-hidden="true"></div>
+        </div>
+        <div class="hero-info">
+          <p class="hero-eyebrow"><span class="pulse-dot" id="pulseDot"></span><span id="heroEyebrow">Ready when you are</span></p>
+          <h1 class="hero-title" id="heroTitle">Midnight Circuit</h1>
+          <p class="hero-artist" id="heroArtist">Voltage Meadow</p>
+          <p class="hero-album" id="heroAlbum">from the album <em>Glass Highways</em> · 2026</p>
+          <div class="hero-tags" id="heroTags"></div>
+          <canvas id="visualizer" height="118" aria-label="Audio frequency visualizer"></canvas>
+          <div class="hero-actions">
+            <button class="btn-primary" id="heroPlayBtn">
+              <svg viewBox="0 0 24 24" class="ico-sm play-ico"><path d="M8 5.5v13l11-6.5z"/></svg>
+              <span id="heroPlayLabel">Play</span>
+            </button>
+            <button class="btn-ghost" id="heroLikeBtn" aria-label="Like current track">
+              <svg viewBox="0 0 24 24" class="ico-sm"><path d="M12 20s-7-4.35-9.2-8.2C1 8.5 3 5 6.4 5c2 0 3.4 1.1 4.1 2.3h3c.7-1.2 2.1-2.3 4.1-2.3C21 5 23 8.5 21.2 11.8 19 15.65 12 20 12 20z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+              <span>Like</span>
+            </button>
+            <button class="btn-ghost" id="shareBtn" aria-label="Share">
+              <svg viewBox="0 0 24 24" class="ico-sm"><circle cx="6" cy="12" r="2.6" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.5" cy="5.5" r="2.6" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.5" cy="18.5" r="2.6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m8.4 10.8 6.8-4M8.4 13.2l6.8 4" stroke="currentColor" stroke-width="1.8"/></svg>
+              <span>Share</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Track list / queue -->
+      <section class="queue-wrap glass" id="queueWrap">
+        <div class="queue-head">
+          <div>
+            <h2 id="queueTitle">All Tracks</h2>
+            <p class="queue-sub" id="queueSub">8 original synthesized recordings · continuous playback</p>
+          </div>
+          <span class="queue-count" id="queueCount"></span>
+        </div>
+        <div id="trackList"></div>
+      </section>
+
+      <footer class="page-footer">
+        <p>Resonance · every sound on this page is synthesized live in your browser with the Web Audio API. No audio files exist.</p>
+      </footer>
+    </div>
+  </main>
+
+  <!-- ===== Player bar ===== -->
+  <footer class="playerbar glass" id="playerbar">
+    <div class="pb-track">
+      <canvas id="pbArt" width="88" height="88" aria-hidden="true"></canvas>
+      <div class="pb-meta">
+        <strong id="pbTitle">Midnight Circuit</strong>
+        <span id="pbArtist">Voltage Meadow</span>
+      </div>
+      <button class="mini-btn pb-like" id="pbLikeBtn" aria-label="Like track">
+        <svg viewBox="0 0 24 24" class="ico-sm"><path d="M12 20s-7-4.35-9.2-8.2C1 8.5 3 5 6.4 5c2 0 3.4 1.1 4.1 2.3h3c.7-1.2 2.1-2.3 4.1-2.3C21 5 23 8.5 21.2 11.8 19 15.65 12 20 12 20z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+
+    <div class="pb-center">
+      <div class="pb-buttons">
+        <button class="mini-btn mode-btn" id="shuffleBtn" aria-label="Shuffle" title="Shuffle">
+          <svg viewBox="0 0 24 24" class="ico-sm"><path d="M3 6h4l10 12h4m0 0-2.5-2.5M21 18l-2.5 2.5M3 18h4l2.6-3.1M13.5 9.9 17 6h4m0 0-2.5-2.5M21 6l-2.5 2.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <button class="mini-btn" id="prevBtn" aria-label="Previous track" title="Previous">
+          <svg viewBox="0 0 24 24" class="ico-sm"><path d="M6 5.5v13M18.5 5.5v13L8.5 12z"/></svg>
+        </button>
+        <button class="play-main" id="playBtn" aria-label="Play or pause">
+          <svg viewBox="0 0 24 24" class="ico-md play-ico" id="playIcon"><path d="M8 5.5v13l11-6.5z"/></svg>
+        </button>
+        <button class="mini-btn" id="nextBtn" aria-label="Next track" title="Next">
+          <svg viewBox="0 0 24 24" class="ico-sm"><path d="M18 5.5v13M5.5 5.5v13l10-6.5z"/></svg>
+        </button>
+        <button class="mini-btn mode-btn" id="repeatBtn" aria-label="Repeat mode" title="Repeat: off">
+          <svg viewBox="0 0 24 24" class="ico-sm"><path d="M17 4l3 3-3 3M4 8h16M7 20l-3-3 3-3m13 3H4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" transform="rotate(180 12 12)"/></svg>
+          <span class="rep-one" id="repOne">1</span>
+        </button>
+      </div>
+      <div class="pb-seek">
+        <span class="time" id="timeElapsed">0:00</span>
+        <input type="range" id="seekBar" min="0" max="1000" value="0" aria-label="Seek">
+        <span class="time" id="timeTotal">0:00</span>
+      </div>
+    </div>
+
+    <div class="pb-right">
+      <button class="mini-btn mode-btn" id="queueBtn" aria-label="Toggle queue" title="Toggle queue">
+        <svg viewBox="0 0 24 24" class="ico-sm"><path d="M4 6h16M4 11h16M4 16h10" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><path d="m18 15 3 2.5-3 2.5z" fill="currentColor"/></svg>
+      </button>
+      <button class="mini-btn" id="muteBtn" aria-label="Mute" title="Mute">
+        <svg viewBox="0 0 24 24" class="ico-sm" id="volIcon"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="vol-waves" d="M15 9.5a3.5 3.5 0 0 1 0 5M17.5 7.5a6.5 6.5 0 0 1 0 9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+      <input type="range" id="volBar" min="0" max="100" value="72" aria-label="Volume">
+    </div>
+  </footer>
+</div>
+
+<!-- Help popover -->
+<div class="popover glass" id="helpPopover" hidden>
+  <h3>Keyboard shortcuts</h3>
+  <ul>
+    <li><kbd>Space</kbd><span>Play / pause</span></li>
+    <li><kbd>←</kbd><span>Seek back 10s</span></li>
+    <li><kbd>→</kbd><span>Seek forward 10s</span></li>
+    <li><kbd>Shift</kbd> + <kbd>←</kbd><span>Previous track</span></li>
+    <li><kbd>Shift</kbd> + <kbd>→</kbd><span>Next track</span></li>
+    <li><kbd>↑</kbd> / <kbd>↓</kbd><span>Volume up / down</span></li>
+    <li><kbd>M</kbd><span>Mute toggle</span></li>
+    <li><kbd>L</kbd><span>Like current track</span></li>
+  </ul>
+</div>
+
+<div class="toasts" id="toasts" aria-live="polite"></div>
+
+<script src="app.js"></script>
+</body>
+</html>

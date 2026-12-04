@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aurelia — Karaoke Vinyl Lyric Player</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="ambient" aria-hidden="true">
+  <div class="orb orb-a"></div>
+  <div class="orb orb-b"></div>
+  <div class="grain"></div>
+</div>
+
+<header class="masthead">
+  <div class="brand">
+    <span class="brand-monogram">A</span>
+    <div class="brand-text">
+      <h1 class="brand-name">Aurelia</h1>
+      <p class="brand-tag">karaoke vinyl listening room</p>
+    </div>
+  </div>
+  <p class="masthead-note">Six instrumental pieces, each pressed with a poem in the grooves.<br>
+  <span class="fine">The words flow in time with the phrases — tap any line to move the needle.</span></p>
+</header>
+
+<main class="room">
+
+  <!-- ============ STAGE : turntable ============ -->
+  <section class="stage" aria-label="Turntable">
+    <div class="plinth">
+      <div class="ring-wrap">
+        <svg class="progress-ring" viewBox="0 0 380 380" aria-hidden="true">
+          <circle class="ring-track" cx="190" cy="190" r="174"></circle>
+          <circle class="ring-fill" id="ringFill" cx="190" cy="190" r="174"></circle>
+        </svg>
+
+        <div class="vinyl" id="vinyl">
+          <div class="vinyl-shine"></div>
+          <div class="label" id="vinylLabel">
+            <span class="label-top" id="labelKicker">VELVET HOURGLASS</span>
+            <span class="label-mono" id="labelMono">Au</span>
+            <span class="label-side">SIDE A · 33⅓ RPM</span>
+            <span class="label-bottom" id="labelTitle">AURELIA</span>
+          </div>
+          <div class="spindle"></div>
+        </div>
+
+        <div class="tonearm" id="tonearm" aria-hidden="true">
+          <div class="arm-pivot"></div>
+          <div class="arm-rod"></div>
+          <div class="arm-head"></div>
+        </div>
+      </div>
+
+      <div class="plinth-ledger">
+        <span class="ledger-light" id="stylusLight"></span>
+        <span class="ledger-text" id="ledgerText">STYLUS RESTING</span>
+      </div>
+    </div>
+
+    <div class="now-playing">
+      <p class="np-artist" id="npArtist">Velvet Hourglass</p>
+      <h2 class="np-title" id="npTitle">Aurelia</h2>
+      <p class="np-time"><span id="timeCur">0:00</span><span class="np-sep">/</span><span id="timeTotal">1:56</span></p>
+    </div>
+
+    <div class="transport">
+      <button class="tbtn" id="btnPrev" aria-label="Previous track" title="Previous track">
+        <svg viewBox="0 0 24 24"><path d="M6 5h2v14H6zM20 5v14L9.5 12z"/></svg>
+      </button>
+      <button class="tbtn tbtn-play" id="btnPlay" aria-label="Play" title="Play / pause (space)">
+        <svg class="ic-play" viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg>
+        <svg class="ic-pause" viewBox="0 0 24 24"><path d="M6.5 5h3.6v14H6.5zM13.9 5h3.6v14h-3.6z"/></svg>
+      </button>
+      <button class="tbtn" id="btnNext" aria-label="Next track" title="Next track">
+        <svg viewBox="0 0 24 24"><path d="M16 5h2v14h-2zM4 5v14l10.5-7z"/></svg>
+      </button>
+      <div class="vol-wrap">
+        <svg class="vol-ic" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4zm13.5 3a3.5 3.5 0 0 0-2-3.15v6.3a3.5 3.5 0 0 0 2-3.15z"/></svg>
+        <input type="range" id="vol" min="0" max="100" value="72" aria-label="Volume">
+      </div>
+      <button class="tbtn tbtn-small" id="btnCrackle" aria-label="Toggle vinyl crackle" title="Vinyl crackle on/off">
+        <svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9h-2a7 7 0 1 1-7-7zm0 5a4 4 0 1 0 4 4h-2a2 2 0 1 1-2-2z"/></svg>
+      </button>
+    </div>
+
+    <div class="liner">
+      <button class="liner-toggle" id="linerToggle" aria-expanded="false">
+        <span>Liner notes</span><span class="liner-chev">⌄</span>
+      </button>
+      <div class="liner-body" id="linerBody">
+        <p id="linerText"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ LYRICS : karaoke column ============ -->
+  <section class="lyrics-panel" aria-label="Lyrics">
+    <div class="lyrics-head">
+      <h3 class="lyrics-title">The Poem in the Grooves</h3>
+      <p class="lyrics-sub">lines bloom in time — click one to drop the needle there</p>
+    </div>
+    <div class="lyrics-scroll" id="lyricsScroll">
+      <ol class="lyrics-list" id="lyricsList"></ol>
+    </div>
+  </section>
+
+  <!-- ============ CRATE : track list ============ -->
+  <section class="crate" aria-label="Track list">
+    <div class="crate-head">
+      <h3 class="crate-title">Tonight's Crate</h3>
+      <p class="crate-sub">six pressings · choose one to change the record</p>
+    </div>
+    <div class="crate-grid" id="crateGrid"></div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <p class="footer-line">Aurelia Listening Room — every note synthesized in your browser, nothing recorded.</p>
+  <p class="footer-fine">Space plays &amp; pauses · the tonearm minds itself · best enjoyed after dusk.</p>
+</footer>
+
+<div class="toasts" id="toasts" aria-live="polite"></div>
+
+<script src="app.js"></script>
+</body>
+</html>

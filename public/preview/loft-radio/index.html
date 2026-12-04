@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Loft Radio · lofi beats for late nights</title>
+<meta name="description" content="A cozy late-night lofi radio. Procedurally generated study beats, a four-channel ambient mixer, and a warm rain-lit window room.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Karla:ital,wght@0,300..800;1,300..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="grain" aria-hidden="true"></div>
+
+<header class="top">
+  <div class="brand">
+    <span class="brand-mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="22" height="22"><path d="M12 2.5c-5.2 0-9.5 4.3-9.5 9.5v6.2c0 1 .8 1.8 1.8 1.8h2.2c1 0 1.8-.8 1.8-1.8v-3.4c0-1-.8-1.8-1.8-1.8H4.6v-1c0-4.1 3.3-7.4 7.4-7.4s7.4 3.3 7.4 7.4v1h-1.9c-1 0-1.8.8-1.8 1.8v3.4c0 1 .8 1.8 1.8 1.8h2.2c1 0 1.8-.8 1.8-1.8v-6.2C21.5 6.8 17.2 2.5 12 2.5z" fill="currentColor"/></svg>
+    </span>
+    <div class="brand-words">
+      <span class="brand-name">Loft Radio</span>
+      <span class="brand-sub">beats to drift off by</span>
+    </div>
+  </div>
+
+  <div class="top-right">
+    <div class="clock-chip" title="Your local time">
+      <span class="clock-label">local time</span>
+      <span class="clock-time" id="clock">--:--</span>
+    </div>
+    <div class="timer-chip" role="group" aria-label="Focus timer">
+      <span class="timer-count" id="timerCount">timer off</span>
+      <button class="timer-btn" data-min="15" title="15 minute focus timer">15</button>
+      <button class="timer-btn" data-min="25" title="25 minute focus timer">25</button>
+      <button class="timer-btn" data-min="45" title="45 minute focus timer">45</button>
+      <button class="timer-btn timer-off" id="timerOff" title="Cancel timer" aria-label="Cancel timer">&times;</button>
+    </div>
+  </div>
+</header>
+
+<main class="layout">
+
+  <!-- ============ ROOM SCENE ============ -->
+  <section class="scene-col" aria-label="Cozy room scene">
+    <div class="scene" id="scene">
+      <div class="fire-glow" id="fireGlow" aria-hidden="true"></div>
+
+      <div class="window-frame">
+        <div class="window-view" id="windowView">
+          <div class="skyline" aria-hidden="true">
+            <svg class="skyline-svg" viewBox="0 0 400 120" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+              <path d="M0 120 V70 H24 V48 H40 V78 H62 V34 H86 V60 H104 V88 H128 V52 H148 V80 H172 V28 H196 V66 H214 V84 H240 V44 H264 V74 H284 V96 H308 V58 H330 V82 H352 V40 H376 V70 H400 V120 Z" fill="#171019"/>
+              <g id="cityWindows"></g>
+            </svg>
+          </div>
+          <div class="rain-layer" id="rainLayer" aria-hidden="true"></div>
+          <div class="glass-drops" aria-hidden="true">
+            <i style="--dx:8%;  --dl:0s;   --dd:9s"></i>
+            <i style="--dx:22%; --dl:-4s;  --dd:11s"></i>
+            <i style="--dx:37%; --dl:-7s;  --dd:8s"></i>
+            <i style="--dx:54%; --dl:-2s;  --dd:12s"></i>
+            <i style="--dx:68%; --dl:-9s;  --dd:9.5s"></i>
+            <i style="--dx:81%; --dl:-5s;  --dd:10.5s"></i>
+            <i style="--dx:93%; --dl:-1s;  --dd:8.5s"></i>
+          </div>
+        </div>
+        <div class="window-bars" aria-hidden="true"><i></i><i></i></div>
+      </div>
+
+      <div class="sill" aria-hidden="true"></div>
+
+      <!-- sleeping cat on the sill -->
+      <svg class="cat" viewBox="0 0 180 90" aria-hidden="true">
+        <g class="cat-body">
+          <ellipse cx="88" cy="62" rx="52" ry="26" fill="#241820"/>
+          <circle cx="42" cy="52" r="21" fill="#241820"/>
+          <path d="M28 38 l-7 -13 l13 7 z" fill="#241820"/>
+          <path d="M48 34 l2 -14 l9 11 z" fill="#241820"/>
+          <path d="M30 37.5 l-4.5 -8.5 l8.5 4.6 z" fill="#3a2530"/>
+          <ellipse cx="36" cy="55" rx="4.5" ry="2" fill="#120b0f"/>
+        </g>
+        <g class="cat-tail">
+          <path d="M132 66 q26 6 34 -10 q6 -13 -4 -22" fill="none" stroke="#241820" stroke-width="9" stroke-linecap="round"/>
+        </g>
+      </svg>
+
+      <!-- desk + lamp + mug -->
+      <div class="desk" aria-hidden="true">
+        <div class="desk-top"></div>
+      </div>
+      <div class="lamp" aria-hidden="true">
+        <div class="lamp-cone"></div>
+        <div class="lamp-stand"></div>
+        <div class="lamp-shade"></div>
+        <div class="lamp-bulb"></div>
+        <div class="lamp-base"></div>
+      </div>
+      <div class="mug" aria-hidden="true">
+        <svg class="steam" viewBox="0 0 60 80">
+          <path class="steam-line s1" d="M18 74 q-7 -12 0 -22 q7 -10 0 -20 q-5 -8 1 -16" fill="none" stroke="rgba(245,234,217,.5)" stroke-width="3.4" stroke-linecap="round"/>
+          <path class="steam-line s2" d="M34 76 q7 -12 0 -22 q-7 -10 0 -20 q5 -9 -1 -17" fill="none" stroke="rgba(245,234,217,.42)" stroke-width="3" stroke-linecap="round"/>
+          <path class="steam-line s3" d="M26 72 q-6 -10 1 -19 q6 -9 0 -18" fill="none" stroke="rgba(245,234,217,.35)" stroke-width="2.6" stroke-linecap="round"/>
+        </svg>
+        <div class="mug-cup"></div>
+        <div class="mug-handle"></div>
+      </div>
+
+      <div class="scene-badge">
+        <span class="on-air-dot" aria-hidden="true"></span>
+        <span id="sceneMood">rainy night in</span>
+      </div>
+    </div>
+    <p class="scene-caption">The window is live — turn the rain up and watch the glass.</p>
+  </section>
+
+  <!-- ============ PLAYER + MIXER ============ -->
+  <section class="panel-col">
+
+    <div class="card player-card">
+      <div class="now-playing">
+        <div class="np-art" id="npArt" aria-hidden="true"><span id="npGlyph">♪</span></div>
+        <div class="np-text">
+          <p class="np-kicker">now playing</p>
+          <h2 class="np-title" id="npTitle">Rainy Tuesday</h2>
+          <p class="np-artist" id="npArtist">Meadow Rue</p>
+        </div>
+      </div>
+
+      <div class="progress-row">
+        <span class="time" id="timeCur">0:00</span>
+        <input type="range" class="progress" id="progress" min="0" max="1000" value="0" aria-label="Seek">
+        <span class="time" id="timeEnd">0:00</span>
+      </div>
+
+      <div class="transport">
+        <button class="t-btn" id="btnPrev" aria-label="Previous track" title="Previous track">
+          <svg viewBox="0 0 24 24" width="20" height="20"><path d="M6 5h2.4v14H6zM19 5v14L9.5 12z" fill="currentColor"/></svg>
+        </button>
+        <button class="t-btn t-play" id="btnPlay" aria-label="Play" title="Play / pause (space)">
+          <svg class="ic-play" viewBox="0 0 24 24" width="26" height="26"><path d="M7 4.8v14.4c0 .8.9 1.3 1.6.9l11.4-7.2c.6-.4.6-1.4 0-1.8L8.6 3.9c-.7-.4-1.6.1-1.6.9z" fill="currentColor"/></svg>
+          <svg class="ic-pause" viewBox="0 0 24 24" width="26" height="26"><path d="M6.5 5h3.6v14H6.5zM13.9 5h3.6v14h-3.6z" fill="currentColor"/></svg>
+        </button>
+        <button class="t-btn" id="btnNext" aria-label="Next track" title="Next track">
+          <svg viewBox="0 0 24 24" width="20" height="20"><path d="M15.6 5H18v14h-2.4zM5 5v14l9.5-7z" fill="currentColor"/></svg>
+        </button>
+        <div class="master-vol">
+          <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16.5 8.6a4.6 4.6 0 010 6.8M19 6a8 8 0 010 12" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>
+          <input type="range" id="masterVol" min="0" max="100" value="80" aria-label="Master volume">
+        </div>
+      </div>
+
+      <p class="listen-since" id="listenSince">press play — the kettle is already on</p>
+    </div>
+
+    <div class="card mixer-card">
+      <div class="card-head">
+        <h3>Room tone</h3>
+        <span class="card-hint">blend your own weather</span>
+      </div>
+      <div class="mix-row" data-ch="rain">
+        <span class="mix-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="19" height="19"><path d="M12 3c3 3.6 5.5 6.9 5.5 10a5.5 5.5 0 01-11 0C6.5 9.9 9 6.6 12 3z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg>
+        </span>
+        <span class="mix-name">Rain</span>
+        <input type="range" class="mix-slider" id="mixRain" min="0" max="100" value="55" aria-label="Rain volume">
+        <span class="mix-val" id="mixRainVal">55</span>
+      </div>
+      <div class="mix-row" data-ch="cafe">
+        <span class="mix-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="19" height="19"><path d="M4 10h13v6.5A4.5 4.5 0 0112.5 21h-4A4.5 4.5 0 014 16.5V10zM17 11h1.6a2.9 2.9 0 010 5.8H17M7 7c0-1.4 1.2-1.6 1.2-3M11 7c0-1.4 1.2-1.6 1.2-3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </span>
+        <span class="mix-name">Cafe murmur</span>
+        <input type="range" class="mix-slider" id="mixCafe" min="0" max="100" value="20" aria-label="Cafe murmur volume">
+        <span class="mix-val" id="mixCafeVal">20</span>
+      </div>
+      <div class="mix-row" data-ch="fire">
+        <span class="mix-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="19" height="19"><path d="M12 3.5c1.2 3-1.6 4.4-1.6 7a4.1 4.1 0 008.2 0c0-1.5-.6-2.7-1.3-4-.4 1-1 1.6-1.9 1.9.6-2.2-1-4.6-3.4-5.9zM8.5 12.5a5.6 5.6 0 105.5 7 5.5 5.5 0 01-2.3-3.5 4 4 0 01-3.2-3.5z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+        </span>
+        <span class="mix-name">Fireplace</span>
+        <input type="range" class="mix-slider" id="mixFire" min="0" max="100" value="30" aria-label="Fireplace volume">
+        <span class="mix-val" id="mixFireVal">30</span>
+      </div>
+      <div class="mix-row" data-ch="vinyl">
+        <span class="mix-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="19" height="19"><circle cx="12" cy="12" r="8.6" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4.4" fill="none" stroke="currentColor" stroke-width="1.3" opacity=".65"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg>
+        </span>
+        <span class="mix-name">Vinyl crackle</span>
+        <input type="range" class="mix-slider" id="mixVinyl" min="0" max="100" value="45" aria-label="Vinyl crackle volume">
+        <span class="mix-val" id="mixVinylVal">45</span>
+      </div>
+
+      <div class="presets">
+        <p class="presets-label">one-tap moods</p>
+        <div class="preset-row">
+          <button class="preset-btn" data-preset="focus">
+            <span class="preset-name">Deep Focus</span>
+            <span class="preset-desc">dry room, soft rain</span>
+          </button>
+          <button class="preset-btn" data-preset="rainy">
+            <span class="preset-name">Rainy Evening</span>
+            <span class="preset-desc">heavy weather, vinyl</span>
+          </button>
+          <button class="preset-btn" data-preset="fireside">
+            <span class="preset-name">Fireside</span>
+            <span class="preset-desc">warm crackle, no rain</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card tracks-card">
+      <div class="card-head">
+        <h3>Tonight&rsquo;s tape</h3>
+        <span class="card-hint">six hand-spun loops</span>
+      </div>
+      <ul class="track-list" id="trackList"></ul>
+    </div>
+
+  </section>
+</main>
+
+<footer class="foot">
+  <p>Loft Radio — every note is synthesized in your browser, nothing is recorded. Headphones recommended, blankets encouraged.</p>
+</footer>
+
+<div class="toast-zone" id="toastZone" aria-live="polite"></div>
+
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Neon Deck · Retro Synthwave Boombox</title>
+<meta name="description" content="Neon Deck — a pure-CSS synthwave boombox with spinning cassette reels, a real Web Audio synthwave engine, 10-band EQ and a shelf of tapes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800;900&family=Share+Tech+Mono&family=VT323&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="scanlines" aria-hidden="true"></div>
+
+<header class="topline">
+  <span class="flag">ND-88 &middot; PORTABLE STEREO RADIO CASSETTE RECORDER</span>
+  <span class="flag right">CHROME POSITION &middot; 120&mu;s EQ</span>
+</header>
+
+<main class="stage">
+
+  <!-- ================= THE MACHINE ================= -->
+  <section class="boombox" id="boombox" aria-label="Neon Deck boombox">
+
+    <!-- carry handle -->
+    <div class="handle" aria-hidden="true">
+      <div class="handle-grip"></div>
+      <div class="handle-post left"></div>
+      <div class="handle-post right"></div>
+    </div>
+
+    <div class="deck-face">
+
+      <!-- top trim row: brand, power, stereo led -->
+      <div class="trim-row">
+        <div class="brand">
+          <span class="brand-name">NEON DECK</span>
+          <span class="brand-sub">SUPER WOOFER &middot; 2-WAY 4-SPEAKER</span>
+        </div>
+        <div class="trim-right">
+          <div class="stereo-led" id="stereoLed"><i></i>STEREO</div>
+          <button class="power" id="powerBtn" aria-pressed="false" aria-label="Power">
+            <span class="power-led" id="powerLed"></span>
+            <span class="power-label">POWER</span>
+            <svg class="power-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+              <path d="M12 3v8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+              <path d="M6.8 6.8a7 7 0 1 0 10.4 0" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- main row: speaker / center / speaker -->
+      <div class="main-row">
+
+        <!-- LEFT SPEAKER -->
+        <div class="speaker" id="spkL" aria-hidden="true">
+          <div class="grille">
+            <div class="cone-wrap">
+              <div class="cone" id="coneL">
+                <div class="cone-ring r1"></div>
+                <div class="cone-ring r2"></div>
+                <div class="cone-dust"></div>
+              </div>
+              <div class="tweeter"></div>
+            </div>
+          </div>
+          <span class="spk-tag">SUPER WOOFER</span>
+        </div>
+
+        <!-- CENTER PANEL -->
+        <div class="center-panel">
+
+          <!-- LCD + counter row -->
+          <div class="readout-row">
+            <div class="lcd" id="lcd" aria-live="polite">
+              <div class="lcd-scroll"><span id="lcdText">NO TAPE &middot; INSERT A CASSETTE &nbsp;&nbsp;&#9642;&nbsp;&nbsp; NO TAPE &middot; INSERT A CASSETTE</span></div>
+            </div>
+            <div class="counter-box">
+              <span class="counter-label">TAPE COUNTER</span>
+              <div class="counter" id="counter"><b>0</b><b>0</b><b>0</b></div>
+              <button class="counter-reset" id="counterReset">RESET</button>
+            </div>
+          </div>
+
+          <!-- cassette well -->
+          <div class="cassette-well" id="cassetteWell">
+            <div class="cassette" id="cassette" role="button" tabindex="0" aria-label="Cassette — click to reseat">
+              <div class="cass-label">
+                <span class="cass-side">A</span>
+                <span class="cass-title" id="cassTitle">ND-88 MIXTAPE</span>
+                <span class="cass-type">CHROME 90</span>
+              </div>
+              <div class="cass-window">
+                <div class="tape-band"></div>
+                <div class="spool left" id="spoolL">
+                  <div class="spool-tape" id="spoolTapeL"></div>
+                  <div class="reel"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                </div>
+                <div class="spool right" id="spoolR">
+                  <div class="spool-tape" id="spoolTapeR"></div>
+                  <div class="reel"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                </div>
+              </div>
+              <div class="cass-screws"><i></i><i></i><i></i><i></i></div>
+            </div>
+            <div class="well-shade" aria-hidden="true"></div>
+          </div>
+
+          <!-- transport buttons -->
+          <div class="transport" role="group" aria-label="Tape transport">
+            <button class="tkey" id="btnRew" aria-label="Rewind — previous track">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 6v12l-8-6zM21 6v12l-8-6z" fill="currentColor"/></svg>
+              <span>REW</span>
+            </button>
+            <button class="tkey" id="btnFf" aria-label="Fast forward — next track">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6v12l8-6zM13 6v12l8-6z" fill="currentColor"/></svg>
+              <span>FF</span>
+            </button>
+            <button class="tkey play-key" id="btnPlay" aria-label="Play">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5v14l11-7z" fill="currentColor"/></svg>
+              <span>PLAY</span>
+            </button>
+            <button class="tkey" id="btnPause" aria-label="Pause">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.4v14H7zM13.6 5H17v14h-3.6z" fill="currentColor"/></svg>
+              <span>PAUSE</span>
+            </button>
+            <button class="tkey" id="btnStop" aria-label="Stop">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" fill="currentColor"/></svg>
+              <span>STOP</span>
+            </button>
+            <button class="tkey eject-key" id="btnEject" aria-label="Eject cassette">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5l7 8H5zM5 16h14v3H5z" fill="currentColor"/></svg>
+              <span>EJECT</span>
+            </button>
+          </div>
+
+          <!-- VU meters -->
+          <div class="vu-row" aria-hidden="true">
+            <span class="vu-chan">L</span>
+            <div class="vu-meter" id="vuL"></div>
+            <div class="vu-meter" id="vuR"></div>
+            <span class="vu-chan">R</span>
+          </div>
+
+          <!-- EQ + volume row -->
+          <div class="eq-row">
+            <div class="eq-block">
+              <div class="eq-head">
+                <span class="eq-title">GRAPHIC EQUALIZER</span>
+                <div class="eq-presets" role="group" aria-label="EQ presets">
+                  <button class="preset" data-preset="flat">FLAT</button>
+                  <button class="preset" data-preset="bass">BASS BOOST</button>
+                  <button class="preset" data-preset="tape">TAPE</button>
+                  <button class="preset" data-preset="club">CLUB</button>
+                </div>
+              </div>
+              <div class="eq-sliders" id="eqSliders">
+                <!-- sliders injected by JS -->
+              </div>
+            </div>
+
+            <div class="side-stack">
+              <div class="vol-block">
+                <div class="knob" id="volKnob" role="slider" aria-label="Volume" aria-valuemin="0" aria-valuemax="100" aria-valuenow="75" tabindex="0">
+                  <div class="knob-cap" id="knobCap"><span class="knob-tick"></span></div>
+                </div>
+                <span class="vol-label">VOLUME</span>
+              </div>
+              <button class="hiss-toggle" id="hissBtn" aria-pressed="true">
+                <span class="hiss-led" id="hissLed"></span>
+                <span class="hiss-label">TAPE<br>HISS</span>
+              </button>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- RIGHT SPEAKER -->
+        <div class="speaker" id="spkR" aria-hidden="true">
+          <div class="grille">
+            <div class="cone-wrap">
+              <div class="cone" id="coneR">
+                <div class="cone-ring r1"></div>
+                <div class="cone-ring r2"></div>
+                <div class="cone-dust"></div>
+              </div>
+              <div class="tweeter"></div>
+            </div>
+          </div>
+          <span class="spk-tag">SUPER WOOFER</span>
+        </div>
+      </div>
+
+      <!-- bottom trim -->
+      <div class="bottom-trim" aria-hidden="true">
+        <span>FM &middot; MW &middot; SW1 &middot; SW2</span>
+        <span class="trim-note" id="trimNote">AUTO STOP &middot; SOFT EJECT &middot; DOLBY-ISH NR</span>
+        <span>MADE IN 1988</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TAPE SHELF ================= -->
+  <section class="shelf" aria-label="Tape shelf">
+    <h2 class="shelf-title">TAPE SHELF <span class="shelf-hint">— click a cassette to load it</span></h2>
+    <div class="shelf-grid" id="shelfGrid"><!-- injected --></div>
+  </section>
+
+  <footer class="foot">
+    <p>Neon Deck ND-88 — every sound on this page is synthesized live with the Web Audio API. No samples were harmed.</p>
+  </footer>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
