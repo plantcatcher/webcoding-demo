@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>StreamRow — Stories Worth Binging</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+
+<header class="nav" id="nav">
+  <a class="brand" href="#top" aria-label="StreamRow home">
+    <span class="brand-mark"><i></i><i></i><i></i></span>
+    <span class="brand-name">STREAM<em>ROW</em></span>
+  </a>
+  <nav class="nav-links" id="navLinks">
+    <a href="#top" class="active">Home</a>
+    <a href="#row-trending">Series</a>
+    <a href="#row-originals">Originals</a>
+    <a href="#row-top10">Top 10</a>
+    <a href="#row-mylist" id="navMyList">My List <span class="list-badge" id="listBadge">0</span></a>
+  </nav>
+  <div class="nav-right">
+    <button class="menu-btn" id="menuBtn" aria-label="Menu">☰</button>
+    <div class="avatar" title="Demo profile">ZR</div>
+  </div>
+</header>
+
+<main id="top">
+  <!-- ============ HERO ============ -->
+  <section class="hero" id="hero">
+    <div class="hero-slides" id="heroSlides"></div>
+    <div class="hero-vignette" aria-hidden="true"></div>
+    <div class="hero-content" id="heroContent">
+      <div class="hero-tag"><span class="sr-logo-mini">SR</span> ORIGINAL SERIES</div>
+      <h1 class="hero-title" id="heroTitle"></h1>
+      <div class="hero-meta" id="heroMeta"></div>
+      <p class="hero-desc" id="heroDesc"></p>
+      <div class="hero-actions">
+        <button class="btn-play" id="heroPlay"><span class="tri">▶</span> Play</button>
+        <button class="btn-ghost" id="heroList"><span id="heroListIcon">+</span> My List</button>
+        <button class="btn-icon" id="heroInfo" aria-label="More info">ⓘ</button>
+      </div>
+    </div>
+    <div class="hero-indicator" id="heroIndicator" role="tablist" aria-label="Featured titles"></div>
+    <div class="hero-fade" aria-hidden="true"></div>
+  </section>
+
+  <!-- ============ ROWS ============ -->
+  <div class="rows" id="rows"></div>
+
+  <!-- ============ MY LIST ROW (dynamic) ============ -->
+  <section class="row-block hidden" id="row-mylist">
+    <div class="row-head">
+      <h2>My List</h2>
+      <span class="row-sub" id="myListSub"></span>
+    </div>
+    <div class="row-wrap">
+      <button class="row-arrow left" aria-label="Scroll left">‹</button>
+      <div class="row-scroller" id="myListScroller"></div>
+      <button class="row-arrow right" aria-label="Scroll right">›</button>
+    </div>
+  </section>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div class="brand footer-brand">
+      <span class="brand-mark"><i></i><i></i><i></i></span>
+      <span class="brand-name">STREAM<em>ROW</em></span>
+    </div>
+    <p class="footer-note">Every title, poster and frame on this page is a fictional demo drawn in pure CSS.<br />© 2026 StreamRow Demo Template — no real streaming service, no real shows, just pixels.</p>
+    <div class="footer-links"><span>Help Center</span><span>Terms</span><span>Privacy</span><span>Careers</span></div>
+  </footer>
+</main>
+
+<!-- ============ PLAYER MODAL ============ -->
+<div class="player-modal" id="playerModal" aria-hidden="true" role="dialog" aria-label="Video player demo">
+  <div class="player-shell" id="playerShell">
+    <div class="player-stage" id="playerStage">
+      <div class="scene" id="scene">
+        <div class="scene-sky"></div>
+        <div class="scene-sun"></div>
+        <div class="scene-hills"></div>
+        <div class="scene-beam"></div>
+        <div class="scene-rain"></div>
+        <div class="scene-scanlines"></div>
+        <div class="scene-title" id="sceneTitle"></div>
+      </div>
+      <div class="vol-eq" id="volEq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="vol-pop" id="volPop">🔊 80%</div>
+      <div class="player-top">
+        <span class="player-tag" id="playerTag">NOW SCREENING</span>
+        <button class="p-close" id="playerClose" aria-label="Close player">✕</button>
+      </div>
+      <div class="player-controls" id="playerControls">
+        <div class="p-progress" id="pProgress"><div class="p-buffered"></div><div class="p-fill" id="pFill"></div><div class="p-knob" id="pKnob"></div></div>
+        <div class="p-bar">
+          <button class="p-btn" id="pPlay" aria-label="Play or pause">❚❚</button>
+          <span class="p-time" id="pTime">00:00 / 00:00</span>
+          <span class="p-name" id="pName"></span>
+          <div class="p-vol">
+            <span class="p-vol-icon" id="volIcon">🔊</span>
+            <input type="range" id="volSlider" min="0" max="100" value="80" aria-label="Volume" />
+          </div>
+          <button class="p-btn" id="pExpand" aria-label="Expand player">⛶</button>
+        </div>
+      </div>
+    </div>
+    <p class="player-hint">Demo player — the “film” is a looping CSS scene. ESC to close.</p>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+<script src="app.js"></script>
+</body>
+</html>

@@ -55,6 +55,18 @@ export interface ChangelogEntry {
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    version: 'v3.4.0',
+    date: '2026-12-05',
+    title: '模板总数达 135 个，视频平台专题上线',
+    summary: '4 套视频类网站的全英文模板，复刻四大主流视频产品形态：流媒体点播平台、视频分享门户、竖屏短视频瀑布流、游戏直播平台。原创虚构品牌与内容，覆盖追剧、创作者视频、刷短视频、看直播四条核心体验路径。',
+    changes: [
+      { type: '新增', text: 'StreamRow 流媒体追剧平台：影院级 Hero 轮播、横向海报行 + hover 展开卡、可播放/进度/音量全可用的模拟播放器、Top 10 榜与 My List 片单' },
+      { type: '新增', text: 'VidVault 视频分享门户：可折叠侧栏、分类芯片与搜索叠加筛选、观看弹窗点赞/订阅/评论全可用、10 种纯 CSS 动态缩略图' },
+      { type: '新增', text: 'QuickReel 竖屏短视频瀑布流：9:16 scroll-snap 喂送、双击点赞爆心、评论底部抽屉、8 个纯 CSS 动画"短视频"场景' },
+      { type: '新增', text: 'PulseLive 直播平台：自动滚动实时聊天 + 可发言、观众数随机波动、点击主播卡切换 7 种纯 CSS 直播场景主舞台' },
+    ],
+  },
+  {
     version: 'v3.3.0',
     date: '2026-12-04',
     title: '模板总数达 127 个，天体与星座学习专题上线',

@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>QuickReel — Swipe the static away</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;600;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div class="ambient" aria-hidden="true">
+  <i class="blob blob-a"></i>
+  <i class="blob blob-b"></i>
+  <i class="blob blob-c"></i>
+</div>
+
+<aside class="side-copy" aria-hidden="true">
+  <div class="side-logo"><span class="bolt">⚡</span>QuickReel</div>
+  <p class="side-tag">Every clip on this stage is pure CSS &amp; emoji —<br />no video files, no excuses.</p>
+  <ul class="side-hints">
+    <li><b>↑ ↓</b> or scroll — swipe the feed</li>
+    <li><b>Double-tap</b> — drop a heart</li>
+    <li><b>Single tap</b> — pause / play</li>
+  </ul>
+  <p class="side-note">A fictional short-video app.<br />Demo template, zero footage harmed.</p>
+</aside>
+
+<main class="shell">
+  <div class="stage-wrap">
+    <button class="edge-arrow edge-up" id="arrowUp" aria-label="Previous video">⌃</button>
+
+    <div class="stage" id="stage">
+      <header class="topbar">
+        <span class="mini-logo">⚡</span>
+        <nav class="tabs" id="tabs">
+          <button class="tab" data-feed="following">Following</button>
+          <button class="tab on" data-feed="foryou">For You</button>
+        </nav>
+        <button class="search-btn" id="searchBtn" aria-label="Search">⌕</button>
+      </header>
+
+      <div class="feed" id="feed"></div>
+
+      <nav class="dots" id="dots" aria-label="Feed position"></nav>
+
+      <div class="flash" id="flash" aria-hidden="true"></div>
+
+      <div class="scrim" id="scrim"></div>
+
+      <section class="sheet" id="commentSheet" aria-label="Comments">
+        <div class="sheet-grip"></div>
+        <div class="sheet-head"><b id="cmTitle">0 comments</b><button class="sheet-x" id="cmClose" aria-label="Close comments">✕</button></div>
+        <div class="cm-list" id="cmList"></div>
+        <form class="cm-form" id="cmForm">
+          <span class="cm-me">you</span>
+          <input id="cmField" type="text" placeholder="Say something nice…" autocomplete="off" maxlength="120" />
+          <button type="submit" class="cm-post">Post</button>
+        </form>
+      </section>
+
+      <section class="sheet share-sheet" id="shareSheet" aria-label="Share">
+        <div class="sheet-grip"></div>
+        <div class="sheet-head"><b>Share this reel</b><button class="sheet-x" id="shClose" aria-label="Close share">✕</button></div>
+        <div class="share-grid" id="shareGrid">
+          <button data-act="copy"><i>🔗</i><span>Copy link</span></button>
+          <button data-act="friend"><i>💌</i><span>Send to a friend</span></button>
+          <button data-act="save"><i>📥</i><span>Save video</span></button>
+          <button data-act="duet"><i>🎭</i><span>Duet</span></button>
+          <button data-act="stitch"><i>🧵</i><span>Stitch</span></button>
+          <button data-act="hide"><i>🙈</i><span>Not interested</span></button>
+        </div>
+      </section>
+
+      <div class="toast" id="toast" role="status"></div>
+    </div>
+
+    <button class="edge-arrow edge-down" id="arrowDown" aria-label="Next video">⌄</button>
+  </div>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>

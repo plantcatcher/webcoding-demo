@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>VidVault — Watch What Matters</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Archivo:wght@700;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<header class="navbar" id="navbar">
+  <div class="nav-left">
+    <button class="icon-btn" id="menuBtn" aria-label="Toggle sidebar">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+    <a class="logo" href="#" id="logoHome">
+      <svg class="logo-mark" viewBox="0 0 32 32" width="30" height="30" aria-hidden="true">
+        <rect x="2" y="5" width="28" height="22" rx="7" fill="url(#logoGrad)"/>
+        <path d="M13 11.5v9l8-4.5z" fill="#fff"/>
+        <defs><linearGradient id="logoGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff4f45"/><stop offset="1" stop-color="#ff7a59"/></linearGradient></defs>
+      </svg>
+      <span class="logo-word">Vid<b>Vault</b></span>
+    </a>
+  </div>
+  <form class="search" id="searchForm" role="search">
+    <div class="search-pill">
+      <input type="search" id="searchInput" placeholder="Search videos, channels…" autocomplete="off" aria-label="Search" />
+      <button type="button" class="search-clear" id="searchClear" aria-label="Clear search" hidden>✕</button>
+    </div>
+    <button type="submit" class="search-btn" aria-label="Search">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg>
+    </button>
+  </form>
+  <div class="nav-right">
+    <button class="icon-btn hide-sm" id="uploadBtn" aria-label="Upload a video">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4m0 0l-4 4m4-4l4 4"/><path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>
+    </button>
+    <button class="icon-btn bell" id="bellBtn" aria-label="Notifications">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>
+      <span class="badge">3</span>
+    </button>
+    <button class="avatar-me" id="meBtn" aria-label="Your channel">M</button>
+  </div>
+</header>
+
+<aside class="sidebar" id="sidebar">
+  <nav class="side-nav">
+    <a class="side-item active" data-nav="home"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg><span class="side-label">Home</span></a>
+    <a class="side-item" data-nav="trending"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M8.5 3c1 3-1.5 4.5-1.5 7a5.5 5.5 0 0 0 11 .5C18 7 14 4 13.5 1c-2 1.5-2.5 3.5-2 6-1.3-.6-2.5-2-3-4z"/></svg><span class="side-label">Trending</span></a>
+    <a class="side-item" data-nav="subs"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 3h8M10.5 12.5l5 2.75-5 2.75z"/></svg><span class="side-label">Subscriptions</span></a>
+    <div class="side-sep"></div>
+    <a class="side-item" data-nav="library"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 4h4v16H4zM10 4h4v16h-4zM16 5.2l4-1v15.6l-4 1z"/></svg><span class="side-label">Library</span></a>
+    <a class="side-item" data-nav="history"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 2.6-6.4L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3.5 2"/></svg><span class="side-label">History</span></a>
+    <a class="side-item" data-nav="later"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg><span class="side-label">Watch Later</span></a>
+    <a class="side-item" data-nav="liked"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M7 10v11H4a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1h3zm0 0l4.5-7a2.3 2.3 0 0 1 2.4 3.4L13.2 9H19a2 2 0 0 1 2 2.4l-1.5 8A2 2 0 0 1 17.5 21H7"/></svg><span class="side-label">Liked</span></a>
+    <div class="side-sep"></div>
+    <p class="side-head"><span class="side-label">Subscriptions</span></p>
+    <div id="sideSubs"></div>
+  </nav>
+  <p class="side-foot"><span class="side-label">© 2026 VidVault · Demo template.<br />Every channel is fictional.</span></p>
+</aside>
+<div class="scrim" id="scrim" hidden></div>
+
+<div class="page" id="page">
+  <div class="chip-wrap">
+    <button class="chip-arrow left" id="chipLeft" aria-label="Scroll categories left">‹</button>
+    <div class="chips" id="chips"></div>
+    <button class="chip-arrow right" id="chipRight" aria-label="Scroll categories right">›</button>
+  </div>
+
+  <main class="content">
+    <div class="result-line" id="resultLine" hidden></div>
+    <div class="grid" id="grid"></div>
+    <div class="empty" id="emptyState" hidden>
+      <div class="empty-art">🔍</div>
+      <h2>No videos found</h2>
+      <p id="emptyHint">Try a different search term or category.</p>
+      <button class="btn-reset" id="resetFilters">Reset filters</button>
+    </div>
+  </main>
+</div>
+
+<div class="watch-overlay" id="watchOverlay" hidden>
+  <div class="watch-backdrop" id="watchBackdrop"></div>
+  <div class="watch-panel" role="dialog" aria-modal="true" aria-label="Video player">
+    <button class="watch-close" id="watchClose" aria-label="Close player">✕</button>
+    <div class="watch-main">
+      <div class="player-stage" id="playerStage">
+        <div class="screen" id="playerScreen"></div>
+        <div class="center-flash" id="centerFlash"><span id="centerFlashIcon">❚❚</span></div>
+        <div class="player-controls">
+          <div class="track" id="seekTrack"><div class="track-fill" id="seekFill"></div><div class="track-knob" id="seekKnob"></div></div>
+          <div class="controls-row">
+            <button class="ctrl-btn" id="playPauseBtn" aria-label="Play or pause">❚❚</button>
+            <span class="time-read"><b id="timeNow">0:00</b> / <span id="timeTotal">0:00</span></span>
+            <span class="ctrl-spacer"></span>
+            <span class="ctrl-chip">CSS animation demo</span>
+          </div>
+        </div>
+      </div>
+      <h1 class="watch-title" id="watchTitle"></h1>
+      <div class="watch-meta" id="watchMeta"></div>
+      <div class="watch-actions-row">
+        <div class="chan-block">
+          <span class="chan-avatar" id="watchAvatar">A</span>
+          <div class="chan-info"><b id="watchChannel"></b><small id="watchSubs"></small></div>
+          <button class="sub-btn" id="subBtn">Subscribe</button>
+        </div>
+        <div class="action-group">
+          <div class="like-group">
+            <button class="act-btn" id="likeBtn"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M7 10v11H4a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1h3zm0 0l4.5-7a2.3 2.3 0 0 1 2.4 3.4L13.2 9H19a2 2 0 0 1 2 2.4l-1.5 8A2 2 0 0 1 17.5 21H7"/></svg><span id="likeCount"></span></button>
+            <span class="like-sep"></span>
+            <button class="act-btn" id="dislikeBtn"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" style="transform:rotate(180deg)"><path d="M7 10v11H4a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1h3zm0 0l4.5-7a2.3 2.3 0 0 1 2.4 3.4L13.2 9H19a2 2 0 0 1 2 2.4l-1.5 8A2 2 0 0 1 17.5 21H7"/></svg><span id="dislikeCount"></span></button>
+          </div>
+          <button class="act-btn" id="shareBtn"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l6 6-6 6"/><path d="M21 11H9a6 6 0 0 0-6 6v2"/></svg>Share</button>
+          <button class="act-btn" id="saveBtn"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M19 21l-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg><span id="saveLabel">Save</span></button>
+        </div>
+      </div>
+      <div class="desc-panel" id="descPanel">
+        <div class="desc-stats" id="descStats"></div>
+        <p class="desc-text" id="descText"></p>
+        <button class="desc-toggle" id="descToggle">…more</button>
+      </div>
+      <div class="comments">
+        <h3 class="comments-head"><span id="commentCount"></span> Comments</h3>
+        <form class="comment-form" id="commentForm">
+          <span class="avatar-me small">M</span>
+          <input type="text" id="commentInput" placeholder="Add a comment…" maxlength="200" aria-label="Add a comment" />
+          <button type="submit" class="comment-send" id="commentSend" disabled>Comment</button>
+        </form>
+        <div class="comment-list" id="commentList"></div>
+      </div>
+    </div>
+    <aside class="upnext">
+      <h3 class="upnext-head">Up next</h3>
+      <div class="upnext-list" id="upnextList"></div>
+    </aside>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+<script src="app.js"></script>
+</body>
+</html>
