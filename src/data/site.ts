@@ -55,6 +55,18 @@ export interface ChangelogEntry {
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    version: 'v3.2.0',
+    date: '2026-12-04',
+    title: '模板总数达 122 个，英语学习专题上线',
+    summary: '4 套英语学习场景的全英文模板：单词学习 App 落地页、发音练习小组件、雅思备考仪表盘、语法写作博客，覆盖背单词、口语、备考与写作阅读四条学习路径。',
+    changes: [
+      { type: '新增', text: 'Wordflow 词汇学习 App 落地页：3D 翻卡 + 拖拽评分、语音朗读降级、打卡热力图、自动重排复习队列' },
+      { type: '新增', text: 'Echo Lab 发音练习室组件：语音合成 + 实时波形、音节/重音弧线可视化、最小对立对 10 题计分、录音回放' },
+      { type: '新增', text: 'Bandpath 雅思备考仪表盘：SVG 折线趋势图（绘制动画/tooltip/图例开关）、半圆目标仪表盘、周计划联动、翻转词卡' },
+      { type: '新增', text: 'The Grammar Garden 语法写作博客：Word of the Day 翻转卡、亮暗主题、实时搜索筛选、阅读抽屉内嵌互动测验' },
+    ],
+  },
+  {
     version: 'v3.1.0',
     date: '2026-12-04',
     title: '模板总数达 118 个，首批真实地图 API 模板上线',

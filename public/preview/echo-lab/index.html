@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Echo Lab — Pronunciation Studio</title>
+  <meta name="description" content="Echo Lab is a dark-studio English pronunciation practice widget: 12-word drills, syllable stress, speech synthesis, minimal-pair listening rounds and optional voice recording.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="grid-bg" aria-hidden="true"></div>
+  <div class="glow glow-a" aria-hidden="true"></div>
+  <div class="glow glow-b" aria-hidden="true"></div>
+
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <span class="logo" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+        <div class="brand-text">
+          <strong>Echo Lab</strong>
+          <span>Pronunciation Studio</span>
+        </div>
+      </div>
+      <div class="top-actions">
+        <span class="session-pill"><span class="live-dot"></span>Session 03</span>
+        <div class="settings-wrap">
+          <button class="icon-btn" id="settingsBtn" type="button" aria-label="Open studio settings" aria-expanded="false" aria-controls="settingsPanel">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1.11-1.55 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.7 1.7 0 0 0 .34-1.87 1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.64 8.9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.7 1.7 0 0 0 1.87.34H9a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.55 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87V9c.12.4.4.74.78.94H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1.06z"/></svg>
+          </button>
+          <div class="settings-panel" id="settingsPanel" hidden>
+            <div class="settings-head">
+              <strong>Studio settings</strong>
+              <span>Voice &amp; pace</span>
+            </div>
+            <div class="setting-row">
+              <label>Speed</label>
+              <div class="seg small" id="settingsRate">
+                <button type="button" data-rate="0.6">0.6×</button>
+                <button type="button" data-rate="0.8">0.8×</button>
+                <button type="button" data-rate="1" class="active">1.0×</button>
+              </div>
+            </div>
+            <div class="setting-row">
+              <label>Accent</label>
+              <div class="seg small" id="accentSeg">
+                <button type="button" data-accent="en-US" class="active">US</button>
+                <button type="button" data-accent="en-GB">UK</button>
+                <button type="button" data-accent="en-AU">AU</button>
+              </div>
+            </div>
+            <p class="settings-note" id="voiceNote">Checking system voices…</p>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="card practice" aria-label="Word practice">
+        <div class="card-head">
+          <div>
+            <p class="eyebrow">Word drill</p>
+            <h2>Today's set</h2>
+          </div>
+          <div class="progress-wrap">
+            <span id="wordCount">01 / 12</span>
+            <div class="progress"><i id="wordBar"></i></div>
+          </div>
+        </div>
+
+        <div class="word-stage">
+          <div class="word-meta">
+            <span class="pos" id="pos">adjective</span>
+            <span class="dot-sep" aria-hidden="true"></span>
+            <span id="meaning">complete and careful</span>
+          </div>
+          <h1 class="word" id="word">thorough</h1>
+          <div class="ipa-row">
+            <span class="ipa" id="ipa">/ˈθɜːr.oʊ/</span>
+            <span class="ipa-note" id="ipaNote">2 syllables · stress on 1</span>
+          </div>
+          <div class="syllables" id="syllables" aria-label="Syllables"></div>
+          <p class="example" id="example"></p>
+        </div>
+
+        <div class="player">
+          <button class="play-btn" id="playBtn" type="button" aria-label="Play the word">
+            <svg class="icon-play" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>
+            <svg class="icon-stop" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="6.5" y="6.5" width="11" height="11" rx="2" fill="currentColor"/></svg>
+          </button>
+          <div class="wave" id="wave" aria-hidden="true"></div>
+          <div class="seg" id="rateSeg" aria-label="Playback speed">
+            <button type="button" data-rate="0.6">0.6×</button>
+            <button type="button" data-rate="0.8">0.8×</button>
+            <button type="button" data-rate="1" class="active">1.0×</button>
+          </div>
+        </div>
+        <p class="player-hint" id="playerHint">Tap play to hear it. Click any syllable to isolate it.</p>
+
+        <div class="selfcheck">
+          <span class="selfcheck-label">How did it sound?</span>
+          <div class="check-btns">
+            <button type="button" class="check try" data-score="0"><span class="check-dot"></span>Try again</button>
+            <button type="button" class="check almost" data-score="1"><span class="check-dot"></span>Almost</button>
+            <button type="button" class="check nailed" data-score="2"><span class="check-dot"></span>Nailed it</button>
+          </div>
+        </div>
+
+        <div class="record-row" id="recordRow" hidden>
+          <button type="button" class="record-btn" id="recordBtn">
+            <span class="rec-dot" aria-hidden="true"></span>
+            <span id="recordLabel">Record yourself</span>
+          </button>
+          <span class="record-timer" id="recordTimer">3.0s</span>
+          <audio id="playback" preload="auto"></audio>
+        </div>
+        <p class="record-note" id="recordNote" hidden>Recording isn't available in this preview — use the self-check.</p>
+      </section>
+
+      <aside class="side">
+        <section class="card pairs-card" aria-label="Minimal pairs drill">
+          <div class="card-head">
+            <div>
+              <p class="eyebrow">Listening drill</p>
+              <h2>Minimal pairs</h2>
+            </div>
+            <span class="score-pill" id="pairScore">0 / 10</span>
+          </div>
+
+          <div class="pair-body" id="pairBody">
+            <div class="pair-top">
+              <p class="pair-question" id="pairQuestion">Question 1 of 10 · which word did you hear?</p>
+              <button type="button" class="hear-btn" id="hearBtn">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 6a9 9 0 0 1 0 12"/></svg>
+                Hear the word
+              </button>
+            </div>
+            <div class="pair-options" id="pairOptions">
+              <button type="button" class="pair-opt" data-side="a">
+                <span class="key-badge">1</span>
+                <b id="optAWord">ship</b>
+                <span class="opt-ipa" id="optAIpa">/ʃɪp/</span>
+              </button>
+              <button type="button" class="pair-opt" data-side="b">
+                <span class="key-badge">2</span>
+                <b id="optBWord">sheep</b>
+                <span class="opt-ipa" id="optBIpa">/ʃiːp/</span>
+              </button>
+            </div>
+            <p class="pair-feedback" id="pairFeedback" aria-live="polite"></p>
+            <button type="button" class="next-q" id="nextQ" hidden>Next question →</button>
+          </div>
+
+          <div class="pair-result" id="pairResult" hidden>
+            <p class="result-eyebrow">Round complete</p>
+            <p class="result-score"><b id="resultScore">0</b><span>/ 10</span></p>
+            <p class="result-msg" id="resultMsg">Sharp ears.</p>
+            <button type="button" class="restart-btn" id="restartQuiz">Play another round</button>
+          </div>
+
+          <div class="pair-dots" id="pairDots" aria-hidden="true"></div>
+        </section>
+
+        <section class="card stats-card" aria-label="Session statistics">
+          <div class="card-head">
+            <div>
+              <p class="eyebrow">Session stats</p>
+              <h2>This session</h2>
+            </div>
+          </div>
+          <div class="stats-grid">
+            <div class="stat">
+              <span>Attempts</span>
+              <b id="statAttempts">0</b>
+            </div>
+            <div class="stat">
+              <span>Streak</span>
+              <b id="statStreak">0</b>
+            </div>
+            <div class="accuracy">
+              <svg viewBox="0 0 84 84" width="84" height="84" aria-hidden="true">
+                <circle class="acc-track" cx="42" cy="42" r="32"/>
+                <circle class="acc-ring" id="accRing" cx="42" cy="42" r="32"/>
+              </svg>
+              <div class="acc-label"><b id="accPct">0%</b><span>accuracy</span></div>
+            </div>
+          </div>
+          <p class="stats-note" id="statsNote">Self-check a word to start tracking your accuracy.</p>
+        </section>
+
+        <section class="card shortcuts-card" aria-label="Keyboard shortcuts">
+          <h2>Keyboard</h2>
+          <div class="shortcut-row"><span>Play current word</span><kbd>Space</kbd></div>
+          <div class="shortcut-row"><span>Choose pair A / B</span><kbd>1</kbd><kbd>2</kbd></div>
+          <div class="shortcut-row"><span>Next word</span><kbd>N</kbd></div>
+        </section>
+      </aside>
+    </main>
+
+    <footer class="foot">
+      <p>12 words · self-paced · audio stays in your browser.</p>
+      <button type="button" id="resetSession">Reset session</button>
+    </footer>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>

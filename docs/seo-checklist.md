@@ -5,8 +5,8 @@
 ## 已完成（自动化部分）
 
 - [x] 全站部署上线：https://webcoding.com.cn（Cloudflare 托管，push main 自动构建）
-- [x] 112 个模板 + /en 英文站全量上线，258 个页面
-- [x] sitemap：https://webcoding.com.cn/sitemap-index.xml（258 URL，含 hreflang 双语互链）
+- [x] 122 个模板 + /en 英文站全量上线，278 个页面
+- [x] sitemap：https://webcoding.com.cn/sitemap-index.xml（276 URL，含 hreflang 双语互链）
 - [x] robots.txt 放行 + sitemap 引用
 - [x] canonical / hreflang / og 标签齐全
 - [x] IndexNow 密钥文件已部署，推送脚本：`node scripts/indexnow-submit.mjs`

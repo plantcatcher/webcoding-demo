@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bandpath · IELTS Study Dashboard</title>
+<meta name="description" content="Bandpath — a calm, focused IELTS preparation dashboard with score trends, weekly planner and vocabulary review.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar" id="sidebar" aria-label="Primary">
+    <a class="brand" href="#" aria-label="Bandpath home">
+      <span class="logo" aria-hidden="true">
+        <svg viewBox="0 0 40 40" width="38" height="38">
+          <path d="M7 30 L16 21 L23 26 L33 12" fill="none" stroke="#b8f24a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="33" cy="12" r="3.6" fill="#22d3ee"/>
+          <circle cx="33" cy="12" r="3.6" fill="none" stroke="#0b1730" stroke-width="1.5"/>
+        </svg>
+      </span>
+      <span class="brand-txt">Bandpath<small>IELTS STUDY OS</small></span>
+    </a>
+
+    <nav class="side-nav">
+      <span class="nav-cap">Workspace</span>
+      <a href="#overview" class="active" data-view="overview"><svg viewBox="0 0 24 24"><path d="M4 13h6V4H4zM14 20h6v-9h-6zM4 20h6v-4H4zM14 8h6V4h-6z"/></svg>Overview</a>
+      <a href="#plan" data-view="practice"><svg viewBox="0 0 24 24"><path d="M12 3l2.4 5.2L20 9l-4 4 1 6-5-2.8L7 19l1-6-4-4 5.6-.8z"/></svg>Practice</a>
+      <a href="#mock" data-view="mock"><svg viewBox="0 0 24 24"><path d="M7 3h10a2 2 0 012 2v14l-7-3-7 3V5a2 2 0 012-2z"/></svg>Mock tests</a>
+      <a href="#vocab" data-view="vocab"><svg viewBox="0 0 24 24"><path d="M4 5h7v15H4zM13 5h7v15h-7z"/><path d="M6.5 9h2M15.5 9h2M6.5 12h2M15.5 12h2"/></svg>Vocabulary</a>
+      <a href="#plan" data-view="planner"><svg viewBox="0 0 24 24"><path d="M5 5h14a1 1 0 011 1v14H4V6a1 1 0 011-1z"/><path d="M4 10h16M8 3v4M16 3v4"/></svg>Planner</a>
+    </nav>
+
+    <div class="side-foot">
+      <div class="streak">
+        <span class="streak-flame">🔥</span>
+        <div><b>14-day streak</b><small>Keep the path warm</small></div>
+      </div>
+      <div class="user-card">
+        <span class="avatar" aria-hidden="true">AK</span>
+        <div><b>Amara K.</b><small>Target <span class="mono">7.5</span></small></div>
+        <button class="icon-mini" aria-label="Account menu">⋯</button>
+      </div>
+    </div>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open navigation">☰</button>
+      <div class="greet">
+        <h1>Good morning, Amara</h1>
+        <p id="today">—</p>
+      </div>
+      <div class="top-actions">
+        <span class="countdown" title="Days until test day"><span class="pulse"></span><b class="mono">18</b> days left</span>
+        <button class="icon-btn bell" id="bellBtn" aria-label="Notifications">🔔<i class="dot"></i></button>
+        <span class="avatar avatar-sm" aria-hidden="true">AK</span>
+      </div>
+    </header>
+
+    <main class="content">
+      <section class="summary-grid" id="overview" aria-label="Overview">
+        <article class="card band-card">
+          <div class="card-head"><h2>Overall band</h2><span class="pill">Last mock</span></div>
+          <div class="gauge-wrap">
+            <svg class="gauge" viewBox="0 0 200 112" role="img" aria-label="Current band 6.5 of target 7.5">
+              <path class="gauge-track" d="M20 100 A80 80 0 0 1 180 100" pathLength="100"/>
+              <path class="gauge-fill" id="gaugeFill" d="M20 100 A80 80 0 0 1 180 100" pathLength="100"/>
+              <g id="gaugeNeedle" class="needle">
+                <path d="M100 100 L95 96 L100 34 L105 96 Z"/>
+              </g>
+              <circle cx="100" cy="100" r="7" class="needle-hub"/>
+              <text x="20" y="111" class="gauge-scale">0</text>
+              <text x="176" y="111" class="gauge-scale">9</text>
+            </svg>
+            <div class="gauge-read"><b class="mono" id="bandNow">6.5</b><small>target <span class="mono">7.5</span></small></div>
+          </div>
+          <div class="delta-row"><span class="up">▲ 0.5</span><span>vs. last mock</span><span class="spark" aria-hidden="true"></span></div>
+        </article>
+
+        <article class="card hours-card">
+          <div class="card-head"><h2>Study this week</h2><span class="pill mint">On track</span></div>
+          <div class="ring-wrap">
+            <svg class="ring" viewBox="0 0 140 140" role="img" aria-label="9.5 of 12 hours studied">
+              <circle cx="70" cy="70" r="56" class="ring-track"/>
+              <circle cx="70" cy="70" r="56" class="ring-fill" id="hoursRing"/>
+            </svg>
+            <div class="ring-read"><b class="mono"><span id="hoursNum">9.5</span>h</b><small>of 12h goal</small></div>
+          </div>
+          <p class="hours-note">2.5h to go — your best week yet.</p>
+        </article>
+
+        <article class="card todo-card">
+          <div class="card-head"><h2>Today's focus</h2><span class="pill" id="todoCount">2 / 4</span></div>
+          <div class="bar"><i id="todoBar" style="width:50%"></i></div>
+          <ul class="todo-list" id="todoList">
+            <li class="done"><button class="check" aria-pressed="true" aria-label="Toggle Listening drill"></button><span>Listening drill · Section 3</span><em>25m</em></li>
+            <li class="done"><button class="check" aria-pressed="true" aria-label="Toggle vocabulary review"></button><span>Vocabulary review · 20 words</span><em>15m</em></li>
+            <li><button class="check" aria-pressed="false" aria-label="Toggle Task 2 essay outline"></button><span>Task 2 essay outline</span><em>40m</em></li>
+            <li><button class="check" aria-pressed="false" aria-label="Toggle speaking recording"></button><span>Speaking recording · Part 2</span><em>20m</em></li>
+          </ul>
+        </article>
+      </section>
+
+      <section class="card trend-card" id="trend">
+        <div class="card-head trend-head">
+          <div>
+            <h2>Score trend</h2>
+            <p>Mock exams over the last six weeks · hover a point for detail</p>
+          </div>
+          <div class="seg" id="rangeSeg" role="group" aria-label="Number of mocks shown">
+            <button data-n="4">4 mocks</button>
+            <button data-n="8">8 mocks</button>
+            <button data-n="12" class="active">12 mocks</button>
+          </div>
+        </div>
+        <div class="trend-body">
+          <div class="chart-box">
+            <svg id="trendChart" viewBox="0 0 760 300" preserveAspectRatio="none" role="img" aria-label="Band score trend by skill"></svg>
+            <div class="chart-tip" id="chartTip" hidden></div>
+          </div>
+          <div class="legend" id="legend">
+            <button data-key="L" class="on"><i style="--c:#2563eb"></i>Listening <b class="mono">7.0</b></button>
+            <button data-key="R" class="on"><i style="--c:#22d3ee"></i>Reading <b class="mono">6.5</b></button>
+            <button data-key="W" class="on"><i style="--c:#f97316"></i>Writing <b class="mono">6.0</b></button>
+            <button data-key="S" class="on"><i style="--c:#b8f24a"></i>Speaking <b class="mono">6.5</b></button>
+            <button data-key="T" class="on target"><i class="dash"></i>Target <b class="mono">7.5</b></button>
+          </div>
+        </div>
+      </section>
+
+      <section class="skills-grid" aria-label="Skill breakdown">
+        <article class="card skill" data-skill="L">
+          <div class="skill-top"><span class="skill-ico blue">🎧</span><div><h3>Listening</h3><small>Last mock · 7.0</small></div><span class="tag up">+0.5</span></div>
+          <div class="skill-nums"><b class="mono">7.0</b><span>/ <em class="mono">7.5</em></span></div>
+          <div class="mini-bar"><i style="--w:78%;--c:#2563eb"></i></div>
+        </article>
+        <article class="card skill" data-skill="R">
+          <div class="skill-top"><span class="skill-ico cyan">📖</span><div><h3>Reading</h3><small>Last mock · 6.5</small></div><span class="tag up">+0.5</span></div>
+          <div class="skill-nums"><b class="mono">6.5</b><span>/ <em class="mono">7.5</em></span></div>
+          <div class="mini-bar"><i style="--w:72%;--c:#22d3ee"></i></div>
+        </article>
+        <article class="card skill" data-skill="W">
+          <div class="skill-top"><span class="skill-ico orange">✍️</span><div><h3>Writing</h3><small>Last mock · 6.0</small></div><span class="tag down">−0.5</span></div>
+          <div class="skill-nums"><b class="mono">6.0</b><span>/ <em class="mono">7.5</em></span></div>
+          <div class="mini-bar"><i style="--w:66%;--c:#f97316"></i></div>
+        </article>
+        <article class="card skill" data-skill="S">
+          <div class="skill-top"><span class="skill-ico lime">🎙️</span><div><h3>Speaking</h3><small>Last mock · 6.5</small></div><span class="tag flat">0.0</span></div>
+          <div class="skill-nums"><b class="mono">6.5</b><span>/ <em class="mono">7.5</em></span></div>
+          <div class="mini-bar"><i style="--w:72%;--c:#b8f24a"></i></div>
+        </article>
+      </section>
+
+      <section class="card planner-card" id="plan">
+        <div class="card-head">
+          <div><h2>This week's plan</h2><p>Check tasks off — your focus card updates too</p></div>
+          <span class="pill" id="weekDone">0 / 7 days</span>
+        </div>
+        <div class="week" id="week" role="tablist" aria-label="Days of the week"></div>
+        <div class="day-panel" id="dayPanel" aria-live="polite"></div>
+      </section>
+
+      <section class="bottom-grid">
+        <section class="card vocab-card" id="vocab">
+          <div class="card-head"><h2>Vocabulary review</h2><span class="pill cyan" id="vocabLeft">6 left</span></div>
+          <div class="flip-scene">
+            <div class="flip-card" id="flipCard" tabindex="0" role="button" aria-label="Flip vocabulary card">
+              <div class="flip-face front">
+                <span class="word" id="vWord">ubiquitous</span>
+                <span class="phon mono" id="vPhon">/juːˈbɪk.wɪ.təs/</span>
+                <span class="flip-hint">tap to reveal</span>
+              </div>
+              <div class="flip-face back">
+                <span class="pos" id="vPos">adjective</span>
+                <span class="def" id="vDef">present, appearing or found everywhere</span>
+                <span class="ex" id="vEx">“Smartphones are now ubiquitous in daily life.”</span>
+              </div>
+            </div>
+          </div>
+          <div class="vocab-actions" id="vocabActions">
+            <button data-q="again" class="again">Again</button>
+            <button data-q="good" class="good">Good</button>
+            <button data-q="easy" class="easy">Easy</button>
+          </div>
+          <div class="vocab-done" id="vocabDone" hidden>
+            <span class="done-emoji">🌱</span>
+            <b>Queue cleared!</b>
+            <p>6 words reviewed. New set unlocks tomorrow.</p>
+            <button class="ghost-btn" id="vocabReset">Review again</button>
+          </div>
+          <div class="queue-dots" id="queueDots"></div>
+        </section>
+
+        <section class="card table-card" id="mock">
+          <div class="card-head">
+            <div><h2>Recent mock tests</h2><p>Click “Overall” to sort</p></div>
+            <span class="pill">6 sessions</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Date</th><th>Type</th><th>L</th><th>R</th><th>W</th><th>S</th><th><button class="sort-btn" id="sortOverall">Overall <span>↕</span></button></th></tr></thead>
+              <tbody id="mockRows"></tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+
+      <footer class="page-foot">Demo data only · Bandpath is a fictional IELTS study dashboard template.</footer>
+    </main>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="app.js"></script>
+</body>
+</html>

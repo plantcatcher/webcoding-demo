@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="The Grammar Garden — gentle, practical notes on English grammar, vocabulary, writing and pronunciation.">
+  <title>The Grammar Garden · Notes on English, one rule at a time</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="topnav" id="topnav">
+    <a class="brand" href="#top" aria-label="The Grammar Garden home">
+      <svg class="brand-leaf" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+        <path d="M20 35V14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        <path d="M20 22c-9 1-13-4-14-10 8-1 13 3 14 10Z" fill="currentColor" opacity=".9"/>
+        <path d="M20 16c7 0 11-4 12-9-7-1-11 3-12 9Z" fill="currentColor" opacity=".55"/>
+        <circle cx="20" cy="9" r="2.4" fill="#d9a441"/>
+      </svg>
+      <span class="brand-text">
+        <b>The Grammar Garden</b>
+        <i>Notes on English, one rule at a time</i>
+      </span>
+    </a>
+
+    <nav class="nav-links" id="navLinks" aria-label="Primary">
+      <a href="#lessons">Lessons</a>
+      <a href="#word">Word of the day</a>
+      <a href="#about">About</a>
+    </nav>
+
+    <div class="nav-right">
+      <div class="nav-search" id="navSearch">
+        <button class="icon-btn" id="searchToggle" aria-label="Open search" aria-expanded="false">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/><path d="m16.5 16.5 4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+        <input type="search" id="navSearchInput" class="nav-search-input" placeholder="Search the garden…" aria-label="Search articles">
+      </div>
+      <button class="theme-pill" id="themeToggle" aria-label="Switch to dark theme" aria-pressed="false">
+        <span class="tp-track">
+          <span class="tp-knob"></span>
+          <span class="tp-sun" aria-hidden="true">☀</span>
+          <span class="tp-moon" aria-hidden="true">☾</span>
+        </span>
+      </button>
+      <button class="burger" id="burger" aria-label="Menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <div class="mobile-menu" id="mobileMenu" hidden>
+    <a href="#lessons">Lessons</a>
+    <a href="#word">Word of the day</a>
+    <a href="#about">About</a>
+    <a href="#newsletter">Subscribe</a>
+  </div>
+
+  <main id="top">
+
+    <!-- ============ HERO ============ -->
+    <section class="hero">
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow reveal">A field guide to clearer English</p>
+          <h1 class="hero-title reveal">
+            <span class="grow">Grow
+              <svg class="vine" viewBox="0 0 180 34" fill="none" aria-hidden="true">
+                <path d="M3 24C38 8 70 30 104 16s48-4 73 4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+                <path d="M38 18c-2-7 3-11 9-11 1 6-3 10-9 11Z" fill="currentColor" opacity=".55"/>
+                <path d="M74 24c2-7 8-9 13-6-1 6-7 9-13 6Z" fill="currentColor" opacity=".4"/>
+                <path d="M128 15c-1-6 4-10 9-9 0 6-4 9-9 9Z" fill="currentColor" opacity=".55"/>
+              </svg>
+            </span>
+            your English, one small rule at a time.
+          </h1>
+          <p class="hero-sub reveal">Grammar doesn't have to feel like homework. Every week I plant one small, useful idea — a comma rule, a stubborn preposition, a word worth keeping — and we let it take root through real examples.</p>
+
+          <form class="hero-form reveal" id="heroForm" novalidate>
+            <label class="sr-only" for="heroEmail">Email address</label>
+            <div class="field">
+              <input type="email" id="heroEmail" name="email" placeholder="you@example.com" autocomplete="email" aria-describedby="heroMsg">
+              <button type="submit">Plant it in my inbox</button>
+            </div>
+            <p class="form-msg" id="heroMsg" role="status" aria-live="polite"></p>
+            <p class="hero-note">One letter every Sunday · 6,200 readers · Unsubscribe anytime</p>
+          </form>
+        </div>
+
+        <!-- Word of the day flip card -->
+        <aside class="word-card-wrap reveal" id="word" aria-label="Word of the day">
+          <div class="word-card" id="wordCard">
+            <div class="word-face word-front">
+              <div class="wc-top">
+                <span class="wc-label">Word of the day</span>
+                <span class="wc-date" id="wcDate"></span>
+              </div>
+              <div class="wc-word-row">
+                <h2 class="wc-word">lucid</h2>
+                <span class="wc-pos">adjective</span>
+              </div>
+              <p class="wc-ipa">/ˈluː.sɪd/ <button class="say-btn" id="sayBtn" aria-label="Hear pronunciation">♪</button></p>
+              <p class="wc-def">Expressed clearly; easy to understand — and, of a mind, thinking calmly and well.</p>
+              <p class="wc-example">“Her explanation was so <em>lucid</em> that the whole room stopped taking notes and simply listened.”</p>
+              <button class="flip-btn" id="flipBtn">Flip for a synonym <span aria-hidden="true">↻</span></button>
+
+              <div class="plant" aria-hidden="true">
+                <div class="pot"><span class="pot-rim"></span></div>
+                <div class="stem">
+                  <span class="leaf leaf-a"></span>
+                  <span class="leaf leaf-b"></span>
+                  <span class="leaf leaf-c"></span>
+                  <span class="bud"></span>
+                </div>
+              </div>
+            </div>
+
+            <div class="word-face word-back">
+              <div class="wc-top">
+                <span class="wc-label">The other side</span>
+                <span class="wc-date">lucid</span>
+              </div>
+              <div class="back-block">
+                <span class="back-k">Synonym</span>
+                <p class="back-big">limpid</p>
+                <p class="back-note">Clear, transparent — often used of prose or water. Slightly literary; save it for a good sentence.</p>
+              </div>
+              <div class="back-block">
+                <span class="back-k">Antonym</span>
+                <p class="back-big small">muddled</p>
+              </div>
+              <div class="back-block memory">
+                <span class="back-k">Memory hook</span>
+                <p class="back-note">Think of <b>Lucy</b> explaining something on a sunny porch: light comes through, nothing is cloudy. Lucid = light through.</p>
+              </div>
+              <button class="flip-btn back" id="flipBack">Back to the word <span aria-hidden="true">↺</span></button>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ============ LESSONS ============ -->
+    <section class="lessons" id="lessons">
+      <div class="section-head reveal">
+        <div>
+          <p class="kicker">From the notebook</p>
+          <h2>Freshly planted <span class="head-vine" aria-hidden="true">
+            <svg viewBox="0 0 90 12" fill="none"><path d="M2 8c14-6 26 4 42-1s28-3 44 1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </span></h2>
+        </div>
+        <p class="section-note">Ten short lessons, written the way a patient friend would explain them.</p>
+      </div>
+
+      <div class="controls reveal">
+        <div class="chips" id="chips" role="tablist" aria-label="Filter by topic">
+          <button class="chip on" data-tag="all" role="tab" aria-selected="true">All</button>
+          <button class="chip" data-tag="Grammar" role="tab" aria-selected="false">Grammar</button>
+          <button class="chip" data-tag="Vocabulary" role="tab" aria-selected="false">Vocabulary</button>
+          <button class="chip" data-tag="Writing" role="tab" aria-selected="false">Writing</button>
+          <button class="chip" data-tag="Pronunciation" role="tab" aria-selected="false">Pronunciation</button>
+        </div>
+        <div class="search-field">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/><path d="m16.5 16.5 4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <input type="search" id="searchInput" placeholder="Search titles, summaries, tags…" aria-label="Search lessons">
+          <button class="clear-btn" id="clearSearch" aria-label="Clear search" hidden>×</button>
+        </div>
+      </div>
+
+      <div class="grid" id="grid" aria-live="polite"></div>
+
+      <div class="empty" id="empty" hidden>
+        <div class="empty-art" aria-hidden="true">
+          <span class="e-pot"></span><span class="e-stem"></span><span class="e-leaf"></span>
+        </div>
+        <h3>Nothing's sprouting under that search.</h3>
+        <p>Try a different word, or clear the filters and wander the whole garden.</p>
+        <button class="ghost-btn" id="resetFilters">Clear filters</button>
+      </div>
+    </section>
+
+    <!-- ============ RULE OF THE WEEK ============ -->
+    <section class="rule-week reveal" id="about">
+      <div class="rule-inner">
+        <div class="rule-copy">
+          <p class="kicker light">Rule of the week · No. 27</p>
+          <h2>The comma before <em>and</em> is a decision, not a habit.</h2>
+          <p class="rule-lede">In a list of three or more, the final comma is optional — but in a sentence with two independent clauses, it earns its place. The trick is to ask what the <em>and</em> is joining.</p>
+
+          <div class="compare">
+            <div class="compare-row bad">
+              <span class="mark" aria-hidden="true">✗</span>
+              <p><span class="strike">I finished the draft and I sent it to my editor.</span><br><small>Two complete sentences glued together with no punctuation.</small></p>
+            </div>
+            <div class="compare-row good">
+              <span class="mark" aria-hidden="true">✓</span>
+              <p>I finished the draft<b>,</b> and I sent it to my editor.<br><small>The comma marks the seam between two independent clauses.</small></p>
+            </div>
+          </div>
+          <p class="rule-foot">A quick test: cover the <em>and</em>. If both halves could stand alone as sentences, use the comma. If the second half can't survive on its own, leave it out.</p>
+        </div>
+        <div class="rule-art" aria-hidden="true">
+          <div class="arch"></div>
+          <div class="rvine rv1"></div>
+          <div class="rvine rv2"></div>
+          <span class="rflower f1"></span>
+          <span class="rflower f2"></span>
+          <span class="rflower f3"></span>
+          <span class="rleaf l1"></span>
+          <span class="rleaf l2"></span>
+          <span class="rleaf l3"></span>
+          <p class="rule-art-quote">“Punctuation is the trellis<br>the sentence grows on.”</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ NEWSLETTER ============ -->
+    <section class="newsletter reveal" id="newsletter">
+      <div class="nl-inner">
+        <p class="kicker">The Sunday letter</p>
+        <h2>One letter, every Sunday.<br>No fluff, just clearer English.</h2>
+        <p class="nl-sub">A single rule, a word to keep, and one sentence worth stealing — read in under four minutes with your coffee.</p>
+        <form class="nl-form" id="nlForm" novalidate>
+          <label class="sr-only" for="nlEmail">Email address</label>
+          <div class="field">
+            <input type="email" id="nlEmail" placeholder="you@example.com" autocomplete="email" aria-describedby="nlMsg">
+            <button type="submit">Subscribe</button>
+          </div>
+          <p class="form-msg" id="nlMsg" role="status" aria-live="polite"></p>
+        </form>
+        <div class="nl-success" id="nlSuccess" hidden>
+          <span class="nl-check" aria-hidden="true">✓</span>
+          <p><b>You're on the list.</b> The next letter leaves the garden on Sunday at 8am.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="brand small" href="#top">
+          <svg class="brand-leaf" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+            <path d="M20 35V14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            <path d="M20 22c-9 1-13-4-14-10 8-1 13 3 14 10Z" fill="currentColor" opacity=".9"/>
+            <path d="M20 16c7 0 11-4 12-9-7-1-11 3-12 9Z" fill="currentColor" opacity=".55"/>
+            <circle cx="20" cy="9" r="2.4" fill="#d9a441"/>
+          </svg>
+          <span class="brand-text"><b>The Grammar Garden</b><i>Notes on English, one rule at a time</i></span>
+        </a>
+        <p>A small, independent garden for people who want to write and speak with a little more care. No courses, no funnels — just notes.</p>
+        <p class="foot-meta">Tended by Mara Ellison in Sheffield, UK.</p>
+      </div>
+      <div class="foot-col">
+        <h4>Lessons</h4>
+        <a href="#lessons" data-filter="Grammar">Grammar</a>
+        <a href="#lessons" data-filter="Vocabulary">Vocabulary</a>
+        <a href="#lessons" data-filter="Writing">Writing</a>
+        <a href="#lessons" data-filter="Pronunciation">Pronunciation</a>
+      </div>
+      <div class="foot-col">
+        <h4>About</h4>
+        <a href="#about">The method</a>
+        <a href="#word">Word of the day</a>
+        <a href="#newsletter">The Sunday letter</a>
+        <a href="#top">Archive</a>
+      </div>
+      <div class="foot-col">
+        <h4>Elsewhere</h4>
+        <a href="#top">RSS feed</a>
+        <a href="#top">Mastodon</a>
+        <a href="#top">Notes &amp; sources</a>
+        <a href="#top">Say hello</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <p>© 2026 The Grammar Garden. Written slowly, on purpose.</p>
+      <p>No trackers. No cookies. Just words.</p>
+    </div>
+  </footer>
+
+  <!-- ============ READER DRAWER ============ -->
+  <div class="reader" id="reader" hidden>
+    <div class="reader-mask" data-close></div>
+    <article class="reader-panel" role="dialog" aria-modal="true" aria-labelledby="readerTitle">
+      <button class="reader-close" data-close aria-label="Close article">×</button>
+      <div class="reader-progress"><i id="readerProgress"></i></div>
+      <div class="reader-body" id="readerBody"></div>
+    </article>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

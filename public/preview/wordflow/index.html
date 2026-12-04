@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wordflow · Vocabulary that sticks, one swipe at a time</title>
+  <meta name="description" content="Wordflow turns vocabulary practice into a scroll you can't put down. Swipe through smart flashcards, keep your streak alive, and remember words for good.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="bg-dots" aria-hidden="true"></div>
+  <div class="bg-glow glow-a" aria-hidden="true"></div>
+  <div class="bg-glow glow-b" aria-hidden="true"></div>
+
+  <!-- ================= NAV ================= -->
+  <header class="topnav" id="topnav">
+    <div class="nav-inner">
+      <a class="brand" href="#top" aria-label="Wordflow home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40" fill="none">
+            <rect x="2" y="2" width="36" height="36" rx="11" fill="#6c4cf1"/>
+            <path d="M10 14.5l3.6 11 4.2-8.2 4.2 8.2 3.6-11" stroke="#c8f169" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="31" cy="12" r="3" fill="#c8f169"/>
+          </svg>
+        </span>
+        <span class="brand-word">Wordflow</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#how" class="nav-link">How it works</a>
+        <a href="#features" class="nav-link">Features</a>
+        <a href="#reviews" class="nav-link">Reviews</a>
+        <a href="#pricing" class="nav-link">Pricing</a>
+      </nav>
+      <div class="nav-right">
+        <a class="nav-login" href="#pricing">Log in</a>
+        <a class="btn btn-primary btn-sm" href="#pricing">Start free</a>
+        <button class="nav-burger" id="navBurger" aria-label="Open menu" aria-expanded="false" aria-controls="mnav">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mnav" id="mnav" hidden>
+    <a href="#how">How it works</a>
+    <a href="#features">Features</a>
+    <a href="#reviews">Reviews</a>
+    <a href="#pricing">Pricing</a>
+    <a class="btn btn-primary" href="#pricing">Start free</a>
+  </div>
+
+  <main id="top">
+
+    <!-- ================= HERO ================= -->
+    <section class="hero">
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <span class="kicker-pill reveal">
+            <span class="kicker-stars" aria-hidden="true">★★★★★</span>
+            <b>4.9</b>
+            <span class="kicker-dot" aria-hidden="true"></span>
+            <span>2M+ learners</span>
+          </span>
+          <h1 class="hero-title reveal">
+            Learn words<br>
+            like you scroll<br>
+            <span class="hl-wrap">your feed<svg class="hl-swipe" viewBox="0 0 240 26" preserveAspectRatio="none" aria-hidden="true"><path d="M4 18C52 8 130 6 236 12" fill="none" stroke="#c8f169" stroke-width="17" stroke-linecap="round"/></svg></span>
+          </h1>
+          <p class="hero-sub reveal">Wordflow turns vocabulary practice into the one feed you actually look forward to. Swipe a card, tap a sound, keep your streak — and watch words stick for good.</p>
+          <div class="hero-cta reveal">
+            <a class="btn btn-primary btn-lg" href="#pricing">Start learning free</a>
+            <a class="btn btn-ghost btn-lg" href="#how">See how it works <span aria-hidden="true">↓</span></a>
+          </div>
+          <p class="hero-hint reveal">Free forever plan · No card required · 3-minute setup</p>
+
+          <div class="hero-stats reveal" aria-label="Wordflow in numbers">
+            <div class="hstat">
+              <b><span class="count" data-to="2.4" data-decimals="1">0</span>M+</b>
+              <span>words learned daily</span>
+            </div>
+            <div class="hstat">
+              <b><span class="count" data-to="86" data-suffix="%">0</span></b>
+              <span>keep a 30-day streak</span>
+            </div>
+            <div class="hstat">
+              <b><span class="count" data-to="4.9" data-decimals="1">0</span>★</b>
+              <span>App Store rating</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3D card stack -->
+        <div class="stack-wrap reveal" id="stackWrap">
+          <div class="stack-hud">
+            <div class="ring-box">
+              <svg class="ring" viewBox="0 0 84 84" aria-hidden="true">
+                <circle class="ring-track" cx="42" cy="42" r="34"/>
+                <circle class="ring-fill" id="ringFill" cx="42" cy="42" r="34"/>
+              </svg>
+              <div class="ring-label"><b id="goalDone">0</b><span>/ 20</span></div>
+            </div>
+            <div class="hud-meta">
+              <span class="hud-title">Daily goal</span>
+              <span class="hud-sub"><span class="flame" aria-hidden="true">🔥</span> <b id="streakNum">12</b>-day streak</span>
+            </div>
+            <div class="hud-badge" id="hudBadge">On track</div>
+          </div>
+
+          <div class="card-stage" id="cardStage" aria-live="polite">
+            <div class="word-card" data-depth="0">
+              <div class="wc-inner">
+                <div class="wc-face wc-front">
+                  <div class="wc-top">
+                    <span class="wc-pos" data-pos>noun</span>
+                    <span class="wc-deck">Everyday gems</span>
+                  </div>
+                  <div class="wc-word" data-word>serendipity</div>
+                  <div class="wc-phon" data-phon>/ˌser.ənˈdɪp.ə.ti/</div>
+                  <button class="wc-speak" data-speak type="button" aria-label="Pronounce word">
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 010 7M19 6a8.5 8.5 0 010 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                  </button>
+                  <p class="wc-tap">Tap the card to reveal the meaning</p>
+                </div>
+                <div class="wc-face wc-back">
+                  <span class="wc-pos" data-pos>noun</span>
+                  <p class="wc-def" data-def>Finding something wonderful by accident — like discovering your new favorite café on the wrong street.</p>
+                  <p class="wc-ex" data-ex>“Meeting her at that tiny bookstore was pure serendipity.”</p>
+                  <span class="wc-tap">Tap to flip back</span>
+                </div>
+              </div>
+            </div>
+            <div class="word-card" data-depth="1" aria-hidden="true"></div>
+            <div class="word-card" data-depth="2" aria-hidden="true"></div>
+          </div>
+
+          <div class="grade-row">
+            <button class="grade grade-again" data-grade="again" type="button"><span>Again</span><small>1 min</small></button>
+            <button class="grade grade-good" data-grade="good" type="button"><span>Good</span><small>2 days</small></button>
+            <button class="grade grade-easy" data-grade="easy" type="button"><span>Easy</span><small>6 days</small></button>
+          </div>
+          <p class="stack-hint">Drag the card to tilt it · Swipe to send it on its way</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= STATS BAND ================= -->
+    <section class="stats-band">
+      <div class="stats-inner">
+        <div class="stat reveal">
+          <b><span class="count" data-to="2" data-suffix="M+">0</span></b>
+          <span>active learners worldwide</span>
+        </div>
+        <div class="stat reveal">
+          <b><span class="count" data-to="180" data-suffix="M">0</span></b>
+          <span>word reviews this year</span>
+        </div>
+        <div class="stat reveal">
+          <b><span class="count" data-to="92" data-suffix="%">0</span></b>
+          <span>stick with it past week 4</span>
+        </div>
+        <div class="stat reveal">
+          <b><span class="count" data-to="4.9" data-decimals="1">0</span><span class="star">★</span></b>
+          <span>rating from 48k reviews</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= HOW IT WORKS ================= -->
+    <section class="section" id="how">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">The method</span>
+          <h2>Three steps. Then it's muscle memory.</h2>
+          <p class="section-sub">Wordflow blends active recall with spaced repetition — the two techniques research says actually work — and wraps them in a swipe.</p>
+        </div>
+
+        <div class="steps">
+          <article class="step-card reveal">
+            <span class="step-num">01</span>
+            <span class="step-icon" aria-hidden="true">🃏</span>
+            <h3>Learn</h3>
+            <p>Meet new words in context, with a real example sentence, a native-audio pronunciation, and a visual hook that makes it stick.</p>
+          </article>
+          <span class="step-arrow" aria-hidden="true">
+            <svg viewBox="0 0 80 24"><path d="M2 12h70" stroke="currentColor" stroke-width="2.4" stroke-dasharray="5 6" stroke-linecap="round"/><path d="M64 5l9 7-9 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          <article class="step-card reveal">
+            <span class="step-num">02</span>
+            <span class="step-icon" aria-hidden="true">🔁</span>
+            <h3>Review</h3>
+            <p>Wordflow brings each word back right before you'd forget it. Rate a card Again, Good or Easy — the schedule adapts to you.</p>
+          </article>
+          <span class="step-arrow" aria-hidden="true">
+            <svg viewBox="0 0 80 24"><path d="M2 12h70" stroke="currentColor" stroke-width="2.4" stroke-dasharray="5 6" stroke-linecap="round"/><path d="M64 5l9 7-9 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          <article class="step-card reveal">
+            <span class="step-num">03</span>
+            <span class="step-icon" aria-hidden="true">🧠</span>
+            <h3>Remember</h3>
+            <p>Words move from short-term to long-term memory, then into your writing and speech — where they actually earn their keep.</p>
+          </article>
+        </div>
+
+        <div class="srs reveal">
+          <div class="srs-head">
+            <div>
+              <h3>Spaced repetition, made visible</h3>
+              <p>Each successful review pushes the next one further out. Hover a node to see the interval.</p>
+            </div>
+            <span class="srs-legend"><i></i> next review</span>
+          </div>
+          <div class="srs-track">
+            <div class="srs-line" aria-hidden="true"></div>
+            <div class="srs-node" tabindex="0" data-tip="First review — 1 day later"><span>Day 1</span><small>learn</small></div>
+            <div class="srs-node" tabindex="0" data-tip="Second review — 3 days later"><span>Day 3</span><small>recall</small></div>
+            <div class="srs-node" tabindex="0" data-tip="Third review — 7 days later"><span>Day 7</span><small>solid</small></div>
+            <div class="srs-node" tabindex="0" data-tip="Fourth review — 21 days later"><span>Day 21</span><small>locked in</small></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= BENTO FEATURES ================= -->
+    <section class="section bento-section" id="features">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Built for habit</span>
+          <h2>Little features, big dopamine</h2>
+          <p class="section-sub">The parts of Wordflow our learners open the app for — even on days they swore they'd take off.</p>
+        </div>
+
+        <div class="bento">
+          <!-- Heatmap -->
+          <article class="bento-card bento-heat reveal">
+            <div class="bento-head">
+              <div>
+                <h3>Your learning year</h3>
+                <p>Every square is a day. Darker lime means more words reviewed.</p>
+              </div>
+              <span class="heat-total"><b id="heatTotal">0</b> days active</span>
+            </div>
+            <div class="heat-scroll">
+              <div class="heatmap" id="heatmap" role="img" aria-label="Daily review activity for the last 20 weeks"></div>
+            </div>
+            <div class="heat-foot">
+              <span class="heat-months" id="heatMonths"></span>
+              <span class="heat-scale">Less <i class="lv0"></i><i class="lv1"></i><i class="lv2"></i><i class="lv3"></i><i class="lv4"></i> More</span>
+            </div>
+            <div class="heat-mini">
+              <div><b id="heatBest">34</b><span>best streak</span></div>
+              <div><b id="heatWeek">5</b><span>days this week</span></div>
+              <div><b>1,240</b><span>words in deck</span></div>
+            </div>
+          </article>
+
+          <!-- Review queue -->
+          <article class="bento-card bento-queue reveal">
+            <div class="bento-head">
+              <div>
+                <h3>Smart review queue</h3>
+                <p>Sorted by how close each word is to slipping away.</p>
+              </div>
+              <span class="live-dot" aria-hidden="true"></span>
+            </div>
+            <ul class="queue" id="queue"></ul>
+            <p class="queue-foot" id="queueFoot">Re-ranking as you read…</p>
+          </article>
+
+          <!-- Listening -->
+          <article class="bento-card bento-listen reveal">
+            <span class="bento-emoji" aria-hidden="true">🎧</span>
+            <h3>Listening mode</h3>
+            <p>Hands busy? Let Wordflow read your deck aloud on the commute.</p>
+            <div class="wave" aria-hidden="true">
+              <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+            </div>
+          </article>
+
+          <!-- Offline -->
+          <article class="bento-card bento-offline reveal">
+            <div class="bento-head">
+              <div>
+                <h3>Offline mode</h3>
+                <p>Flights, tunnels, bad café Wi-Fi — your deck comes with you.</p>
+              </div>
+            </div>
+            <button class="offline-toggle" id="offlineToggle" type="button" aria-pressed="false">
+              <span class="ot-icon" aria-hidden="true">✈️</span>
+              <span class="ot-label" id="offlineLabel">Airplane mode off</span>
+              <span class="ot-switch"><i></i></span>
+            </button>
+            <p class="offline-note" id="offlineNote">All 1,240 words in your deck are cached on this device.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= REVIEWS ================= -->
+    <section class="section reviews-section" id="reviews">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Learners</span>
+          <h2>People who used to hate flashcards</h2>
+        </div>
+      </div>
+      <div class="review-marquee" id="reviewMarquee">
+        <div class="review-track" id="reviewTrack"></div>
+      </div>
+    </section>
+
+    <!-- ================= PRICING ================= -->
+    <section class="section" id="pricing">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Pricing</span>
+          <h2>Start free. Upgrade when it sticks.</h2>
+          <div class="billing" id="billing">
+            <button class="bill-side active" id="billMonthly" type="button">Monthly</button>
+            <button class="bill-switch" id="billSwitch" type="button" role="switch" aria-checked="false" aria-label="Toggle annual billing"><i></i></button>
+            <button class="bill-side" id="billAnnual" type="button">Annual <span class="save-tag">Save 40%</span></button>
+          </div>
+        </div>
+        <div class="plans" id="plans"></div>
+        <p class="plans-note" id="plansNote">Prices in USD. Cancel anytime — your progress stays yours.</p>
+      </div>
+    </section>
+
+    <!-- ================= CTA ================= -->
+    <section class="cta-section">
+      <div class="container">
+        <div class="cta-panel reveal">
+          <span class="cta-emoji" aria-hidden="true">✨</span>
+          <h2>Your next 1,000 words<br>are one swipe away</h2>
+          <p>Join 2M+ learners building a vocabulary habit that lasts. Start free — no card, no guilt trips.</p>
+          <form class="cta-form" id="ctaForm" novalidate>
+            <div class="cta-field">
+              <input type="email" id="ctaEmail" placeholder="you@example.com" autocomplete="email" aria-label="Email address" aria-describedby="ctaMsg">
+              <button type="submit" class="btn btn-primary btn-lg" id="ctaBtn">Get started free</button>
+            </div>
+            <p class="cta-msg" id="ctaMsg" role="status"></p>
+          </form>
+          <div class="cta-success" id="ctaSuccess" hidden>
+            <span class="cs-emoji" aria-hidden="true">🎉</span>
+            <div>
+              <b>You're in!</b>
+              <p>Check your inbox — your first deck is waiting.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="footer">
+      <div class="container foot-grid">
+        <div class="foot-brand">
+          <a class="brand" href="#top">
+            <span class="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 40 40" fill="none">
+                <rect x="2" y="2" width="36" height="36" rx="11" fill="#6c4cf1"/>
+                <path d="M10 14.5l3.6 11 4.2-8.2 4.2 8.2 3.6-11" stroke="#c8f169" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="31" cy="12" r="3" fill="#c8f169"/>
+              </svg>
+            </span>
+            <span class="brand-word">Wordflow</span>
+          </a>
+          <p>The vocabulary app that feels like a feed and works like science. Made for curious people.</p>
+          <div class="foot-social" aria-label="Social links">
+            <a href="#" aria-label="Wordflow on X">𝕏</a>
+            <a href="#" aria-label="Wordflow on Instagram">◎</a>
+            <a href="#" aria-label="Wordflow on TikTok">♪</a>
+          </div>
+        </div>
+        <div class="foot-col">
+          <h4>Product</h4>
+          <a href="#how">How it works</a>
+          <a href="#features">Features</a>
+          <a href="#pricing">Pricing</a>
+          <a href="#">Word packs</a>
+        </div>
+        <div class="foot-col">
+          <h4>Learn</h4>
+          <a href="#">Word of the day</a>
+          <a href="#">Vocabulary quizzes</a>
+          <a href="#">For teachers</a>
+          <a href="#">Blog</a>
+        </div>
+        <div class="foot-col">
+          <h4>Company</h4>
+          <a href="#">About</a>
+          <a href="#">Careers</a>
+          <a href="#">Press kit</a>
+          <a href="#">Contact</a>
+        </div>
+      </div>
+      <div class="foot-copy">
+        <span>© 2026 Wordflow Inc. · A fictional product demo</span>
+        <span class="foot-legal"><a href="#">Privacy</a><a href="#">Terms</a><a href="#">Cookies</a></span>
+      </div>
+    </footer>
+  </main>
+
+  <button class="to-top" id="toTop" aria-label="Back to top" type="button">↑</button>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

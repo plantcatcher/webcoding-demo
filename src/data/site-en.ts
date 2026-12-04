@@ -55,6 +55,19 @@ export interface ChangelogEntry {
 
 export const CHANGELOG_EN: ChangelogEntry[] = [
   {
+    version: 'v3.2.0',
+    date: '2026-12-04',
+    title: '122 templates: English-learning collection goes live',
+    summary:
+      'Four all-English templates for English-learning products: a vocabulary-app landing page, a pronunciation practice studio, an IELTS prep dashboard and a grammar & writing blog — covering flashcards, speaking, exam prep and reading.',
+    changes: [
+      { type: 'New', text: 'Wordflow vocabulary landing: 3D flip card deck with drag-to-grade, speech fallback, study heatmap, auto-reordering review queue' },
+      { type: 'New', text: 'Echo Lab pronunciation studio: speech synthesis with live waveform, syllable/stress-arc visualization, 10-question minimal-pair quiz, recording playback' },
+      { type: 'New', text: 'Bandpath IELTS dashboard: SVG trend chart with draw-in, tooltips and legend toggles, semicircle band gauge, linked weekly plan, flip vocab cards' },
+      { type: 'New', text: 'The Grammar Garden blog: Word of the Day flip card, light/dark theme, live search filtering, reading drawer with an inline quiz' },
+    ],
+  },
+  {
     version: 'v3.1.0',
     date: '2026-12-04',
     title: '118 templates: first batch powered by real free map APIs',
