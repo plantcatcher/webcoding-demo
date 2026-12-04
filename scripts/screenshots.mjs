@@ -3,7 +3,7 @@
 // 同时从首页截取 og-default.png（1200×630）
 // 用法：npm run thumbs（首次需 npx playwright install chromium）
 import { spawn } from 'node:child_process';
-import { readdirSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
@@ -29,6 +29,13 @@ const slugs = readdirSync(previewDir, { withFileTypes: true })
     return { dir, slug: meta.slug ?? dir };
   });
 
+// 默认只补拍缺少 cover.png 的模板；--all 全部重拍
+const forceAll = process.argv.includes('--all');
+const targets = forceAll
+  ? slugs
+  : slugs.filter(({ dir }) => !existsSync(join(previewDir, dir, 'cover.png')));
+console.log(`[thumbs] ${targets.length} 个模板需要截图（共 ${slugs.length} 个）`);
+
 console.log('[thumbs] 启动 astro dev…');
 const server = spawn('npx', ['astro', 'dev', '--port', String(PORT)], {
   cwd: root,
@@ -53,7 +60,7 @@ try {
   const browser = await chromium.launch();
   const page = await browser.newPage({ viewport: { width: 1200, height: 750 } });
 
-  for (const { dir, slug } of slugs) {
+  for (const { dir, slug } of targets) {
     await page.goto(`${BASE}/preview/${slug}/index.html`, { waitUntil: 'networkidle' });
     await page.waitForTimeout(600); // 等动效进入稳定帧
     await page.screenshot({ path: join(previewDir, dir, 'cover.png') });

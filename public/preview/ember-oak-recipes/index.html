@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ember &amp; Oak — Seasonal Recipes, Honest Cooking</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site-header" id="siteHeader">
+  <div class="header-inner">
+    <a class="brand" href="#top">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="30" height="30"><circle cx="16" cy="16" r="14" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M16 8c3 3.4 5 6 5 9a5 5 0 0 1-10 0c0-3 2-5.6 5-9z" fill="currentColor"/></svg>
+      </span>
+      <span class="brand-name">Ember <em>&amp;</em> Oak</span>
+    </a>
+    <nav class="main-nav" aria-label="Main">
+      <a href="#recipes">Recipes</a>
+      <a href="#converter">Converter</a>
+      <a href="#season">In Season</a>
+    </nav>
+    <button class="nav-cta" id="navRandom">Surprise Me</button>
+    <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ============ HERO ============ -->
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="eyebrow"><span class="eyebrow-dot"></span>The Late Autumn Issue · No. 14</p>
+      <h1>Cook with the season,<br><em>not against it.</em></h1>
+      <p class="hero-lede">Slow-tested recipes from a small kitchen in the Hudson Valley — every dish built around what the farm stand actually has this week.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#recipes">Browse 8 Recipes</a>
+        <a class="btn btn-ghost" href="#converter">Unit Converter</a>
+      </div>
+      <dl class="hero-stats">
+        <div><dt id="statRecipes">0</dt><dd>tested recipes</dd></div>
+        <div><dt id="statHours">0</dt><dd>kitchen hours</dd></div>
+        <div><dt id="statReaders">0</dt><dd>weekly readers</dd></div>
+      </dl>
+    </div>
+
+    <div class="hero-scene" aria-hidden="true">
+      <div class="scene-tablecloth"></div>
+      <!-- big plate: pasta -->
+      <div class="plate plate-main">
+        <div class="steam"><i></i><i></i><i></i></div>
+        <div class="plate-rim"></div>
+        <div class="plate-food">🍝</div>
+        <div class="plate-garnish g1">🌿</div>
+      </div>
+      <!-- small plate: pie -->
+      <div class="plate plate-side">
+        <div class="plate-rim"></div>
+        <div class="plate-food small">🥧</div>
+      </div>
+      <!-- cup -->
+      <div class="cup">
+        <div class="cup-steam"><i></i><i></i></div>
+        <div class="cup-body"></div>
+        <div class="cup-handle"></div>
+      </div>
+      <div class="floating-herb h1">🍂</div>
+      <div class="floating-herb h2">🌾</div>
+      <div class="floating-herb h3">🍁</div>
+    </div>
+  </section>
+
+  <!-- ============ SEASON MARQUEE ============ -->
+  <div class="marquee" id="season" aria-label="In season now">
+    <div class="marquee-track" id="marqueeTrack">
+      <span>🍎 Heirloom Apples</span><span>🎃 Sugar Pumpkin</span><span>🍄 Maitake Mushrooms</span><span>🥬 Lacinato Kale</span><span>🍐 Bosc Pears</span><span>🌰 Chestnuts</span><span>🍇 Concord Grapes</span><span>🥕 Rainbow Carrots</span><span>🧅 Cipollini Onions</span><span>🍠 Garnet Yams</span>
+    </div>
+  </div>
+
+  <!-- ============ RECIPES ============ -->
+  <section class="recipes-section" id="recipes">
+    <div class="section-head">
+      <h2>This week's table</h2>
+      <p>Eight dishes we cooked to death so you don't have to. Filter by craving, diet, or how much patience you have tonight.</p>
+    </div>
+
+    <div class="filter-bar" role="region" aria-label="Recipe filters">
+      <div class="filter-group" data-filter-group="cuisine">
+        <span class="filter-label">Cuisine</span>
+        <div class="chips" id="cuisineChips"></div>
+      </div>
+      <div class="filter-group" data-filter-group="diet">
+        <span class="filter-label">Diet</span>
+        <div class="chips" id="dietChips"></div>
+      </div>
+      <div class="filter-group" data-filter-group="time">
+        <span class="filter-label">Time</span>
+        <div class="chips" id="timeChips"></div>
+      </div>
+      <button class="filter-reset" id="filterReset">Clear all</button>
+    </div>
+
+    <p class="result-count" id="resultCount" aria-live="polite"></p>
+    <div class="recipe-grid" id="recipeGrid"></div>
+    <div class="empty-state" id="emptyState" hidden>
+      <div class="empty-plate"><div class="plate-rim"></div><span>🍽️</span></div>
+      <h3>Nothing on this plate</h3>
+      <p>No recipe matches that combination — try loosening a filter or two.</p>
+      <button class="btn btn-primary" id="emptyReset">Reset filters</button>
+    </div>
+  </section>
+
+  <!-- ============ UNIT CONVERTER ============ -->
+  <section class="converter-section" id="converter">
+    <div class="converter-card">
+      <div class="converter-copy">
+        <p class="eyebrow light"><span class="eyebrow-dot"></span>Kitchen math, solved</p>
+        <h2>The cup-to-gram peace treaty</h2>
+        <p>Baking hates guesswork. Pick an ingredient, type an amount, and convert between cups, grams, milliliters, ounces and tablespoons — density-adjusted, because a cup of flour is not a cup of honey.</p>
+        <ul class="converter-notes">
+          <li>Density-aware for flour, sugar, butter, honey &amp; milk</li>
+          <li>US cup = 236.6 ml, the one true cup</li>
+          <li>Rounds to sensible kitchen precision</li>
+        </ul>
+      </div>
+      <div class="converter-widget" role="region" aria-label="Measurement converter">
+        <label class="conv-row">
+          <span>Amount</span>
+          <input type="number" id="convAmount" value="1" min="0" step="0.25" inputmode="decimal">
+        </label>
+        <label class="conv-row">
+          <span>Ingredient</span>
+          <select id="convIngredient">
+            <option value="water" selected>Water / stock</option>
+            <option value="flour">All-purpose flour</option>
+            <option value="sugar">Granulated sugar</option>
+            <option value="butter">Butter</option>
+            <option value="honey">Honey</option>
+            <option value="milk">Milk</option>
+          </select>
+        </label>
+        <div class="conv-fromto">
+          <label class="conv-row">
+            <span>From</span>
+            <select id="convFrom">
+              <option value="cups" selected>cups</option>
+              <option value="tbsp">tablespoons</option>
+              <option value="ml">milliliters</option>
+              <option value="g">grams</option>
+              <option value="oz">ounces</option>
+            </select>
+          </label>
+          <button class="conv-swap" id="convSwap" aria-label="Swap units">⇄</button>
+          <label class="conv-row">
+            <span>To</span>
+            <select id="convTo">
+              <option value="g" selected>grams</option>
+              <option value="cups">cups</option>
+              <option value="tbsp">tablespoons</option>
+              <option value="ml">milliliters</option>
+              <option value="oz">ounces</option>
+            </select>
+          </label>
+        </div>
+        <output class="conv-result" id="convResult" aria-live="polite">236.6 g</output>
+        <p class="conv-hint" id="convHint"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ NEWSLETTER / FOOTER ============ -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span class="brand-name light">Ember <em>&amp;</em> Oak</span>
+        <p>One seasonal recipe letter, every Sunday morning. No ads, no ninety-photo life story before the ingredients.</p>
+      </div>
+      <form class="subscribe-form" id="subscribeForm" novalidate>
+        <label for="subEmail">Get the Sunday letter</label>
+        <div class="subscribe-row">
+          <input type="email" id="subEmail" placeholder="you@example.com" required>
+          <button class="btn btn-primary" type="submit">Subscribe</button>
+        </div>
+        <p class="subscribe-msg" id="subscribeMsg" aria-live="polite"></p>
+      </form>
+    </div>
+    <p class="footer-fine">© 2026 Ember &amp; Oak Kitchen. All illustrations drawn with CSS and a little love.</p>
+  </footer>
+</main>
+
+<!-- ============ RECIPE MODAL ============ -->
+<div class="modal-backdrop" id="modalBackdrop" hidden>
+  <div class="recipe-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <button class="modal-close" id="modalClose" aria-label="Close recipe">×</button>
+    <div class="modal-body" id="modalBody"><!-- rendered by JS --></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="app.js"></script>
+</body>
+</html>

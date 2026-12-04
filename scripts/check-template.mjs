@@ -1,0 +1,69 @@
+#!/usr/bin/env node
+// 静态模板自检：console 报错 / JS 异常 / 1280 与 375 两档横向溢出 / 外链资源检查
+// 用法: node scripts/check-template.mjs <slug> [<slug>...]
+import { readdirSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+import { chromium } from 'playwright';
+
+const root = fileURLToPath(new URL('..', import.meta.url));
+const slugs = process.argv.slice(2);
+if (!slugs.length) {
+  console.error('用法: node scripts/check-template.mjs <slug>...');
+  process.exit(2);
+}
+
+const browser = await chromium.launch();
+let fail = 0;
+
+for (const slug of slugs) {
+  const dir = join(root, 'public', 'preview', slug);
+  const problems = [];
+  const report = [];
+
+  // --- 静态外链检查：除 fonts.googleapis.com / fonts.gstatic.com 外不允许任何 http(s) 资源 ---
+  for (const f of readdirSync(dir)) {
+    if (!/\.(html|css|js)$/.test(f)) continue;
+    const src = readFileSync(join(dir, f), 'utf8');
+    const urls = src.match(/https?:\/\/[^\s"'<>)\]]+/g) ?? [];
+    for (const u of urls) {
+      if (!/fonts\.(googleapis|gstatic)\.com|w3\.org/.test(u)) {
+        problems.push(`${f}: 外链资源 ${u.slice(0, 90)}`);
+      }
+    }
+    // 中文残留检查（英文模板应全英文；>20 个汉字视为问题）
+    const zh = (src.match(/[一-鿿]/g) ?? []).length;
+    if (zh > 20) problems.push(`${f}: 含 ${zh} 个汉字（英文模板应全英文文案）`);
+  }
+
+  // --- 浏览器检查 ---
+  const page = await browser.newPage();
+  const errors = [];
+  page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
+  page.on('pageerror', (e) => errors.push(`pageerror: ${e.message}`));
+
+  for (const vp of [{ width: 1280, height: 800 }, { width: 375, height: 812 }]) {
+    await page.setViewportSize(vp);
+    await page.goto(pathToFileURL(join(dir, 'index.html')).href, { waitUntil: 'networkidle' });
+    await page.waitForTimeout(1200);
+    const overflow = await page.evaluate(
+      () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+    );
+    if (overflow > 1) problems.push(`${vp.width}px 宽横向溢出 ${overflow}px`);
+    const bodyH = await page.evaluate(() => document.body.scrollHeight);
+    report.push(`${vp.width}px ok, height=${bodyH}`);
+  }
+
+  if (errors.length) problems.push(`console/JS 报错:\n    ${[...new Set(errors)].slice(0, 5).join('\n    ')}`);
+  await page.close();
+
+  if (problems.length) {
+    fail++;
+    console.log(`✗ ${slug}\n  - ${problems.join('\n  - ')}`);
+  } else {
+    console.log(`✓ ${slug} (${report.join(' / ')})`);
+  }
+}
+
+await browser.close();
+process.exit(fail ? 1 : 0);

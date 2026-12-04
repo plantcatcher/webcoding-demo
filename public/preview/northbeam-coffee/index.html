@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Northbeam — Small-Batch Coffee Roasters</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="topbar">Free shipping over $50 · Roasted every Tuesday &amp; Friday</div>
+
+<header class="nav" id="nav">
+  <a class="nav-brand" href="#top">
+    <svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><path d="M6 26 L16 5 L26 26" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><circle cx="16" cy="18" r="3.2" fill="#b8763f" stroke="none"/></svg>
+    Northbeam<span>Roasters</span>
+  </a>
+  <nav class="nav-links" aria-label="Main">
+    <a href="#roast">Roast Explorer</a>
+    <a href="#brew">Brew Guide</a>
+    <a href="#beans">Our Beans</a>
+    <a href="#subscribe-plan">Subscription</a>
+  </nav>
+  <button class="cart-btn" id="cartOpen" aria-label="Open cart">
+    Cart
+    <span class="cart-count" id="cartCount">0</span>
+  </button>
+</header>
+
+<main id="top">
+
+  <!-- ============ HERO ============ -->
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="kicker">Small-batch · Portland, Oregon</p>
+      <h1>Coffee roasted<br><em>by feel,</em> not<br>by clock.</h1>
+      <p class="hero-sub">We buy from twelve family farms across three continents, roast in 15-kilo batches, and ship within 48 hours of the drum. Nothing sits on a shelf.</p>
+      <div class="hero-actions">
+        <a class="btn btn-dark" href="#beans">Shop the beans</a>
+        <a class="btn btn-ghost" href="#brew">Learn to brew</a>
+      </div>
+      <div class="hero-stats">
+        <div><strong data-count="12">0</strong><span>farm partners</span></div>
+        <div><strong data-count="48">0</strong><span>hrs roast to ship</span></div>
+        <div><strong data-count="92">0</strong><span>avg cup score</span></div>
+      </div>
+    </div>
+
+    <!-- CSS pour-over illustration -->
+    <div class="hero-art" aria-hidden="true">
+      <div class="pourover">
+        <div class="kettle">
+          <div class="kettle-body"></div>
+          <div class="kettle-spout"></div>
+          <div class="kettle-handle"></div>
+        </div>
+        <div class="stream"></div>
+        <div class="dripper">
+          <div class="cone"></div>
+          <div class="bloom"></div>
+        </div>
+        <div class="carafe">
+          <div class="coffee-fill"></div>
+          <div class="carafe-glass"></div>
+        </div>
+        <div class="steam s1"></div>
+        <div class="steam s2"></div>
+        <div class="steam s3"></div>
+      </div>
+      <div class="hero-card">
+        <span class="dot"></span>
+        Roasting today — <b>Kirinyaga AA, Kenya</b>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ORIGIN MARQUEE ============ -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span>Ethiopia · Yirgacheffe</span><span>Kenya · Kirinyaga</span><span>Colombia · Huila</span><span>Guatemala · Antigua</span><span>Indonesia · Sumatra</span><span>Brazil · Cerrado</span><span>Ethiopia · Yirgacheffe</span><span>Kenya · Kirinyaga</span><span>Colombia · Huila</span><span>Guatemala · Antigua</span><span>Indonesia · Sumatra</span><span>Brazil · Cerrado</span>
+    </div>
+  </div>
+
+  <!-- ============ ROAST EXPLORER ============ -->
+  <section class="roast" id="roast">
+    <div class="section-head reveal">
+      <p class="kicker copper">Interactive</p>
+      <h2>The Roast Explorer</h2>
+      <p class="section-sub">Drag the dial from light to dark and watch what happens to the bean — its color, its shine, and everything in the cup.</p>
+    </div>
+
+    <div class="roast-stage reveal">
+      <div class="bean-visual">
+        <svg class="bean-svg" viewBox="0 0 300 300" role="img" aria-label="Coffee bean that changes color with roast level">
+          <defs>
+            <radialGradient id="beanGrad" cx="38%" cy="32%" r="80%">
+              <stop id="beanStop1" offset="0%" stop-color="#c98d54"/>
+              <stop id="beanStop2" offset="100%" stop-color="#9c6233"/>
+            </radialGradient>
+          </defs>
+          <ellipse class="bean-shadow" cx="150" cy="238" rx="92" ry="14"/>
+          <g class="bean-body">
+            <ellipse id="beanMain" cx="150" cy="150" rx="102" ry="86" fill="url(#beanGrad)"/>
+            <path id="beanCrease" d="M150 68 C 128 110, 172 150, 150 232 C 138 190, 162 130, 150 68 Z" fill="#5f3a1c" opacity="0.9"/>
+            <ellipse id="beanSheen" cx="112" cy="112" rx="44" ry="26" fill="#ffffff" opacity="0.10" transform="rotate(-24 112 112)"/>
+            <ellipse id="beanOil" cx="186" cy="188" rx="36" ry="20" fill="#2e1808" opacity="0" transform="rotate(-20 186 188)"/>
+          </g>
+        </svg>
+        <div class="roast-label" id="roastLabel">Light Roast</div>
+      </div>
+
+      <div class="roast-panel">
+        <div class="roast-slider-row">
+          <span class="roast-end">Light</span>
+          <input type="range" id="roastSlider" min="0" max="100" value="18" aria-label="Roast level, light to dark">
+          <span class="roast-end">Dark</span>
+        </div>
+
+        <div class="roast-meters">
+          <div class="meter">
+            <div class="meter-head"><span>Caffeine</span><b id="mCaffeineVal">High</b></div>
+            <div class="meter-track"><div class="meter-fill" id="mCaffeine"></div></div>
+          </div>
+          <div class="meter">
+            <div class="meter-head"><span>Acidity</span><b id="mAcidityVal">Bright</b></div>
+            <div class="meter-track"><div class="meter-fill" id="mAcidity"></div></div>
+          </div>
+          <div class="meter">
+            <div class="meter-head"><span>Body</span><b id="mBodyVal">Delicate</b></div>
+            <div class="meter-track"><div class="meter-fill" id="mBody"></div></div>
+          </div>
+        </div>
+
+        <div class="roast-notes">
+          <h3>Flavor notes</h3>
+          <div class="note-chips" id="noteChips"></div>
+        </div>
+        <p class="roast-fact" id="roastFact"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ BREW CALCULATOR ============ -->
+  <section class="brew" id="brew">
+    <div class="section-head reveal">
+      <p class="kicker copper">Interactive</p>
+      <h2>The Ratio Calculator</h2>
+      <p class="section-sub">Pick a method, set your dose — we do the math and fill the cup.</p>
+    </div>
+
+    <div class="brew-grid reveal">
+      <div class="brew-controls">
+        <div class="brew-methods" role="tablist" aria-label="Brew method">
+          <button class="method active" data-method="v60" role="tab" aria-selected="true">Pour Over</button>
+          <button class="method" data-method="press" role="tab" aria-selected="false">French Press</button>
+          <button class="method" data-method="espresso" role="tab" aria-selected="false">Espresso</button>
+        </div>
+
+        <div class="brew-field">
+          <label for="dose">Coffee dose — <output id="doseOut" for="dose">20 g</output></label>
+          <input type="range" id="dose" min="10" max="60" value="20">
+          <div class="field-scale"><span>10 g</span><span>60 g</span></div>
+        </div>
+
+        <div class="brew-readout">
+          <div class="readout-row"><span>Ratio</span><b id="rRatio">1 : 16</b></div>
+          <div class="readout-row"><span>Water</span><b id="rWater">320 ml</b></div>
+          <div class="readout-row"><span>Brew time</span><b id="rTime">2:30 – 3:00</b></div>
+          <div class="readout-row"><span>Grind</span><b id="rGrind">Medium-fine</b></div>
+        </div>
+        <p class="brew-tip" id="brewTip">Bloom with 50 g of water for 30 seconds, then pour in slow spirals.</p>
+      </div>
+
+      <div class="cup-visual" aria-hidden="true">
+        <div class="cup">
+          <div class="cup-liquid" id="cupLiquid"><div class="cup-foam"></div></div>
+          <div class="cup-glass"></div>
+          <div class="cup-handle"></div>
+        </div>
+        <div class="cup-saucer"></div>
+        <div class="cup-caption"><b id="cupMl">320</b> ml in the cup</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ BEANS SHOP ============ -->
+  <section class="beans" id="beans">
+    <div class="section-head reveal">
+      <p class="kicker copper">The shelf</p>
+      <h2>Single Origins &amp; Blends</h2>
+      <p class="section-sub">Every bag stamped with its roast date. Filter by what you like to taste.</p>
+    </div>
+
+    <div class="bean-filters reveal" id="beanFilters" role="group" aria-label="Filter beans by flavor">
+      <button class="chip active" data-filter="all">All</button>
+      <button class="chip" data-filter="fruity">Fruity</button>
+      <button class="chip" data-filter="chocolate">Chocolate</button>
+      <button class="chip" data-filter="floral">Floral</button>
+      <button class="chip" data-filter="nutty">Nutty</button>
+    </div>
+
+    <div class="bean-grid" id="beanGrid"></div>
+  </section>
+
+  <!-- ============ SUBSCRIPTION BUILDER ============ -->
+  <section class="sub" id="subscribe-plan">
+  <div class="sub-inner reveal">
+    <div class="sub-copy">
+      <p class="kicker copper">Never run dry</p>
+      <h2>Build your subscription</h2>
+      <p class="section-sub">Roaster's choice or lock in a favorite. Pause, skip or cancel whenever — no emails to write, no guilt trips.</p>
+      <ul class="sub-perks">
+        <li><b>15% off</b> every bag, always</li>
+        <li>Roasted to order, shipped the same day</li>
+        <li>First box includes a brew log notebook</li>
+      </ul>
+    </div>
+
+    <div class="sub-builder">
+      <div class="builder-block">
+        <h3>How often?</h3>
+        <div class="opt-row" id="optFreq">
+          <button class="opt active" data-value="1" data-mult="1">Every week</button>
+          <button class="opt" data-value="2" data-mult="1">Every 2 weeks</button>
+          <button class="opt" data-value="4" data-mult="1">Every 4 weeks</button>
+        </div>
+      </div>
+      <div class="builder-block">
+        <h3>How much?</h3>
+        <div class="opt-row" id="optSize">
+          <button class="opt" data-value="250" data-mult="1">250 g · 12 cups</button>
+          <button class="opt active" data-value="500" data-mult="1.8">500 g · 24 cups</button>
+          <button class="opt" data-value="1000" data-mult="3.2">1 kg · 48 cups</button>
+        </div>
+      </div>
+      <div class="builder-block">
+        <h3>How should we grind it?</h3>
+        <div class="opt-row" id="optGrind">
+          <button class="opt active" data-value="Whole bean">Whole bean</button>
+          <button class="opt" data-value="Filter">Filter</button>
+          <button class="opt" data-value="Espresso">Espresso</button>
+          <button class="opt" data-value="French press">French press</button>
+        </div>
+      </div>
+
+      <div class="builder-total">
+        <div>
+          <span class="total-label">Per delivery, after 15% off</span>
+          <div class="total-price"><b id="subPrice">$25.07</b></div>
+          <span class="total-note" id="subNote">500 g, whole bean — every week</span>
+        </div>
+        <button class="btn btn-dark" id="subAdd">Add plan to cart</button>
+      </div>
+    </div>
+  </div>
+  </section>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">Northbeam<span>Roasters</span></div>
+        <p>Roasting in Portland since 2016.<br>919 NW Flanders St — come watch the drum.</p>
+      </div>
+      <div>
+        <h4>Visit</h4>
+        <p>Tue – Sun, 7 am – 4 pm<br>Cupping every Saturday, 10 am</p>
+      </div>
+      <div>
+        <h4>Write</h4>
+        <p>hello@northbeam.coffee<br>Wholesale inquiries welcome</p>
+      </div>
+    </div>
+    <div class="footer-line">© 2026 Northbeam Roasters. Roast well, drink slowly.</div>
+  </footer>
+
+</main>
+
+<!-- ============ CART DRAWER ============ -->
+<div class="overlay" id="overlay"></div>
+<aside class="cart-drawer" id="cartDrawer" aria-label="Shopping cart" aria-hidden="true">
+  <div class="cart-head">
+    <h3>Your cart <span id="cartHeadCount"></span></h3>
+    <button class="icon-btn" id="cartClose" aria-label="Close cart">×</button>
+  </div>
+  <div class="ship-progress">
+    <div class="ship-bar"><div class="ship-fill" id="shipFill"></div></div>
+    <p id="shipMsg">You're $50.00 away from free shipping</p>
+  </div>
+  <div class="cart-items" id="cartItems"></div>
+  <div class="cart-foot">
+    <div class="cart-subtotal"><span>Subtotal</span><b id="cartTotal">$0.00</b></div>
+    <button class="btn btn-dark btn-wide" id="checkoutBtn">Checkout</button>
+  </div>
+</aside>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script src="app.js"></script>
+</body>
+</html>

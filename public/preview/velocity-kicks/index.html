@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VELOCITY — Sneakers &amp; Streetwear</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- hype ticker -->
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track">
+    <span>DROP 07 LIVE FRIDAY</span><span>FREE SHIPPING OVER $150</span><span>CODE VOLT10 = 10% OFF</span><span>NO RESTOCKS. EVER.</span>
+    <span>DROP 07 LIVE FRIDAY</span><span>FREE SHIPPING OVER $150</span><span>CODE VOLT10 = 10% OFF</span><span>NO RESTOCKS. EVER.</span>
+  </div>
+</div>
+
+<header class="nav">
+  <a class="brand" href="#top">VELOCITY<span>®</span></a>
+  <nav class="nav-links" aria-label="Main">
+    <a href="#shop">Shop</a>
+    <a href="#drop">Drop 07</a>
+    <a href="#lookbook">Lookbook</a>
+  </nav>
+  <button class="cart-btn" id="cartOpen" aria-label="Open cart">
+    Cart <span class="cart-count" id="cartCount">0</span>
+  </button>
+</header>
+
+<main id="top">
+
+  <!-- ============ HERO / DROP COUNTDOWN ============ -->
+  <section class="hero" id="drop">
+    <div class="hero-grid-bg" aria-hidden="true"></div>
+    <div class="hero-copy">
+      <div class="drop-tag"><span class="live-dot"></span> DROP 07 — LIMITED TO 500 PAIRS</div>
+      <h1 class="hero-title">VOLTRUNNER<br><em>"ACID RAIN"</em></h1>
+      <p class="hero-sub">The silhouette that sold out in 11 minutes is back — one time only, in the colorway the group chat voted for. When it's gone, it's gone.</p>
+
+      <div class="countdown" id="countdown" role="timer" aria-label="Drop countdown">
+        <div class="cd-cell"><b id="cdD">0</b><span>days</span></div>
+        <div class="cd-sep">:</div>
+        <div class="cd-cell"><b id="cdH">0</b><span>hrs</span></div>
+        <div class="cd-sep">:</div>
+        <div class="cd-cell"><b id="cdM">0</b><span>min</span></div>
+        <div class="cd-sep">:</div>
+        <div class="cd-cell"><b id="cdS">0</b><span>sec</span></div>
+      </div>
+
+      <div class="hero-actions">
+        <a class="btn btn-volt" href="#shop">Shop the drop</a>
+        <button class="btn btn-outline" id="notifyBtn">Notify me</button>
+      </div>
+    </div>
+
+    <div class="hero-art" aria-hidden="true">
+      <div class="hero-sticker s-new">NEW<br>COLORWAY</div>
+      <div class="hero-sticker s-price">$185</div>
+      <div class="hero-shoe" id="heroShoe"></div>
+      <div class="hero-shadow"></div>
+    </div>
+  </section>
+
+  <!-- ============ MARQUEE DIVIDER ============ -->
+  <div class="bigmarquee-wrap">
+  <div class="bigmarquee" aria-hidden="true">
+    <div class="bigmarquee-track">
+      <span>RUN THE CITY</span><span>★</span><span>WEAR IT LOUD</span><span>★</span><span>RUN THE CITY</span><span>★</span><span>WEAR IT LOUD</span><span>★</span>
+    </div>
+  </div>
+  </div>
+
+  <!-- ============ SHOP ============ -->
+  <section class="shop" id="shop">
+    <div class="shop-head">
+      <h2>THE SHELF<span class="volt-dot">.</span></h2>
+      <div class="shop-controls">
+        <div class="filter-chips" id="brandFilters" role="group" aria-label="Filter by brand">
+          <button class="fchip active" data-brand="all">All</button>
+          <button class="fchip" data-brand="Voltaic">Voltaic</button>
+          <button class="fchip" data-brand="Apex Union">Apex Union</button>
+          <button class="fchip" data-brand="Northline">Northline</button>
+        </div>
+        <select id="sortSelect" aria-label="Sort products">
+          <option value="featured">Featured</option>
+          <option value="low">Price: low to high</option>
+          <option value="high">Price: high to low</option>
+        </select>
+      </div>
+    </div>
+    <div class="product-grid" id="productGrid"></div>
+    <p class="shop-empty" id="shopEmpty" hidden>No pairs match that filter. Try another brand.</p>
+  </section>
+
+  <!-- ============ LOOKBOOK ============ -->
+  <section class="lookbook" id="lookbook">
+    <h2>LOOKBOOK<span class="volt-dot">.</span> <span class="look-sub">drag / scroll sideways</span></h2>
+    <div class="look-strip" id="lookStrip">
+      <figure class="look-card lc-1"><figcaption>01 — COURT SIDE</figcaption></figure>
+      <figure class="look-card lc-2"><figcaption>02 — NIGHT SHIFT</figcaption></figure>
+      <figure class="look-card lc-3"><figcaption>03 — CONCRETE</figcaption></figure>
+      <figure class="look-card lc-4"><figcaption>04 — ACID TEST</figcaption></figure>
+      <figure class="look-card lc-5"><figcaption>05 — BASELINE</figcaption></figure>
+    </div>
+  </section>
+
+  <!-- ============ MANIFESTO ============ -->
+  <section class="manifesto">
+    <p class="manifesto-line">BUILT IN SMALL BATCHES<span class="volt-dot">.</span><br>
+    SOLD WITHOUT APOLOGY<span class="volt-dot">.</span><br>
+    WORN UNTIL THE SOLES GIVE OUT<span class="volt-dot">.</span></p>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">VELOCITY<span>®</span></div>
+        <p>Independent since 2019.<br>Made in small batches, numbered by hand.</p>
+      </div>
+      <div>
+        <h4>Studio</h4>
+        <p>44 Mercer Alley, Brooklyn NY<br>Open Thu – Sun, noon – 7 pm</p>
+      </div>
+      <div>
+        <h4>Fine print</h4>
+        <p>No restocks on numbered drops.<br>Returns within 14 days, unworn.</p>
+      </div>
+    </div>
+    <div class="footer-line">© 2026 Velocity Footwear Co. — Run the city.</div>
+  </footer>
+
+</main>
+
+<!-- ============ QUICK VIEW MODAL ============ -->
+<div class="overlay" id="overlay"></div>
+<div class="qv-modal" id="qvModal" role="dialog" aria-modal="true" aria-hidden="true">
+  <button class="qv-close" id="qvClose" aria-label="Close quick view">×</button>
+  <div class="qv-visual" id="qvVisual"></div>
+  <div class="qv-info">
+    <div class="qv-brand" id="qvBrand"></div>
+    <h3 class="qv-name" id="qvName"></h3>
+    <div class="qv-price" id="qvPrice"></div>
+    <p class="qv-desc" id="qvDesc"></p>
+
+    <div class="qv-block">
+      <div class="qv-label">Colorway — <b id="qvColorName"></b></div>
+      <div class="qv-swatches" id="qvSwatches"></div>
+    </div>
+
+    <div class="qv-block">
+      <div class="qv-label">Size (US) — <b id="qvSizeHint">pick one</b></div>
+      <div class="size-grid" id="qvSizes"></div>
+    </div>
+
+    <div class="qv-actions">
+      <div class="stepper">
+        <button id="qvDec" aria-label="Decrease quantity">−</button>
+        <span id="qvQty">1</span>
+        <button id="qvInc" aria-label="Increase quantity">+</button>
+      </div>
+      <button class="btn btn-volt btn-wide" id="qvAdd">Add to cart</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ CART DRAWER ============ -->
+<aside class="cart-drawer" id="cartDrawer" aria-label="Shopping cart" aria-hidden="true">
+  <div class="cart-head">
+    <h3>YOUR CART <span id="cartHeadCount"></span></h3>
+    <button class="icon-btn" id="cartClose" aria-label="Close cart">×</button>
+  </div>
+
+  <div class="ship-progress">
+    <div class="ship-bar"><div class="ship-fill" id="shipFill"></div></div>
+    <p id="shipMsg">$150.00 away from free shipping</p>
+  </div>
+
+  <div class="cart-items" id="cartItems"></div>
+
+  <div class="cart-foot">
+    <div class="promo-row">
+      <input type="text" id="promoInput" placeholder="Promo code" aria-label="Promo code">
+      <button class="btn btn-outline btn-sm" id="promoApply">Apply</button>
+    </div>
+    <p class="promo-msg" id="promoMsg"></p>
+    <div class="cart-lines">
+      <div class="cart-line"><span>Subtotal</span><b id="cartSubtotal">$0.00</b></div>
+      <div class="cart-line discount" id="discountRow" hidden><span>Discount (VOLT10)</span><b id="cartDiscount">−$0.00</b></div>
+      <div class="cart-line total"><span>Total</span><b id="cartTotal">$0.00</b></div>
+    </div>
+    <button class="btn btn-volt btn-wide" id="checkoutBtn">Checkout</button>
+  </div>
+</aside>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script src="app.js"></script>
+</body>
+</html>

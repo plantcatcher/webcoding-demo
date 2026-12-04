@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aurora Bank — Money, illuminated</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app-shell">
+
+  <!-- ============ SIDEBAR ============ -->
+  <aside class="sidebar" id="sidebar">
+    <div class="side-brand">
+      <svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true">
+        <defs><linearGradient id="logoGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#8b7cff"/><stop offset="1" stop-color="#38e0c8"/>
+        </linearGradient></defs>
+        <path d="M16 2c5 4 8 8 8 12.5A9.5 9.5 0 0 1 16 24a9.5 9.5 0 0 1-8-9.5C8 10 11 6 16 2z" fill="none" stroke="url(#logoGrad)" stroke-width="2.4"/>
+        <path d="M6 26c3-2.5 6.5-4 10-4s7 1.5 10 4" fill="none" stroke="url(#logoGrad)" stroke-width="2.4" stroke-linecap="round"/>
+      </svg>
+      <span>Aurora</span>
+    </div>
+    <nav class="side-nav" aria-label="Main">
+      <a href="#" class="active"><span class="nav-ico">◈</span>Overview</a>
+      <a href="#"><span class="nav-ico">⇄</span>Payments</a>
+      <a href="#"><span class="nav-ico">▦</span>Cards</a>
+      <a href="#"><span class="nav-ico">◔</span>Insights</a>
+      <a href="#"><span class="nav-ico">◎</span>Goals</a>
+    </nav>
+    <div class="side-card">
+      <p class="side-card-title">Aurora One</p>
+      <p class="side-card-copy">Earn 2.4% APY on every dollar — no lockups, no fine print.</p>
+      <button class="side-card-btn" type="button">Learn more</button>
+    </div>
+    <div class="side-user">
+      <span class="avatar" style="--av:#8b7cff">MK</span>
+      <div>
+        <p class="user-name">Maya Kessler</p>
+        <p class="user-tier">Premium member</p>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ============ MAIN ============ -->
+  <div class="main-area">
+    <header class="topbar">
+      <button class="hamburger" id="hamburger" aria-label="Open navigation"><span></span><span></span><span></span></button>
+      <div class="topbar-greeting">
+        <h1 id="greeting">Good evening, Maya</h1>
+        <p id="todayLine">Thursday, December 4 · all systems normal</p>
+      </div>
+      <div class="topbar-actions">
+        <div class="search-wrap">
+          <input type="search" id="txSearch" placeholder="Search transactions…" aria-label="Search transactions">
+        </div>
+        <button class="btn-primary" id="openTransfer">+ Send money</button>
+      </div>
+    </header>
+
+    <main class="dashboard">
+
+      <!-- balance + quick actions -->
+      <section class="panel balance-panel">
+        <div class="balance-head">
+          <p class="panel-label">Total balance</p>
+          <button class="eye-toggle" id="eyeToggle" aria-label="Hide balance">👁</button>
+        </div>
+        <p class="balance-amount" id="balanceAmount">$0.00</p>
+        <p class="balance-delta"><span class="delta-up">▲ +$412.80</span> this month · 2 accounts</p>
+        <div class="quick-actions">
+          <button class="qa-btn" data-qa="send"><span>⇄</span>Send</button>
+          <button class="qa-btn" data-qa="topup"><span>↓</span>Top up</button>
+          <button class="qa-btn" data-qa="freeze"><span>❄</span>Freeze card</button>
+        </div>
+        <!-- credit card visual -->
+        <div class="cc-scene">
+          <div class="credit-card" id="creditCard">
+            <div class="cc-shine"></div>
+            <div class="cc-top">
+              <span class="cc-brand">Aurora</span>
+              <span class="cc-frozen-tag" id="ccFrozenTag" hidden>FROZEN</span>
+            </div>
+            <div class="cc-chip">
+              <svg width="34" height="24" viewBox="0 0 34 24"><rect x="1" y="1" width="32" height="22" rx="4" fill="none" stroke="#d9c98a" stroke-width="1.6"/><path d="M1 9h10M23 9h10M1 15h10M23 15h10M12 1v22M22 1v22" stroke="#d9c98a" stroke-width="1.2"/></svg>
+              <span class="cc-wave">)))</span>
+            </div>
+            <p class="cc-number">5312&nbsp;&nbsp;••••&nbsp;&nbsp;••••&nbsp;&nbsp;7246</p>
+            <div class="cc-bottom">
+              <span>MAYA KESSLER</span><span>09/29</span>
+            </div>
+          </div>
+          <div class="cc-controls">
+            <label class="freeze-toggle">
+              <input type="checkbox" id="freezeToggle">
+              <span class="ft-track"><span class="ft-thumb"></span></span>
+              <span class="ft-label" id="freezeLabel">Card active</span>
+            </label>
+            <p class="cc-hint" id="ccHint">Freeze instantly if the card leaves your sight.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- spending donut -->
+      <section class="panel donut-panel">
+        <div class="panel-head">
+          <p class="panel-label">Spending this month</p>
+          <span class="panel-tag">November</span>
+        </div>
+        <div class="donut-flex">
+          <div class="donut-wrap">
+            <svg viewBox="0 0 160 160" id="donutSvg" role="img" aria-label="Spending by category"></svg>
+            <div class="donut-center">
+              <p class="donut-total" id="donutTotal">$0</p>
+              <p class="donut-sub">spent</p>
+            </div>
+          </div>
+          <ul class="donut-legend" id="donutLegend"></ul>
+        </div>
+      </section>
+
+      <!-- weekly insights bars -->
+      <section class="panel chart-panel">
+        <div class="panel-head">
+          <p class="panel-label">Weekly spending</p>
+          <span class="panel-tag mono" id="chartTotal"></span>
+        </div>
+        <div class="bar-chart" id="barChart"></div>
+        <div class="chart-tip" id="chartTip" hidden></div>
+      </section>
+
+      <!-- savings goals -->
+      <section class="panel goals-panel">
+        <div class="panel-head">
+          <p class="panel-label">Savings goals</p>
+          <button class="mini-btn" id="addSavings">+ $25</button>
+        </div>
+        <div class="goals-list" id="goalsList"></div>
+      </section>
+
+      <!-- transactions -->
+      <section class="panel tx-panel">
+        <div class="panel-head">
+          <p class="panel-label">Transactions</p>
+          <span class="panel-tag mono" id="txCount"></span>
+        </div>
+        <div class="tx-chips" id="txChips"></div>
+        <ul class="tx-list" id="txList"></ul>
+        <div class="tx-empty" id="txEmpty" hidden>
+          <p class="tx-empty-ico">◌</p>
+          <p>No transactions match — try another search or filter.</p>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<!-- ============ TRANSFER FLOW ============ -->
+<div class="sheet-backdrop" id="sheetBackdrop" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <div class="sheet-head">
+      <h2 id="sheetTitle">Send money</h2>
+      <button class="sheet-close" id="sheetClose" aria-label="Close">×</button>
+    </div>
+    <ol class="sheet-progress" id="sheetProgress">
+      <li class="active" data-pip="1"><i></i>Amount</li>
+      <li data-pip="2"><i></i>Recipient</li>
+      <li data-pip="3"><i></i>Confirm</li>
+    </ol>
+
+    <!-- step 1: amount -->
+    <div class="sheet-step" data-step="1">
+      <label class="amount-label" for="amountInput">How much?</label>
+      <div class="amount-input-wrap">
+        <span class="amount-dollar">$</span>
+        <input id="amountInput" type="number" min="0.5" step="0.01" placeholder="0.00" inputmode="decimal">
+      </div>
+      <p class="amount-error" id="amountError" hidden></p>
+      <div class="amount-chips">
+        <button data-amt="10">$10</button>
+        <button data-amt="25">$25</button>
+        <button data-amt="50">$50</button>
+        <button data-amt="100">$100</button>
+      </div>
+      <button class="btn-primary sheet-next" id="toStep2" disabled>Continue →</button>
+    </div>
+
+    <!-- step 2: recipient -->
+    <div class="sheet-step" data-step="2" hidden>
+      <p class="amount-label">To whom?</p>
+      <div class="contact-grid" id="contactGrid"></div>
+      <div class="sheet-navrow">
+        <button class="btn-ghost" data-back="1">← Back</button>
+        <button class="btn-primary" id="toStep3" disabled>Review →</button>
+      </div>
+    </div>
+
+    <!-- step 3: confirm -->
+    <div class="sheet-step" data-step="3" hidden>
+      <div class="confirm-card" id="confirmCard"></div>
+      <div class="sheet-navrow">
+        <button class="btn-ghost" data-back="2">← Back</button>
+        <button class="btn-primary btn-send" id="confirmSend">Slide to feel good — Send</button>
+      </div>
+    </div>
+
+    <!-- success -->
+    <div class="sheet-step sheet-success" data-step="4" hidden>
+      <div class="success-ring">
+        <svg viewBox="0 0 72 72"><circle cx="36" cy="36" r="32" fill="none" stroke="currentColor" stroke-width="4" class="sr-circle"/><path d="M22 37l10 10 18-20" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" class="sr-check"/></svg>
+      </div>
+      <h3 id="successTitle">Sent!</h3>
+      <p id="successCopy"></p>
+      <button class="btn-primary" id="successDone">Done</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="app.js"></script>
+</body>
+</html>

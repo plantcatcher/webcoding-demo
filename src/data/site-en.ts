@@ -55,6 +55,26 @@ export interface ChangelogEntry {
 
 export const CHANGELOG_EN: ChangelogEntry[] = [
   {
+    version: 'v3.0.0',
+    date: '2026-12-04',
+    title: '112 templates: first all-English batch goes live',
+    summary:
+      'The first batch of 10 fully English templates — page copy, interactions and AI replication prompts all natively in English — picked by English-market search demand: a SaaS landing page, real estate, crypto & banking dashboards, a photographer portfolio, recipes, travel, fitness, coffee and a sneaker store.',
+    changes: [
+      { type: 'New', text: 'Teamflow SaaS landing: truly draggable kanban hero, live poll & checklist widgets, testimonial carousel' },
+      { type: 'New', text: 'Hearthside Realty listings: parametric SVG house illustrations, dual-thumb price slider, real-amortization mortgage calculator' },
+      { type: 'New', text: 'CryptoNexus terminal: crosshair interactive chart, drag-to-reorder watchlist, live price alerts' },
+      { type: 'New', text: 'Lumen & Lens photographer portfolio: morphing custom cursor, nine pure-CSS "photographs", EXIF lightbox drawer' },
+      { type: 'New', text: 'Ember & Oak recipe magazine: serving-size ingredient rescaling, cooking-mode step timers, density-aware unit converter' },
+      { type: 'New', text: 'Aurora Bank dashboard: three-step transfer flow with real balance state, freeze-card interaction, spending donut' },
+      { type: 'New', text: 'Wanderwise travel deals: two-way synced SVG world-map hotspots, trip-cost estimator, liquid-fill packing list' },
+      { type: 'New', text: 'Peakform gym booking: schedule grid with intensity conflict detection, BMR macro calculator, coach cards' },
+      { type: 'New', text: 'Northbeam coffee roasters: roast slider recoloring the bean live, pure-CSS pour-over animation, brew-ratio calculator' },
+      { type: 'New', text: 'Velocity sneaker store: parametric SVG shoe colorways, drop countdown, real stock states & promo codes' },
+      { type: 'Improved', text: 'Cover screenshot script now shoots incrementally — only templates missing a cover, with --all for a full re-shoot' },
+    ],
+  },
+  {
     version: 'v2.9.0',
     date: '2026-12-04',
     title: '102 templates: science, culture and operations scenarios filled in',

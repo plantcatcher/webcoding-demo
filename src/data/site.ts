@@ -55,6 +55,25 @@ export interface ChangelogEntry {
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    version: 'v3.0.0',
+    date: '2026-12-04',
+    title: '模板总数达 112 个，首批全英文模板上线',
+    summary: '首批 10 套全英文模板：页面文案、交互与 AI 复刻提示词均为英文原生，按英文市场搜索热度选题，覆盖 SaaS 落地页、房产、加密与银行仪表盘、摄影作品集、食谱、旅行、健身、咖啡与潮鞋电商。',
+    changes: [
+      { type: '新增', text: 'Teamflow 协作 SaaS 落地页：可真实拖拽的看板 Hero、实时投票与清单小组件、评价轮播' },
+      { type: '新增', text: 'Hearthside 房产挂牌站：参数化 SVG 房屋插画、双滑块价格筛选、真实摊销公式房贷计算器' },
+      { type: '新增', text: 'CryptoNexus 加密资产终端：十字光标交互图表、拖拽排序自选列表、价格告警实时触发' },
+      { type: '新增', text: 'Lumen & Lens 摄影作品集：变形自定义光标、九幅纯 CSS 「照片」、EXIF 灯箱抽屉' },
+      { type: '新增', text: 'Ember & Oak 食谱杂志：份量联动配料换算、烹饪模式步骤计时、密度感知单位转换器' },
+      { type: '新增', text: 'Aurora Bank 银行面板：三步转账真实扣款状态机、冻结卡片联动、支出环形图' },
+      { type: '新增', text: 'Wanderwise 旅行优惠站：SVG 世界地图热点双向联动、费用估算器、装箱液位清单' },
+      { type: '新增', text: 'Peakform 健身房预约：课表格子强度冲突检测、BMR 宏量营养素计算器、教练卡' },
+      { type: '新增', text: 'Northbeam 精品咖啡：烘焙度滑块实时改变咖啡豆色泽、纯 CSS 手冲动画、冲煮比例计算器' },
+      { type: '新增', text: 'Velocity 潮鞋电商：参数化 SVG 球鞋换色、发售倒计时、真实库存尺码网格与促销码' },
+      { type: '改进', text: '封面截图脚本改为增量拍摄：默认只补拍缺封面的模板，--all 可全量重拍' },
+    ],
+  },
+  {
     version: 'v2.9.0',
     date: '2026-12-04',
     title: '模板总数达 102 个，科普、文娱与运营场景再补齐',

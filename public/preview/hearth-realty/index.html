@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hearthside Realty · Homes worth coming home to</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="topnav" id="topnav">
+    <a class="brand" href="#">
+      <svg class="brand-mark" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+        <path d="M18 4 4 16h4v14h20V16h4L18 4z" fill="#1e3d2f"/>
+        <path d="M18 8.5 8.5 17v1.6L18 10.1l9.5 8.5V17L18 8.5z" fill="#c9a227"/>
+        <rect x="15.5" y="20" width="5" height="12" rx="1" fill="#c9a227"/>
+      </svg>
+      Hearthside<span>Realty</span>
+    </a>
+    <nav class="nav-links">
+      <a href="#listings">Listings</a>
+      <a href="#calculator">Mortgage</a>
+      <a href="#neighborhoods">Neighborhoods</a>
+      <a href="#agents">Agents</a>
+    </nav>
+    <div class="nav-right">
+      <button class="btn btn-gold btn-sm" id="navTour">Book a tour</button>
+      <button class="nav-burger" id="navBurger" aria-label="Menu">☰</button>
+    </div>
+  </header>
+
+  <div class="mnav" id="mnav">
+    <a href="#listings">Listings</a>
+    <a href="#calculator">Mortgage</a>
+    <a href="#neighborhoods">Neighborhoods</a>
+    <a href="#agents">Agents</a>
+    <button class="btn btn-gold" id="mnavTour">Book a tour</button>
+  </div>
+
+  <!-- ================= Hero ================= -->
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="hero-copy">
+        <p class="hero-kicker">Est. 1987 · Family-run brokerage</p>
+        <h1>Homes worth<br><em>coming home</em> to</h1>
+        <p class="hero-sub">For three generations we've matched families with front doors in the Maplewood Valley. No pressure, no fine print — just honest advice and a thermos of coffee at every showing.</p>
+        <div class="hero-cta">
+          <a class="btn btn-green btn-lg" href="#listings">Browse 8 homes</a>
+          <a class="btn btn-outline btn-lg" href="#calculator">Estimate a payment</a>
+        </div>
+        <div class="hero-trust">
+          <div class="ht"><b><span class="count" data-to="1400">0</span>+</b><span>families rehomed</span></div>
+          <div class="ht"><b><span class="count" data-to="98" data-suffix="%">0</span></b><span>list-to-sale price</span></div>
+          <div class="ht"><b><span class="count" data-to="37" data-suffix=" yrs">0</span></b><span>in the valley</span></div>
+        </div>
+      </div>
+
+      <!-- Dusk street illustration, pure CSS/SVG -->
+      <div class="hero-visual reveal" aria-hidden="true">
+        <svg viewBox="0 0 520 400" class="dusk-scene" role="img">
+          <defs>
+            <linearGradient id="duskSky" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#122b21"/>
+              <stop offset=".62" stop-color="#1e3d2f"/>
+              <stop offset="1" stop-color="#3d5c40"/>
+            </linearGradient>
+            <linearGradient id="roofG" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#5c3b28"/><stop offset="1" stop-color="#422a1c"/>
+            </linearGradient>
+          </defs>
+          <rect width="520" height="400" fill="url(#duskSky)"/>
+          <circle cx="418" cy="74" r="30" fill="#e8d9a8" opacity=".95"/>
+          <circle cx="418" cy="74" r="44" fill="#e8d9a8" opacity=".14"/>
+          <circle cx="90" cy="60" r="1.8" fill="#fff" opacity=".8"/>
+          <circle cx="150" cy="34" r="1.4" fill="#fff" opacity=".6"/>
+          <circle cx="230" cy="58" r="1.7" fill="#fff" opacity=".75"/>
+          <circle cx="310" cy="30" r="1.3" fill="#fff" opacity=".55"/>
+          <circle cx="480" cy="130" r="1.5" fill="#fff" opacity=".6"/>
+          <!-- distant treeline -->
+          <path d="M0 268 Q60 240 120 262 T240 258 T360 264 T520 252 V400 H0 Z" fill="#0c1f17"/>
+          <!-- big house -->
+          <g class="house-main">
+            <rect x="150" y="180" width="200" height="150" fill="#e8dfc8"/>
+            <path d="M138 184 250 108l112 76z" fill="url(#roofG)"/>
+            <rect x="296" y="126" width="18" height="34" fill="#4a3120"/>
+            <rect x="293" y="120" width="24" height="8" rx="2" fill="#5c3b28"/>
+            <rect class="smoke" x="301" y="106" width="8" height="8" rx="4" fill="#cbb" opacity=".5"/>
+            <rect x="228" y="252" width="44" height="78" rx="3" fill="#6d4a2f"/>
+            <circle cx="264" cy="292" r="2.6" fill="#c9a227"/>
+            <g class="win lit"><rect x="170" y="206" width="40" height="40" rx="2" fill="#f5c65f"/><path d="M170 226h40M190 206v40" stroke="#8a6a35" stroke-width="2.5"/></g>
+            <g class="win lit d1"><rect x="290" y="206" width="40" height="40" rx="2" fill="#f5c65f"/><path d="M290 226h40M310 206v40" stroke="#8a6a35" stroke-width="2.5"/></g>
+            <g class="win lit d2"><rect x="228" y="150" width="44" height="26" rx="2" fill="#f0b84e"/><path d="M250 150v26" stroke="#8a6a35" stroke-width="2.5"/></g>
+            <rect x="160" y="330" width="180" height="8" fill="#c9bb9a"/>
+          </g>
+          <!-- small neighbor house -->
+          <g class="house-side">
+            <rect x="384" y="238" width="96" height="92" fill="#d8cdb2"/>
+            <path d="M376 240 432 194l56 46z" fill="#3a2a1e"/>
+            <g class="win lit d3"><rect x="398" y="260" width="26" height="26" rx="2" fill="#f5c65f"/><path d="M398 273h26M411 260v26" stroke="#8a6a35" stroke-width="2"/></g>
+            <rect x="440" y="282" width="26" height="48" rx="2" fill="#54371f"/>
+          </g>
+          <!-- trees -->
+          <g class="tree"><rect x="94" y="252" width="9" height="60" fill="#3a2a1e"/><circle cx="98" cy="238" r="34" fill="#20402e"/><circle cx="76" cy="256" r="22" fill="#274c36"/><circle cx="120" cy="258" r="20" fill="#274c36"/></g>
+          <g class="tree t2"><rect x="496" y="268" width="8" height="52" fill="#3a2a1e"/><circle cx="500" cy="258" r="26" fill="#20402e"/><circle cx="482" cy="272" r="17" fill="#274c36"/></g>
+          <!-- path + lawn -->
+          <rect x="0" y="330" width="520" height="70" fill="#16281e"/>
+          <path d="M228 400 236 338h28l8 62z" fill="#6e6250" opacity=".8"/>
+          <path d="M238 372h24M234 388h32" stroke="#857862" stroke-width="3"/>
+        </svg>
+        <div class="hero-visual-cap">
+          <span class="pulse-dot"></span> 12 open houses this weekend
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= Listings ================= -->
+  <section class="section" id="listings">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="kicker">Current listings</p>
+        <h2>Find your front door</h2>
+        <p class="section-sub">Every illustration below is drawn in pure code — the homes themselves are very real to us. Filter, sort and click any card for the full story.</p>
+      </div>
+
+      <div class="filter-bar reveal" id="filterBar">
+        <div class="f-group price-group">
+          <label>Price range <b id="priceLabel">$150k – $1.8M</b></label>
+          <div class="dual-range" id="dualRange">
+            <div class="dr-track"><div class="dr-fill" id="drFill"></div></div>
+            <input type="range" id="priceMin" min="150" max="1800" step="25" value="150" aria-label="Minimum price, thousands">
+            <input type="range" id="priceMax" min="150" max="1800" step="25" value="1800" aria-label="Maximum price, thousands">
+          </div>
+        </div>
+        <div class="f-group">
+          <label>Beds</label>
+          <div class="chip-row" id="bedChips">
+            <button class="chip on" data-v="0">Any</button>
+            <button class="chip" data-v="2">2+</button>
+            <button class="chip" data-v="3">3+</button>
+            <button class="chip" data-v="4">4+</button>
+          </div>
+        </div>
+        <div class="f-group">
+          <label>Baths</label>
+          <div class="chip-row" id="bathChips">
+            <button class="chip on" data-v="0">Any</button>
+            <button class="chip" data-v="2">2+</button>
+            <button class="chip" data-v="3">3+</button>
+          </div>
+        </div>
+        <div class="f-group">
+          <label>Type</label>
+          <div class="chip-row" id="typeChips">
+            <button class="chip on" data-v="any">Any</button>
+            <button class="chip" data-v="house">House</button>
+            <button class="chip" data-v="townhome">Townhome</button>
+            <button class="chip" data-v="condo">Condo</button>
+          </div>
+        </div>
+        <div class="f-group sort-group">
+          <label for="sortSel">Sort</label>
+          <select id="sortSel">
+            <option value="new">Newest</option>
+            <option value="asc">Price: low → high</option>
+            <option value="desc">Price: high → low</option>
+            <option value="beds">Most beds</option>
+          </select>
+        </div>
+      </div>
+
+      <p class="results-line reveal"><b id="resultCount">8</b> of <span id="resultTotal">8</span> homes match · <button class="link-btn" id="resetFilters">reset filters</button></p>
+
+      <div class="listing-grid" id="listingGrid"></div>
+      <div class="empty-state" id="emptyState" hidden>
+        <div class="empty-house">🏚️</div>
+        <h3>No homes in that slice of the market</h3>
+        <p>Try widening the price range or clearing a filter — the right door is still out there.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= Mortgage calculator ================= -->
+  <section class="section calc-section" id="calculator">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="kicker">Mortgage calculator</p>
+        <h2>What would it cost each month?</h2>
+      </div>
+      <div class="calc-wrap reveal">
+        <div class="calc-inputs">
+          <div class="c-field">
+            <label>Home price <b id="cPriceLabel">$650,000</b></label>
+            <input type="range" id="cPrice" min="100000" max="2000000" step="10000" value="650000">
+          </div>
+          <div class="c-field">
+            <label>Down payment <b id="cDownLabel">20% · $130,000</b></label>
+            <input type="range" id="cDown" min="5" max="50" step="1" value="20">
+          </div>
+          <div class="c-field">
+            <label>Interest rate <b id="cRateLabel">4.8%</b></label>
+            <input type="range" id="cRate" min="2" max="9" step="0.05" value="4.8">
+          </div>
+          <div class="c-field">
+            <label>Loan term <b id="cTermLabel">30 years</b></label>
+            <input type="range" id="cTerm" min="10" max="30" step="5" value="30">
+          </div>
+        </div>
+        <div class="calc-output">
+          <div class="donut-wrap">
+            <svg viewBox="0 0 120 120" class="donut">
+              <circle cx="60" cy="60" r="48" fill="none" stroke="#e7e0cc" stroke-width="15"/>
+              <circle id="donutInterest" cx="60" cy="60" r="48" fill="none" stroke="#c9a227" stroke-width="15"
+                stroke-linecap="round" transform="rotate(-90 60 60)"/>
+              <circle id="donutPrincipal" cx="60" cy="60" r="48" fill="none" stroke="#1e3d2f" stroke-width="15"
+                transform="rotate(-90 60 60)"/>
+            </svg>
+            <div class="donut-center">
+              <b id="cMonthly">$0</b>
+              <span>per month</span>
+            </div>
+          </div>
+          <ul class="calc-legend">
+            <li><i class="sw green"></i>Principal <b id="cLoanAmt">$0</b></li>
+            <li><i class="sw gold"></i>Total interest <b id="cInterest">$0</b></li>
+            <li class="total">Total cost of loan <b id="cTotal">$0</b></li>
+          </ul>
+          <p class="calc-note">Estimate only — taxes, insurance and HOA not included. Our agents can connect you with three local lenders who actually answer the phone.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= Neighborhoods ================= -->
+  <section class="section" id="neighborhoods">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="kicker">Neighborhoods</p>
+        <h2>Know the streets before you move</h2>
+      </div>
+      <div class="hood-grid" id="hoodGrid"></div>
+    </div>
+  </section>
+
+  <!-- ================= Agents ================= -->
+  <section class="section agents-section" id="agents">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="kicker">Your agents</p>
+        <h2>People, not portals</h2>
+      </div>
+      <div class="agent-grid">
+        <div class="agent-card reveal">
+          <div class="agent-av" style="--c1:#1e3d2f;--c2:#2d5a44"><span>ER</span></div>
+          <h3>Eleanor Rigby-Hale</h3>
+          <p class="a-role">Principal broker · 3rd generation</p>
+          <p class="a-bio">Grew up on Chestnut Lane and can tell you which kitchens catch the morning sun. Sold her first house in 1998.</p>
+          <div class="a-stats"><span><b>412</b> sales</span><span><b>4.9★</b> rating</span></div>
+        </div>
+        <div class="agent-card reveal">
+          <div class="agent-av" style="--c1:#c9a227;--c2:#a8842a"><span>MO</span></div>
+          <h3>Marcus Oyelaran</h3>
+          <p class="a-role">Buyer's agent · First-time specialist</p>
+          <p class="a-bio">Former math teacher who makes mortgages make sense. Famous for his patient, spreadsheet-free explanations.</p>
+          <div class="a-stats"><span><b>238</b> sales</span><span><b>5.0★</b> rating</span></div>
+        </div>
+        <div class="agent-card reveal">
+          <div class="agent-av" style="--c1:#7a4a35;--c2:#96593f"><span>LT</span></div>
+          <h3>Lena Tran</h3>
+          <p class="a-role">Listing agent · Staging whisperer</p>
+          <p class="a-bio">Believes every home has one photograph that sells it — and she will find it. Fluent in three languages and two dialects of contractor.</p>
+          <div class="a-stats"><span><b>301</b> sales</span><span><b>4.9★</b> rating</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= Tour booking ================= -->
+  <section class="section tour-section" id="tour">
+    <div class="container narrow">
+      <div class="tour-panel reveal">
+        <h2>Book a tour, take your time</h2>
+        <p class="tour-sub">Forty-five unhurried minutes with an agent who knows the street. Coffee's on us.</p>
+        <form id="tourForm" novalidate>
+          <div class="tf-row">
+            <div class="tf-field">
+              <label for="tName">Full name</label>
+              <input type="text" id="tName" placeholder="Jordan Ellison" autocomplete="name">
+              <span class="tf-err" id="eName"></span>
+            </div>
+            <div class="tf-field">
+              <label for="tEmail">Email</label>
+              <input type="email" id="tEmail" placeholder="jordan@example.com" autocomplete="email">
+              <span class="tf-err" id="eEmail"></span>
+            </div>
+          </div>
+          <div class="tf-row">
+            <div class="tf-field">
+              <label for="tPhone">Phone <i>(optional)</i></label>
+              <input type="tel" id="tPhone" placeholder="(555) 014-2288" autocomplete="tel">
+              <span class="tf-err" id="ePhone"></span>
+            </div>
+            <div class="tf-field">
+              <label for="tDate">Preferred date</label>
+              <input type="date" id="tDate">
+              <span class="tf-err" id="eDate"></span>
+            </div>
+          </div>
+          <div class="tf-field">
+            <label for="tProp">Which home caught your eye?</label>
+            <select id="tProp"><option value="">Just looking around for now</option></select>
+          </div>
+          <div class="tf-field">
+            <label for="tMsg">Anything we should know? <i>(optional)</i></label>
+            <textarea id="tMsg" rows="3" placeholder="We're moving in spring and need a yard for two very opinionated dogs…"></textarea>
+          </div>
+          <button type="submit" class="btn btn-gold btn-lg tf-submit">Request my tour</button>
+          <p class="tf-success" id="tSuccess" hidden>Thank you — an agent will confirm within one business day. We already put the kettle on. ☕</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= Footer ================= -->
+  <footer class="footer">
+    <div class="container foot-grid">
+      <div class="foot-brand">
+        <a class="brand light" href="#">
+          <svg class="brand-mark" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+            <path d="M18 4 4 16h4v14h20V16h4L18 4z" fill="#f3ead2"/>
+            <rect x="15.5" y="20" width="5" height="12" rx="1" fill="#c9a227"/>
+          </svg>
+          Hearthside<span>Realty</span>
+        </a>
+        <p>A family-run brokerage in the Maplewood Valley since 1987. Licensed in OR &amp; WA.</p>
+      </div>
+      <div class="foot-col">
+        <h4>Explore</h4>
+        <a href="#listings">Listings</a><a href="#calculator">Mortgage calculator</a><a href="#neighborhoods">Neighborhoods</a>
+      </div>
+      <div class="foot-col">
+        <h4>Company</h4>
+        <a href="#agents">Our agents</a><a href="#tour">Book a tour</a><a href="#">Sell with us</a>
+      </div>
+      <div class="foot-col">
+        <h4>Visit</h4>
+        <p class="foot-addr">214 Chestnut Lane<br>Maplewood Valley, OR<br>Tue–Sat, 9am–5pm</p>
+      </div>
+    </div>
+    <div class="foot-copy">© 2026 Hearthside Realty · A fictional brokerage demo</div>
+  </footer>
+
+  <button class="to-top" id="toTop" aria-label="Back to top">↑</button>
+  <div class="toast" id="toast"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

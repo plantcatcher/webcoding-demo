@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Teamflow · Teamwork, finally in flow</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="paper-grain" aria-hidden="true"></div>
+
+  <header class="topnav" id="topnav">
+    <a class="brand" href="#">
+      <svg class="brand-mark" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+        <circle cx="14" cy="18" r="9" fill="#ff6b4a"/>
+        <circle cx="23" cy="18" r="9" fill="#0f5c52" fill-opacity=".88"/>
+      </svg>
+      Teamflow
+    </a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#live-widgets">Product</a>
+      <a href="#features">Features</a>
+      <a href="#reviews">Customers</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="nav-right">
+      <a class="nav-login" href="#pricing">Log in</a>
+      <button class="btn btn-coral btn-sm" id="navTrial">Start free</button>
+      <button class="nav-burger" id="navBurger" aria-label="Menu">☰</button>
+    </div>
+  </header>
+
+  <div class="mnav" id="mnav">
+    <a href="#live-widgets">Product</a>
+    <a href="#features">Features</a>
+    <a href="#reviews">Customers</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#faq">FAQ</a>
+    <button class="btn btn-coral" id="mnavTrial">Start free today</button>
+  </div>
+
+  <!-- ================= Hero + live kanban ================= -->
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="hero-copy">
+        <a class="announce" href="#live-widgets">
+          <b>New</b>
+          <span>Cycles 2.0 — plan sprints without the spreadsheet</span>
+          <i>→</i>
+        </a>
+        <h1 class="hero-title">
+          Teamwork,<br>
+          <span class="squiggle">finally in flow</span>
+        </h1>
+        <p class="hero-sub">Teamflow is the calm home for your team's projects — boards, docs and decisions in one warm place. No chaos, no tab-hopping, no "wait, who's doing that?"</p>
+        <div class="hero-cta">
+          <button class="btn btn-coral btn-lg" id="heroTrial">Start free — no card needed</button>
+          <a class="btn btn-outline btn-lg" href="#live-widgets">Try the live widgets ↓</a>
+        </div>
+        <p class="hero-hint">Free for teams up to 5 · Set up in 4 minutes</p>
+      </div>
+
+      <!-- Interactive kanban mockup -->
+      <div class="kanban-wrap reveal">
+        <div class="kanban-window">
+          <div class="win-bar">
+            <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+            <span class="win-title">Teamflow · Website relaunch</span>
+            <span class="win-hint">← drag the cards!</span>
+          </div>
+          <div class="kanban" id="kanban">
+            <div class="kcol" data-col="todo">
+              <div class="kcol-head"><span class="kchip todo"></span>To do <b class="kcount">0</b></div>
+              <div class="klist" data-list="todo"></div>
+            </div>
+            <div class="kcol" data-col="doing">
+              <div class="kcol-head"><span class="kchip doing"></span>In progress <b class="kcount">0</b></div>
+              <div class="klist" data-list="doing"></div>
+            </div>
+            <div class="kcol" data-col="done">
+              <div class="kcol-head"><span class="kchip done"></span>Done <b class="kcount">0</b></div>
+              <div class="klist" data-list="done"></div>
+            </div>
+          </div>
+        </div>
+        <div class="kanban-shadow" aria-hidden="true"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= Marquee ================= -->
+  <div class="marquee-wrap">
+    <p class="marquee-label">Trusted by 12,400+ teams who ship every week</p>
+    <div class="marquee">
+      <div class="marquee-inner">
+        <span>Fernhill Studio</span><span>NORTHPINE</span><span>Biscuit &amp; Co.</span><span>LOOMWORKS</span><span>Halewood Labs</span><span>PEBBLEPAY</span><span>Apricot Health</span><span>TIDALCOTT</span><span>Marzipan Games</span>
+        <span>Fernhill Studio</span><span>NORTHPINE</span><span>Biscuit &amp; Co.</span><span>LOOMWORKS</span><span>Halewood Labs</span><span>PEBBLEPAY</span><span>Apricot Health</span><span>TIDALCOTT</span><span>Marzipan Games</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= Live widgets ================= -->
+  <section class="section" id="live-widgets">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="kicker">Live demo</p>
+        <h2>Don't take our word for it.<br>Play with it, right here.</h2>
+        <p class="section-sub">These are real, working slices of Teamflow embedded in this page. Click around — nothing breaks.</p>
+      </div>
+
+      <div class="widgets">
+        <!-- Checklist widget -->
+        <div class="widget-card reveal" id="wcheck">
+          <div class="w-head">
+            <h3>Sprint checklist</h3>
+            <span class="w-progress-label" id="checkLabel">0 of 5 done</span>
+          </div>
+          <div class="w-progress"><i id="checkBar"></i></div>
+          <ul class="w-tasks" id="taskList"></ul>
+          <p class="w-foot" id="checkFoot">Check a few off — go on.</p>
+        </div>
+
+        <!-- Presence widget -->
+        <div class="widget-card reveal" id="wpresence">
+          <div class="w-head">
+            <h3>Who's around</h3>
+            <span class="w-online"><i></i><b id="onlineCount">6</b> online now</span>
+          </div>
+          <div class="w-avatars" id="avatarStack"></div>
+          <div class="w-chat" id="presenceChat">
+            <div class="w-chat-row">
+              <span class="mini-av" style="--av:#e8834f" data-init="M">M</span>
+              <div class="w-bubble"><span id="typerName">Marta</span> is typing<em class="typing"><i></i><i></i><i></i></em></div>
+            </div>
+            <div class="w-chat-msg" id="presenceMsg"></div>
+          </div>
+          <p class="w-foot">Hover an avatar to see what they're up to.</p>
+        </div>
+
+        <!-- Poll widget -->
+        <div class="widget-card reveal" id="wpoll">
+          <div class="w-head">
+            <h3>Team poll</h3>
+            <span class="w-poll-meta"><b id="pollTotal">0</b> votes</span>
+          </div>
+          <p class="w-poll-q">Where should the autumn offsite be?</p>
+          <div class="w-poll-opts" id="pollOpts"></div>
+          <p class="w-foot" id="pollFoot">Cast your vote — the bars are live.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= Alternating features ================= -->
+  <section class="section alt-section" id="features">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="kicker">Features</p>
+        <h2>Everything in one warm place</h2>
+      </div>
+
+      <div class="feat-row reveal">
+        <div class="feat-copy">
+          <span class="feat-tag coral">Boards</span>
+          <h3>Boards that tidy themselves</h3>
+          <p>Drag a card to Done and Teamflow files it, nudges the next owner, and updates the timeline. Automations run quietly in the background — you set them once in plain English.</p>
+          <ul class="tick-list">
+            <li>Plain-language automations, no flowcharts</li>
+            <li>WIP limits that warn before the pile-up</li>
+            <li>Card aging highlights what's been ignored</li>
+          </ul>
+        </div>
+        <div class="feat-visual boards-visual" aria-hidden="true">
+          <div class="fv-card fv-a"><i class="fv-chip coral"></i><span></span><span class="w70"></span></div>
+          <div class="fv-card fv-b"><i class="fv-chip teal"></i><span></span><span class="w50"></span></div>
+          <div class="fv-card fv-c"><i class="fv-chip gold"></i><span></span><span class="w85"></span></div>
+          <div class="fv-hand">☝</div>
+        </div>
+      </div>
+
+      <div class="feat-row flip reveal">
+        <div class="feat-copy">
+          <span class="feat-tag teal">Docs</span>
+          <h3>Docs that live where the work is</h3>
+          <p>Every project carries its own notes, specs and decisions. Mention a task inside a doc and it stays linked forever — no more archaeology in the shared drive.</p>
+          <ul class="tick-list">
+            <li>Real-time co-editing with soft cursors</li>
+            <li>Decisions get their own block type</li>
+            <li>Version history you can actually read</li>
+          </ul>
+        </div>
+        <div class="feat-visual docs-visual" aria-hidden="true">
+          <div class="doc-sheet">
+            <div class="doc-line w90"></div>
+            <div class="doc-line w70"></div>
+            <div class="doc-line w80 hl"></div>
+            <div class="doc-line w60"></div>
+            <div class="doc-cursor c1">June</div>
+            <div class="doc-cursor c2">Theo</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="feat-row reveal">
+        <div class="feat-copy">
+          <span class="feat-tag gold">Focus</span>
+          <h3>A home for deep work</h3>
+          <p>Teamflow batches notifications into a gentle morning digest and protects focus time on everyone's calendar. Urgent still gets through — everything else can wait an hour.</p>
+          <ul class="tick-list">
+            <li>One digest a day instead of 40 pings</li>
+            <li>Focus mode syncs across the whole team</li>
+            <li>Weekend silence is the default, not a perk</li>
+          </ul>
+        </div>
+        <div class="feat-visual focus-visual" aria-hidden="true">
+          <div class="sun"></div>
+          <div class="hills"></div>
+          <div class="focus-bell">🔔<i class="slash"></i></div>
+          <div class="focus-quote">"Shh — deep work in session"</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= Stats band ================= -->
+  <div class="stats-band" id="stats">
+    <div class="container stats-grid">
+      <div class="stat reveal"><b><span class="count" data-to="12400" data-fmt="k">0</span></b><span>teams ship with Teamflow</span></div>
+      <div class="stat reveal"><b><span class="count" data-to="32" data-suffix=" hrs">0</span></b><span>saved per team, every month</span></div>
+      <div class="stat reveal"><b><span class="count" data-to="97.6" data-decimals="1" data-suffix="%">0</span></b><span>of teams renew after year one</span></div>
+      <div class="stat reveal"><b><span class="count" data-to="4.8" data-decimals="1" data-suffix="/5">0</span></b><span>rating across 3,100 reviews</span></div>
+    </div>
+  </div>
+
+  <!-- ================= Testimonials carousel ================= -->
+  <section class="section" id="reviews">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="kicker">Customers</p>
+        <h2>Teams keep the calm</h2>
+      </div>
+      <div class="carousel reveal" id="carousel">
+        <div class="car-track" id="carTrack"></div>
+        <div class="car-controls">
+          <button class="car-btn" id="carPrev" aria-label="Previous testimonial">←</button>
+          <div class="car-dots" id="carDots"></div>
+          <button class="car-btn" id="carNext" aria-label="Next testimonial">→</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= Pricing ================= -->
+  <section class="section" id="pricing">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="kicker">Pricing</p>
+        <h2>Simple pricing, warm welcome</h2>
+        <div class="billing-toggle" id="billingToggle">
+          <button class="bt-side active" data-cycle="monthly" id="btMonthly">Monthly</button>
+          <button class="bt-switch" id="btSwitch" aria-label="Toggle annual billing"><i></i></button>
+          <button class="bt-side" data-cycle="annual" id="btAnnual">Annual <em class="save-badge">save 20%</em></button>
+        </div>
+      </div>
+      <div class="plans" id="plans"></div>
+    </div>
+  </section>
+
+  <!-- ================= FAQ ================= -->
+  <section class="section faq-section" id="faq">
+    <div class="container narrow">
+      <div class="section-head reveal">
+        <p class="kicker">FAQ</p>
+        <h2>Questions, answered kindly</h2>
+      </div>
+      <div class="faq-list reveal" id="faqList"></div>
+    </div>
+  </section>
+
+  <!-- ================= CTA ================= -->
+  <section class="cta-section">
+    <div class="container">
+      <div class="cta-panel reveal">
+        <h2>Bring your team home to <span class="squiggle-light">flow</span></h2>
+        <p>Free forever for five teammates. Your future self — the one who isn't chasing status updates — says thanks.</p>
+        <form class="cta-form" id="ctaForm" novalidate>
+          <input type="email" id="ctaEmail" placeholder="you@yourteam.com" autocomplete="email">
+          <button type="submit" class="btn btn-coral btn-lg">Start free</button>
+        </form>
+        <p class="cta-msg" id="ctaMsg"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= Footer ================= -->
+  <footer class="footer">
+    <div class="container foot-grid">
+      <div class="foot-brand">
+        <a class="brand" href="#">
+          <svg class="brand-mark" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+            <circle cx="14" cy="18" r="9" fill="#ff6b4a"/>
+            <circle cx="23" cy="18" r="9" fill="#0f5c52" fill-opacity=".88"/>
+          </svg>
+          Teamflow
+        </a>
+        <p>The calm home for your team's projects. Made with warmth in Portland &amp; Porto.</p>
+      </div>
+      <div class="foot-col">
+        <h4>Product</h4>
+        <a href="#live-widgets">Live demo</a><a href="#features">Boards</a><a href="#features">Docs</a><a href="#pricing">Pricing</a>
+      </div>
+      <div class="foot-col">
+        <h4>Resources</h4>
+        <a href="#faq">FAQ</a><a href="#reviews">Customer stories</a><a href="#">Migration guide</a><a href="#">Changelog</a>
+      </div>
+      <div class="foot-col">
+        <h4>Company</h4>
+        <a href="#">About</a><a href="#">Careers</a><a href="#">Press kit</a><a href="#">Contact</a>
+      </div>
+    </div>
+    <div class="foot-copy">© 2026 Teamflow Inc. · A fictional product demo</div>
+  </footer>
+
+  <button class="to-top" id="toTop" aria-label="Back to top">↑</button>
+  <div class="toast" id="toast"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
