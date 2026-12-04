@@ -14,6 +14,7 @@ public/preview/<slug>/
 ## 硬性约束（所有模板必须满足）
 
 1. **零外部资源**：除 Google Fonts 外不引用任何外部资源。所有视觉（图片、插画、纹理、图标）必须用 CSS / SVG / emoji 绘制。绝不引用 Unsplash、占位图服务等外链图片。
+   - **例外（2026-12-04 起，用户确认的地图批次）**：地图类模板允许接入免密钥的免费地图 API——Leaflet（unpkg.com）、Esri 瓦片（server.arcgisonline.com，含街道/地形/卫星/浅灰/深灰等图层）、Photon 地理编码（photon.komoot.io）、USGS 地震数据（earthquake.usgs.gov）。注意 tile.openstreetmap.org 与 nominatim.openstreetmap.org 在本机网络不可达，不要作为瓦片/编码源；CARTO 瓦片已改为必须 API key（无水印瓦片不再可用），也不要使用。此类模板必须做 `typeof L === 'undefined'` 离线降级（地图区显示「需要联网」占位且零 console 报错），meta.json 描述中注明需联网。除地图服务外其余视觉仍必须 CSS/SVG/emoji 绘制。
 2. **纯静态三件套**：HTML + CSS + JS，不用框架、不用构建工具。zip 下载解压双击即可运行。
 3. **全中文文案**：虚构品牌名要有记忆点（如「野 cups」「灵犀」），文案要像真实企业写的，不要 Lorem ipsum 式占位感。
 4. **min-width 375px 不破版**：响应式必须适配手机，常见的断点是 960px / 860px / 640px。

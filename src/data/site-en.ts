@@ -55,6 +55,22 @@ export interface ChangelogEntry {
 
 export const CHANGELOG_EN: ChangelogEntry[] = [
   {
+    version: 'v3.1.0',
+    date: '2026-12-04',
+    title: '118 templates: first batch powered by real free map APIs',
+    summary:
+      'Six all-English templates wired to real free mapping services — Leaflet with keyless tiles, geocoding and live USGS data — all with graceful offline fallbacks: a hiking trail explorer, a café finder, a road-trip planner, a geography quiz, a natural-wonders atlas and a live earthquake monitor.',
+    changes: [
+      { type: 'New', text: 'Trailhead Atlas hiking explorer: real zoomable map synced with SVG elevation profiles, difficulty/length dual filtering' },
+      { type: 'New', text: 'Bean Scout café finder: real geocoding "near me" search via Photon, live open-now badges, two-way synced filters' },
+      { type: 'New', text: 'Mile Marker road-trip planner: drag-to-reorder stops with live route redraw, fuel & mileage cost calculator' },
+      { type: 'New', text: 'Atlas Trivia geography quiz: click-to-guess on an unlabeled world map, distance-based scoring, 10-round games' },
+      { type: 'New', text: 'Terra Guide wonders atlas: scroll-driven storytelling flights across the map, satellite/street dual-layer toggle' },
+      { type: 'New', text: 'Quake Monitor seismic dashboard: live USGS earthquake feed, magnitude histogram linked filtering, dark control room' },
+      { type: 'Improved', text: 'Checker external-link whitelist now permits keyless map services (Leaflet/Esri/Photon/USGS)' },
+    ],
+  },
+  {
     version: 'v3.0.0',
     date: '2026-12-04',
     title: '112 templates: first all-English batch goes live',

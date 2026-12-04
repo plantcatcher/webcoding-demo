@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Atlas Trivia — How well do you actually know the world?</title>
+<meta name="description" content="A geography quiz played on a real interactive world map. Click your guess, beat the clock, chase the bullseye." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<header class="topnav">
+  <a class="brand" href="#" id="brandHome">
+    <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+      <circle cx="16" cy="16" r="13" fill="none" stroke="currentColor" stroke-width="2.2"/>
+      <ellipse cx="16" cy="16" rx="6.5" ry="13" fill="none" stroke="currentColor" stroke-width="1.6"/>
+      <path d="M3.6 16h24.8M5.8 9.5h20.4M5.8 22.5h20.4" fill="none" stroke="currentColor" stroke-width="1.4"/>
+      <circle cx="21" cy="10" r="2.4" fill="#f2542d" stroke="none"/>
+    </svg>
+    <span class="brand-word">Atlas<em>Trivia</em></span>
+  </a>
+  <div class="nav-score" id="navScore" hidden>
+    <span class="nav-score-label">SCORE</span>
+    <span class="nav-score-value" id="navScoreValue">0</span>
+  </div>
+</header>
+
+<main>
+  <!-- ============ START SCREEN ============ -->
+  <section class="screen screen-start is-active" id="screenStart">
+    <div class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow reveal">A GEOGRAPHY GAME ON A REAL MAP</p>
+        <h1 class="hero-title reveal d1">How well do you <em>actually</em> know the world?</h1>
+        <p class="hero-sub reveal d2">Ten rounds. One spinning globe. We name a place — a country, a capital, a strait, a mountain — and you click where you think it is. The closer your pin, the bigger the score. No multiple choice. No mercy.</p>
+        <div class="hero-best reveal d3" id="heroBest" hidden>
+          <span class="hero-best-medal" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20"><path d="M12 2l2.6 5.6 6.1.7-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6L3.3 8.3l6.1-.7z" fill="#f2a52d"/></svg>
+          </span>
+          <span>Personal best: <strong id="heroBestScore">0</strong> pts <span class="hero-best-mode" id="heroBestMode"></span></span>
+        </div>
+        <ul class="hero-rules reveal d3">
+          <li><strong>10 rounds</strong> per game, mixed categories</li>
+          <li><strong>15 seconds</strong> on the clock each round</li>
+          <li><strong>Up to 1000 pts</strong> per bullseye, plus streak bonuses</li>
+        </ul>
+      </div>
+      <div class="hero-globe reveal d2" aria-hidden="true">
+        <div class="globe">
+          <div class="globe-sphere"></div>
+          <div class="globe-pin">📍</div>
+          <div class="globe-ring"></div>
+        </div>
+        <div class="hero-fact">“Only 30% of players find Mongolia within 1,000 km.”</div>
+      </div>
+    </div>
+
+    <h2 class="modes-heading reveal d3">Pick your difficulty</h2>
+    <div class="modes reveal d4">
+      <button class="mode-card mode-easy" data-mode="easy">
+        <span class="mode-badge">EASY</span>
+        <span class="mode-name">Tourist</span>
+        <span class="mode-desc">Famous countries, capitals and wonders you've definitely heard of.</span>
+        <span class="mode-meta">Big places · generous targets</span>
+        <span class="mode-go">Start as Tourist →</span>
+      </button>
+      <button class="mode-card mode-medium" data-mode="medium">
+        <span class="mode-badge">MEDIUM</span>
+        <span class="mode-name">Traveler</span>
+        <span class="mode-desc">Second-tier cities, tricky islands and rivers you half-remember from school.</span>
+        <span class="mode-meta">Mixed pool · the classic game</span>
+        <span class="mode-go">Start as Traveler →</span>
+      </button>
+      <button class="mode-card mode-hard" data-mode="hard">
+        <span class="mode-badge">HARD</span>
+        <span class="mode-name">Cartographer</span>
+        <span class="mode-desc">Obscure straits, landlocked micro-states and capitals nobody can spell.</span>
+        <span class="mode-meta">Tiny places · brutal scoring</span>
+        <span class="mode-go">Start as Cartographer →</span>
+      </button>
+    </div>
+    <p class="start-note reveal d4">Requires an internet connection — the map streams free OpenStreetMap-based tiles.</p>
+  </section>
+
+  <!-- ============ GAME SCREEN ============ -->
+  <section class="screen screen-game" id="screenGame">
+    <div class="hud">
+      <div class="hud-item hud-round"><span class="hud-label">ROUND</span><span class="hud-value" id="hudRound">1 / 10</span></div>
+      <div class="hud-item hud-score"><span class="hud-label">SCORE</span><span class="hud-value" id="hudScore">0</span></div>
+      <div class="hud-item hud-streak" id="hudStreakWrap"><span class="hud-label">STREAK</span><span class="hud-value hud-streak-value" id="hudStreak">×0</span></div>
+      <div class="hud-timer" id="hudTimer">
+        <svg viewBox="0 0 44 44" width="44" height="44">
+          <circle class="timer-track" cx="22" cy="22" r="18"></circle>
+          <circle class="timer-ring" id="timerRing" cx="22" cy="22" r="18"></circle>
+        </svg>
+        <span class="timer-num" id="timerNum">15</span>
+      </div>
+    </div>
+
+    <div class="question-banner" id="questionBanner">
+      <span class="q-cat" id="qCat">COUNTRY</span>
+      <span class="q-text" id="qText">Click on: Mongolia</span>
+    </div>
+
+    <div class="map-wrap">
+      <div id="map" aria-label="Interactive world map — click to place your guess"></div>
+      <div class="map-fallback" id="mapFallback" hidden>
+        <div class="map-fallback-inner">
+          <span class="map-fallback-icon">🗺️</span>
+          <strong>This map needs an internet connection.</strong>
+          <p>Atlas Trivia streams free OpenStreetMap-based tiles. Check your connection and reload the page to play.</p>
+        </div>
+      </div>
+      <div class="reveal-overlay" id="revealOverlay" hidden>
+        <span class="verdict-badge" id="verdictBadge">Bullseye!</span>
+        <span class="reveal-dist"><span id="revealDist">0</span> km away</span>
+        <span class="reveal-pts" id="revealPts">+1000</span>
+        <span class="reveal-fact" id="revealFact"></span>
+        <button class="btn-next" id="btnNext">Next round →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ RESULTS SCREEN ============ -->
+  <section class="screen screen-results" id="screenResults">
+    <div class="confetti" id="confetti" aria-hidden="true"></div>
+    <div class="results-inner">
+      <p class="eyebrow reveal">FINAL ATLAS REPORT</p>
+      <h2 class="results-title reveal d1" id="resultsTitle">Certified Traveler</h2>
+      <div class="results-score reveal d2">
+        <span class="results-score-num" id="finalScore">0</span>
+        <span class="results-score-label">total points</span>
+      </div>
+      <div class="results-newbest" id="newBest" hidden>★ New personal best!</div>
+
+      <div class="results-stats reveal d3">
+        <div class="stat"><span class="stat-value" id="statBestRound">0</span><span class="stat-label">Best round (pts)</span></div>
+        <div class="stat"><span class="stat-value" id="statAvgDist">0 km</span><span class="stat-label">Average miss distance</span></div>
+        <div class="stat"><span class="stat-value" id="statBullseyes">0</span><span class="stat-label">Bullseyes (&lt;150 km)</span></div>
+        <div class="stat"><span class="stat-value" id="statStreak">×0</span><span class="stat-label">Longest streak</span></div>
+      </div>
+
+      <ol class="recap reveal d4" id="recapList"></ol>
+
+      <div class="results-actions reveal d4">
+        <button class="btn-primary" id="btnPlayAgain">Play again</button>
+        <button class="btn-secondary" id="btnChangeMode">Change difficulty</button>
+        <button class="btn-secondary" id="btnShare">Copy score</button>
+      </div>
+      <p class="share-feedback" id="shareFeedback" hidden>Score copied — go challenge someone.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <span>Atlas Trivia — a tiny love letter to geography.</span>
+  <span>Map data © OpenStreetMap contributors · Tiles © Esri · Built with Leaflet</span>
+</footer>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

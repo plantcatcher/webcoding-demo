@@ -21,13 +21,17 @@ for (const slug of slugs) {
   const problems = [];
   const report = [];
 
-  // --- 静态外链检查：除 fonts.googleapis.com / fonts.gstatic.com 外不允许任何 http(s) 资源 ---
+  // --- 静态外链检查：除 Google Fonts 与免费地图 API 白名单外不允许任何 http(s) 资源 ---
+  // 地图批次（第七批起）经用户确认接入真实免费地图服务：Leaflet CDN、Esri 瓦片、
+  // Photon 地理编码、USGS 地震数据——全部免密钥。
+  // 注意：CARTO 瓦片自 2026 年起要求 API key（会返回 "API KEY REQUIRED" 水印瓦片），不再列入白名单。
+  const EXTERNAL_ALLOW = /fonts\.(googleapis|gstatic)\.com|w3\.org|unpkg\.com|server\.arcgisonline\.com|photon\.komoot\.io|earthquake\.usgs\.gov/;
   for (const f of readdirSync(dir)) {
     if (!/\.(html|css|js)$/.test(f)) continue;
     const src = readFileSync(join(dir, f), 'utf8');
     const urls = src.match(/https?:\/\/[^\s"'<>)\]]+/g) ?? [];
     for (const u of urls) {
-      if (!/fonts\.(googleapis|gstatic)\.com|w3\.org/.test(u)) {
+      if (!EXTERNAL_ALLOW.test(u)) {
         problems.push(`${f}: 外链资源 ${u.slice(0, 90)}`);
       }
     }

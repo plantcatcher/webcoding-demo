@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bean Scout — Portland's Specialty Coffee, Mapped</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <a class="nav-brand" href="#top">
+    <svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true">
+      <ellipse cx="16" cy="16" rx="10" ry="12" fill="none" stroke="currentColor" stroke-width="2.6"/>
+      <path d="M16 5 C 11 11, 21 17, 16 27" fill="none" stroke="#b8763f" stroke-width="2.6" stroke-linecap="round"/>
+    </svg>
+    Bean<span>Scout</span>
+  </a>
+  <nav class="nav-links" aria-label="Main">
+    <a href="#directory">Directory</a>
+    <a href="#neighborhoods">Neighborhoods</a>
+    <a href="#about">About</a>
+  </nav>
+  <a class="nav-cta" href="#directory">Find coffee</a>
+</header>
+
+<main id="top">
+
+  <!-- ============ HERO ============ -->
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="kicker">Issue No. 14 · Portland, Oregon</p>
+      <h1>Every good cup<br>in the city,<br><em>mapped.</em></h1>
+      <p class="hero-sub">Bean Scout is a small, opinionated field guide to Portland's specialty coffee — walked, tasted and annotated by people who live here. No chains, no pay-to-play, no foam-art contests.</p>
+      <div class="hero-stats">
+        <div><strong data-count="10">0</strong><span>cafés mapped</span></div>
+        <div><strong data-count="7">0</strong><span>roasters on-site</span></div>
+        <div><strong data-count="8">0</strong><span>neighborhoods</span></div>
+      </div>
+    </div>
+
+    <div class="hero-art" aria-hidden="true">
+      <div class="cup-illo">
+        <div class="cup-steam st1"></div>
+        <div class="cup-steam st2"></div>
+        <div class="cup-steam st3"></div>
+        <div class="cup-body">
+          <div class="cup-coffee"></div>
+        </div>
+        <div class="cup-handle"></div>
+        <div class="cup-saucer"></div>
+      </div>
+      <div class="hero-note">
+        <span class="pulse-dot"></span>
+        Currently scouting — <b>Division / Clinton</b>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ MARQUEE ============ -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span>Alberta Arts</span><span>Pearl District</span><span>Division</span><span>Hawthorne</span><span>St. Johns</span><span>Mississippi</span><span>Ladd's Addition</span><span>Sellwood</span><span>Alberta Arts</span><span>Pearl District</span><span>Division</span><span>Hawthorne</span><span>St. Johns</span><span>Mississippi</span><span>Ladd's Addition</span><span>Sellwood</span>
+    </div>
+  </div>
+
+  <!-- ============ DIRECTORY ============ -->
+  <section class="directory" id="directory">
+    <div class="section-head">
+      <p class="kicker copper">The Directory</p>
+      <h2>Ten rooms we keep going back to</h2>
+      <p class="section-sub">Filter by what matters to you, or drop a pin anywhere in the city — the list re-sorts by walking time.</p>
+    </div>
+
+    <div class="dir-toolbar">
+      <div class="search-wrap">
+        <svg class="search-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16.5 16.5 L21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <input type="text" id="geoSearch" placeholder="Near an address or place — try &quot;Powell's Books&quot;" autocomplete="off" aria-label="Search a place or address in Portland">
+        <button class="search-clear" id="searchClear" aria-label="Clear location" hidden>×</button>
+        <div class="geo-results" id="geoResults" hidden></div>
+      </div>
+
+      <div class="filter-rows">
+        <div class="chip-row" id="hoodChips" role="group" aria-label="Filter by neighborhood"></div>
+        <div class="chip-row feature-row" id="featureChips" role="group" aria-label="Filter by features"></div>
+      </div>
+      <p class="result-count" id="resultCount" aria-live="polite"></p>
+    </div>
+
+    <div class="dir-split">
+      <div class="cafe-list" id="cafeList"></div>
+      <div class="map-wrap">
+        <div class="map-sticky">
+          <div id="map" role="application" aria-label="Map of Portland cafés"></div>
+          <p class="map-caption">Pins sized by rating. Click one for the short version.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ NEIGHBORHOODS ============ -->
+  <section class="hoods" id="neighborhoods">
+    <div class="section-head reveal">
+      <p class="kicker copper">Field notes</p>
+      <h2>How we pick them</h2>
+      <p class="section-sub">Three rules, applied on foot, in the rain, since 2019.</p>
+    </div>
+    <div class="hood-grid">
+      <article class="hood-card reveal">
+        <div class="hood-num">01</div>
+        <h3>The espresso test</h3>
+        <p>We order a straight shot before anything else. If the barista doesn't flinch and the shot doesn't fight back, the room passes round one. Most places fail here. You'd be surprised.</p>
+      </article>
+      <article class="hood-card reveal">
+        <div class="hood-num">02</div>
+        <h3>The 11 am test</h3>
+        <p>Anyone can pull a good shot at 7 am when the regulars are watching. We come back at 11, when the morning crew has clocked out and the playlist gets weird. Consistency is a staffing decision.</p>
+      </article>
+      <article class="hood-card reveal">
+        <div class="hood-num">03</div>
+        <h3>The chair test</h3>
+        <p>A café is a room before it's a beverage. Is there a seat you'd actually want for ninety minutes? Is the wifi a rumor or a fact? We note it all — that's what the tags are for.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============ ABOUT ============ -->
+  <section class="about" id="about">
+    <div class="about-inner reveal">
+      <div class="about-copy">
+        <p class="kicker copper">About Bean Scout</p>
+        <h2>A zine that learned JavaScript</h2>
+        <p>Bean Scout started as a photocopied zine left in stacks at the very cafés it covered. Six years later it's this: a small website, a bigger spreadsheet, and a rotating cast of walkers who believe Portland's coffee deserves better than a star average.</p>
+        <p>Every shop here was visited at least three times before listing. Nobody pays to appear. When a room slides, we delist it — gently, but we do.</p>
+        <p class="about-sign">— The Scouts, Portland OR</p>
+      </div>
+      <div class="about-facts">
+        <div class="fact"><b>312</b><span>cafés visited since 2019</span></div>
+        <div class="fact"><b>97</b><span>delisted, no hard feelings</span></div>
+        <div class="fact"><b>4,206</b><span>straight shots consumed</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">Bean<span>Scout</span></div>
+        <p>Portland's specialty coffee, mapped.<br>Published irregularly, like all good things.</p>
+      </div>
+      <div>
+        <h4>Corrections</h4>
+        <p>Hours wrong? Shop closed?<br>tips@beanscout.example — we walk fast.</p>
+      </div>
+      <div>
+        <h4>Data</h4>
+        <p>Map tiles © Esri, © OpenStreetMap contributors.<br>Places via Photon geocoder.</p>
+      </div>
+    </div>
+    <div class="footer-line">© 2026 Bean Scout. Drink it while it's hot.</div>
+  </footer>
+
+</main>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Terra Guide — The planet, one wonder at a time</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;0,9..144,900;1,9..144,300;1,9..144,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ══ Nav ══ -->
+<header class="site-nav" id="siteNav">
+  <a href="#top" class="nav-brand">
+    <svg viewBox="0 0 32 32" width="24" height="24" fill="none" aria-hidden="true">
+      <circle cx="16" cy="16" r="13" stroke="currentColor" stroke-width="1.5"/>
+      <path d="M4 18c4-3 7 2 12-1s8-5 12-2" stroke="currentColor" stroke-width="1.5"/>
+      <path d="M6 11c4 2 8-2 12 0s6 1 8 0" stroke="currentColor" stroke-width="1.5" opacity=".55"/>
+    </svg>
+    Terra&nbsp;<em>Guide</em>
+  </a>
+  <nav class="nav-links">
+    <a href="#atlas">The Atlas</a>
+    <a href="#dispatch">Dispatch</a>
+    <a href="#colophon">Colophon</a>
+    <span class="nav-issue">Vol. IX — Winter 2026</span>
+  </nav>
+</header>
+
+<!-- ══ Hero ══ -->
+<section class="hero" id="top">
+  <div class="hero-contours" aria-hidden="true">
+    <svg viewBox="0 0 1440 560" preserveAspectRatio="xMidYMid slice">
+      <path class="ct c1" d="M-40,420 C240,340 420,470 720,410 S1180,300 1480,380"/>
+      <path class="ct c2" d="M-40,380 C260,300 440,430 740,370 S1200,260 1480,340"/>
+      <path class="ct c3" d="M-40,340 C280,260 460,390 760,330 S1220,220 1480,300"/>
+      <path class="ct c4" d="M-40,300 C300,220 480,350 780,290 S1240,180 1480,260"/>
+      <path class="ct c5" d="M-40,460 C220,380 400,510 700,450 S1160,340 1480,420"/>
+    </svg>
+  </div>
+  <div class="hero-inner">
+    <p class="hero-kicker reveal">A slow-journalism atlas of geological wonders</p>
+    <h1 class="hero-title">
+      <span class="line"><span class="reveal">The planet,</span></span>
+      <span class="line"><em class="reveal">one wonder</em></span>
+      <span class="line"><span class="reveal">at a time.</span></span>
+    </h1>
+    <p class="hero-deck reveal">Nine landscapes that should not exist — a mirror of salt in the Andes,
+      a forest of stone in Hunan, an island that evolution forgot. Scroll down and let the map carry you.</p>
+    <div class="hero-cta reveal">
+      <a href="#atlas" class="btn-solid">Begin the descent</a>
+      <button class="btn-text" id="shuffleBtn" type="button">Take me somewhere random &#8599;</button>
+    </div>
+  </div>
+  <div class="hero-stats reveal" id="heroStats">
+    <div class="stat"><b data-count="9">0</b><span>wonders mapped</span></div>
+    <div class="stat"><b data-count="9">0</b><span>countries</span></div>
+    <div class="stat"><b data-count="5">0</b><span>continents</span></div>
+    <div class="stat"><b data-count="214">0</b><span>million years of geology</span></div>
+  </div>
+</section>
+
+<!-- ══ Filter band ══ -->
+<section class="filter-band" id="atlas">
+  <div class="filter-inner">
+    <div class="filter-copy">
+      <h2>The <em>Atlas</em></h2>
+      <p>Every entry is pinned to its true coordinates. Filter the terrain, or simply scroll — the map will follow.</p>
+    </div>
+    <div class="chips" id="chips">
+      <button class="chip active" data-cat="all">All <i>9</i></button>
+      <button class="chip" data-cat="salt">Salt &amp; Stone <i>3</i></button>
+      <button class="chip" data-cat="water">Water <i>2</i></button>
+      <button class="chip" data-cat="canyon">Canyon <i>1</i></button>
+      <button class="chip" data-cat="karst">Karst <i>2</i></button>
+      <button class="chip" data-cat="island">Island <i>1</i></button>
+    </div>
+  </div>
+</section>
+
+<!-- ══ Scrollytelling ══ -->
+<section class="scrolly" id="scrolly">
+  <div class="scrolly-grid">
+
+    <!-- Articles column -->
+    <div class="wonders" id="wonders">
+
+      <article class="wonder" id="w-uyuni" data-cat="salt" data-lat="-20.1338" data-lng="-67.4891" data-zoom="9">
+        <header class="w-head">
+          <div class="w-thumb th-uyuni" aria-hidden="true"><i></i><i></i><i></i></div>
+          <p class="w-kicker">No. 01 — Salt &amp; Stone · Bolivia</p>
+          <h3>Salar de Uyuni</h3>
+          <p class="w-coords">20.1338° S · 67.4891° W — 3,656 m above the sea it replaced</p>
+        </header>
+        <p>Forty thousand years ago this was Lake Minchin, a vast Andean inland sea. When it dried, it left
+          behind ten billion tonnes of salt spread over 10,582 square kilometres — the largest salt flat on
+          Earth, crusted over a brine that holds more than half the world's lithium. The crust is thick enough
+          to drive a truck across, and flat enough that satellite altimeters calibrate themselves against it.</p>
+        <p>What makes Uyuni uncanny is the rain. A few centimetres of seasonal water turn the entire flat into
+          the world's largest mirror: the horizon dissolves, clouds continue underfoot, and visitors appear to
+          walk on the sky. Photographers queue at dawn for the moment when there is no up or down left at all.</p>
+        <p class="w-when"><b>When to go —</b> December to March for the mirror; May to November for the
+          hexagonal salt polygons and driving across to the cactus island of Incahuasi. Nights drop below
+          −10 °C in winter; the sun at altitude is merciless year-round.</p>
+        <button class="w-locate" type="button">Locate on map &#8599;</button>
+      </article>
+
+      <article class="wonder" id="w-causeway" data-cat="salt" data-lat="55.2408" data-lng="-6.5116" data-zoom="12">
+        <header class="w-head">
+          <div class="w-thumb th-causeway" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+          <p class="w-kicker">No. 02 — Salt &amp; Stone · Northern Ireland</p>
+          <h3>Giant's Causeway</h3>
+          <p class="w-coords">55.2408° N · 6.5116° W — 60 million years in the cooling</p>
+        </header>
+        <p>When the North Atlantic tore itself open sixty million years ago, lava spilled across what is now
+          County Antrim and cooled, slowly, into some forty thousand interlocking basalt columns. Contraction
+          cracks propagate through cooling lava at right angles, and where conditions are perfectly uniform
+          they settle into hexagons — nature's most efficient packing, the same geometry as honeycomb.</p>
+        <p>The columns step down into the sea like a pavement built for a giant, which is exactly what the
+          legend says: the warrior Finn MacCool laid the causeway to Scotland to fight his rival Benandonner,
+          and identical columns rise on the island of Staffa across the water. Geology and folklore agree on
+          the facts, if not the contractor.</p>
+        <p class="w-when"><b>When to go —</b> May to September for long light; arrive before ten or after
+          five to have the stones to yourself. Winter storms are dramatic but the columns get slick with algae.</p>
+        <button class="w-locate" type="button">Locate on map &#8599;</button>
+      </article>
+
+      <article class="wonder" id="w-zhangjiajie" data-cat="karst" data-lat="29.3153" data-lng="110.4347" data-zoom="11">
+        <header class="w-head">
+          <div class="w-thumb th-zhangjiajie" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+          <p class="w-kicker">No. 03 — Karst · China</p>
+          <h3>Zhangjiajie</h3>
+          <p class="w-coords">29.3153° N · 110.4347° E — a forest with stone trunks</p>
+        </header>
+        <p>Three thousand quartz-sandstone pillars rise out of the subtropical mist of Hunan, some over two
+          hundred metres tall, each capped with its own garden of pine and rhododendron. The rock was laid down
+          as seabed 380 million years ago; uplift and patient erosion along vertical joints did the rest,
+          whittling a plateau into towers.</p>
+        <p>On humid mornings the valleys fill with cloud and the pillars become islands — a sight so improbable
+          that it helped inspire the floating mountains of blockbuster cinema. Yet the real strangeness is
+          biological: the pillar tops are isolated habitat islands, each a tiny vertical world with its own
+          microclimate, colonised by plants that may never touch the valley floor.</p>
+        <p class="w-when"><b>When to go —</b> April and October-November balance visibility and mist. After
+          rain is best for the sea of clouds. Avoid the first week of October, when half of China visits at once.</p>
+        <button class="w-locate" type="button">Locate on map &#8599;</button>
+      </article>
+
+      <article class="wonder" id="w-cappadocia" data-cat="karst" data-lat="38.6431" data-lng="34.8289" data-zoom="10">
+        <header class="w-head">
+          <div class="w-thumb th-cappadocia" aria-hidden="true"><i></i><i></i><i></i></div>
+          <p class="w-kicker">No. 04 — Karst · Türkiye</p>
+          <h3>Cappadocia</h3>
+          <p class="w-coords">38.6431° N · 34.8289° E — inhabited geology</p>
+        </header>
+        <p>Volcanoes buried this Anatolian plateau in soft tuff, and rain and wind carved it into fairy
+          chimneys — slender cones, each wearing a cap of harder basalt like a stone beret that slows the
+          erosion of the pillar beneath it. It is a landscape literally in the act of disappearing, grain by grain.</p>
+        <p>What elevates Cappadocia from oddity to wonder is what people did with it. The tuff is soft enough
+          to carve with simple tools, so for three thousand years inhabitants hollowed out homes, churches,
+          stables and entire underground cities — Derinkuyu descends eight storeys and sheltered twenty thousand
+          people. At dawn a hundred hot-air balloons drift over the valleys, and the whole scene reads as a
+          collaboration between eruption, erosion and improvisation.</p>
+        <p class="w-when"><b>When to go —</b> April-June and September-October. Balloons fly most calm mornings
+          but cancel in wind; book two nights minimum to hedge. Snow on the chimneys in January is its own reward.</p>
+        <button class="w-locate" type="button">Locate on map &#8599;</button>
+      </article>
+
+      <article class="wonder" id="w-socotra" data-cat="island" data-lat="12.4634" data-lng="53.8237" data-zoom="9">
+        <header class="w-head">
+          <div class="w-thumb th-socotra" aria-hidden="true"><i></i><i></i><i></i></div>
+          <p class="w-kicker">No. 05 — Island · Yemen</p>
+          <h3>Socotra</h3>
+          <p class="w-coords">12.4634° N · 53.8237° E — evolution's sealed laboratory</p>
+        </header>
+        <p>Socotra split from the Gondwanan mainland millions of years ago and has been improvising ever since.
+          Over a third of its plant life exists nowhere else on Earth. The dragon's blood tree, Dracaena
+          cinnabari, grows in the shape of a giant inside-out umbrella — an adaptation that shades its own
+          roots against the dry-season sun — and bleeds crimson resin that Roman traders prized as dye and medicine.</p>
+        <p>Alongside it grow cucumber trees, desert roses swollen like stone bottles, and frankincense groves
+          that perfumed the ancient world. The island is often called the most alien-looking place on Earth,
+          but that undersells it: it is not alien, it is simply what happens when a piece of the planet is left
+          alone in a warm sea for twenty million years.</p>
+        <p class="w-when"><b>When to go —</b> October to April, outside the monsoon. Access is difficult and
+          politically dependent; most visitors join organised expeditions that camp rather than use hotels.</p>
+        <button class="w-locate" type="button">Locate on map &#8599;</button>
+      </article>
+
+      <article class="wonder" id="w-antelope" data-cat="canyon" data-lat="36.9526" data-lng="-111.4410" data-zoom="13">
+        <header class="w-head">
+          <div class="w-thumb th-antelope" aria-hidden="true"><i></i><i></i><i></i></div>
+          <p class="w-kicker">No. 06 — Canyon · United States</p>
+          <h3>Antelope Canyon</h3>
+          <p class="w-coords">36.9526° N · 111.4410° W — light, liquified</p>
+        </header>
+        <p>There is almost nothing to Antelope Canyon from the surface — a crack in the Arizona scrub you could
+          step across. Descend the ladder, though, and you are inside a slot forty metres deep and at times only
+          a metre wide, where flash floods have spent millennia polishing Navajo sandstone into flowing,
+          muscle-like curves. The rock records the movement of water the way a violin records the bow.</p>
+        <p>The famous light beams are honest physics: around midday in summer, the sun passes directly over the
+          narrow opening and columns of light drop to the canyon floor, igniting airborne dust. The walls shift
+          from violet to tangerine depending on the angle of the sky, which is why photographers describe
+          shooting here as developing the same negative forever.</p>
+        <p class="w-when"><b>When to go —</b> Late March to early October for the light beams, ideally the
+          midday tour. The canyon lies on Navajo Nation land and can only be entered with a licensed guide —
+          monsoon storms miles away can flood it without warning.</p>
+        <button class="w-locate" type="button">Locate on map &#8599;</button>
+      </article>
+
+      <article class="wonder" id="w-pamukkale" data-cat="water" data-lat="37.9130" data-lng="29.1187" data-zoom="12">
+        <header class="w-head">
+          <div class="w-thumb th-pamukkale" aria-hidden="true"><i></i><i></i><i></i></div>
+          <p class="w-kicker">No. 07 — Water · Türkiye</p>
+          <h3>Pamukkale</h3>
+          <p class="w-coords">37.9130° N · 29.1187° E — the cotton castle</p>
+        </header>
+        <p>For at least fourteen thousand years, hot springs saturated with calcium carbonate have spilled over
+          this hillside, and as the water cools it deposits its mineral load as travertine — bright white
+          terraces of stone-hard foam, each step a shallow turquoise pool. Pamukkale means "cotton castle" in
+          Turkish, and from the valley floor it looks exactly like a snowfall that forgot to melt.</p>
+        <p>The Greeks and Romans built the spa city of Hierapolis on top of it; you can still swim among fallen
+          marble columns in the antique pool. The terraces are also a lesson in fragility — decades of hotel
+          drainage and foot traffic greyed the stone, and since the 1990s the site has been carefully rationed:
+          shoes off, water redirected between terraces so the white can recover. A wonder maintained like a garden.</p>
+        <p class="w-when"><b>When to go —</b> April-June and September-October. Late afternoon, when the day
+          buses leave, the travertine catches low golden light and the pools are at their warmest.</p>
+        <button class="w-locate" type="button">Locate on map &#8599;</button>
+      </article>
+
+      <article class="wonder" id="w-lencois" data-cat="water" data-lat="-2.5333" data-lng="-43.1167" data-zoom="10">
+        <header class="w-head">
+          <div class="w-thumb th-lencois" aria-hidden="true"><i></i><i></i><i></i></div>
+          <p class="w-kicker">No. 08 — Water · Brazil</p>
+          <h3>Lençóis Maranhenses</h3>
+          <p class="w-coords">2.5333° S · 43.1167° W — the desert that floods</p>
+        </header>
+        <p>It looks like a desert: a 1,500-square-kilometre field of white dunes marching along Brazil's
+          northern Atlantic coast, sculpted into perfect crescents by trade winds. But deserts are defined by
+          rainfall, and Lençóis gets 1,200 millimetres a year — five times what a desert is allowed. The name
+          means "bedsheets of Maranhão", as if linen were hung out to dry across the state.</p>
+        <p>The rain collects between the dunes in thousands of freshwater lagoons, improbably turquoise against
+          the white sand — some large enough to swim laps in, all of them temporary. By the dry season's end
+          most have evaporated, yet life persists: fish and even turtles survive in the lagoons, carried in as
+          eggs by birds or washed in from connecting rivers, a puzzle biologists are still solving.</p>
+        <p class="w-when"><b>When to go —</b> June to September, when the lagoons are full but the rains have
+          eased. Base yourself in Barreirinhas or Santo Amaro and go by 4x4 or on foot with a local guide.</p>
+        <button class="w-locate" type="button">Locate on map &#8599;</button>
+      </article>
+
+      <article class="wonder" id="w-waitomo" data-cat="salt" data-lat="-38.2610" data-lng="175.1040" data-zoom="12">
+        <header class="w-head">
+          <div class="w-thumb th-waitomo" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+          <p class="w-kicker">No. 09 — Salt &amp; Stone · New Zealand</p>
+          <h3>Waitomo Glowworm Caves</h3>
+          <p class="w-coords">38.2610° S · 175.1040° E — an inverted night sky</p>
+        </header>
+        <p>Beneath the green hills of North Island, water has spent thirty million years dissolving a limestone
+          labyrinth. In its darkness lives Arachnocampa luminosa, a glowworm found only in New Zealand. The
+          larvae hang silk threads studded with sticky droplets and light up their tails — a cold blue-green
+          bioluminescence — to lure insects into the fishing lines. Beauty, here, is bait.</p>
+        <p>Tour boats drift through the grotto in silence, and the ceiling resolves into a living constellation:
+          thousands of pinprick lights closer than stars and brighter for their nearness. Māori knew the caves
+          long before surveyors Tane Tinorau and Fred Mace explored them by candlelight in 1887; Tinorau's
+          descendants still help run the visits. It is perhaps the only cave on Earth where turning off the
+          lights is the entire point.</p>
+        <p class="w-when"><b>When to go —</b> Year-round — the cave keeps its own weather at a steady 12 °C.
+          Weekday mornings mean smaller boats and longer silences.</p>
+        <button class="w-locate" type="button">Locate on map &#8599;</button>
+      </article>
+
+    </div>
+
+    <!-- Map column -->
+    <div class="map-rail">
+      <div class="map-sticky">
+        <div class="map-frame">
+          <div class="map-toolbar">
+            <span class="map-title">Atlas view</span>
+            <div class="layer-toggle" id="layerToggle" role="group" aria-label="Base map style">
+              <button class="lt-btn active" data-layer="sat" type="button">Satellite</button>
+              <button class="lt-btn" data-layer="map" type="button">Map</button>
+            </div>
+          </div>
+          <div id="map" class="the-map"></div>
+          <div class="map-fallback" id="mapFallback" hidden>
+            <svg viewBox="0 0 32 32" width="34" height="34" fill="none" aria-hidden="true">
+              <circle cx="16" cy="16" r="13" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M3 16h26M16 3c-5 4-5 22 0 26M16 3c5 4 5 22 0 26" stroke="currentColor" stroke-width="1.5"/>
+            </svg>
+            <b>The atlas needs an internet connection.</b>
+            <p>Satellite imagery and map tiles load from free public servers. The stories below work either way.</p>
+          </div>
+          <div class="map-readout" id="mapReadout">
+            <b id="roName">Awaiting coordinates</b>
+            <span id="roCoords">scroll the stories to travel</span>
+          </div>
+        </div>
+        <div class="progress-rail" id="progressRail" aria-hidden="true"></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══ Dispatch band ══ -->
+<section class="dispatch" id="dispatch">
+  <div class="dispatch-inner">
+    <p class="d-kicker">Editor's dispatch</p>
+    <blockquote>
+      <em>“</em>We used to say the map was finished. Then we looked closer — the planet had been
+      drawing impossible things in the margins all along.<em>”</em>
+    </blockquote>
+    <p class="d-credit">— from the editor's letter, Vol. IX</p>
+    <div class="d-facts">
+      <div><b>48,000 km</b><span>travelled for this volume</span></div>
+      <div><b>312</b><span>field notebooks filled</span></div>
+      <div><b>11 yrs</b><span>of slow journalism</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ Footer / colophon ══ -->
+<footer class="colophon" id="colophon">
+  <div class="col-inner">
+    <div class="col-brand">
+      <h4>Terra <em>Guide</em></h4>
+      <p>A fictional slow-journalism magazine about the planet's strangest real places.
+        Coordinates are accurate; the magazine is imaginary; the wonders are neither.</p>
+    </div>
+    <div class="col-block">
+      <h5>Colophon</h5>
+      <p>Set in Fraunces &amp; Inter. Maps by Leaflet with Esri World Imagery and Esri Street
+        tiles over OpenStreetMap data. Illustrations drawn in pure CSS. No photographs were
+        harmed — there are none.</p>
+    </div>
+    <div class="col-block">
+      <h5>Credits</h5>
+      <p>Tiles © Esri — Source: Esri, Maxar, Earthstar Geographics · © OpenStreetMap
+        contributors. Compiled in the field, Winter 2026.</p>
+    </div>
+  </div>
+  <div class="col-foot">
+    <span>© 2026 Terra Guide — Vol. IX</span>
+    <span>The planet, one wonder at a time</span>
+    <a href="#top">Back to the surface ↑</a>
+  </div>
+</footer>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

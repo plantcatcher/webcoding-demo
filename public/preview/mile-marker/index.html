@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mile Marker — The classic American road trip, minus the guesswork</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ===================== NAV ===================== -->
+<header class="nav" id="nav">
+  <a class="nav-brand" href="#top">
+    <svg class="nav-logo" viewBox="0 0 40 40" aria-hidden="true">
+      <rect x="7" y="4" width="26" height="32" rx="6" fill="#c9463c"/>
+      <rect x="10" y="7" width="20" height="26" rx="4" fill="#f8f1e5"/>
+      <path d="M20 10 v20" stroke="#20242b" stroke-width="2.6" stroke-dasharray="4 3.4" stroke-linecap="round"/>
+    </svg>
+    <span class="nav-word">Mile&nbsp;Marker</span>
+  </a>
+  <nav class="nav-links" id="navLinks">
+    <a href="#planner">The Loop</a>
+    <a href="#calculator">Trip math</a>
+    <a href="#wisdom">Road wisdom</a>
+  </nav>
+  <a class="btn btn-solid nav-cta" href="#planner">Plan this loop</a>
+  <button class="nav-burger" id="burger" aria-label="Menu" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+</header>
+
+<!-- ===================== HERO ===================== -->
+<section class="hero" id="top">
+  <div class="hero-inner">
+    <div class="hero-copy">
+      <span class="hero-pill"><i class="dot"></i> Sample route pre-loaded · reorder it however you like</span>
+      <h1>The classic American road trip,<br><em>minus the guesswork.</em></h1>
+      <p class="hero-sub">Mile Marker turns a pile of pins into an honest plan: real distances, real drive hours, real gas money. This one is our beloved California &amp; Desert Southwest loop — ten stops, two weeks, zero regrets.</p>
+      <div class="hero-ctas">
+        <a href="#planner" class="btn btn-solid">Open the planner</a>
+        <a href="#calculator" class="btn btn-ghost">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 3v18M5 7h14l-3 4 3 4H5"/></svg>
+          Run the trip math
+        </a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><strong class="count" data-count="10">0</strong><span>stops</span></div>
+        <div class="stat"><strong class="count" data-count="1930">0</strong><span>road miles</span></div>
+        <div class="stat"><strong class="count" data-count="14">0</strong><span>suggested days</span></div>
+        <div class="stat"><strong class="count" data-count="36">0</strong><span>hours driving</span></div>
+      </div>
+    </div>
+
+    <!-- hero scene: pure CSS highway sign + road -->
+    <div class="hero-scene" aria-hidden="true">
+      <div class="signpost">
+        <div class="sign sign-a">
+          <span class="sign-small">SCENIC LOOP</span>
+          <span class="sign-big">WEST&nbsp;COAST<br>&amp;&nbsp;DESERT</span>
+          <span class="sign-arrow">&#10140;</span>
+        </div>
+        <div class="sign sign-b">
+          <span class="sign-big">GRAND&nbsp;CANYON&nbsp;&#183;&nbsp;428</span>
+        </div>
+        <div class="sign sign-c">
+          <span class="sign-big">BIG&nbsp;SUR&nbsp;&#183;&nbsp;152</span>
+        </div>
+        <div class="pole"></div>
+      </div>
+      <div class="hero-road">
+        <div class="road-surface"><div class="road-dash"></div></div>
+        <div class="hero-car">
+          <svg viewBox="0 0 120 56" width="130" height="60">
+            <path d="M18 38 C18 30 26 28 34 27 L44 16 C47 12 52 10 58 10 L76 10 C83 10 89 13 93 18 L100 27 C108 28 112 31 112 37 L112 40 L18 40 Z" fill="#c9463c"/>
+            <path d="M48 17 L58 12 L75 12 C81 12 86 15 89 19 L93 25 L44 25 Z" fill="#8fc1d4"/>
+            <rect x="14" y="36" width="100" height="7" rx="3" fill="#20242b"/>
+            <circle cx="38" cy="42" r="9" fill="#20242b"/><circle cx="38" cy="42" r="4" fill="#f8f1e5"/>
+            <circle cx="92" cy="42" r="9" fill="#20242b"/><circle cx="92" cy="42" r="4" fill="#f8f1e5"/>
+            <rect x="104" y="30" width="7" height="4" rx="2" fill="#f5c542"/>
+          </svg>
+        </div>
+        <div class="hero-cactus"><i></i><i></i></div>
+        <div class="hero-butte b1"></div>
+        <div class="hero-butte b2"></div>
+      </div>
+      <div class="hero-chip chip-a">DAY 6 · Monument Valley at golden hour</div>
+      <div class="hero-chip chip-b"><span class="chip-badge">66</span> gas is cheaper in the desert</div>
+    </div>
+  </div>
+  <div class="hero-stripes" aria-hidden="true"></div>
+</section>
+
+<!-- ===================== PLANNER ===================== -->
+<section class="section planner" id="planner">
+  <div class="section-head reveal">
+    <span class="kicker">The Loop</span>
+    <h2>Ten stops. One red line. Your call.</h2>
+    <p>Click a day in the itinerary and the map flies there. Drag the stops into a different order — the route redraws and the math redoes itself. That&rsquo;s the whole trick.</p>
+  </div>
+
+  <div class="planner-grid">
+    <div class="map-wrap reveal">
+      <div class="map-toolbar">
+        <div class="pace" role="group" aria-label="Trip pace">
+          <span class="pace-label">Pace</span>
+          <button class="pace-btn" data-pace="relaxed">Relaxed</button>
+          <button class="pace-btn active" data-pace="balanced">Balanced</button>
+          <button class="pace-btn" data-pace="fast">Fast</button>
+        </div>
+        <button class="btn btn-mini" id="resetOrder">Reset order</button>
+      </div>
+      <div id="map" class="map">
+        <noscript><div class="map-fallback">This planner needs JavaScript to draw the map.</div></noscript>
+      </div>
+      <div class="map-foot">
+        <span id="legSummary">—</span>
+      </div>
+    </div>
+
+    <div class="itinerary reveal">
+      <div class="itin-head">
+        <h3>Itinerary</h3>
+        <span class="itin-hint">drag&nbsp;&#x2630;&nbsp;to reorder</span>
+      </div>
+      <ol class="timeline" id="timeline"></ol>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CALCULATOR ===================== -->
+<section class="section calculator" id="calculator">
+  <div class="section-head reveal">
+    <span class="kicker">Trip math</span>
+    <h2>What does freedom actually cost?</h2>
+    <p>Drag the dials. Every number updates live — total miles come straight off the route you just reordered, measured with real haversine geometry.</p>
+  </div>
+
+  <div class="calc-grid reveal">
+    <div class="calc-controls">
+      <div class="ctl">
+        <div class="ctl-row"><label for="mpg">Your rig&rsquo;s mileage</label><output id="mpgOut">28 mpg</output></div>
+        <input type="range" id="mpg" min="10" max="55" value="28" step="1">
+        <div class="ctl-scale"><span>10 · truck camper</span><span>55 · hybrid</span></div>
+      </div>
+      <div class="ctl">
+        <div class="ctl-row"><label for="gas">Gas price</label><output id="gasOut">$4.20 /gal</output></div>
+        <input type="range" id="gas" min="2.5" max="7" value="4.2" step="0.05">
+        <div class="ctl-scale"><span>$2.50</span><span>$7.00</span></div>
+      </div>
+      <div class="ctl">
+        <div class="ctl-row"><label for="travelers">Travelers</label><output id="travOut">2</output></div>
+        <input type="range" id="travelers" min="1" max="6" value="2" step="1">
+        <div class="ctl-scale"><span>solo</span><span>full car</span></div>
+      </div>
+      <div class="ctl">
+        <div class="ctl-row"><label for="hotel">Nightly lodging budget</label><output id="hotelOut">$140 /night</output></div>
+        <input type="range" id="hotel" min="0" max="400" value="140" step="10">
+        <div class="ctl-scale"><span>$0 · camp</span><span>$400</span></div>
+      </div>
+    </div>
+
+    <div class="calc-board">
+      <div class="board-row">
+        <div class="board-cell">
+          <span class="board-label">Total distance</span>
+          <strong class="board-num"><span id="outMiles">0</span><small> mi</small></strong>
+        </div>
+        <div class="board-cell">
+          <span class="board-label">Behind the wheel</span>
+          <strong class="board-num"><span id="outHours">0</span><small> hrs</small></strong>
+        </div>
+      </div>
+      <div class="board-row">
+        <div class="board-cell">
+          <span class="board-label">Fuel for the whole loop</span>
+          <strong class="board-num money">$<span id="outFuel">0</span></strong>
+        </div>
+        <div class="board-cell">
+          <span class="board-label">Lodging (<span id="outNights">0</span> nights)</span>
+          <strong class="board-num money">$<span id="outHotel">0</span></strong>
+        </div>
+      </div>
+      <div class="board-grand">
+        <span class="board-label">Grand total · per person</span>
+        <strong class="grand-num">$<span id="outPerPerson">0</span></strong>
+        <span class="board-note" id="outNote">gas + lodging, split 2 ways · food &amp; park fees not included</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== WISDOM ===================== -->
+<section class="section wisdom" id="wisdom">
+  <div class="section-head reveal">
+    <span class="kicker">Road wisdom</span>
+    <h2>Notes from a thousand-mile notebook</h2>
+  </div>
+  <div class="wisdom-grid">
+    <article class="tip reveal">
+      <span class="tip-num">01</span>
+      <h4>Never pass a gas station below half a tank in the desert.</h4>
+      <p>Between Baker and Beatty, stations can sit 80 miles apart — and the loneliest pump in Nevada once charged us $6.79 a gallon. Fill early, fill often.</p>
+    </article>
+    <article class="tip reveal">
+      <span class="tip-num">02</span>
+      <h4>Golden hour is a real appointment. Keep it.</h4>
+      <p>Monument Valley and Joshua Tree are honestly average at noon and utterly unreal at 5:40 PM. Plan drive days so you arrive before the light turns.</p>
+    </article>
+    <article class="tip reveal">
+      <span class="tip-num">03</span>
+      <h4>Death Valley before 10 AM or not at all.</h4>
+      <p>In summer the valley floor hits 120°F by lunch. Do Badwater Basin at sunrise, then spend the hot hours driving uphill into the Sierra.</p>
+    </article>
+    <article class="tip reveal">
+      <span class="tip-num">04</span>
+      <h4>The odd-numbered days are the ones you&rsquo;ll remember.</h4>
+      <p>A pie shop in Pie Town, a UFO-themed diner near Area 51, a motel pool in the middle of nowhere. Leave one unplanned hour per day. That&rsquo;s where the stories live.</p>
+    </article>
+  </div>
+</section>
+
+<!-- ===================== FOOTER ===================== -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <span class="nav-word">Mile Marker</span>
+      <p>The classic American road trip, minus the guesswork. A fictional demo template — the loop is real, the company is not.</p>
+    </div>
+    <div class="footer-col">
+      <h5>The loop</h5>
+      <a href="#planner">Itinerary</a>
+      <a href="#calculator">Trip math</a>
+      <a href="#wisdom">Road wisdom</a>
+    </div>
+    <div class="footer-col">
+      <h5>States crossed</h5>
+      <span>California</span><span>Arizona</span><span>Utah</span><span>Nevada</span>
+    </div>
+  </div>
+  <div class="footer-bar">© 2026 Mile Marker · Fictional demo template · Map data © OpenStreetMap contributors · Tiles © Esri</div>
+</footer>
+
+<button class="totop" id="totop" aria-label="Back to top">
+  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

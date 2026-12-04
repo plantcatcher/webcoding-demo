@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trailhead Atlas — Every trail worth your boots</title>
+<meta name="description" content="A hand-built field guide to the Pacific Northwest's finest day hikes, with live maps, elevation profiles and honest trail notes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..900;1,9..144,400..900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="nav" id="nav">
+  <a class="nav-brand" href="#top">
+    <svg class="nav-compass" viewBox="0 0 40 40" aria-hidden="true">
+      <circle cx="20" cy="20" r="17" fill="none" stroke="currentColor" stroke-width="2.5"/>
+      <path d="M20 6 L24 20 L20 34 L16 20 Z" fill="#c8871e" stroke="none"/>
+      <path d="M20 6 L24 20 L20 20 Z" fill="#b5422e"/>
+      <circle cx="20" cy="20" r="2.6" fill="#f7f3ea"/>
+    </svg>
+    <span class="nav-wordmark">Trailhead <em>Atlas</em></span>
+  </a>
+  <div class="nav-links" id="navLinks">
+    <a href="#explorer" class="nav-link">Trail finder</a>
+    <a href="#detail" class="nav-link">Trail notes</a>
+    <a href="#fieldnotes" class="nav-link">Field notes</a>
+  </div>
+  <div class="nav-right">
+    <a href="#explorer" class="btn btn-solid btn-small">Find a trail</a>
+    <button class="nav-burger" id="navBurger" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="hero-inner">
+    <div class="hero-copy">
+      <p class="hero-kicker"><span class="pulse-dot"></span>Vol. 04 — the Cascade &amp; Coast edition is out</p>
+      <h1 class="hero-title">Every trail<br>worth <em>your boots.</em></h1>
+      <p class="hero-sub">Trailhead Atlas is a two-person field guide to the Pacific Northwest. We walk every mile ourselves, note the mud, count the switchbacks, and map what the big apps flatten.</p>
+      <div class="hero-ctas">
+        <a href="#explorer" class="btn btn-solid">Browse 8 scouted trails</a>
+        <a href="#fieldnotes" class="btn btn-ghost">Read the field notes</a>
+      </div>
+      <div class="hero-stats">
+        <div class="hstat"><span class="hstat-num" data-count="8">0</span><span class="hstat-label">trails scouted</span></div>
+        <div class="hstat"><span class="hstat-num" data-count="38">0</span><span class="hstat-label">miles walked</span></div>
+        <div class="hstat"><span class="hstat-num" data-count="10460">0</span><span class="hstat-label">feet climbed</span></div>
+      </div>
+    </div>
+    <div class="hero-scene" aria-hidden="true">
+      <div class="scene-sky">
+        <div class="scene-sun"></div>
+        <div class="scene-cloud scene-cloud-a"></div>
+        <div class="scene-cloud scene-cloud-b"></div>
+      </div>
+      <div class="scene-mountain scene-mountain-back"></div>
+      <div class="scene-mountain scene-mountain-mid"></div>
+      <div class="scene-mountain scene-mountain-front">
+        <div class="scene-snowcap"></div>
+      </div>
+      <div class="scene-ridge"></div>
+      <div class="scene-trees">
+        <div class="pine p1"></div><div class="pine p2"></div><div class="pine p3"></div>
+        <div class="pine p4"></div><div class="pine p5"></div><div class="pine p6"></div>
+      </div>
+      <div class="scene-path"></div>
+      <div class="scene-tag">Snoqualmie Pass, WA — June</div>
+    </div>
+  </div>
+  <svg class="hero-wave" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0,40 C240,70 480,10 720,30 C960,50 1200,20 1440,45 L1440,70 L0,70 Z" fill="#f7f3ea"/>
+  </svg>
+</header>
+
+<main>
+
+<section class="explorer" id="explorer">
+  <div class="section-head">
+    <p class="kicker">The trail finder</p>
+    <h2>Pick a line on the map.<br>We'll tell you what it's really like.</h2>
+    <p class="section-sub">Eight day hikes across Oregon and Washington, walked end-to-end by us in the last two seasons. Filter by how your legs feel today.</p>
+  </div>
+
+  <div class="filter-bar">
+    <div class="chip-row" id="chipRow" role="group" aria-label="Filter by difficulty">
+      <button class="chip active" data-diff="all">All trails</button>
+      <button class="chip chip-easy" data-diff="easy">Easy</button>
+      <button class="chip chip-moderate" data-diff="moderate">Moderate</button>
+      <button class="chip chip-hard" data-diff="hard">Hard</button>
+    </div>
+    <div class="slider-wrap">
+      <label for="distSlider">Max distance <strong id="distLabel">7.0 mi</strong></label>
+      <input type="range" id="distSlider" min="2" max="7" step="0.5" value="7">
+      <div class="slider-scale"><span>2 mi</span><span>7 mi</span></div>
+    </div>
+    <div class="result-count" id="resultCount"><strong>8</strong> of 8 trails</div>
+  </div>
+
+  <div class="explorer-grid">
+    <div class="trail-list" id="trailList" aria-label="Trail list"></div>
+    <div class="map-wrap">
+      <div class="map-box" id="map" aria-label="Interactive trail map"></div>
+      <div class="map-legend">
+        <span><i class="dot dot-easy"></i>Easy</span>
+        <span><i class="dot dot-moderate"></i>Moderate</span>
+        <span><i class="dot dot-hard"></i>Hard</span>
+        <span class="map-legend-note">Tiles © Esri · USGS · NOAA · OSM</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="detail" id="detail">
+  <div class="detail-card">
+    <div class="detail-head">
+      <div>
+        <p class="kicker" id="dPark">—</p>
+        <h2 id="dName">—</h2>
+      </div>
+      <span class="diff-badge" id="dBadge">—</span>
+    </div>
+    <p class="detail-blurb" id="dBlurb">—</p>
+    <div class="stat-grid">
+      <div class="stat"><span class="stat-num" id="dDist">—</span><span class="stat-label">distance (mi)</span></div>
+      <div class="stat"><span class="stat-num" id="dGain">—</span><span class="stat-label">gain (ft)</span></div>
+      <div class="stat"><span class="stat-num" id="dTime">—</span><span class="stat-label">typical time</span></div>
+      <div class="stat"><span class="stat-num" id="dSeason">—</span><span class="stat-label">best season</span></div>
+      <div class="stat"><span class="stat-num" id="dPass">—</span><span class="stat-label">pass needed</span></div>
+      <div class="stat"><span class="stat-num" id="dDogs">—</span><span class="stat-label">dogs</span></div>
+    </div>
+    <div class="profile-block">
+      <div class="profile-head">
+        <h3>Elevation profile</h3>
+        <div class="profile-readout" id="profileReadout">Hover the curve — mile <span id="roDist">0.0</span> · <span id="roElev">0</span> ft</div>
+      </div>
+      <div class="profile-svg-wrap" id="profileWrap">
+        <svg id="profileSvg" viewBox="0 0 640 220" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="elevFill" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#3e7c4f" stop-opacity="0.45"/>
+              <stop offset="100%" stop-color="#3e7c4f" stop-opacity="0.03"/>
+            </linearGradient>
+          </defs>
+          <path id="elevArea" fill="url(#elevFill)" d=""></path>
+          <path id="elevLine" fill="none" stroke="#1d3a2d" stroke-width="2.5" stroke-linejoin="round" d=""></path>
+          <line id="crossV" x1="-10" y1="0" x2="-10" y2="220" stroke="#b5422e" stroke-width="1" stroke-dasharray="4 3" opacity="0"/>
+          <circle id="crossDot" cx="-10" cy="-10" r="5" fill="#b5422e" stroke="#f7f3ea" stroke-width="2" opacity="0"/>
+        </svg>
+        <div class="profile-axis"><span id="axStart">trailhead</span><span id="axEnd">turnaround</span></div>
+      </div>
+    </div>
+    <div class="detail-notes" id="dNotes"></div>
+  </div>
+</section>
+
+<section class="fieldnotes" id="fieldnotes">
+  <div class="section-head">
+    <p class="kicker">Field notes</p>
+    <h2>Small things we wish someone had told us.</h2>
+  </div>
+  <div class="notes-grid">
+    <article class="note-card">
+      <div class="note-icon">🥾</div>
+      <h3>Boots beat shoes above 2,000 ft</h3>
+      <p>Every "hard" trail in this atlas has at least one section of loose scree or wet root. Trail runners are fine in August; in May they're a sprained ankle with a view.</p>
+    </article>
+    <article class="note-card">
+      <div class="note-icon">🌧️</div>
+      <h3>The Gorge makes its own weather</h3>
+      <p>Dog Mountain can be blooming at the trailhead and horizontal rain at the summit. We carry a shell year-round east of Cascade Locks — no exceptions, even in July.</p>
+    </article>
+    <article class="note-card">
+      <div class="note-icon">🅿️</div>
+      <h3>Arrive before 8 a.m. or don't bother</h3>
+      <p>Rattlesnake Ledge and Mirror Lake lots fill by 8:30 on summer weekends. The fallback lots add a mile of road walking that nobody confesses to in their trip reports.</p>
+    </article>
+    <article class="note-card">
+      <div class="note-icon">🎟️</div>
+      <h3>Know your pass before the trailhead</h3>
+      <p>Northwest Forest Pass, Discover Pass, Oregon State Parks day fee — three different systems, zero cell service at most kiosks. Buy the annual ones; they pay for themselves in four trips.</p>
+    </article>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <span class="nav-wordmark">Trailhead <em>Atlas</em></span>
+      <p>Walked, measured and written up by hand in Portland, Oregon. No sponsored trails, no affiliate boots — just mud on the notebook.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Atlas</h4>
+      <a href="#explorer">Trail finder</a>
+      <a href="#detail">Trail notes</a>
+      <a href="#fieldnotes">Field notes</a>
+    </div>
+    <div class="footer-col">
+      <h4>Regions</h4>
+      <span>Mount Hood NF</span>
+      <span>Columbia Gorge</span>
+      <span>Oregon Coast</span>
+      <span>Snoqualmie Pass</span>
+    </div>
+    <div class="footer-col">
+      <h4>Disclaimer</h4>
+      <p class="footer-small">Conditions change fast. Check land-manager alerts before you drive. This is a fictional demo template.</p>
+    </div>
+  </div>
+  <div class="footer-bar">© 2026 Trailhead Atlas · Every trail worth your boots · Fictional demo template</div>
+</footer>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

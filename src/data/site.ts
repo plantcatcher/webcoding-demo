@@ -55,6 +55,21 @@ export interface ChangelogEntry {
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    version: 'v3.1.0',
+    date: '2026-12-04',
+    title: '模板总数达 118 个，首批真实地图 API 模板上线',
+    summary: '首批 6 套接入真实免费地图服务的全英文模板：Leaflet + 免密钥瓦片/地理编码/USGS 实时数据，全部离线降级可用，覆盖徒步探索、咖啡馆地图、公路旅行规划、地理问答、自然奇观杂志与地震监测台。',
+    changes: [
+      { type: '新增', text: 'Trailhead Atlas 徒步路线探索：真实可缩放地图与海拔剖面联动、难度/里程双筛选' },
+      { type: '新增', text: 'Bean Scout 咖啡馆地图：Photon 真实地理编码搜「附近」、营业状态实时计算、联动筛选' },
+      { type: '新增', text: 'Mile Marker 公路旅行规划器：拖拽重排站点路线实时重绘、油费/里程计算器' },
+      { type: '新增', text: 'Atlas Trivia 地理问答：无标签真实世界地图点击竞猜、距离计分、10 题一局' },
+      { type: '新增', text: 'Terra Guide 自然奇观杂志：滚动叙事驱动地图飞行、卫星/地图双图层切换' },
+      { type: '新增', text: 'Quake Monitor 地震监测台：USGS 实时地震数据、震级直方图联动筛选、暗色控制台' },
+      { type: '改进', text: '验收脚本外链白名单更新：允许免密钥地图服务（Leaflet/Esri/Photon/USGS）' },
+    ],
+  },
+  {
     version: 'v3.0.0',
     date: '2026-12-04',
     title: '模板总数达 112 个，首批全英文模板上线',
