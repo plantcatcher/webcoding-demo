@@ -14,7 +14,9 @@ const nav = [
 ];
 const path = Astro.url.pathname;
 const otherLocale = locale === 'zh' ? 'en' : 'zh';
-const switchHref = alternatePath(path, otherLocale);
+// 404 页没有另一种语言的对应版本，语言切换回到对方语言的首页
+const is404 = /^\/(en\/)?404\/?$/.test(path);
+const switchHref = is404 ? urlFor('/', otherLocale) : alternatePath(path, otherLocale);
 ---
 
 <header class="sticky top-0 z-40 border-b border-slate-200/80 bg-white/85 backdrop-blur">

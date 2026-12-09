@@ -1,0 +1,20 @@
+# Cloudflare Pages 重定向规则
+# 常见误输路径纠正：用户/外链常把 locale 前缀写成 zh、zh-CN、zh-cn 等
+/zh/* /:splat 301
+/zh-CN/* /:splat 301
+/zh-cn/* /:splat 301
+/zh_tw/* /:splat 301
+/zh-TW/* /:splat 301
+/en-US/* /en/:splat 301
+/en-us/* /en/:splat 301
+
+# 直接命中 index.html 的爬取/输入统一回目录形式
+/index.html / 301
+/en/index.html /en/ 301
+
+# 老版/常见猜测路径
+/template/* /templates/:splat 301
+/category/* /categories/:splat 301
+/home / 301
+/home/ / 301
+/index / 301

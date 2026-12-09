@@ -20,11 +20,14 @@ const pageTitle = title ? `${title} | ${SITE_TITLE}` : `${SITE_TITLE} — ${meta
 const canonical = new URL(Astro.url.pathname, SITE_URL).toString();
 const ogImageUrl = ogImage.startsWith('http') ? ogImage : new URL(ogImage, SITE_URL).toString();
 
-// hreflang 互链：当前页面的中英文版本
-const alternates = (['zh', 'en'] as Locale[]).map((l) => ({
-  hreflang: HREFLANG[l],
-  href: new URL(alternatePath(Astro.url.pathname, l), SITE_URL).toString(),
-}));
+// hreflang 互链：当前页面的中英文版本；404 页没有对应语言版本，不输出 hreflang
+const is404 = /^\/(en\/)?404\/?$/.test(Astro.url.pathname);
+const alternates = is404
+  ? []
+  : (['zh', 'en'] as Locale[]).map((l) => ({
+      hreflang: HREFLANG[l],
+      href: new URL(alternatePath(Astro.url.pathname, l), SITE_URL).toString(),
+    }));
 ---
 
 <!doctype html>
@@ -43,7 +46,7 @@ const alternates = (['zh', 'en'] as Locale[]).map((l) => ({
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="canonical" href={canonical} />
     {alternates.map((a) => <link rel="alternate" hreflang={a.hreflang} href={a.href} />)}
-    <link rel="alternate" hreflang="x-default" href={new URL(alternatePath(Astro.url.pathname, 'en'), SITE_URL).toString()} />
+    {!is404 && <link rel="alternate" hreflang="x-default" href={new URL(alternatePath(Astro.url.pathname, 'en'), SITE_URL).toString()} />}
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
     <meta property="og:type" content="website" />
