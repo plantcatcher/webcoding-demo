@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>谷衡 MetroVal · 城市房产投资情报台</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;700&family=JetBrains+Mono:wght@400;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">⌂</span>
+      <div class="brand-text">
+        <b>谷衡 <i>MetroVal</i></b>
+        <small>PROPERTY INTELLIGENCE TERMINAL</small>
+      </div>
+    </div>
+    <nav class="top-nav">
+      <a href="#chartPanel" class="active">价格走势</a>
+      <a href="#comparePanel">城市对比</a>
+      <a href="#calcPanel">回报测算</a>
+      <a href="#districtPanel">片区热度</a>
+    </nav>
+    <div class="top-right">
+      <span class="live-chip"><i class="live-dot"></i>数据月度更新</span>
+      <span class="date-chip mono" id="todayChip">—</span>
+    </div>
+  </header>
+
+  <main class="content">
+    <section class="hero-strip">
+      <div class="hero-copy">
+        <h1>七城住宅价格情报总览</h1>
+        <p>覆盖 7 座样本城市 · 60 个月成交挂牌双轨数据 · 本期统计截至 2026 年 11 月</p>
+      </div>
+      <div class="kpis" id="metrics">
+        <article class="kpi">
+          <div class="kpi-top"><span>样本城市平均单价</span><span class="badge">元/㎡</span></div>
+          <strong class="mono"><span id="kpiAvg">0</span></strong>
+          <div class="kpi-foot"><small>环比上月 <b class="up-text">+0.4%</b></small><small>同比 <b class="up-text">+3.1%</b></small></div>
+        </article>
+        <article class="kpi">
+          <div class="kpi-top"><span>租金回报率中位数</span><span class="badge gold">年化</span></div>
+          <strong class="mono"><span id="kpiYield">0</span><i>%</i></strong>
+          <div class="kpi-foot"><small>较上季 <b class="up-text">+0.06pct</b></small><small>跑赢理财基准</small></div>
+        </article>
+        <article class="kpi">
+          <div class="kpi-top"><span>库存去化周期均值</span><span class="badge">月</span></div>
+          <strong class="mono"><span id="kpiStock">0</span><i>m</i></strong>
+          <div class="kpi-foot"><small>健康区间 ≤ 18 月</small><small><b class="warn-text">2 城超警戒线</b></small></div>
+        </article>
+        <article class="kpi">
+          <div class="kpi-top"><span>本期监测成交套数</span><span class="badge">万套</span></div>
+          <strong class="mono"><span id="kpiDeals">0</span></strong>
+          <div class="kpi-foot"><small>环比 <b class="down-text">−6.8%</b></small><small>旺季回落</small></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="panel chart-panel" id="chartPanel">
+      <div class="panel-head">
+        <div class="panel-title">
+          <h2>多城房价走势 · 指数化单价（元/㎡）</h2>
+          <p>悬停查看月度读数 · 点击图例开关城市显隐</p>
+        </div>
+        <div class="range-tabs" id="rangeTabs" role="tablist" aria-label="时间范围">
+          <button data-range="12" role="tab">近 1 年</button>
+          <button data-range="36" role="tab">近 3 年</button>
+          <button data-range="60" class="active" role="tab" aria-selected="true">近 5 年</button>
+        </div>
+      </div>
+      <div class="legend-row" id="legendRow"></div>
+      <div class="chart-wrap" id="chartWrap">
+        <svg id="chart" viewBox="0 0 960 380" preserveAspectRatio="none" aria-label="多城房价走势折线图"></svg>
+        <div class="chart-tip mono" id="chartTip" hidden></div>
+      </div>
+      <div class="chart-foot">
+        <span id="chartReadout" class="mono">将光标移入图表查看读数</span>
+        <span class="foot-note">指数基期：2021-12 = 各城实际挂牌均价 · 数据源：谷衡研究院抽样模型（演示数据）</span>
+      </div>
+    </section>
+
+    <div class="mid-grid">
+      <section class="panel" id="comparePanel">
+        <div class="panel-head">
+          <div class="panel-title">
+            <h2>城市对比 · 投资价值四象限指标</h2>
+            <p>点击表头排序 · 再点切换升降序</p>
+          </div>
+          <span class="panel-tag">7 城</span>
+        </div>
+        <div class="table-wrap">
+          <table id="cityTable">
+            <thead>
+              <tr>
+                <th data-key="name" class="sortable no-num">城市</th>
+                <th data-key="price" class="sortable active-sort desc">均价 <small>元/㎡</small><i class="arr"></i></th>
+                <th data-key="yoy" class="sortable">同比<i class="arr"></i></th>
+                <th data-key="rental" class="sortable">租金回报率<i class="arr"></i></th>
+                <th data-key="stock" class="sortable">去化周期 <small>月</small><i class="arr"></i></th>
+                <th class="no-num">趋势</th>
+              </tr>
+            </thead>
+            <tbody id="cityRows"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel" id="districtPanel">
+        <div class="panel-head">
+          <div class="panel-title">
+            <h2>临江市 · 片区热度榜</h2>
+            <p>综合带看量 / 成交转化 / 议价空间</p>
+          </div>
+          <span class="panel-tag gold">TOP 8</span>
+        </div>
+        <ul class="heat-list" id="heatList"></ul>
+      </section>
+    </div>
+
+    <section class="panel calc-panel" id="calcPanel">
+      <div class="panel-head">
+        <div class="panel-title">
+          <h2>投资回报测算器</h2>
+          <p>拖动滑杆或输入数值，实时测算月供 / 现金流 / 回报率</p>
+        </div>
+        <span class="panel-tag">等额本息 · 30 年</span>
+      </div>
+      <div class="calc-grid">
+        <div class="calc-inputs">
+          <div class="field">
+            <div class="field-head"><label for="inPrice">房屋总价</label><output class="mono" id="outPrice">320 万</output></div>
+            <input type="range" id="inPrice" min="80" max="1200" step="10" value="320">
+            <div class="field-scale"><span>80万</span><span>1200万</span></div>
+          </div>
+          <div class="field">
+            <div class="field-head"><label for="inDown">首付比例</label><output class="mono" id="outDown">30%</output></div>
+            <input type="range" id="inDown" min="15" max="70" step="5" value="30">
+            <div class="field-scale"><span>15%</span><span>70%</span></div>
+          </div>
+          <div class="field">
+            <div class="field-head"><label for="inRate">贷款利率</label><output class="mono" id="outRate">3.15%</output></div>
+            <input type="range" id="inRate" min="240" max="520" step="5" value="315">
+            <div class="field-scale"><span>2.4%</span><span>5.2%</span></div>
+          </div>
+          <div class="field">
+            <div class="field-head"><label for="inRent">月租金收入</label><output class="mono" id="outRent">5,600 元</output></div>
+            <input type="range" id="inRent" min="1500" max="25000" step="100" value="5600">
+            <div class="field-scale"><span>1500</span><span>25000</span></div>
+          </div>
+          <div class="field">
+            <div class="field-head"><label for="inApprec">预期年涨幅</label><output class="mono" id="outApprec">2.5%</output></div>
+            <input type="range" id="inApprec" min="-30" max="80" step="5" value="25">
+            <div class="field-scale"><span>−3%</span><span>+8%</span></div>
+          </div>
+        </div>
+        <div class="calc-results">
+          <div class="donut-wrap">
+            <svg viewBox="0 0 200 200" class="donut" aria-label="资金结构环形图">
+              <circle cx="100" cy="100" r="78" class="donut-track"/>
+              <circle cx="100" cy="100" r="78" class="donut-seg loan" id="segLoan"/>
+              <circle cx="100" cy="100" r="78" class="donut-seg down" id="segDown"/>
+              <text x="100" y="94" class="donut-num mono" id="donutNum">0%</text>
+              <text x="100" y="116" class="donut-label">首付占比</text>
+            </svg>
+            <ul class="donut-legend">
+              <li><i class="lg-gold"></i>首付 <b class="mono" id="lgDown">—</b></li>
+              <li><i class="lg-cyan"></i>贷款本金 <b class="mono" id="lgLoan">—</b></li>
+            </ul>
+          </div>
+          <div class="result-cards">
+            <div class="rc"><small>月供（等额本息）</small><b class="mono" id="resPayment">—</b><em>元/月 · 30 年期</em></div>
+            <div class="rc"><small>每月净现金流</small><b class="mono" id="resCashflow">—</b><em id="resCashflowNote">租金 − 月供 − 持有成本</em></div>
+            <div class="rc"><small>静态租金回报率</small><b class="mono" id="resYield">—</b><em>年租金 ÷ 总价</em></div>
+            <div class="rc highlight"><small>五年综合年化回报</small><b class="mono" id="resRoi">—</b><em>含杠杆 · 租金净额 + 增值</em></div>
+          </div>
+          <div class="cashflow-bar-wrap">
+            <div class="cf-head"><span>月度收支结构</span><span class="mono" id="cfCaption">—</span></div>
+            <div class="cf-bar" id="cfBar">
+              <i class="cf-seg rent" id="cfRent"></i>
+              <i class="cf-seg cost" id="cfCost"></i>
+              <i class="cf-seg net" id="cfNet"></i>
+            </div>
+            <div class="cf-legend"><span><i class="lg-gold"></i>租金收入</span><span><i class="lg-cyan"></i>月供+持有成本（叠加对比）</span><span><i class="lg-net"></i>净现金流（绿正/红负）</span></div>
+          </div>
+        </div>
+      </div>
+      <p class="calc-disclaimer">测算为演示模型：持有成本按租金 8% 估；不含税费、空置期与交易成本；五年年化按首付为投入本金近似计算，不构成投资建议。</p>
+    </section>
+
+    <footer class="page-foot">
+      谷衡 MetroVal · 房产投资情报终端模板 · 全部数据为演示虚构，不反映任何真实市场 · <span id="footClock" class="mono"></span>
+    </footer>
+  </main>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

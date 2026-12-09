@@ -55,6 +55,19 @@ export interface ChangelogEntry {
 
 export const CHANGELOG_EN: ChangelogEntry[] = [
   {
+    version: 'v3.6.0',
+    date: '2026-12-10',
+    title: '147 templates: real-estate collection goes live',
+    summary:
+      'Four templates covering the full real-estate journey — new-home sales, resale listings, long-term rentals and investment analysis — each with working mortgage/ROI calculators and parametric pure-SVG floor plans and building illustrations.',
+    changes: [
+      { type: 'New', text: 'Larchwood Hills new-development landing: pure-SVG valley-composition skyline, three hand-drawn SVG floor plans, floor slider driving live unit/total pricing, mortgage calculator' },
+      { type: 'New', text: 'Chengjia resale-listings platform: seven-dimension stacked filtering (district/metro/price/layout/orientation/tags), removable filter chips, 5 parametric SVG floor-plan styles, compare tray + mortgage modal' },
+      { type: 'New', text: 'Chengshe long-term-rental brand site: clickable lit-window apartment building, four pure-SVG room-cutaway scenes, four-step apartment-finder wizard, shared/whole-rent adaptive form' },
+      { type: 'New', text: 'MetroVal property-investment terminal: 7-city 60-month price chart with crosshair readout, sortable comparison table, ROI calculator (mortgage/cashflow/5-yr annualized), district heat ranking' },
+    ],
+  },
+  {
     version: 'v3.2.0',
     date: '2026-12-04',
     title: '122 templates: English-learning collection goes live',

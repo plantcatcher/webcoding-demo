@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>澄家找房 · 澄江市二手房交易平台</title>
+  <meta name="description" content="澄家找房 — 澄江市真实房源、透明价格的二手房搜索平台。多维筛选、户型图直出、房贷试算一站搞定。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- 吸顶导航 -->
+  <header class="topnav" id="topnav">
+    <div class="container nav-inner">
+      <a class="brand" href="#top">
+        <svg class="brand-mark" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+          <rect x="4" y="4" width="32" height="32" rx="9" fill="#1668dc"/>
+          <path d="M20 11.5 11 19v11a1.6 1.6 0 0 0 1.6 1.6h14.8A1.6 1.6 0 0 0 29 30V19L20 11.5z" fill="#fff"/>
+          <path d="M20 15.2 13.5 20.8v.9L20 16.6l6.5 5.1v-.9L20 15.2z" fill="#7fd4ff"/>
+          <rect x="17.4" y="23" width="5.2" height="8.6" rx="1" fill="#1668dc"/>
+        </svg>
+        <span class="brand-name">澄家<em>找房</em></span>
+      </a>
+      <nav class="nav-links" id="navLinks">
+        <a href="#listings" class="spy">房源集市</a>
+        <a href="#market">行情速览</a>
+        <a href="#service">服务保障</a>
+      </nav>
+      <div class="nav-right">
+        <button class="fav-entry" id="favEntry" aria-label="查看收藏">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M12 20.5 4.7 13a4.9 4.9 0 0 1 0-6.9 4.7 4.7 0 0 1 6.7 0l.6.7.6-.7a4.7 4.7 0 0 1 6.7 0 4.9 4.9 0 0 1 0 6.9L12 20.5z"/></svg>
+          收藏 <b id="favCount">0</b>
+        </button>
+        <button class="btn btn-primary btn-sm" id="navCalc">房贷计算器</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero" id="top">
+    <svg class="hero-skyline" viewBox="0 0 1440 260" preserveAspectRatio="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="hSky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#e8f4ff"/><stop offset="1" stop-color="#cfe9ff"/>
+        </linearGradient>
+        <linearGradient id="hBld1" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#a8cdf0"/><stop offset="1" stop-color="#7fb3e8"/>
+        </linearGradient>
+        <linearGradient id="hBld2" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#8abbe9"/><stop offset="1" stop-color="#5e9de0"/>
+        </linearGradient>
+        <linearGradient id="hBld3" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#3f7fd0"/><stop offset="1" stop-color="#1668dc"/>
+        </linearGradient>
+      </defs>
+      <rect width="1440" height="260" fill="url(#hSky)"/>
+      <circle cx="1180" cy="58" r="34" fill="#fff" opacity=".85"/>
+      <circle cx="1180" cy="58" r="52" fill="#fff" opacity=".25"/>
+      <g class="cloud c1"><ellipse cx="260" cy="52" rx="46" ry="13" fill="#fff" opacity=".9"/><ellipse cx="292" cy="44" rx="30" ry="11" fill="#fff" opacity=".9"/></g>
+      <g class="cloud c2"><ellipse cx="760" cy="36" rx="38" ry="11" fill="#fff" opacity=".75"/><ellipse cx="786" cy="30" rx="24" ry="9" fill="#fff" opacity=".75"/></g>
+      <!-- 远景楼群 -->
+      <g fill="url(#hBld1)" opacity=".8">
+        <rect x="30" y="120" width="70" height="140"/><rect x="120" y="96" width="52" height="164"/>
+        <rect x="340" y="112" width="60" height="148"/><rect x="560" y="90" width="48" height="170"/>
+        <rect x="880" y="108" width="64" height="152"/><rect x="1120" y="98" width="52" height="162"/>
+        <rect x="1330" y="118" width="58" height="142"/>
+      </g>
+      <!-- 中景楼群 -->
+      <g fill="url(#hBld2)">
+        <rect x="190" y="88" width="76" height="172"/><rect x="430" y="72" width="66" height="188"/>
+        <rect x="640" y="98" width="80" height="162"/><rect x="970" y="76" width="70" height="184"/>
+        <rect x="1230" y="92" width="74" height="168"/>
+      </g>
+      <!-- 中景亮窗 -->
+      <g fill="#fff" opacity=".5">
+        <rect x="204" y="100" width="9" height="9"/><rect x="224" y="100" width="9" height="9"/><rect x="244" y="100" width="9" height="9"/>
+        <rect x="204" y="122" width="9" height="9"/><rect x="244" y="122" width="9" height="9"/>
+        <rect x="444" y="86" width="8" height="8"/><rect x="462" y="86" width="8" height="8"/><rect x="444" y="106" width="8" height="8"/>
+        <rect x="654" y="112" width="9" height="9"/><rect x="674" y="112" width="9" height="9"/><rect x="654" y="134" width="9" height="9"/>
+        <rect x="984" y="90" width="8" height="8"/><rect x="1002" y="90" width="8" height="8"/><rect x="984" y="112" width="8" height="8"/>
+        <rect x="1244" y="106" width="9" height="9"/><rect x="1264" y="106" width="9" height="9"/>
+      </g>
+      <!-- 近景主楼 -->
+      <g fill="url(#hBld3)">
+        <rect x="286" y="60" width="86" height="200"/><rect x="720" y="46" width="94" height="214"/>
+        <rect x="1050" y="64" width="88" height="196"/>
+      </g>
+      <g fill="#bfe3ff" opacity=".85">
+        <rect x="300" y="74" width="12" height="12"/><rect x="322" y="74" width="12" height="12"/><rect x="344" y="74" width="12" height="12"/>
+        <rect x="300" y="98" width="12" height="12"/><rect x="344" y="98" width="12" height="12"/>
+        <rect x="300" y="122" width="12" height="12"/><rect x="322" y="122" width="12" height="12"/>
+        <rect x="736" y="62" width="12" height="12"/><rect x="760" y="62" width="12" height="12"/><rect x="784" y="62" width="12" height="12"/>
+        <rect x="736" y="88" width="12" height="12"/><rect x="784" y="88" width="12" height="12"/>
+        <rect x="760" y="114" width="12" height="12"/><rect x="736" y="140" width="12" height="12"/><rect x="784" y="140" width="12" height="12"/>
+        <rect x="1066" y="80" width="11" height="11"/><rect x="1088" y="80" width="11" height="11"/><rect x="1110" y="80" width="11" height="11"/>
+        <rect x="1066" y="104" width="11" height="11"/><rect x="1110" y="104" width="11" height="11"/>
+      </g>
+      <rect x="0" y="248" width="1440" height="12" fill="#0d4fb4" opacity=".35"/>
+    </svg>
+
+    <div class="container hero-inner">
+      <p class="hero-kicker">澄江市 · 真房源二手交易平台</p>
+      <h1>每一扇窗后面，<br>都该是一个<em>踏实的家</em>。</h1>
+      <p class="hero-sub">12,846 套在架真实房源 · 报价即底价 · 户型图逐套核验。搜索、筛选、对比、试算，一站完成。</p>
+      <form class="hero-search" id="heroSearch">
+        <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.8-4.8"/></svg>
+        <input type="text" id="heroKw" placeholder="输入小区名或关键词，如「江屿」「银杏」" autocomplete="off">
+        <button type="submit" class="btn btn-primary">搜索房源</button>
+      </form>
+      <div class="hero-hot">
+        <span>热门：</span>
+        <button class="hot-kw" data-kw="江屿">江屿</button>
+        <button class="hot-kw" data-kw="地铁">近地铁</button>
+        <button class="hot-kw" data-kw="学区">学区</button>
+        <button class="hot-kw" data-kw="满五">满五唯一</button>
+      </div>
+      <div class="hero-stats">
+        <div class="hs"><b><span class="count" data-to="12846">0</span></b><span>套在架房源</span></div>
+        <div class="hs"><b><span class="count" data-to="98" data-suffix=".6%">0</span></b><span>房源核验通过率</span></div>
+        <div class="hs"><b><span class="count" data-to="2150">0</span></b><span>位认证经纪人</span></div>
+        <div class="hs"><b><span class="count" data-to="47" data-suffix=" 天">0</span></b><span>平均成交周期</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 行情速览 -->
+  <section class="market-strip" id="market">
+    <div class="container market-inner">
+      <div class="mkt-item reveal"><span class="mkt-label">全市挂牌均价</span><b>24,180 <i>元/㎡</i></b><em class="up">环比 +0.8%</em></div>
+      <div class="mkt-item reveal"><span class="mkt-label">本月新增挂牌</span><b>1,327 <i>套</i></b><em class="up">+12.4%</em></div>
+      <div class="mkt-item reveal"><span class="mkt-label">本月降价房源</span><b>486 <i>套</i></b><em class="down">业主让利中</em></div>
+      <div class="mkt-item reveal"><span class="mkt-label">首套房商贷利率</span><b>3.55<i>%</i></b><em class="down">近一年新低</em></div>
+    </div>
+  </section>
+
+  <!-- 房源集市 -->
+  <section class="section listings-section" id="listings">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="kicker">LISTINGS · 房源集市</p>
+        <h2>慢慢挑，好房子不怕比</h2>
+        <p class="section-sub">全部房源报价即业主底价，户型图由平台逐套实测绘出。筛选条件可自由叠加。</p>
+      </div>
+
+      <!-- 筛选面板 -->
+      <div class="filter-panel reveal" id="filterPanel">
+        <div class="f-row">
+          <span class="f-title">区域</span>
+          <div class="chip-row" id="zoneChips"></div>
+        </div>
+        <div class="f-row">
+          <span class="f-title">地铁</span>
+          <div class="chip-row" id="metroChips"></div>
+        </div>
+        <div class="f-row price-row">
+          <span class="f-title">总价</span>
+          <div class="price-slider-wrap">
+            <div class="dual-range">
+              <div class="dr-track"><div class="dr-fill" id="drFill"></div></div>
+              <input type="range" id="priceMin" min="80" max="800" step="10" value="80" aria-label="最低总价，万元">
+              <input type="range" id="priceMax" min="80" max="800" step="10" value="800" aria-label="最高总价，万元">
+            </div>
+            <b class="price-label" id="priceLabel">80万 – 800万</b>
+          </div>
+        </div>
+        <div class="f-row">
+          <span class="f-title">户型</span>
+          <div class="chip-row" id="roomChips"></div>
+        </div>
+        <div class="f-row">
+          <span class="f-title">面积</span>
+          <div class="chip-row" id="areaChips"></div>
+        </div>
+        <div class="f-row">
+          <span class="f-title">朝向</span>
+          <div class="chip-row" id="faceChips"></div>
+        </div>
+        <div class="f-row">
+          <span class="f-title">标签</span>
+          <div class="chip-row" id="tagChips"></div>
+        </div>
+
+        <!-- 已选条件 -->
+        <div class="active-bar" id="activeBar" hidden>
+          <span class="ab-title">已选条件</span>
+          <div class="ab-pills" id="activePills"></div>
+          <button class="ab-clear" id="clearAll">清空全部</button>
+        </div>
+      </div>
+
+      <!-- 工具行 -->
+      <div class="tool-row reveal">
+        <p class="result-line">共找到 <b id="resultCount">12</b> 套房源 <span class="kw-echo" id="kwEcho" hidden>· 关键词「<i id="kwText"></i>」<button class="kw-x" id="kwClear" aria-label="清除关键词">✕</button></span></p>
+        <div class="tool-right">
+          <div class="sort-tabs" id="sortTabs">
+            <button class="st on" data-sort="default">综合</button>
+            <button class="st" data-sort="priceAsc">总价 ↑</button>
+            <button class="st" data-sort="priceDesc">总价 ↓</button>
+            <button class="st" data-sort="unitAsc">单价低</button>
+            <button class="st" data-sort="areaDesc">面积大</button>
+            <button class="st" data-sort="yearDesc">楼龄新</button>
+          </div>
+          <div class="view-toggle" role="group" aria-label="视图切换">
+            <button class="vt on" id="viewGrid" aria-label="网格视图">
+              <svg viewBox="0 0 20 20" width="15" height="15" fill="currentColor" aria-hidden="true"><rect x="1" y="1" width="8" height="8" rx="1.5"/><rect x="11" y="1" width="8" height="8" rx="1.5"/><rect x="1" y="11" width="8" height="8" rx="1.5"/><rect x="11" y="11" width="8" height="8" rx="1.5"/></svg>
+            </button>
+            <button class="vt" id="viewList" aria-label="列表视图">
+              <svg viewBox="0 0 20 20" width="15" height="15" fill="currentColor" aria-hidden="true"><rect x="1" y="2" width="18" height="4" rx="1.5"/><rect x="1" y="8" width="18" height="4" rx="1.5"/><rect x="1" y="14" width="18" height="4" rx="1.5"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 房源列表 -->
+      <div class="listing-grid" id="listingGrid"></div>
+      <div class="empty-state" id="emptyState" hidden>
+        <div class="empty-emoji">🏙️</div>
+        <h3>这个条件下暂时没有房源</h3>
+        <p>试试放宽总价区间，或移除一两个标签 —— 好房子常常在转角处。</p>
+        <button class="btn btn-primary" id="emptyReset">清空全部条件</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 服务保障 -->
+  <section class="section service-section" id="service">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="kicker">PROMISE · 服务保障</p>
+        <h2>买房是大事，我们把小事做细</h2>
+      </div>
+      <div class="service-grid">
+        <div class="svc-card reveal">
+          <div class="svc-icon">
+            <svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="8" y="6" width="32" height="36" rx="4" fill="#e3f0ff"/><path d="M15 18h18M15 25h18M15 32h11" stroke="#1668dc" stroke-width="2.6" stroke-linecap="round"/><circle cx="33" cy="33" r="9" fill="#1668dc"/><path d="m29.5 33 2.5 2.5 4.5-5" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <h3>真房源承诺</h3>
+          <p>每套房源上架前经实地核验，图片、面积、报价任一不符，赔付 200 元看房路费。</p>
+        </div>
+        <div class="svc-card reveal">
+          <div class="svc-icon">
+            <svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><circle cx="24" cy="24" r="18" fill="#e3f0ff"/><path d="M24 12a12 12 0 1 0 12 12" stroke="#1668dc" stroke-width="2.6" stroke-linecap="round"/><path d="M24 18v6l4.5 3" stroke="#1668dc" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <h3>降价即时提醒</h3>
+          <p>收藏的房源一旦调价，5 分钟内推送到你的手机。过去半年，提醒帮买家平均省下了 4.2 万元。</p>
+        </div>
+        <div class="svc-card reveal">
+          <div class="svc-icon">
+            <svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="6" y="10" width="36" height="28" rx="4" fill="#e3f0ff"/><rect x="6" y="10" width="36" height="8" rx="4" fill="#1668dc"/><circle cx="13" cy="14" r="1.6" fill="#fff"/><circle cx="19" cy="14" r="1.6" fill="#fff"/><path d="M13 27h10M13 32h16" stroke="#1668dc" stroke-width="2.6" stroke-linecap="round"/><rect x="30" y="25" width="7" height="9" rx="1.5" fill="#1668dc"/></svg>
+          </div>
+          <h3>交易资金托管</h3>
+          <p>首付与尾款全程银行托管，过户完成才放款给业主，钱不过中介的手。</p>
+        </div>
+        <div class="svc-card reveal">
+          <div class="svc-icon">
+            <svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M24 5 8 12v11c0 10 6.8 16.6 16 20 9.2-3.4 16-10 16-20V12L24 5z" fill="#e3f0ff"/><path d="M24 9.5 12 15v8.5c0 8 5.2 13.2 12 16 6.8-2.8 12-8 12-16V15l-12-5.5z" fill="#1668dc" opacity=".14"/><path d="m18 24 4.2 4.2L31 19" stroke="#1668dc" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <h3>凶宅原价回购</h3>
+          <p>签约前未披露的重大瑕疵（含事故房），经核实平台按成交价原价回购，写入合同。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 页脚 -->
+  <footer class="footer">
+    <div class="container foot-grid">
+      <div class="foot-brand">
+        <a class="brand light" href="#top">
+          <svg class="brand-mark" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+            <rect x="4" y="4" width="32" height="32" rx="9" fill="#fff" opacity=".16"/>
+            <path d="M20 11.5 11 19v11a1.6 1.6 0 0 0 1.6 1.6h14.8A1.6 1.6 0 0 0 29 30V19L20 11.5z" fill="#eaf4ff"/>
+            <rect x="17.4" y="23" width="5.2" height="8.6" rx="1" fill="#7fd4ff"/>
+          </svg>
+          <span class="brand-name">澄家<em>找房</em></span>
+        </a>
+        <p>澄江市本土二手交易平台，2019 年成立。房源真实，价格透明，交易安心。</p>
+      </div>
+      <div class="foot-col">
+        <h4>找房</h4>
+        <a href="#listings">房源集市</a><a href="#market">行情速览</a><a href="#" data-opencalc>房贷计算器</a>
+      </div>
+      <div class="foot-col">
+        <h4>服务</h4>
+        <a href="#service">真房源承诺</a><a href="#service">资金托管</a><a href="#service">原价回购</a>
+      </div>
+      <div class="foot-col">
+        <h4>到访</h4>
+        <p class="foot-addr">澄江市滨江区澄江大道 88 号<br>澄心大厦 12 层<br>周一至周日 9:00–20:00</p>
+      </div>
+    </div>
+    <div class="foot-copy">© 2026 澄家找房 · 虚构演示站点，房源数据均为虚构</div>
+  </footer>
+
+  <!-- 对比浮条 -->
+  <div class="cmp-bar" id="cmpBar" hidden>
+    <div class="cmp-thumbs" id="cmpThumbs"></div>
+    <div class="cmp-actions">
+      <span class="cmp-hint">已选 <b id="cmpCount">0</b>/3 套</span>
+      <button class="btn btn-primary btn-sm" id="cmpOpen">开始对比</button>
+      <button class="cmp-clear" id="cmpClear">清空</button>
+    </div>
+  </div>
+
+  <!-- 对比弹层 -->
+  <div class="modal" id="cmpModal" hidden>
+    <div class="modal-mask" data-close="cmpModal"></div>
+    <div class="modal-panel cmp-panel" role="dialog" aria-modal="true" aria-label="房源对比">
+      <button class="modal-x" data-close="cmpModal" aria-label="关闭">✕</button>
+      <h3 class="modal-title">房源横向对比</h3>
+      <div class="cmp-table-wrap" id="cmpTableWrap"></div>
+    </div>
+  </div>
+
+  <!-- 房贷计算器弹层 -->
+  <div class="modal" id="calcModal" hidden>
+    <div class="modal-mask" data-close="calcModal"></div>
+    <div class="modal-panel calc-panel" role="dialog" aria-modal="true" aria-label="房贷计算器">
+      <button class="modal-x" data-close="calcModal" aria-label="关闭">✕</button>
+      <h3 class="modal-title">房贷计算器 <small id="calcFor"></small></h3>
+      <div class="calc-body">
+        <div class="calc-inputs">
+          <div class="c-field">
+            <label>房屋总价 <b id="cPriceLabel">300 万</b></label>
+            <input type="range" id="cPrice" min="80" max="800" step="5" value="300">
+          </div>
+          <div class="c-field">
+            <label>首付比例 <b id="cDownLabel">30% · 90 万</b></label>
+            <input type="range" id="cDown" min="20" max="70" step="5" value="30">
+          </div>
+          <div class="c-field">
+            <label>贷款利率 <b id="cRateLabel">3.55%</b></label>
+            <input type="range" id="cRate" min="3" max="5.5" step="0.05" value="3.55">
+          </div>
+          <div class="c-field">
+            <label>贷款年限 <b id="cTermLabel">30 年</b></label>
+            <input type="range" id="cTerm" min="5" max="30" step="5" value="30">
+          </div>
+        </div>
+        <div class="calc-output">
+          <div class="donut-wrap">
+            <svg viewBox="0 0 120 120" class="donut">
+              <circle cx="60" cy="60" r="48" fill="none" stroke="#e2ecf7" stroke-width="15"/>
+              <circle id="donutInterest" cx="60" cy="60" r="48" fill="none" stroke="#f6a33c" stroke-width="15" stroke-linecap="round" transform="rotate(-90 60 60)"/>
+              <circle id="donutPrincipal" cx="60" cy="60" r="48" fill="none" stroke="#1668dc" stroke-width="15" transform="rotate(-90 60 60)"/>
+            </svg>
+            <div class="donut-center"><b id="cMonthly">0</b><span>元 / 月</span></div>
+          </div>
+          <ul class="calc-legend">
+            <li><i class="sw blue"></i>贷款本金 <b id="cLoan">0 万</b></li>
+            <li><i class="sw orange"></i>利息总额 <b id="cInterest">0 万</b></li>
+            <li class="total">还款总额 <b id="cTotal">0 万</b></li>
+          </ul>
+          <p class="calc-note">等额本息试算，仅供参考；实际利率以银行审批为准。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-wrap" id="toastWrap" aria-live="polite"></div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
