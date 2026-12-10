@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>极光猎人 · 北极光观测预报站｜今晚追光指数 KP 4.3</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&family=Noto+Serif+SC:wght@600;700;900&family=Cormorant+Garamond:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ============ 顶部导航 ============ -->
+  <header class="topnav" id="topnav">
+    <a class="brand" href="#top">
+      <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+        <defs>
+          <linearGradient id="brandG" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#4ade80"/>
+            <stop offset=".5" stop-color="#2dd4bf"/>
+            <stop offset="1" stop-color="#a78bfa"/>
+          </linearGradient>
+        </defs>
+        <circle cx="20" cy="20" r="17.5" fill="none" stroke="url(#brandG)" stroke-width="1.6"/>
+        <path d="M6 21 Q12 12 18 17 T34 15" fill="none" stroke="#4ade80" stroke-width="1.8" stroke-linecap="round"/>
+        <path d="M6 25 Q13 19 20 23 T34 21" fill="none" stroke="#2dd4bf" stroke-width="1.5" stroke-linecap="round" opacity=".75"/>
+        <path d="M9 29 Q15 25 21 27 T32 26" fill="none" stroke="#a78bfa" stroke-width="1.2" stroke-linecap="round" opacity=".6"/>
+        <circle cx="30.5" cy="10" r="1.6" fill="#e8ecf8"/>
+      </svg>
+      <span class="brand-txt"><b>极光猎人</b><small>AURORA HUNTER</small></span>
+    </a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#tonight">今晚预报</a>
+      <a href="#destinations">观测地</a>
+      <a href="#forecast">七日预报</a>
+      <a href="#gear">装备拍摄</a>
+      <a href="#faq">常见问题</a>
+    </nav>
+    <div class="nav-right">
+      <span class="nav-kp">实时 <b>KP 4.3</b></span>
+      <a class="btn btn-aurora btn-sm" href="#subscribe">订阅爆发预警</a>
+      <button class="nav-burger" id="navBurger" aria-label="菜单">☰</button>
+    </div>
+  </header>
+
+  <div class="mnav" id="mnav">
+    <a href="#tonight">今晚预报</a>
+    <a href="#destinations">观测地</a>
+    <a href="#forecast">七日预报</a>
+    <a href="#gear">装备拍摄</a>
+    <a href="#faq">常见问题</a>
+    <a class="btn btn-aurora" href="#subscribe">订阅爆发预警</a>
+  </div>
+
+  <!-- ============ Hero：极光之夜 ============ -->
+  <section class="hero" id="top">
+    <div class="hero-scene" aria-hidden="true">
+      <div class="stars" id="starsA"></div>
+      <div class="stars far" id="starsB"></div>
+      <div class="aurora">
+        <div class="ribbon r1"></div>
+        <div class="ribbon r2"></div>
+        <div class="ribbon r3"></div>
+      </div>
+      <svg class="hero-land" viewBox="0 0 1200 360" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+        <defs>
+          <linearGradient id="snowG" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#1b2447"/>
+            <stop offset="1" stop-color="#0a0f26"/>
+          </linearGradient>
+          <linearGradient id="lakeG" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#12203f"/>
+            <stop offset="1" stop-color="#080d22"/>
+          </linearGradient>
+        </defs>
+        <!-- 远山（两层） -->
+        <path d="M0 208 Q90 150 180 196 T380 178 T580 200 T790 168 T1000 192 T1200 176 V360 H0 Z" fill="#131a38" opacity=".8"/>
+        <path d="M0 250 Q120 208 250 240 T520 226 T790 244 T1050 230 T1200 238 V360 H0 Z" fill="url(#snowG)"/>
+        <!-- 雪原湖面 -->
+        <rect x="0" y="284" width="1200" height="76" fill="url(#lakeG)"/>
+        <rect x="230" y="292" width="240" height="3" rx="1.5" fill="#2dd4bf" opacity=".16"/>
+        <rect x="520" y="306" width="190" height="2.5" rx="1.2" fill="#4ade80" opacity=".12"/>
+        <rect x="760" y="298" width="150" height="2.5" rx="1.2" fill="#a78bfa" opacity=".12"/>
+        <rect x="330" y="318" width="300" height="2" rx="1" fill="#7dd3fc" opacity=".09"/>
+        <!-- 云杉剪影 -->
+        <g fill="#0a1024">
+          <path d="M120 288 l10 -34 10 34 z"/><path d="M112 296 l18 -52 18 52 z"/>
+          <path d="M160 292 l8 -26 8 26 z"/>
+          <path d="M1046 290 l9 -30 9 30 z"/><path d="M1038 298 l17 -48 17 48 z"/>
+          <path d="M1096 294 l7 -22 7 22 z"/>
+        </g>
+        <!-- 小木屋 -->
+        <g class="cabin">
+          <rect x="902" y="238" width="72" height="48" rx="2" fill="#241708"/>
+          <path d="M894 242 938 206l44 36z" fill="#101735"/>
+          <path d="M894 242 938 206l44 36z" fill="#e8ecf8" opacity=".22"/>
+          <path d="M890 244 Q938 214 986 244 L982 236 Q938 208 894 236 Z" fill="#dfe8fb" opacity=".85"/>
+          <rect x="952" y="214" width="9" height="18" fill="#180f06"/>
+          <rect class="smoke" x="953.5" y="204" width="6" height="6" rx="3" fill="#9aa7c8" opacity=".5"/>
+          <rect x="912" y="252" width="16" height="16" rx="1.5" fill="#ffd489"/>
+          <path d="M912 260h16M920 252v16" stroke="#8a5a24" stroke-width="1.6"/>
+          <circle cx="920" cy="260" r="14" fill="#fbbf24" opacity=".16"/>
+          <rect x="944" y="252" width="20" height="34" rx="1.5" fill="#170e05"/>
+          <circle cx="948" cy="270" r="1.6" fill="#d4a24e"/>
+          <rect x="898" y="284" width="80" height="5" fill="#dfe8fb" opacity=".7"/>
+        </g>
+        <!-- 帐篷与篝火 -->
+        <g class="camp">
+          <path d="M816 288 842 252l26 36z" fill="#7a4d20"/>
+          <path d="M842 252 842 288 856 288 Z" fill="#fbbf24" opacity=".85"/>
+          <path d="M816 288 842 252l26 36z" fill="none" stroke="#0e1430" stroke-width="2"/>
+          <circle cx="884" cy="284" r="7" fill="#fbbf24" opacity=".3"/>
+          <path class="flame" d="M884 288 c-4 -5 -2 -9 0 -13 c2 4 4 8 0 13z" fill="#f59e0b"/>
+          <path d="M876 290 h16" stroke="#4a2f12" stroke-width="3" stroke-linecap="round"/>
+        </g>
+      </svg>
+    </div>
+
+    <div class="hero-inner">
+      <div class="hero-copy">
+        <p class="hero-kicker"><span class="pulse-dot"></span>地磁活动上升中 · 未来 48 小时迎来爆发窗口</p>
+        <h1>把夜空最大的浪漫，<br><em>算给你看。</em></h1>
+        <p class="hero-sub">极光猎人是一站式北极光观测预报站：KP 指数逐小时解读、全球六大观测地对比、七日追光日历与拍摄参数速查。十年来，我们帮助 21,000 名追光者在正确的时间，站到了正确的天空下。</p>
+        <div class="hero-cta">
+          <a class="btn btn-aurora btn-lg" href="#forecast">查看七日预报</a>
+          <a class="btn btn-ghost btn-lg" href="#destinations">挑选观测地</a>
+        </div>
+        <div class="hero-trust">
+          <div class="ht"><b><span class="count" data-to="21000">0</span>+</b><span>注册追光者</span></div>
+          <div class="ht"><b><span class="count" data-to="87" data-suffix="%">0</span></b><span>三日预报命中率</span></div>
+          <div class="ht"><b><span class="count" data-to="6" data-suffix=" 大">0</span></b><span>观测地持续监测</span></div>
+        </div>
+      </div>
+
+      <!-- KP 仪表盘卡片 -->
+      <div class="gauge-card reveal" id="tonight">
+        <p class="gauge-kicker">TONIGHT · 今晚追光指数</p>
+        <div class="gauge-wrap">
+          <svg class="gauge" viewBox="0 0 200 118" role="img" aria-label="今晚 KP 指数 4.3">
+            <defs>
+              <linearGradient id="needleG" gradientUnits="userSpaceOnUse" x1="100" y1="112" x2="100" y2="30">
+                <stop offset="0" stop-color="#e8ecf8"/>
+                <stop offset="1" stop-color="#7dd3fc"/>
+              </linearGradient>
+            </defs>
+            <path d="M 14.5 102.9 A 90 90 0 0 1 24.7 56.5" fill="none" stroke="#7dd3fc" stroke-width="10" stroke-linecap="round" opacity=".85"/>
+            <path d="M 28.2 48.8 A 90 90 0 0 1 56.5 24.7" fill="none" stroke="#2dd4bf" stroke-width="10" opacity=".85"/>
+            <path d="M 64.7 19.4 A 90 90 0 0 1 135.3 19.4" fill="none" stroke="#4ade80" stroke-width="10" opacity=".9"/>
+            <path d="M 143.5 24.7 A 90 90 0 0 1 171.8 48.8" fill="none" stroke="#fbbf24" stroke-width="10" opacity=".85"/>
+            <path d="M 175.3 56.5 A 90 90 0 0 1 185.5 102.9" fill="none" stroke="#f472b6" stroke-width="10" stroke-linecap="round" opacity=".85"/>
+            <g class="gauge-ticks">
+              <text x="22" y="114">0</text><text x="18" y="46">2</text><text x="60" y="16">4</text><text x="133" y="16">6</text><text x="176" y="46">8</text><text x="172" y="114">9</text>
+            </g>
+            <g id="needle" transform="rotate(-90 100 100)">
+              <line x1="100" y1="100" x2="100" y2="30" stroke="url(#needleG)" stroke-width="3" stroke-linecap="round"/>
+              <line x1="100" y1="100" x2="100" y2="112" stroke="#7dd3fc" stroke-width="3" stroke-linecap="round" opacity=".5"/>
+            </g>
+            <circle cx="100" cy="100" r="6.5" fill="#0e1530" stroke="#7dd3fc" stroke-width="2"/>
+          </svg>
+          <div class="gauge-read">
+            <b>KP <span id="kpNum">0.0</span></b>
+            <span class="gauge-state" id="kpState">中等偏强 · 可见期</span>
+          </div>
+        </div>
+        <div class="prob-row">
+          <div class="prob">
+            <b><span class="count" id="probNum" data-to="68" data-suffix="%">0</span></b>
+            <span>今晚观测概率</span>
+          </div>
+          <ul class="gauge-meta">
+            <li><span>最佳窗口</span><b>22:40 – 01:30</b></li>
+            <li><span>云量</span><b>18% · 基本无云</b></li>
+            <li><span>月相</span><b>亏凸月 · 78%</b></li>
+          </ul>
+        </div>
+        <p class="gauge-note">数据为演示模拟 · 更新于 21:04（UTC+8）</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 观测地对比 ============ -->
+  <section class="section" id="destinations">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="kicker">WHERE TO GO</p>
+        <h2>六大观测地，一张表看清</h2>
+        <p class="section-sub">从性价比之王摩尔曼斯克到极光之都黄刀镇——最佳月份、预算、KP 门槛、光害等级与晴天运气一次看齐。点击表头即可排序。</p>
+      </div>
+
+      <div class="picker reveal" id="picker">
+        <div class="picker-controls">
+          <div class="p-group">
+            <label>你的预算（人均）</label>
+            <div class="chip-row" id="budgetChips">
+              <button class="chip on" data-v="any">不限</button>
+              <button class="chip" data-v="low">1.5 万以内</button>
+              <button class="chip" data-v="mid">1.5 – 3 万</button>
+              <button class="chip" data-v="high">3 万以上</button>
+            </div>
+          </div>
+          <div class="p-group">
+            <label for="monthSel">出行月份</label>
+            <select id="monthSel">
+              <option value="any">时间灵活</option>
+              <option value="9">9 月</option><option value="10">10 月</option><option value="11">11 月</option>
+              <option value="12">12 月</option><option value="1">1 月</option><option value="2">2 月</option>
+              <option value="3">3 月</option><option value="4">4 月</option>
+            </select>
+          </div>
+        </div>
+        <div class="picker-result" id="pickerResult">
+          <b>先选预算和月份</b>
+          <span>我们会按光害、晴天率与预算为你匹配最合适的观测地。</span>
+        </div>
+      </div>
+
+      <div class="table-wrap reveal">
+        <table class="dest-table" id="destTable">
+          <thead>
+            <tr>
+              <th data-key="name" class="sortable">观测地</th>
+              <th data-key="season">最佳月份</th>
+              <th data-key="cost" class="sortable num">人均预算 <i class="arrow"></i></th>
+              <th data-key="kp" class="sortable num">所需 KP <i class="arrow"></i></th>
+              <th data-key="light" class="sortable num">光害等级 <i class="arrow"></i></th>
+              <th data-key="cloud" class="sortable num">晴天率 <i class="arrow"></i></th>
+              <th>一句话点评</th>
+            </tr>
+          </thead>
+          <tbody id="destBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 七日预报日历 ============ -->
+  <section class="section section-deep" id="forecast">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="kicker">7-DAY FORECAST</p>
+        <h2>七日追光日历</h2>
+        <p class="section-sub">点击任意一天展开详情：KP 逐时条形图、云量、月相与出摊建议。以摩尔曼斯克近郊为示例观测点。</p>
+      </div>
+      <div class="week-strip reveal" id="weekStrip"></div>
+      <div class="day-detail reveal" id="dayDetail"></div>
+    </div>
+  </section>
+
+  <!-- ============ 拍摄参数 + 装备清单 ============ -->
+  <section class="section" id="gear">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="kicker">CAMERA &amp; GEAR</p>
+        <h2>拍得到，也要扛得住</h2>
+        <p class="section-sub">左边是拍摄参数速查器——拖动滑杆，实时给出 ISO / 光圈 / 快门建议；右边是追光装备清单，打勾会记住你的进度。</p>
+      </div>
+      <div class="gear-grid">
+        <div class="cam-card reveal">
+          <h3>拍摄参数速查</h3>
+          <div class="c-field">
+            <label>极光强度 <b id="kpLevelLabel">KP 4</b></label>
+            <input type="range" id="kpLevel" min="1" max="9" step="1" value="4">
+          </div>
+          <div class="c-field">
+            <label>环境光害 <b id="lightLevelLabel">极低 · 荒野</b></label>
+            <input type="range" id="lightLevel" min="1" max="3" step="1" value="1">
+          </div>
+          <div class="c-field">
+            <label>拍摄风格</label>
+            <div class="chip-row" id="styleChips">
+              <button class="chip on" data-v="wide">星野大场景</button>
+              <button class="chip" data-v="detail">光带特写</button>
+              <button class="chip" data-v="portrait">人像合影</button>
+            </div>
+          </div>
+          <div class="cam-out">
+            <div class="cam-cell"><span>ISO</span><b id="isoOut">3200</b></div>
+            <div class="cam-cell"><span>光圈</span><b id="apOut">f/2.8</b></div>
+            <div class="cam-cell"><span>快门</span><b id="shOut">8 秒</b></div>
+          </div>
+          <p class="cam-tip" id="camTip"></p>
+          <p class="cam-note">建议以 RAW 拍摄并手动对焦至无穷远回退一点；以上参数为起点，现场按直方图微调。</p>
+        </div>
+
+        <div class="check-card reveal">
+          <div class="check-head">
+            <h3>追光装备清单</h3>
+            <span class="check-progress-txt" id="checkProgressTxt">0%</span>
+          </div>
+          <div class="check-track"><div class="check-fill" id="checkFill"></div></div>
+          <div class="chip-row check-tabs" id="checkTabs">
+            <button class="chip on" data-v="photo">摄影装备</button>
+            <button class="chip" data-v="wear">极寒穿着</button>
+            <button class="chip" data-v="camp">营地补给</button>
+          </div>
+          <ul class="check-list" id="checkList"></ul>
+          <button class="link-btn" id="checkReset">清空全部勾选</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FAQ ============ -->
+  <section class="section section-deep" id="faq">
+    <div class="container narrow">
+      <div class="section-head reveal">
+        <p class="kicker">FAQ</p>
+        <h2>追光之前，先读懂夜空</h2>
+      </div>
+      <div class="faq-list reveal" id="faqList">
+        <div class="faq-item open">
+          <button class="faq-q">KP 指数到底是什么？<span class="faq-icon"></span></button>
+          <div class="faq-a"><p>KP 是衡量全球地磁扰动强度的指数，从 0 到 9。KP 越高，极光椭圆带越向南扩展、活动越剧烈。在摩尔曼斯克（北纬 68°）这类极光带正下方的城市，KP 2 已能看到明显光带；而在北纬 60° 附近通常需要 KP 4 以上。注意 KP 是 3 小时均值，短时爆发常比指数本身更精彩。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">KP 不高的时候值得出门吗？<span class="faq-icon"></span></button>
+          <div class="faq-a"><p>值得，只要你站在极光带正下方且天空晴朗。KP 2–3 的夜晚常出现安静而舒展的弧状极光，肉眼可见、相机长曝光下相当壮观。真正让人空手而归的几乎从来不是 KP 低，而是云层——宁可赌低 KP 的晴天，也别赌高 KP 的阴天。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">满月会不会毁掉极光？<span class="faq-icon"></span></button>
+          <div class="faq-a"><p>不会毁掉，但会「洗掉」弱光带。月光会抬高天空背景亮度，让 KP 2 左右的弱极光难以辨认；但 KP 4 以上的爆发在满月下依然清晰，而且被月光照亮的雪景反而让前景构图更梦幻。新月前后一周永远是黄金窗口。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">肉眼看到的极光和照片一样绿吗？<span class="faq-icon"></span></button>
+          <div class="faq-a"><p>不完全一样。人眼在暗光下对颜色不敏感，弱极光在肉眼中常呈灰白或淡绿的「雾状」，而相机长曝光会还原出浓郁的绿与紫。只有当 KP 5 以上的强爆发时，肉眼才能看到明显的绿色舞动和粉色裙边——这也是追光者毕生难忘的瞬间。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">零下三十度，设备和人谁先罢工？<span class="faq-icon"></span></button>
+          <div class="faq-a"><p>通常是电池先罢工。锂电在 -30°C 下容量会跌至三成，务必贴身保暖备用电池、轮换使用。相机进出室内前务必装进密封袋，避免结露。人这边：分层穿衣、电热袜、暖宝宝贴手机背面——只要手脚是暖的，你就能撑到爆发那一刻。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">应该跟团还是自己追？<span class="faq-icon"></span></button>
+          <div class="faq-a"><p>第一次去建议跟专业追光团：向导熟悉微气候，知道哪片山谷今晚云最少，且车辆机动性强——追光的本质往往是「躲云」。有极地驾驶和野外经验之后，可以尝试自驾：租四驱车、备好卫星电话、每晚按云图决定方向，自由度更高但风险自负。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 订阅 CTA ============ -->
+  <section class="section" id="subscribe">
+    <div class="container narrow">
+      <div class="sub-panel reveal">
+        <div class="sub-glow" aria-hidden="true"></div>
+        <p class="kicker">AURORA ALERT</p>
+        <h2>爆发来临前 <em>2 小时</em>，叫醒你</h2>
+        <p class="sub-copy">订阅你关注的观测地，当地磁扰动突破阈值且当地云量低于 40% 时，我们会立刻推送短信与邮件。上个极光季，预警用户平均每人多看到了 1.8 次爆发。</p>
+        <form class="sub-form" id="subForm" novalidate>
+          <input type="email" id="subEmail" placeholder="you@example.com" autocomplete="email" aria-label="邮箱">
+          <button type="submit" class="btn btn-aurora">订阅预警</button>
+        </form>
+        <p class="sub-msg" id="subMsg">免费订阅，随时退订，不推送任何广告。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 页脚 ============ -->
+  <footer class="footer">
+    <div class="container foot-grid">
+      <div class="foot-brand">
+        <a class="brand light" href="#top">
+          <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+            <circle cx="20" cy="20" r="17.5" fill="none" stroke="#4ade80" stroke-width="1.6"/>
+            <path d="M6 21 Q12 12 18 17 T34 15" fill="none" stroke="#4ade80" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M6 25 Q13 19 20 23 T34 21" fill="none" stroke="#2dd4bf" stroke-width="1.5" stroke-linecap="round" opacity=".75"/>
+            <circle cx="30.5" cy="10" r="1.6" fill="#e8ecf8"/>
+          </svg>
+          <span class="brand-txt"><b>极光猎人</b><small>AURORA HUNTER</small></span>
+        </a>
+        <p>一个由极光痴迷者运营的观测预报站。我们相信，每个人都值得亲眼看一次天空燃烧。</p>
+      </div>
+      <div class="foot-col">
+        <h4>观测</h4>
+        <a href="#tonight">今晚预报</a><a href="#destinations">观测地对比</a><a href="#forecast">七日追光日历</a>
+      </div>
+      <div class="foot-col">
+        <h4>准备</h4>
+        <a href="#gear">拍摄参数速查</a><a href="#gear">装备清单</a><a href="#faq">常见问题</a>
+      </div>
+      <div class="foot-col">
+        <h4>说明</h4>
+        <p class="foot-note">本站为虚构演示项目，所有 KP 预报、云量与概率数据均为算法模拟，不构成真实出行建议。追光请以 NOAA / 芬兰气象研究所等官方预报为准。</p>
+      </div>
+    </div>
+    <div class="foot-copy">© 2026 极光猎人 Aurora Hunter · 虚构品牌 Demo · 愿你有晴朗的夜空</div>
+  </footer>
+
+  <button class="to-top" id="toTop" aria-label="回到顶部">↑</button>
+  <div class="toast" id="toast"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>拼途 · 结伴旅行 AA 分摊计算器</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&family=Fredoka:wght@500;600;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="topnav" id="topnav">
+    <a class="brand" href="#top">
+      <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+        <rect x="6" y="11" width="28" height="22" rx="6" fill="#ff6b4a"/>
+        <rect x="6" y="18.5" width="28" height="5" fill="#e8502f" opacity=".7"/>
+        <rect x="14" y="6" width="12" height="8" rx="3.5" fill="none" stroke="#14b8a6" stroke-width="3"/>
+        <circle cx="13" cy="27.5" r="2.2" fill="#fff3e2"/>
+        <circle cx="27" cy="27.5" r="2.2" fill="#fff3e2"/>
+        <circle cx="29.5" cy="13.5" r="6" fill="#ffc53d" stroke="#fff8ec" stroke-width="2.4"/>
+        <text x="29.5" y="16.4" text-anchor="middle" font-size="8.5" font-weight="700" fill="#8a5a00" font-family="sans-serif">¥</text>
+      </svg>
+      拼途<span>PinTrip</span>
+    </a>
+    <nav class="nav-links">
+      <a href="#tool" data-spy="tool">记账台</a>
+      <a href="#rates" data-spy="rates">汇率速算</a>
+      <a href="#budget" data-spy="budget">预算护栏</a>
+      <a href="#tips" data-spy="tips">AA 小贴士</a>
+    </nav>
+    <div class="nav-right">
+      <button class="btn btn-coral btn-sm" id="navExport">一键出账</button>
+      <button class="nav-burger" id="navBurger" aria-label="菜单">☰</button>
+    </div>
+  </header>
+
+  <div class="mnav" id="mnav">
+    <a href="#tool">记账台</a>
+    <a href="#rates">汇率速算</a>
+    <a href="#budget">预算护栏</a>
+    <a href="#tips">AA 小贴士</a>
+    <button class="btn btn-coral" id="mnavExport">一键出账</button>
+  </div>
+
+  <main id="top">
+
+    <!-- ================= Hero ================= -->
+    <section class="hero">
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <p class="hero-kicker"><span class="pulse-dot"></span>结伴旅行 · AA 记账神器</p>
+          <h1>好好玩，<br><em>糊涂账</em>交给拼途</h1>
+          <p class="hero-sub">多人旅行记账最怕「回去再算」——拼途在饭桌上就能算清：谁付的钱、谁来分摊、多币种自动折算，旅程结束一键出账，转账笔数最少。</p>
+          <div class="hero-cta">
+            <a class="btn btn-coral btn-lg" href="#tool">打开记账台</a>
+            <button class="btn btn-ghost btn-lg" id="heroDemo">看看示例行程</button>
+          </div>
+          <div class="hero-trust">
+            <div class="ht"><b class="num-font"><span class="count" data-to="128400">0</span>+</b><span>结伴小队在用</span></div>
+            <div class="ht"><b class="num-font"><span class="count" data-to="5">0</span> 种</b><span>币种自动折算</span></div>
+            <div class="ht"><b class="num-font"><span class="count" data-to="0">0</span> 注册</b><span>数据只存你手机</span></div>
+          </div>
+        </div>
+
+        <!-- 纯 CSS 旅行手账插画 -->
+        <div class="hero-visual" aria-hidden="true">
+          <div class="hv-board">
+            <div class="suitcase">
+              <div class="sc-handle"></div>
+              <div class="sc-body">
+                <div class="sc-stripe s1"></div>
+                <div class="sc-stripe s2"></div>
+                <div class="sc-lock l1"></div>
+                <div class="sc-lock l2"></div>
+                <div class="sc-tag">KYOTO<br>✈</div>
+              </div>
+              <div class="sc-wheel w1"></div>
+              <div class="sc-wheel w2"></div>
+            </div>
+            <div class="hv-pass">
+              <span class="hp-title">BOARDING PASS</span>
+              <span class="hp-route">上海 → 大阪</span>
+              <span class="hp-dots"></span>
+              <span class="hp-seat">SEAT 23A · 4人同行</span>
+            </div>
+            <div class="hv-receipt">
+              <span>🍜 一兰拉面</span>
+              <span class="num-font">¥5,680</span>
+              <span class="hv-receipt-note">阿哲垫付 · 4人分</span>
+            </div>
+            <div class="hv-coin c1">¥</div>
+            <div class="hv-coin c2">฿</div>
+            <div class="hv-coin c3">$</div>
+            <div class="sticker st1">AA 万岁</div>
+            <div class="sticker st2">已结清 ✓</div>
+          </div>
+          <div class="hv-cap"><span class="pulse-dot teal"></span>示例行程已就绪 · 点下方按钮体验</div>
+        </div>
+      </div>
+      <svg class="hero-wave" viewBox="0 0 1440 64" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 32 Q180 64 360 40 T720 36 T1080 44 T1440 28 V64 H0 Z" fill="#fffdf7"/>
+      </svg>
+    </section>
+
+    <!-- ================= 记账台 ================= -->
+    <section class="section" id="tool">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="kicker">LEDGER DESK</p>
+          <h2>记账台 <span class="hand-accent">谁付的、谁来分</span></h2>
+          <p class="section-sub">成员、账单、结算一屏搞定。所有数据只存在你的浏览器里，换设备前记得先「复制结算单」。</p>
+        </div>
+
+        <!-- 成员管理 -->
+        <div class="members-card reveal" id="membersCard">
+          <div class="members-head">
+            <h3>同行成员 <span class="members-count num-font" id="memberCount">0</span></h3>
+            <div class="member-add">
+              <input type="text" id="memberInput" maxlength="6" placeholder="输入昵称，如：阿哲" autocomplete="off">
+              <button class="btn btn-teal btn-sm" id="memberAddBtn">＋ 添加</button>
+            </div>
+          </div>
+          <div class="member-chips" id="memberChips"></div>
+          <p class="members-tip">最多 8 位成员 · 点 ✕ 移除成员时会同时移除其相关账单的参与份额</p>
+        </div>
+
+        <div class="tool-grid">
+          <!-- 左列：记账 + 账单 -->
+          <div class="tool-left">
+            <form class="exp-form reveal" id="expForm" novalidate>
+              <div class="exp-form-head">
+                <h3 id="expFormTitle">记一笔</h3>
+                <span class="hand-accent small" id="expFormHint">先选付款人，再勾选参与人</span>
+              </div>
+              <div class="ef-row">
+                <div class="ef-field ef-grow">
+                  <label for="expDesc">项目</label>
+                  <input type="text" id="expDesc" maxlength="20" placeholder="如：道顿堀章鱼烧" autocomplete="off">
+                </div>
+                <div class="ef-field">
+                  <label for="expCat">分类</label>
+                  <select id="expCat">
+                    <option value="food">🍜 吃</option>
+                    <option value="stay">🏨 住</option>
+                    <option value="transit">🚄 行</option>
+                    <option value="fun">🎡 玩</option>
+                    <option value="shop">🛍️ 买</option>
+                    <option value="misc">📦 杂</option>
+                  </select>
+                </div>
+              </div>
+              <div class="ef-row">
+                <div class="ef-field ef-grow">
+                  <label for="expAmount">金额</label>
+                  <input type="text" id="expAmount" inputmode="decimal" placeholder="0.00" autocomplete="off">
+                </div>
+                <div class="ef-field ef-cur">
+                  <label for="expCur">币种</label>
+                  <select id="expCur">
+                    <option value="CNY">¥ 人民币</option>
+                    <option value="JPY">円 日元</option>
+                    <option value="THB">฿ 泰铢</option>
+                    <option value="USD">$ 美元</option>
+                    <option value="EUR">€ 欧元</option>
+                  </select>
+                </div>
+              </div>
+              <p class="fx-hint" id="expFxHint">外币将按下方汇率自动折算成人民币入账</p>
+              <div class="ef-field">
+                <label>谁付的钱</label>
+                <div class="payer-chips" id="payerChips"></div>
+              </div>
+              <div class="ef-field">
+                <label class="split-label">谁来分摊
+                  <span class="split-toggle" id="splitToggle">
+                    <button type="button" class="st-btn on" data-mode="equal">均分</button>
+                    <button type="button" class="st-btn" data-mode="custom">按比例</button>
+                  </span>
+                </label>
+                <div class="share-chips" id="shareChips"></div>
+                <div class="ratio-inputs" id="ratioInputs" hidden></div>
+                <p class="ratio-hint" id="ratioHint" hidden>按比例分摊：填写每个人的份数（如 2:1:1），总额按份数比例切分</p>
+              </div>
+              <div class="ef-actions">
+                <button type="submit" class="btn btn-coral btn-lg ef-submit" id="expSubmit">入账</button>
+                <button type="button" class="btn btn-ghost" id="expCancel" hidden>取消编辑</button>
+              </div>
+            </form>
+
+            <div class="exp-list-card reveal">
+              <div class="exp-list-head">
+                <h3>账单流水 <span class="num-font badge-count" id="expCount">0</span></h3>
+                <div class="cat-filter" id="catFilter">
+                  <button class="chip on" data-cat="all">全部</button>
+                  <button class="chip" data-cat="food">🍜 吃</button>
+                  <button class="chip" data-cat="stay">🏨 住</button>
+                  <button class="chip" data-cat="transit">🚄 行</button>
+                  <button class="chip" data-cat="fun">🎡 玩</button>
+                  <button class="chip" data-cat="shop">🛍️ 买</button>
+                  <button class="chip" data-cat="misc">📦 杂</button>
+                </div>
+              </div>
+              <div class="exp-list" id="expList"></div>
+              <div class="empty-state" id="expEmpty" hidden>
+                <div class="empty-emoji">🧾</div>
+                <h4>还没有账单</h4>
+                <p>点上面「记一笔」，或者先加载示例行程看看效果。</p>
+              </div>
+              <div class="exp-list-foot">
+                <span>合计支出 <b class="num-font" id="totalSpend">¥0.00</b></span>
+                <button class="link-btn" id="clearExpenses">清空账单</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 右列：结算（sticky） -->
+          <div class="tool-right">
+            <div class="settle-card reveal" id="settleCard">
+              <div class="settle-head">
+                <h3>💸 结账时刻</h3>
+                <button class="btn btn-teal btn-sm" id="copySettle">复制结算单</button>
+              </div>
+              <div class="net-bars" id="netBars"></div>
+              <div class="settle-list" id="settleList"></div>
+              <div class="settle-done" id="settleDone" hidden>
+                <div class="done-badge">✓ 已全部结清</div>
+                <p>账目两清，江湖再见，下次还一起拼途。</p>
+              </div>
+              <div class="settle-foot">
+                <button class="btn btn-ghost btn-sm" id="loadSample">🎒 加载示例行程</button>
+                <span class="settle-note" id="settleNote"></span>
+              </div>
+            </div>
+
+            <!-- 预算 + 成员统计 -->
+            <div class="stats-card reveal" id="budget">
+              <div class="stats-head">
+                <h3>👛 预算护栏</h3>
+                <div class="budget-set">
+                  <label for="budgetInput">人均预算 ¥</label>
+                  <input type="text" id="budgetInput" inputmode="decimal" placeholder="不设限" autocomplete="off">
+                </div>
+              </div>
+              <div class="member-stats" id="memberStats"></div>
+
+              <div class="overall">
+                <div class="donut-wrap">
+                  <svg viewBox="0 0 130 130" class="donut" id="donutSvg" aria-hidden="true"></svg>
+                  <div class="donut-center">
+                    <b class="num-font" id="donutTotal">¥0</b>
+                    <span>团队总支出</span>
+                  </div>
+                </div>
+                <ul class="donut-legend" id="donutLegend"></ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 汇率速算 ================= -->
+    <section class="section section-cream" id="rates">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="kicker">CURRENCY</p>
+          <h2>汇率速算 <span class="hand-accent">饭桌上的心算救星</span></h2>
+          <p class="section-sub">账单按人民币入账结算。汇率是出发前查的静态参考值，随时可改——改完完全账立刻重算。</p>
+        </div>
+        <div class="rates-grid">
+          <div class="conv-card reveal">
+            <h3>💱 快速换算</h3>
+            <div class="conv-quick" id="convQuick">
+              <button class="chip" data-amt="100">100</button>
+              <button class="chip" data-amt="500">500</button>
+              <button class="chip" data-amt="1000">1,000</button>
+              <button class="chip" data-amt="5000">5,000</button>
+              <button class="chip" data-amt="10000">10,000</button>
+            </div>
+            <div class="conv-body">
+              <div class="conv-inputs">
+                <div class="ef-field ef-grow">
+                  <label for="convAmt">外币金额</label>
+                  <input type="text" id="convAmt" inputmode="decimal" value="1000" autocomplete="off">
+                </div>
+                <div class="ef-field">
+                  <label for="convCur">币种</label>
+                  <select id="convCur">
+                    <option value="JPY" selected>円 日元</option>
+                    <option value="THB">฿ 泰铢</option>
+                    <option value="USD">$ 美元</option>
+                    <option value="EUR">€ 欧元</option>
+                  </select>
+                </div>
+              </div>
+              <div class="conv-arrow" aria-hidden="true">→</div>
+              <div class="conv-result">
+                <span class="conv-label">约等于人民币</span>
+                <b class="num-font" id="convOut">¥0.00</b>
+                <span class="conv-sub" id="convSub"></span>
+              </div>
+            </div>
+          </div>
+          <div class="rates-card reveal">
+            <h3>📋 参考汇率 <span class="small-note">1 外币 = X 人民币</span></h3>
+            <div class="rates-rows" id="ratesRows"></div>
+            <p class="rates-note">汇率变动不影响已录入的原始外币金额，只影响折算结果。数据存于本地，不上传。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= AA 小贴士 ================= -->
+    <section class="section" id="tips">
+      <div class="container narrow">
+        <div class="section-head reveal">
+          <p class="kicker">AA TIPS</p>
+          <h2>AA 小贴士 <span class="hand-accent">不伤感情的分账姿势</span></h2>
+        </div>
+        <div class="faq-list" id="faqList">
+          <div class="faq-item">
+            <button class="faq-q">出发前要不要先统一「记账口径」？<span class="faq-plus"></span></button>
+            <div class="faq-a"><p>要。建议在机场就把规则说清楚：哪些算公费（住宿、拼车、门票），哪些算私费（纪念品、单点的酒）。公费一律「谁方便谁先垫」，留好小票或拍照，每晚睡前花三分钟补记当天账单，比最后一天凭记忆翻支付记录靠谱十倍。</p></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q">外币现金混着付，怎么记才不乱？<span class="faq-plus"></span></button>
+            <div class="faq-a"><p>按实际支付币种原样录入，折算交给工具。拼途会用同一套汇率把所有外币账单统一折算成人民币结算——虽然和实时牌价有零头误差，但对每个人都公平。千万别有人用日元、有人用人民币各记一套，最后两套账永远对不上。</p></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q">有人不喝酒 / 有人不吃生鱼片，这也要均分吗？<span class="faq-plus"></span></button>
+            <div class="faq-a"><p>不必。记账时把「谁来分摊」勾选成实际参与的人就好；差异大的（比如潜水项目只有两个人去）可以用「按比例」分摊。AA 的核心是公平而不是绝对的平均——事前多问一句「这顿我多点了个贵的，我那份按 2 份算」，友情可持续率提升 80%。</p></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q">为什么转账方案不是我直接还每个垫钱的人？<span class="faq-plus"></span></button>
+            <div class="faq-a"><p>因为存在三角债：阿哲垫了小满的房费，小满垫了阿哲的车费，互相转账纯属浪费手续费。拼途会先算出每个人的净额（付出去的 − 应该出的），再让「净支出最多的人」直接补给「净垫付最多的人」，把转账笔数压到最少——4 个人通常 2~3 笔就能全部结清。</p></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q">转完账发现少记了一笔怎么办？<span class="faq-plus"></span></button>
+            <div class="faq-a"><p>把漏掉的账单补录进去，重新生成一次结算单，用「新结算 − 已转账」的差额补一笔就行。建议约定一个「封账时间」（比如回国后 48 小时内），过了封账时间的零头大家就心照不宣地请杯奶茶解决吧。</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= Footer ================= -->
+    <footer class="footer">
+      <div class="container foot-grid">
+        <div class="foot-brand">
+          <a class="brand light" href="#top">
+            <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+              <rect x="6" y="11" width="28" height="22" rx="6" fill="#ff6b4a"/>
+              <rect x="6" y="18.5" width="28" height="5" fill="#e8502f" opacity=".7"/>
+              <rect x="14" y="6" width="12" height="8" rx="3.5" fill="none" stroke="#14b8a6" stroke-width="3"/>
+              <circle cx="13" cy="27.5" r="2.2" fill="#fff3e2"/>
+              <circle cx="27" cy="27.5" r="2.2" fill="#fff3e2"/>
+            </svg>
+            拼途<span>PinTrip</span>
+          </a>
+          <p>一只为结伴旅行而生的 AA 记账小工具。好好玩，账好算。</p>
+        </div>
+        <div class="foot-col">
+          <h4>工具</h4>
+          <a href="#tool">记账台</a><a href="#rates">汇率速算</a><a href="#budget">预算护栏</a>
+        </div>
+        <div class="foot-col">
+          <h4>阅读</h4>
+          <a href="#tips">AA 小贴士</a><a href="#tips">分账 FAQ</a>
+        </div>
+        <div class="foot-col">
+          <h4>说明</h4>
+          <p class="foot-note">所有数据仅保存在你的浏览器 localStorage 中，不上传、不追踪。汇率默认为静态参考值，请以实际结算牌价为准。</p>
+        </div>
+      </div>
+      <div class="foot-copy">© 2026 拼途 PinTrip · 虚构工具演示模板</div>
+    </footer>
+  </main>
+
+  <button class="to-top" id="toTop" aria-label="回到顶部">↑</button>
+  <div class="toast" id="toast"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

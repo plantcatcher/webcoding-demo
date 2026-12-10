@@ -55,6 +55,19 @@ export interface ChangelogEntry {
 
 export const CHANGELOG_EN: ChangelogEntry[] = [
   {
+    version: 'v3.7.0',
+    date: '2026-12-10',
+    title: '151 templates: travel collection goes live',
+    summary:
+      'Four travel-themed templates covering visa lookup, aurora chasing, sleeper-rail journeys and group expense splitting — each with real working logic: three-dimensional visa filtering with a passport-stamp collection, an animated KP-index gauge with a 7-day chase calendar, self-drawing SVG route maps, and a greedy-algorithm minimal-transfer settlement engine.',
+    changes: [
+      { type: 'New', text: 'Visa Horizon visa-free guide for Chinese passports: pulsing SVG world-map pins linked to cards, 22 destinations with type/region/stay-duration filtering, collectible passport stamps (localStorage), policy-news marquee' },
+      { type: 'New', text: 'Aurora Chaser northern-lights forecast: pure-CSS aurora ribbons over a polar cabin scene, animated semicircular KP gauge, 7-day chase calendar (moon phase/cloud/hourly KP), sortable destination comparison + budget picker, camera-settings cheat sheet' },
+      { type: 'New', text: 'Railnocturne sleeper-train booking (English): night-train loop animation through mountain silhouettes, 6 real routes with self-drawing SVG map lines, cabin cross-section fare calculator, scroll-driven 19-hour journey timeline, ticket-printing booking form' },
+      { type: 'New', text: 'PinTrip group-expense splitter: multi-currency ledger with editable rates, equal/custom-ratio splits, greedy minimal-transfer settlement cards, budget guardrail progress, one-click chat-formatted bill copy' },
+    ],
+  },
+  {
     version: 'v3.6.0',
     date: '2026-12-10',
     title: '147 templates: real-estate collection goes live',
