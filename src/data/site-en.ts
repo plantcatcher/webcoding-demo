@@ -55,6 +55,19 @@ export interface ChangelogEntry {
 
 export const CHANGELOG_EN: ChangelogEntry[] = [
   {
+    version: 'v3.9.0',
+    date: '2026-12-10',
+    title: '159 templates: beauty & skincare collection goes live',
+    summary:
+      'Four beauty and skincare templates covering brand sites, ingredient lookup, product launches and in-store booking: an ingredient-focused skincare brand page, an ingredient-list analyzer, a lipstick launch page (English), and a skin-management booking site. Each carries real working logic — conditional skin-quiz routines, fuzzy matching over 95 ingredients with conflict detection, shade-linked full-page recoloring, and a five-step booking state machine.',
+    changes: [
+      { type: 'New', text: 'Botanic Skin ingredient-focused brand site: pure-SVG lab glassware with rising bubbles, 6 parametric vessel product cards, skin-type quiz generating AM/PM routines, 12-ingredient dictionary' },
+      { type: 'New', text: 'LensINCI ingredient-list analyzer: 95-ingredient fuzzy-matched database, function donut + graded risk alerts, 7 conflict rules, skin/pregnancy re-weighting, two-product comparison' },
+      { type: 'New', text: 'Velvet Muse (English) lipstick launch: SVG bullet rising, 12-shade wall recoloring the whole page, matte/satin/gloss material comparison, shade-finder quiz + order drawer' },
+      { type: 'New', text: 'Jade Spa skin-management booking: jade-celadon zen scenes, 12-service menu, five-step booking state machine (service/technician/week time-grid/details/voucher), pass-card pricing, localStorage "my booking"' },
+    ],
+  },
+  {
     version: 'v3.8.0',
     date: '2026-12-10',
     title: '155 templates: wedding collection goes live',

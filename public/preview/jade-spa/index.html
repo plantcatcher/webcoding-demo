@@ -1,0 +1,495 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>玉肌堂 · 皮肤管理预约站</title>
+  <meta name="description" content="玉肌堂 JADE SKIN —— 上海静安的皮肤管理工作室。清洁、补水、抗衰、身体护理，一对一预约制。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Marcellus&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="topnav" id="topnav">
+    <a class="brand" href="#hero" aria-label="玉肌堂首页">
+      <svg class="brand-mark" viewBox="0 0 44 44" fill="none" aria-hidden="true">
+        <circle cx="22" cy="22" r="20" stroke="#b9975b" stroke-width="1.2"/>
+        <path d="M22 8c-6.2 4.6-10.4 9.6-10.4 15.2 0 6 4.6 10.4 10.4 10.4s10.4-4.4 10.4-10.4C32.4 17.6 28.2 12.6 22 8z" fill="#a8c5b0" opacity=".55"/>
+        <path d="M22 13c-3.6 2.8-6 5.8-6 9.2 0 3.6 2.7 6.2 6 6.2s6-2.6 6-6.2c0-3.4-2.4-6.4-6-9.2z" fill="#f7f3ea"/>
+        <path d="M22 17v15" stroke="#6f8f7b" stroke-width="1.1" stroke-linecap="round"/>
+        <path d="M22 24c2.6-1 4.2-2.6 4.8-4.6M22 29c-2.6-1-4.2-2.6-4.8-4.6" stroke="#6f8f7b" stroke-width="1.1" stroke-linecap="round"/>
+      </svg>
+      <span class="brand-text">玉肌堂<small>JADE SKIN STUDIO</small></span>
+    </a>
+    <nav class="nav-links" id="navLinks" aria-label="主导航">
+      <a href="#menu">项目价格册</a>
+      <a href="#booking">在线预约</a>
+      <a href="#member">次卡会员</a>
+      <a href="#reviews">客户评价</a>
+      <a href="#space">空间环境</a>
+      <a href="#faq">常见问题</a>
+    </nav>
+    <div class="nav-right">
+      <span class="nav-tel">预约专线 <b>021-6288-0731</b></span>
+      <a class="btn btn-jade btn-sm" href="#booking">立即预约</a>
+      <button class="nav-burger" id="navBurger" aria-label="打开菜单" aria-expanded="false">☰</button>
+    </div>
+  </header>
+
+  <div class="mnav" id="mnav">
+    <a href="#menu">项目价格册</a>
+    <a href="#booking">在线预约</a>
+    <a href="#member">次卡会员</a>
+    <a href="#reviews">客户评价</a>
+    <a href="#space">空间环境</a>
+    <a href="#faq">常见问题</a>
+    <a class="btn btn-jade" href="#booking">立即预约</a>
+  </div>
+
+  <!-- ================= Hero ================= -->
+  <section class="hero" id="hero">
+    <div class="hero-bg" aria-hidden="true">
+      <span class="hero-orb orb-a"></span>
+      <span class="hero-orb orb-b"></span>
+      <span class="hero-grain"></span>
+    </div>
+    <div class="hero-inner">
+      <div class="hero-copy">
+        <p class="hero-kicker reveal"><span class="dot"></span>EST. 2014 · 上海静安 · 一对一预约制</p>
+        <h1 class="reveal">让肌肤，<br>回到<em>安静</em>的状态。</h1>
+        <p class="hero-sub reveal">玉肌堂不做「速效焕肤」。我们以皮肤检测为起点，用清洁、补水、抗衰与身体调理四类项目，为每一种肤质安排恰到好处的节奏。单次护理 60 分钟起，全程一对一。</p>
+        <div class="hero-cta reveal">
+          <a class="btn btn-jade btn-lg" href="#booking">预约首次体验</a>
+          <a class="btn btn-ghost btn-lg" href="#menu">浏览项目价格册</a>
+        </div>
+        <div class="hero-trust reveal">
+          <div class="ht"><b><span class="count" data-to="12" data-suffix=" 年">0</span></b><span>专注皮肤管理</span></div>
+          <div class="ht"><b><span class="count" data-to="28600" data-suffix="+">0</span></b><span>次护理记录</span></div>
+          <div class="ht"><b><span class="count" data-to="98.2" data-suffix="%">0</span></b><span>客户复购率</span></div>
+          <div class="ht"><b><span class="count" data-to="4.9" data-decimals="1">0</span></b><span>综合评分</span></div>
+        </div>
+      </div>
+
+      <div class="hero-visual reveal">
+        <div class="hero-scene-card">
+          <svg class="hero-scene" viewBox="0 0 620 560" role="img" aria-label="皮肤管理护理室插画：护理床、兰花、蒸汽与叠石">
+            <defs>
+              <linearGradient id="roomG" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#eef4ee"/>
+                <stop offset=".62" stop-color="#e3ede4"/>
+                <stop offset="1" stop-color="#d6e5da"/>
+              </linearGradient>
+              <linearGradient id="archG" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#fbfaf4"/>
+                <stop offset="1" stop-color="#f1ede0"/>
+              </linearGradient>
+              <linearGradient id="bedG" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#fdfbf4"/>
+                <stop offset="1" stop-color="#ece5d4"/>
+              </linearGradient>
+              <linearGradient id="linenG" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#ffffff"/>
+                <stop offset="1" stop-color="#e9e2d0"/>
+              </linearGradient>
+              <linearGradient id="jadeG" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#c3d8c7"/>
+                <stop offset="1" stop-color="#8fb29a"/>
+              </linearGradient>
+              <radialGradient id="sunG" cx=".5" cy=".5" r=".5">
+                <stop offset="0" stop-color="#f6e7c4" stop-opacity=".95"/>
+                <stop offset="1" stop-color="#f6e7c4" stop-opacity="0"/>
+              </radialGradient>
+              <radialGradient id="stoneG" cx=".4" cy=".3" r=".8">
+                <stop offset="0" stop-color="#a9bfb0"/>
+                <stop offset="1" stop-color="#6f8f7b"/>
+              </radialGradient>
+            </defs>
+
+            <!-- 房间底色 -->
+            <rect width="620" height="560" rx="0" fill="url(#roomG)"/>
+            <circle cx="452" cy="150" r="150" fill="url(#sunG)"/>
+            <!-- 拱形窗 -->
+            <g opacity=".9">
+              <path d="M330 372 V196 Q330 92 434 92 Q538 92 538 196 V372 Z" fill="url(#archG)"/>
+              <path d="M330 372 V196 Q330 92 434 92 Q538 92 538 196 V372 Z" fill="none" stroke="#b9975b" stroke-width="1.6" opacity=".5"/>
+              <path d="M434 100 V372" stroke="#cdbf9d" stroke-width="1.2" opacity=".55"/>
+              <path d="M340 230 H528" stroke="#cdbf9d" stroke-width="1.2" opacity=".45"/>
+              <circle cx="434" cy="168" r="46" fill="#f6e7c4" opacity=".55"/>
+            </g>
+            <!-- 远处植物 -->
+            <g class="scene-plant" opacity=".9">
+              <path d="M92 402 V330" stroke="#6f8f7b" stroke-width="2"/>
+              <path d="M92 352c-22-4-34-18-38-38 22 2 34 14 38 38z" fill="#8fb29a"/>
+              <path d="M92 330c18-8 26-24 26-44-18 6-26 20-26 44z" fill="#a8c5b0"/>
+              <path d="M92 380c20-2 34-12 42-30-20 0-34 10-42 30z" fill="#7fa38b"/>
+              <path d="M74 402h40l-6 24H80z" fill="#c9b58e"/>
+            </g>
+            <!-- 地面 -->
+            <rect y="402" width="620" height="158" fill="#e9efe7"/>
+            <path d="M0 402 H620" stroke="#c9d8cc" stroke-width="1.4"/>
+
+            <!-- 叠石 -->
+            <g class="scene-stones">
+              <ellipse cx="126" cy="470" rx="46" ry="15" fill="#5f7d69" opacity=".28"/>
+              <ellipse cx="126" cy="454" rx="44" ry="16" fill="url(#stoneG)"/>
+              <ellipse cx="124" cy="428" rx="33" ry="13" fill="url(#stoneG)"/>
+              <ellipse cx="127" cy="408" rx="22" ry="10" fill="url(#stoneG)"/>
+              <path d="M104 454c10-8 34-8 44 0" stroke="#e6eee8" stroke-width="1.2" opacity=".5" fill="none"/>
+            </g>
+
+            <!-- 护理床 -->
+            <g class="scene-bed">
+              <ellipse cx="330" cy="492" rx="200" ry="24" fill="#5f7d69" opacity=".18"/>
+              <!-- 床脚 -->
+              <path d="M176 420v58M470 420v58" stroke="#8a7452" stroke-width="8" stroke-linecap="round"/>
+              <path d="M176 472h-26M470 472h26" stroke="#8a7452" stroke-width="6" stroke-linecap="round"/>
+              <!-- 床体 -->
+              <rect x="146" y="372" width="356" height="56" rx="28" fill="url(#bedG)"/>
+              <rect x="146" y="372" width="356" height="56" rx="28" fill="none" stroke="#d8cdb4" stroke-width="1.4"/>
+              <!-- 床垫 -->
+              <rect x="158" y="352" width="332" height="30" rx="15" fill="url(#linenG)"/>
+              <rect x="158" y="352" width="332" height="30" rx="15" fill="none" stroke="#e2d8c2" stroke-width="1"/>
+              <!-- 头枕 -->
+              <rect x="168" y="330" width="86" height="30" rx="15" fill="#fdfbf4" stroke="#e2d8c2" stroke-width="1.2"/>
+              <path d="M182 344h58" stroke="#ece3cf" stroke-width="1.2"/>
+              <!-- 盖毯 -->
+              <path d="M300 352h190c10 0 14 6 14 14v6H300z" fill="#c3d8c7"/>
+              <path d="M300 352h190c10 0 14 6 14 14v6H300z" fill="none" stroke="#a8c5b0" stroke-width="1.2"/>
+              <path d="M300 358h204" stroke="#eef4ee" stroke-width="1.2" opacity=".7"/>
+              <!-- 毛巾卷 -->
+              <circle cx="274" cy="342" r="15" fill="#fbf8ef" stroke="#e2d8c2" stroke-width="1.2"/>
+              <path d="M262 342a12 12 0 0 1 24 0" stroke="#d9cfb8" stroke-width="1.2" fill="none"/>
+              <circle cx="274" cy="342" r="4" fill="#e8dfc9"/>
+              <!-- 床边小几 + 香薰 -->
+              <rect x="512" y="392" width="62" height="6" rx="3" fill="#c9b58e"/>
+              <path d="M520 398v34M566 398v34" stroke="#b09a72" stroke-width="3.4"/>
+              <g class="scene-diffuser">
+                <path d="M528 392c0-12 10-16 15-16s15 4 15 16z" fill="#f3eee0" stroke="#d9cfb8" stroke-width="1.2"/>
+                <path d="M543 376v-10" stroke="#8a7452" stroke-width="1.6"/>
+                <path class="steam s1" d="M543 360c-6-8 6-10 0-18" stroke="#b8c9bb" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+                <path class="steam s2" d="M535 362c-5-7 5-9 0-16" stroke="#c6d5c8" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+              </g>
+            </g>
+
+            <!-- 兰花枝 -->
+            <g class="scene-orchid">
+              <path d="M74 470c8-70 34-128 74-170 16-16 34-26 48-30" stroke="#6f8f7b" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+              <path d="M126 388c-20 4-30-8-34-26 20 2 30 12 34 26z" fill="#8fb29a"/>
+              <path d="M150 348c-16-12-16-28-10-44 14 10 18 26 10 44z" fill="#a8c5b0"/>
+              <path d="M168 318c16-8 22-24 20-40-16 6-22 20-20 40z" fill="#7fa38b"/>
+              <g class="orchid-bloom">
+                <circle cx="188" cy="262" r="15" fill="#fbf7ec" stroke="#e0d4bc" stroke-width="1.2"/>
+                <circle cx="204" cy="272" r="13" fill="#fbf7ec" stroke="#e0d4bc" stroke-width="1.2"/>
+                <circle cx="200" cy="290" r="12" fill="#fbf7ec" stroke="#e0d4bc" stroke-width="1.2"/>
+                <circle cx="182" cy="290" r="11" fill="#fbf7ec" stroke="#e0d4bc" stroke-width="1.2"/>
+                <circle cx="174" cy="274" r="12" fill="#fbf7ec" stroke="#e0d4bc" stroke-width="1.2"/>
+                <circle cx="190" cy="277" r="6" fill="#d8b56a"/>
+              </g>
+              <g class="orchid-bloom b2">
+                <circle cx="228" cy="318" r="10" fill="#f3e8e4" stroke="#e0d4bc" stroke-width="1.1"/>
+                <circle cx="238" cy="326" r="8.5" fill="#f3e8e4" stroke="#e0d4bc" stroke-width="1.1"/>
+                <circle cx="232" cy="338" r="8" fill="#f3e8e4" stroke="#e0d4bc" stroke-width="1.1"/>
+                <circle cx="220" cy="330" r="7.5" fill="#f3e8e4" stroke="#e0d4bc" stroke-width="1.1"/>
+                <circle cx="228" cy="327" r="4" fill="#d8b56a"/>
+              </g>
+              <path d="M80 470h54l-8 22H88z" fill="#c9b58e"/>
+            </g>
+
+            <!-- 蒸汽 -->
+            <g class="scene-steam" opacity=".8">
+              <path class="steam s1" d="M232 322c-12-16 12-20 0-38s12-22 0-40" stroke="#c6d5c8" stroke-width="2" fill="none" stroke-linecap="round"/>
+              <path class="steam s2" d="M254 326c-10-14 10-18 0-34s10-20 0-36" stroke="#d3dfd4" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+              <path class="steam s3" d="M212 330c-9-12 9-16 0-30s9-18 0-32" stroke="#d3dfd4" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+            </g>
+
+            <!-- 光斑 -->
+            <circle cx="480" cy="318" r="7" fill="#f6e7c4" opacity=".8"/>
+            <circle cx="500" cy="344" r="4" fill="#f6e7c4" opacity=".6"/>
+            <circle cx="462" cy="346" r="3" fill="#f6e7c4" opacity=".6"/>
+          </svg>
+          <div class="scene-chip chip-a"><span class="chip-dot"></span>今日可约 · 6 个时段</div>
+          <div class="scene-chip chip-b">首次体验 <b>¥198</b> 起</div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-wave" aria-hidden="true">
+      <svg viewBox="0 0 1440 90" preserveAspectRatio="none"><path d="M0 46c180 34 360 44 720 20S1260 20 1440 40v50H0z" fill="#fbf9f2"/></svg>
+    </div>
+  </section>
+
+  <!-- ================= 项目价格册 ================= -->
+  <section class="section section-cream" id="menu">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="kicker">Service Menu</p>
+        <h2>项目价格册</h2>
+        <p class="section-sub">所有项目均含皮肤检测与护理后建议。价格为单次标准价，首次到店可享体验价，次卡另计。</p>
+      </div>
+      <div class="menu-tabs reveal" id="menuTabs" role="tablist" aria-label="项目分类">
+        <button class="menu-tab active" data-cat="all" role="tab" aria-selected="true">全部项目</button>
+        <button class="menu-tab" data-cat="clean" role="tab" aria-selected="false">清洁管理</button>
+        <button class="menu-tab" data-cat="hydra" role="tab" aria-selected="false">补水管理</button>
+        <button class="menu-tab" data-cat="anti" role="tab" aria-selected="false">抗衰管理</button>
+        <button class="menu-tab" data-cat="body" role="tab" aria-selected="false">身体护理</button>
+      </div>
+
+      <div class="menu-highlight reveal">
+        <div class="mh-left">
+          <span class="mh-badge">首次到店</span>
+          <b>全项目体验价 5 折起</b>
+          <p>含一次专业皮肤检测，由店长根据检测结果推荐项目；体验价每人限用一次。</p>
+        </div>
+        <a class="btn btn-ink" href="#booking">预约首次体验</a>
+      </div>
+
+      <div class="menu-grid" id="menuGrid"></div>
+    </div>
+  </section>
+
+  <!-- ================= 五步预约 ================= -->
+  <section class="section section-dark" id="booking">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="kicker">Booking</p>
+        <h2>五步预约</h2>
+        <p class="section-sub">选择项目、美容师与时间，填写联系方式即可锁定席位。预约成功后凭预约号到店，无需预付。</p>
+      </div>
+
+      <div class="my-booking" id="myBooking" hidden></div>
+
+      <div class="booking-shell reveal">
+        <div class="stepper" id="stepperBar" aria-label="预约进度"></div>
+        <div class="step-body" id="stepBody"></div>
+        <div class="step-foot">
+          <p class="step-note" id="stepNote"></p>
+          <div class="step-actions">
+            <button class="btn btn-ghost btn-sm" id="stepPrev" type="button">上一步</button>
+            <button class="btn btn-jade btn-sm" id="stepNext" type="button">下一步</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 次卡会员 ================= -->
+  <section class="section section-cream" id="member">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="kicker">Membership</p>
+        <h2>次卡会员 · 把护理变成习惯</h2>
+        <p class="section-sub">选择你常做的项目，看看不同次卡的单次价格与节省金额。次卡不限本人使用，可转赠亲友。</p>
+      </div>
+      <div class="member-picker reveal">
+        <label for="memberService">选择项目</label>
+        <select id="memberService"></select>
+        <span class="mp-price" id="memberSingle">单次标准价 ¥—</span>
+      </div>
+      <div class="member-grid" id="memberPlans"></div>
+      <p class="member-note reveal">折扣按项目标准价计算，体验价不参与次卡叠加；次卡有效期内未用完的次数可延期一次（30 天）。</p>
+    </div>
+  </section>
+
+  <!-- ================= 客户评价 ================= -->
+  <section class="section section-light" id="reviews">
+    <div class="container">
+      <div class="reviews-head reveal">
+        <div>
+          <p class="kicker">Voices</p>
+          <h2>她们说，来得久了，就离不开了</h2>
+        </div>
+        <div class="reviews-nav">
+          <button id="reviewPrev" aria-label="上一条评价">‹</button>
+          <button id="reviewNext" aria-label="下一条评价">›</button>
+        </div>
+      </div>
+      <div class="review-viewport reveal">
+        <div class="review-track" id="reviewTrack"></div>
+      </div>
+      <div class="review-dots" id="reviewDots"></div>
+    </div>
+  </section>
+
+  <!-- ================= 空间环境 ================= -->
+  <section class="section section-sage" id="space">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="kicker">The Space</p>
+        <h2>一间让人慢下来的店</h2>
+        <p class="section-sub">愚园路老洋房二层，六个独立护理间，一间茶室。所有画面均为纯 SVG 绘制的空间示意。</p>
+      </div>
+      <div class="space-grid">
+        <figure class="space-card reveal">
+          <div class="space-art">
+            <svg viewBox="0 0 420 300" role="img" aria-label="玄关茶席插画">
+              <defs>
+                <linearGradient id="sp1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3efe3"/><stop offset="1" stop-color="#e2ddcb"/></linearGradient>
+                <linearGradient id="sp1w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9efe7"/><stop offset="1" stop-color="#cfddd3"/></linearGradient>
+              </defs>
+              <rect width="420" height="300" fill="url(#sp1)"/>
+              <path d="M0 210h420v90H0z" fill="url(#sp1w)"/>
+              <rect x="42" y="56" width="118" height="150" rx="59" fill="#fbf8ef" stroke="#cbbd9d" stroke-width="1.4"/>
+              <path d="M42 131h118" stroke="#d8cdb4" stroke-width="1.2"/>
+              <circle cx="101" cy="94" r="24" fill="#f6e7c4" opacity=".7"/>
+              <rect x="70" y="170" width="150" height="14" rx="7" fill="#b09a72"/>
+              <path d="M82 184v48M208 184v48" stroke="#9a865f" stroke-width="4"/>
+              <g>
+                <ellipse cx="126" cy="170" rx="24" ry="7" fill="#6f8f7b" opacity=".25"/>
+                <path d="M104 158c0-14 10-22 22-22s22 8 22 22z" fill="#8fb29a"/>
+                <circle cx="126" cy="132" r="5" fill="#b9975b"/>
+                <path d="M148 166c14 0 20-8 20-18-12 0-20 6-20 18z" fill="#a8c5b0"/>
+              </g>
+              <g>
+                <ellipse cx="196" cy="168" rx="14" ry="5" fill="#fbf8ef" stroke="#d8cdb4" stroke-width="1"/>
+                <path d="M184 164c0-8 5-12 12-12s12 4 12 12" fill="#f3eee0" stroke="#d8cdb4" stroke-width="1"/>
+              </g>
+              <g opacity=".9">
+                <path d="M300 210V118" stroke="#8a7452" stroke-width="2.4"/>
+                <path d="M300 150c-20-6-30-20-32-40 20 4 30 18 32 40z" fill="#8fb29a"/>
+                <path d="M300 128c16-10 22-26 20-44-16 8-22 24-20 44z" fill="#a8c5b0"/>
+                <path d="M300 180c18-2 30-12 36-28-18 0-30 10-36 28z" fill="#7fa38b"/>
+                <path d="M282 210h36l-6 26h-24z" fill="#c9b58e"/>
+              </g>
+              <rect x="256" y="236" width="128" height="8" rx="4" fill="#d8cdb4"/>
+            </svg>
+          </div>
+          <figcaption><b>玄关茶席</b><span>到店先喝一杯当季草本茶，把外面的节奏留在门外。</span></figcaption>
+        </figure>
+        <figure class="space-card reveal">
+          <div class="space-art">
+            <svg viewBox="0 0 420 300" role="img" aria-label="单人护理室插画">
+              <defs>
+                <linearGradient id="sp2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eef4ee"/><stop offset="1" stop-color="#dbe8de"/></linearGradient>
+                <linearGradient id="sp2l" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#eee7d7"/></linearGradient>
+              </defs>
+              <rect width="420" height="300" fill="url(#sp2)"/>
+              <path d="M282 210V96q0-52 52-52t52 52v114z" fill="#fbf8ef" stroke="#cbbd9d" stroke-width="1.3"/>
+              <circle cx="334" cy="96" r="22" fill="#f6e7c4" opacity=".7"/>
+              <path d="M0 214h420v86H0z" fill="#e6eee7"/>
+              <rect x="64" y="180" width="220" height="34" rx="17" fill="url(#sp2l)" stroke="#ded4bf"/>
+              <rect x="76" y="164" width="196" height="20" rx="10" fill="#fdfbf4" stroke="#e5dcc7"/>
+              <path d="M152 164h110c8 0 10 5 10 10v6H152z" fill="#c3d8c7"/>
+              <path d="M90 214v44M260 214v44" stroke="#8a7452" stroke-width="6" stroke-linecap="round"/>
+              <ellipse cx="176" cy="262" rx="120" ry="12" fill="#6f8f7b" opacity=".16"/>
+              <rect x="300" y="196" width="52" height="6" rx="3" fill="#c9b58e"/>
+              <path d="M306 202v34M346 202v34" stroke="#b09a72" stroke-width="3"/>
+              <g class="scene-diffuser"><path d="M314 196c0-9 8-13 12-13s12 4 12 13z" fill="#f3eee0" stroke="#d8cdb4" stroke-width="1.1"/><path d="M326 183v-8" stroke="#8a7452" stroke-width="1.4"/><path class="steam s2" d="M326 168c-5-7 5-9 0-16" stroke="#b8c9bb" stroke-width="1.6" fill="none" stroke-linecap="round"/></g>
+              <g opacity=".85"><path d="M36 214V130" stroke="#8a7452" stroke-width="2"/><path d="M36 166c-14-4-22-14-24-28 14 2 22 12 24 28z" fill="#8fb29a"/><path d="M36 146c12-8 16-20 14-32-12 6-16 18-14 32z" fill="#a8c5b0"/><path d="M24 214h24l-4 22H28z" fill="#c9b58e"/></g>
+            </svg>
+          </div>
+          <figcaption><b>单人护理室</b><span>六间独立护理间，隔音与遮光做到可以安心睡一觉。</span></figcaption>
+        </figure>
+        <figure class="space-card reveal">
+          <div class="space-art">
+            <svg viewBox="0 0 420 300" role="img" aria-label="香氛陈列墙插画">
+              <defs>
+                <linearGradient id="sp3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6f2e6"/><stop offset="1" stop-color="#e7e0cd"/></linearGradient>
+              </defs>
+              <rect width="420" height="300" fill="url(#sp3)"/>
+              <rect x="54" y="40" width="312" height="220" rx="10" fill="#fbf8ef" stroke="#d8cdb4" stroke-width="1.4"/>
+              <path d="M54 108h312M54 176h312" stroke="#d8cdb4" stroke-width="1.2"/>
+              <g>
+                <rect x="84" y="62" width="26" height="42" rx="6" fill="#c3d8c7" stroke="#a8c5b0"/>
+                <rect x="92" y="54" width="10" height="10" rx="2" fill="#b9975b"/>
+                <rect x="132" y="72" width="34" height="32" rx="8" fill="#f3e8e4" stroke="#e0d4bc"/>
+                <rect x="146" y="62" width="7" height="12" rx="2" fill="#c9b58e"/>
+                <rect x="192" y="58" width="22" height="46" rx="5" fill="#e8dfc9" stroke="#d8cdb4"/>
+                <rect x="198" y="50" width="10" height="10" rx="2" fill="#8a7452"/>
+                <circle cx="258" cy="84" r="20" fill="#a8c5b0" opacity=".55"/>
+                <circle cx="258" cy="84" r="10" fill="#fbf8ef" stroke="#cbbd9d"/>
+                <rect x="300" y="66" width="30" height="38" rx="6" fill="#d9e4dc" stroke="#b8c9bb"/>
+              </g>
+              <g>
+                <rect x="92" y="132" width="30" height="40" rx="8" fill="#efe4cb" stroke="#d8cdb4"/>
+                <rect x="142" y="126" width="24" height="46" rx="5" fill="#c3d8c7" stroke="#a8c5b0"/>
+                <rect x="184" y="140" width="38" height="32" rx="10" fill="#f6e7c4" stroke="#e0d4bc"/>
+                <rect x="240" y="130" width="26" height="42" rx="6" fill="#f3e8e4" stroke="#e0d4bc"/>
+                <rect x="286" y="136" width="40" height="36" rx="6" fill="#e8dfc9" stroke="#d8cdb4"/>
+              </g>
+              <g>
+                <path d="M100 248v-40" stroke="#8a7452" stroke-width="2"/>
+                <path d="M100 220c-12-4-18-12-20-24 12 2 18 10 20 24z" fill="#8fb29a"/>
+                <path d="M100 206c10-6 14-16 12-26-10 4-14 14-12 26z" fill="#a8c5b0"/>
+                <path d="M88 248h24l-4 20H92z" fill="#c9b58e"/>
+              </g>
+            </svg>
+          </div>
+          <figcaption><b>香氛陈列墙</b><span>十二款低敏香氛，护理前可自选一款，全程陪伴。</span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FAQ ================= -->
+  <section class="section section-cream" id="faq">
+    <div class="container narrow">
+      <div class="section-head reveal">
+        <p class="kicker">Questions</p>
+        <h2>第一次来，你可能想问</h2>
+      </div>
+      <div class="faq-list reveal" id="faqList">
+        <div class="faq-item">
+          <button class="faq-q" type="button">第一次到店的流程是怎样的？<span class="faq-icon"></span></button>
+          <div class="faq-a"><p>到店后先在前台核对预约号，喝一杯草本茶，随后进行约 15 分钟的皮肤检测（油分、水分、敏感度、毛孔四项）。美容师会结合检测结果与你沟通当次项目，确认无禁忌后再进入护理间。全程不推销办卡，你可以只做单次。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button">敏感肌可以做清洁或抗衰项目吗？<span class="faq-icon"></span></button>
+          <div class="faq-a"><p>可以，但需要先做敏感度评估。急性泛红、破损或正在过敏期的皮肤，我们会建议先做冰导舒缓修护，稳定 3-7 天后再安排清洁或光电类项目。预约时请在备注里写明敏感史与正在使用的护肤品，美容师会提前调整方案。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button">预约后如何取消或改期？<span class="faq-icon"></span></button>
+          <div class="faq-a"><p>到店前 24 小时以上可免费取消或改期；24 小时内取消会收取项目费的 30% 作为美容师时段占用费；未提前告知且未到店，视为已消费一次。改期不限次数，建议通过预约专线或微信客服操作，高峰期周末时段请尽量提前 2-3 天改约。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button">护理结束后需要注意什么？<span class="faq-icon"></span></button>
+          <div class="faq-a"><p>清洁与焕肤类项目后 24 小时内避免化妆、剧烈运动与桑拿，做好物理防晒；补水类项目当天可正常护肤，但建议停用高浓度酸类与视黄醇 2 天；光电类项目后按美容师给的修护清单使用医用敷料。我们会在护理结束后发一份当日注意事项到你的手机。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button">孕期或哺乳期可以做护理吗？<span class="faq-icon"></span></button>
+          <div class="faq-a"><p>孕期可以做基础的氨基酸洁面与冰导舒缓，不建议使用含酸类、视黄醇或射频类项目；哺乳期可正常进行清洁与补水，但需避开胸部与腹部。预约时请务必勾选备注说明孕产情况，我们会为你更换为孕期友好方案与无香氛护理间。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button">店在哪里？停车方便吗？<span class="faq-icon"></span></button>
+          <div class="faq-a"><p>静安区愚园路 1088 号老洋房 2 层，地铁 2/11 号线江苏路站 3 号口步行 6 分钟。楼下有 18 个合作车位，凭当日护理小票可免费停车 2 小时。老洋房没有电梯，如行动不便可提前致电，我们安排一层的无障碍护理间。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= Footer ================= -->
+  <footer class="footer">
+    <div class="container foot-grid">
+      <div class="foot-brand">
+        <a class="brand light" href="#hero">
+          <svg class="brand-mark" viewBox="0 0 44 44" fill="none" aria-hidden="true">
+            <circle cx="22" cy="22" r="20" stroke="#b9975b" stroke-width="1.2"/>
+            <path d="M22 8c-6.2 4.6-10.4 9.6-10.4 15.2 0 6 4.6 10.4 10.4 10.4s10.4-4.4 10.4-10.4C32.4 17.6 28.2 12.6 22 8z" fill="#a8c5b0" opacity=".55"/>
+            <path d="M22 13c-3.6 2.8-6 5.8-6 9.2 0 3.6 2.7 6.2 6 6.2s6-2.6 6-6.2c0-3.4-2.4-6.4-6-9.2z" fill="#f7f3ea"/>
+          </svg>
+          <span class="brand-text">玉肌堂<small>JADE SKIN STUDIO</small></span>
+        </a>
+        <p>上海市静安区愚园路 1088 号老洋房 2 层<br>地铁 2/11 号线江苏路站 3 号口步行 6 分钟<br>营业时间 10:00 - 21:00（周一 14:00 起）</p>
+      </div>
+      <div class="foot-col">
+        <h4>项目</h4>
+        <a href="#menu">清洁管理</a><a href="#menu">补水管理</a><a href="#menu">抗衰管理</a><a href="#menu">身体护理</a>
+      </div>
+      <div class="foot-col">
+        <h4>服务</h4>
+        <a href="#booking">在线预约</a><a href="#member">次卡会员</a><a href="#reviews">客户评价</a><a href="#faq">常见问题</a>
+      </div>
+      <div class="foot-col">
+        <h4>联系</h4>
+        <p class="foot-addr">预约专线 021-6288-0731<br>微信客服 JADE-SKIN<br>每日 10:00 - 21:00</p>
+      </div>
+    </div>
+    <div class="foot-copy">© 2026 玉肌堂 JADE SKIN · 虚构品牌演示模板 · 所有价格与档期均为示例</div>
+  </footer>
+
+  <button class="to-top" id="toTop" aria-label="回到顶部">↑</button>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Velvet Muse · Lipstick Collection Launch</title>
+  <meta name="description" content="Velvet Muse — the Noir Collection. Twelve couture lip shades, from Nude Whip to Cherry Noir, in velvet matte, satin and liquid gloss." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Italiana&family=Jost:ital,wght@0,300;0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ================= NAV ================= -->
+  <header class="topnav" id="topnav">
+    <a href="#home" class="brand" aria-label="Velvet Muse home">
+      <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+        <path d="M20 2 L38 20 L20 38 L2 20 Z" fill="none" stroke="currentColor" stroke-width="1.1"/>
+        <path d="M20 10 L30 20 L20 30 L10 20 Z" fill="currentColor" opacity=".9"/>
+        <circle cx="20" cy="20" r="2.4" fill="#12090c"/>
+      </svg>
+      <span class="brand-word">Velvet <em>Muse</em></span>
+    </a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="#shades">The Shades</a>
+      <a href="#finishes">Finishes</a>
+      <a href="#finder">Find Yours</a>
+      <a href="#campaign">Campaign</a>
+      <a href="#shop">Shop</a>
+    </nav>
+    <div class="nav-right">
+      <button class="bag-btn" id="bagBtn" aria-label="Open bag">
+        <svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true">
+          <path d="M6 8h12l1 13H5L6 8Z" fill="none" stroke="currentColor" stroke-width="1.4"/>
+          <path d="M9 8V6a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="1.4"/>
+        </svg>
+        <span>Bag</span>
+        <b class="bag-count" id="bagCount">0</b>
+      </button>
+      <a href="#shop" class="btn btn-gold btn-sm nav-shop">Shop the drop</a>
+      <button class="nav-burger" id="navBurger" aria-label="Menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+  <div class="mnav" id="mnav">
+    <a href="#shades">The Shades</a>
+    <a href="#finishes">Finishes</a>
+    <a href="#finder">Find Yours</a>
+    <a href="#campaign">Campaign</a>
+    <a href="#shop">Shop</a>
+    <a href="#shop" class="btn btn-gold">Shop the drop</a>
+  </div>
+
+  <!-- ================= HERO ================= -->
+  <section class="hero" id="home">
+    <div class="hero-grain" aria-hidden="true"></div>
+    <div class="hero-glow" aria-hidden="true"></div>
+    <div class="hero-inner">
+      <div class="hero-copy">
+        <p class="kicker"><span class="kline"></span>The Noir Collection · Drop 04</p>
+        <h1>The dark side<br />of <em>red.</em></h1>
+        <p class="hero-sub">Twelve couture shades built for candlelight and after-hours. Weightless velvet matte, a satin that catches the room, and a gloss that refuses to behave. Encased in refillable gold.</p>
+        <div class="hero-cta">
+          <button class="btn btn-gold" id="heroAdd">Add shade 07 to bag</button>
+          <a href="#finder" class="btn btn-ghost">Find your shade <span aria-hidden="true">→</span></a>
+        </div>
+        <ul class="hero-facts">
+          <li><b>12</b><span>couture shades</span></li>
+          <li><b>8h</b><span>velvet wear</span></li>
+          <li><b>0%</b><span>animal testing</span></li>
+        </ul>
+      </div>
+
+      <div class="hero-stage" id="heroStage" style="--shade:#a3122c;--shade-deep:#5c0716;--shade-light:#e06a78;">
+        <div class="stage-arch" aria-hidden="true"></div>
+        <div class="stage-shadow" aria-hidden="true"></div>
+        <div class="stage-seal" aria-hidden="true">
+          <span>New</span><small>Noir</small>
+        </div>
+
+        <svg class="lipstick" id="heroLip" viewBox="0 0 320 540" role="img" aria-label="Velvet Muse lipstick in the current shade">
+          <defs>
+            <linearGradient id="bulletGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop class="stop s1" offset="0" />
+              <stop class="stop s2" offset=".52" />
+              <stop class="stop s3" offset="1" />
+            </linearGradient>
+            <linearGradient id="goldGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#f3d9a4" />
+              <stop offset=".38" stop-color="#c9a25a" />
+              <stop offset=".62" stop-color="#8f6a2e" />
+              <stop offset="1" stop-color="#e7c98d" />
+            </linearGradient>
+            <linearGradient id="caseGrad" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#1c0b10" />
+              <stop offset=".18" stop-color="#4a1a25" />
+              <stop offset=".34" stop-color="#2a0e16" />
+              <stop offset=".72" stop-color="#12070b" />
+              <stop offset="1" stop-color="#2b0f18" />
+            </linearGradient>
+            <linearGradient id="glossGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#fff" stop-opacity=".85" />
+              <stop offset=".55" stop-color="#fff" stop-opacity=".12" />
+              <stop offset="1" stop-color="#fff" stop-opacity="0" />
+            </linearGradient>
+            <filter id="softBlur" x="-30%" y="-30%" width="160%" height="160%">
+              <feGaussianBlur stdDeviation="7" />
+            </filter>
+          </defs>
+
+          <!-- bullet -->
+          <g class="bullet">
+            <path class="bullet-body" d="M92 268 L92 152 C92 122 118 96 152 80 C188 63 216 56 219 98 L228 268 Z" fill="url(#bulletGrad)" />
+            <path class="bullet-shade" d="M219 98 C216 56 188 63 152 80 C188 74 205 84 208 108 L228 268 L219 98 Z" fill="#000" opacity=".18" />
+            <path class="bullet-gloss" d="M108 250 L106 160 C106 138 122 118 142 106" fill="none" stroke="url(#glossGrad)" stroke-width="9" stroke-linecap="round" opacity=".75" />
+            <path class="bullet-gloss thin" d="M122 246 L120 174" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" opacity=".4" />
+            <ellipse class="bullet-spec" cx="196" cy="120" rx="10" ry="22" fill="#fff" opacity=".3" filter="url(#softBlur)" />
+          </g>
+
+          <!-- gold collar -->
+          <g class="collar">
+            <rect x="86" y="264" width="148" height="44" rx="3" fill="url(#goldGrad)" />
+            <rect x="86" y="264" width="148" height="5" fill="#fff" opacity=".35" />
+            <rect x="86" y="302" width="148" height="6" fill="#5b3c12" opacity=".5" />
+            <text x="160" y="293" text-anchor="middle" class="engrave">VELVET MUSE</text>
+            <text x="160" y="283" text-anchor="middle" class="engrave tiny">PARIS · 04</text>
+          </g>
+
+          <!-- case -->
+          <g class="case">
+            <rect x="90" y="308" width="140" height="176" rx="4" fill="url(#caseGrad)" />
+            <rect x="102" y="308" width="12" height="176" fill="#fff" opacity=".05" />
+            <rect x="204" y="308" width="8" height="176" fill="#fff" opacity=".04" />
+            <rect x="90" y="462" width="140" height="22" fill="url(#goldGrad)" />
+            <rect x="90" y="462" width="140" height="3" fill="#fff" opacity=".35" />
+            <text x="160" y="420" text-anchor="middle" class="case-mark">VM</text>
+          </g>
+
+          <!-- base -->
+          <g class="base">
+            <rect x="84" y="482" width="152" height="30" rx="5" fill="url(#goldGrad)" />
+            <rect x="84" y="482" width="152" height="4" fill="#fff" opacity=".4" />
+            <rect x="84" y="506" width="152" height="6" fill="#4d3110" opacity=".55" />
+          </g>
+        </svg>
+
+        <div class="shade-card">
+          <div class="shade-card-top">
+            <span class="sc-no" id="heroNo">07</span>
+            <span class="sc-finish" id="heroFinish">Velvet Matte</span>
+          </div>
+          <h2 class="sc-name" id="heroName">Cherry Noir</h2>
+          <p class="sc-desc" id="heroDesc">A blackened cherry that reads almost brown in low light, then turns unapologetically red at the door.</p>
+          <div class="sc-meta">
+            <span><i class="dot" id="heroDot"></i><b id="heroUndertone">Cool</b> undertone</span>
+            <span class="sc-price">$38</span>
+          </div>
+          <button class="sc-add" id="heroCardAdd">Add to bag <span aria-hidden="true">+</span></button>
+        </div>
+      </div>
+    </div>
+    <div class="hero-scroll" aria-hidden="true"><span></span>Scroll to explore</div>
+  </section>
+
+  <!-- ================= PRESS MARQUEE ================= -->
+  <div class="press" aria-label="Press quotes">
+    <div class="press-track">
+      <span class="press-item"><b>“The matte that doesn’t flake by dessert.”</b><i>VOGUE</i></span>
+      <span class="press-item"><b>“Cherry Noir is the new red carpet red.”</b><i>HARPER’S BAZAAR</i></span>
+      <span class="press-item"><b>“Gold refills worth keeping.”</b><i>ELLE</i></span>
+      <span class="press-item"><b>“Eight hours, one blot, zero apologies.”</b><i>ALLURE</i></span>
+      <span class="press-item"><b>“The packaging alone deserves a shelf.”</b><i>DAZED</i></span>
+      <span class="press-item" aria-hidden="true"><b>“The matte that doesn’t flake by dessert.”</b><i>VOGUE</i></span>
+      <span class="press-item" aria-hidden="true"><b>“Cherry Noir is the new red carpet red.”</b><i>HARPER’S BAZAAR</i></span>
+      <span class="press-item" aria-hidden="true"><b>“Gold refills worth keeping.”</b><i>ELLE</i></span>
+      <span class="press-item" aria-hidden="true"><b>“Eight hours, one blot, zero apologies.”</b><i>ALLURE</i></span>
+      <span class="press-item" aria-hidden="true"><b>“The packaging alone deserves a shelf.”</b><i>DAZED</i></span>
+    </div>
+  </div>
+
+  <!-- ================= SHADE WALL ================= -->
+  <section class="section shades" id="shades">
+    <div class="container">
+      <div class="section-head split">
+        <div>
+          <p class="kicker">01 — The wardrobe</p>
+          <h2>Twelve shades.<br /><em>One attitude.</em></h2>
+        </div>
+        <p class="section-sub">Every shade is named for the hour it belongs to. Choose one, and the whole room changes — the hero lipstick, the light, the mood. Filter by finish or undertone to narrow the edit.</p>
+      </div>
+
+      <div class="shade-toolbar">
+        <div class="filter-group" data-filter="finish">
+          <span class="fg-label">Finish</span>
+          <div class="chip-row" id="finishChips">
+            <button class="chip active" data-val="all">All</button>
+            <button class="chip" data-val="matte">Velvet Matte</button>
+            <button class="chip" data-val="satin">Satin</button>
+            <button class="chip" data-val="gloss">Liquid Gloss</button>
+          </div>
+        </div>
+        <div class="filter-group" data-filter="undertone">
+          <span class="fg-label">Undertone</span>
+          <div class="chip-row" id="undertoneChips">
+            <button class="chip active" data-val="all">All</button>
+            <button class="chip" data-val="cool">Cool</button>
+            <button class="chip" data-val="warm">Warm</button>
+            <button class="chip" data-val="neutral">Neutral</button>
+          </div>
+        </div>
+        <div class="shade-count"><b id="shadeCount">12</b> of 12 shades</div>
+      </div>
+
+      <div class="shade-grid" id="shadeGrid"></div>
+      <div class="shade-empty" id="shadeEmpty" hidden>
+        <p class="empty-glyph">✦</p>
+        <h3>No shade in this corner of the wardrobe.</h3>
+        <p>Loosen a filter — or let us choose for you.</p>
+        <button class="btn btn-ghost btn-sm" id="emptyReset">Reset filters</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FINISHES ================= -->
+  <section class="section finishes" id="finishes">
+    <div class="container">
+      <div class="section-head">
+        <p class="kicker">02 — The texture</p>
+        <h2>One shade.<br /><em>Three personalities.</em></h2>
+        <p class="section-sub">Same pigment, entirely different physics. Switch the finish and watch the surface change — diffuse velvet, a satin that follows the light, or a gloss with a wet, mirror shine.</p>
+      </div>
+
+      <div class="finish-switch" role="tablist" aria-label="Finish">
+        <button class="fsw active" role="tab" aria-selected="true" data-finish="matte">Velvet Matte</button>
+        <button class="fsw" role="tab" aria-selected="false" data-finish="satin">Satin</button>
+        <button class="fsw" role="tab" aria-selected="false" data-finish="gloss">Liquid Gloss</button>
+      </div>
+
+      <div class="finish-stage" id="finishStage" data-finish="matte">
+        <div class="finish-visual" aria-hidden="true">
+          <div class="finish-swatch" id="finishSwatch">
+            <div class="sw-sheen"></div>
+            <div class="sw-glint"></div>
+            <div class="sw-grain"></div>
+          </div>
+          <div class="finish-caption" id="finishCaption">Velvet Matte — a soft-focus blur of pigment, no shine, no slip.</div>
+        </div>
+        <div class="finish-copy">
+          <p class="kicker" id="finishKicker">Velvet Matte</p>
+          <h3 id="finishTitle">Pigment with the lights down.</h3>
+          <p id="finishBody">A cushiony matte that sits close to the lip, diffusing light instead of bouncing it. Think powder-suede: blurred edges, zero drag, and a colour that holds through the second glass of wine.</p>
+          <ul class="finish-specs" id="finishSpecs">
+            <li><span>Wear</span><b>8 hours</b></li>
+            <li><span>Texture</span><b>Powder-suede</b></li>
+            <li><span>Shine</span><b>0%</b></li>
+          </ul>
+          <div class="finish-legend">
+            <span><i class="lg lg-matte"></i>Diffused</span>
+            <span><i class="lg lg-satin"></i>Soft sheen</span>
+            <span><i class="lg lg-gloss"></i>Wet gloss</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SHADE FINDER ================= -->
+  <section class="section finder" id="finder">
+    <div class="finder-glow" aria-hidden="true"></div>
+    <div class="container">
+      <div class="finder-panel">
+        <div class="finder-intro">
+          <p class="kicker">03 — The consultation</p>
+          <h2>Three questions.<br /><em>Your shade.</em></h2>
+          <p>Our counter artists ask exactly this before opening a drawer. Answer honestly — we’ll pull the shade we’d hand you across the glass.</p>
+          <div class="finder-progress"><span id="quizBar"></span></div>
+          <p class="finder-step" id="quizStep">Question 1 of 3</p>
+        </div>
+
+        <div class="finder-body" id="quizBody">
+          <div class="quiz-q" data-q="0">
+            <h3>When you hold your wrist to the light, your veins read…</h3>
+            <div class="quiz-opts">
+              <button class="quiz-opt" data-key="undertone" data-val="cool"><i class="opt-dot cool"></i><b>Blue / purple</b><span>Cool undertone</span></button>
+              <button class="quiz-opt" data-key="undertone" data-val="warm"><i class="opt-dot warm"></i><b>Green / olive</b><span>Warm undertone</span></button>
+              <button class="quiz-opt" data-key="undertone" data-val="neutral"><i class="opt-dot neutral"></i><b>A mix of both</b><span>Neutral undertone</span></button>
+            </div>
+          </div>
+          <div class="quiz-q" data-q="1" hidden>
+            <h3>Where is this lipstick going tonight?</h3>
+            <div class="quiz-opts">
+              <button class="quiz-opt" data-key="occasion" data-val="day"><i class="opt-ico">☕</i><b>Daylight & coffee</b><span>Office, brunch, errands</span></button>
+              <button class="quiz-opt" data-key="occasion" data-val="evening"><i class="opt-ico">🥂</i><b>Dinner, then somewhere</b><span>Candlelight and a nightcap</span></button>
+              <button class="quiz-opt" data-key="occasion" data-val="spotlight"><i class="opt-ico">✦</i><b>Front row / front page</b><span>Cameras, stage, celebration</span></button>
+            </div>
+          </div>
+          <div class="quiz-q" data-q="2" hidden>
+            <h3>How loud should the colour be?</h3>
+            <div class="quiz-opts">
+              <button class="quiz-opt" data-key="boldness" data-val="soft"><i class="opt-ico">◐</i><b>A whisper</b><span>Barely-there nude</span></button>
+              <button class="quiz-opt" data-key="boldness" data-val="bold"><i class="opt-ico">◑</i><b>Speak clearly</b><span>Berry, brick, rose</span></button>
+              <button class="quiz-opt" data-key="boldness" data-val="fierce"><i class="opt-ico">●</i><b>No apologies</b><span>Blood red, black cherry</span></button>
+            </div>
+          </div>
+        </div>
+
+        <div class="finder-result" id="quizResult" hidden>
+          <p class="kicker">Your match</p>
+          <div class="result-card">
+            <div class="result-swatch" id="resultSwatch"></div>
+            <div class="result-info">
+              <span class="result-no" id="resultNo">07</span>
+              <h3 id="resultName">Cherry Noir</h3>
+              <p class="result-meta" id="resultMeta">Velvet Matte · Cool undertone</p>
+              <p class="result-desc" id="resultDesc"></p>
+            </div>
+          </div>
+          <div class="result-actions">
+            <button class="btn btn-gold" id="resultView">See it on the muse</button>
+            <button class="btn btn-ghost" id="quizRestart">Start again</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= EDITORIAL CAMPAIGN ================= -->
+  <section class="section campaign" id="campaign">
+    <div class="container">
+      <div class="campaign-grid">
+        <figure class="campaign-art" aria-hidden="true">
+          <svg viewBox="0 0 600 760" preserveAspectRatio="xMidYMid slice">
+            <defs>
+              <radialGradient id="cgBg" cx="50%" cy="38%" r="72%">
+                <stop offset="0" stop-color="#3d0f1c" />
+                <stop offset=".55" stop-color="#1c0910" />
+                <stop offset="1" stop-color="#0c0508" />
+              </radialGradient>
+              <linearGradient id="cgRed" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#d0263f" />
+                <stop offset=".5" stop-color="#8c0f27" />
+                <stop offset="1" stop-color="#4a0513" />
+              </linearGradient>
+              <linearGradient id="cgGold" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#f6dfa9" />
+                <stop offset=".5" stop-color="#c89b52" />
+                <stop offset="1" stop-color="#7c5720" />
+              </linearGradient>
+              <filter id="cgSoft"><feGaussianBlur stdDeviation="26" /></filter>
+            </defs>
+            <rect width="600" height="760" fill="url(#cgBg)" />
+            <circle cx="300" cy="380" r="210" fill="#a3122c" opacity=".2" filter="url(#cgSoft)" />
+            <g class="cg-lips">
+              <path d="M102 432 C152 402 212 376 258 384 C282 388 294 397 300 399 C306 397 318 388 342 384 C388 376 448 402 498 432 C452 428 406 428 360 436 C334 441 316 446 300 446 C284 446 266 441 240 436 C194 428 148 428 102 432 Z" fill="url(#cgRed)" />
+              <path d="M102 432 C148 428 194 428 240 436 C266 441 284 446 300 446 C316 446 334 441 360 436 C406 428 452 428 498 432 C482 502 420 562 300 562 C180 562 118 502 102 432 Z" fill="url(#cgRed)" />
+              <path d="M300 446 C316 446 334 441 360 436 C406 428 452 428 498 432 C482 502 420 562 300 562 Z" fill="#000" opacity=".2" />
+              <path d="M300 399 C306 397 318 388 342 384 C388 376 448 402 498 432" fill="none" stroke="#5c0716" stroke-width="3" opacity=".6" />
+              <path d="M300 399 C294 397 282 388 258 384 C212 376 152 402 102 432" fill="none" stroke="#5c0716" stroke-width="3" opacity=".6" />
+              <path d="M102 432 C148 428 194 428 240 436 C266 441 284 446 300 446 C316 446 334 441 360 436 C406 428 452 428 498 432" fill="none" stroke="#36020a" stroke-width="3.5" opacity=".65" />
+              <path d="M186 484 C226 512 262 526 300 530" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".13" filter="url(#cgSoft)" />
+              <ellipse cx="222" cy="492" rx="48" ry="13" fill="#fff" opacity=".24" filter="url(#cgSoft)" />
+              <ellipse cx="372" cy="522" rx="30" ry="8" fill="#fff" opacity=".13" filter="url(#cgSoft)" />
+              <ellipse cx="238" cy="410" rx="34" ry="6" fill="#fff" opacity=".18" filter="url(#cgSoft)" />
+              <ellipse cx="360" cy="408" rx="26" ry="5" fill="#fff" opacity=".12" filter="url(#cgSoft)" />
+            </g>
+            <path d="M110 640 C210 596 390 596 490 640" fill="none" stroke="url(#cgGold)" stroke-width="1.6" />
+            <text x="300" y="112" text-anchor="middle" fill="#e9d9c6" font-family="Italiana, serif" font-size="15" letter-spacing="9">VELVET MUSE</text>
+            <text x="300" y="704" text-anchor="middle" fill="#c89b52" font-family="Jost, sans-serif" font-size="11" letter-spacing="7">NOIR COLLECTION · 2026</text>
+          </svg>
+          <figcaption>Campaign 04, shot at the Hôtel Particulier — “After Midnight”.</figcaption>
+        </figure>
+        <div class="campaign-copy">
+          <p class="kicker">04 — The campaign</p>
+          <h2>“Put it on<br />and <em>leave the house.”</em></h2>
+          <p class="campaign-lead">We shot the Noir Collection at 1 a.m. in a Paris apartment with one lamp, no retouching, and twelve women who had somewhere better to be. The brief was simple: a lip that looks better the later it gets.</p>
+          <p>That is the whole idea of Velvet Muse. Not a colour you wear to be seen, but one you wear because you have decided the evening is worth it. The bullet is refillable; the attitude is not.</p>
+          <blockquote class="campaign-quote">
+            <p>“A red lip is not a beauty decision. It’s a decision about how the night ends.”</p>
+            <cite>— Margaux Lenoir, Creative Director</cite>
+          </blockquote>
+          <div class="campaign-sign">
+            <span class="sig">Margaux L.</span>
+            <span class="sig-meta">Creative Director, Velvet Muse<br />Paris · Drop 04</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= APPLICATION TIPS ================= -->
+  <section class="section ritual" id="ritual">
+    <div class="container">
+      <div class="section-head split">
+        <div>
+          <p class="kicker">05 — The ritual</p>
+          <h2>How to wear it<br /><em>like you mean it.</em></h2>
+        </div>
+        <p class="section-sub">Four steps our counter artists swear by. None of them take longer than the time it takes to find your keys.</p>
+      </div>
+      <ol class="ritual-steps">
+        <li class="ritual-step">
+          <span class="rs-num">01</span>
+          <div class="rs-body">
+            <h3>Prep, don’t prime</h3>
+            <p>Buff the lip with a warm cloth and a whisper of balm. Blot it away — pigment clings to dry, not slick.</p>
+          </div>
+          <div class="rs-icon" aria-hidden="true">◌</div>
+        </li>
+        <li class="ritual-step">
+          <span class="rs-num">02</span>
+          <div class="rs-body">
+            <h3>Trace the Cupid’s bow</h3>
+            <p>Start at the centre of the top lip and draw outward in one motion. The bullet is angled for exactly this.</p>
+          </div>
+          <div class="rs-icon" aria-hidden="true">⌒</div>
+        </li>
+        <li class="ritual-step">
+          <span class="rs-num">03</span>
+          <div class="rs-body">
+            <h3>Press, then build</h3>
+            <p>Press colour in with a fingertip for the first layer. A second pass is for the front row, not the office.</p>
+          </div>
+          <div class="rs-icon" aria-hidden="true">◍</div>
+        </li>
+        <li class="ritual-step">
+          <span class="rs-num">04</span>
+          <div class="rs-body">
+            <h3>Blot once. Forget it</h3>
+            <p>Tissue between the lips, one press, done. Velvet Matte will outlast the conversation and most of the dessert.</p>
+          </div>
+          <div class="rs-icon" aria-hidden="true">✦</div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ================= SHOP / ORDER ================= -->
+  <section class="section shop" id="shop">
+    <div class="shop-glow" aria-hidden="true"></div>
+    <div class="container">
+      <div class="shop-grid">
+        <div class="shop-copy">
+          <p class="kicker">06 — The drop</p>
+          <h2>Take one<br /><em>home tonight.</em></h2>
+          <p class="shop-lead">Choose your shade, your finish, your engraving. Ships in a lacquered noir box with a gold refill card — because the case is the souvenir.</p>
+          <ul class="shop-perks">
+            <li><b>Complimentary shipping</b><span>On every order over $50</span></li>
+            <li><b>Two deluxe samples</b><span>Chosen to match your shade</span></li>
+            <li><b>Free gold refills</b><span>For the first year</span></li>
+            <li><b>30-night trial</b><span>Wear it, live in it, decide</span></li>
+          </ul>
+          <div class="shop-price-line">
+            <span class="shop-price" id="orderPrice">$38</span>
+            <span class="shop-price-note">per refillable bullet · 3.5 g</span>
+          </div>
+        </div>
+
+        <form class="order-card" id="orderForm" novalidate>
+          <div class="order-head">
+            <div class="order-swatch" id="orderSwatch"></div>
+            <div>
+              <p class="order-eyebrow">Your selection</p>
+              <h3 class="order-name" id="orderShadeName">07 · Cherry Noir</h3>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="fShade">Shade</label>
+            <select id="fShade" name="shade"></select>
+            <p class="err" data-err="shade"></p>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="fFinish">Finish</label>
+              <select id="fFinish" name="finish">
+                <option value="matte">Velvet Matte</option>
+                <option value="satin">Satin</option>
+                <option value="gloss">Liquid Gloss</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="fQty">Quantity</label>
+              <select id="fQty" name="qty">
+                <option value="1">1</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="fName">Full name</label>
+              <input type="text" id="fName" name="name" placeholder="Your name" autocomplete="name" />
+              <p class="err" data-err="name"></p>
+            </div>
+            <div class="field">
+              <label for="fEmail">Email</label>
+              <input type="email" id="fEmail" name="email" placeholder="you@example.com" autocomplete="email" />
+              <p class="err" data-err="email"></p>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="fEngrave">Engraving <span class="opt">optional · up to 8 characters</span></label>
+            <input type="text" id="fEngrave" name="engrave" maxlength="8" placeholder="e.g. MINUIT" />
+            <p class="err" data-err="engrave"></p>
+          </div>
+
+          <label class="check">
+            <input type="checkbox" id="fGift" name="gift" />
+            <span class="check-box" aria-hidden="true"></span>
+            <span>Wrap it as a gift in the lacquered noir box <b>+ $6</b></span>
+          </label>
+
+          <div class="order-total">
+            <span>Total</span>
+            <b id="orderTotal">$38</b>
+          </div>
+
+          <button type="submit" class="btn btn-gold btn-block">Reserve my shade</button>
+          <p class="order-fine">No charge until dispatch. This is a fictional demo — no payment is taken.</p>
+          <div class="order-success" id="orderSuccess" role="status" hidden>
+            <span class="os-glyph">✦</span>
+            <div>
+              <b>Reserved — you’re on the list.</b>
+              <p id="orderSuccessMsg"></p>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#home" class="brand light">
+            <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+              <path d="M20 2 L38 20 L20 38 L2 20 Z" fill="none" stroke="currentColor" stroke-width="1.1"/>
+              <path d="M20 10 L30 20 L20 30 L10 20 Z" fill="currentColor" opacity=".9"/>
+              <circle cx="20" cy="20" r="2.4" fill="#12090c"/>
+            </svg>
+            <span class="brand-word">Velvet <em>Muse</em></span>
+          </a>
+          <p>Couture colour, made slowly, worn late.<br />Paris — New York — Tokyo.</p>
+          <div class="footer-social">
+            <a href="#home" aria-label="Instagram">IG</a>
+            <a href="#home" aria-label="TikTok">TT</a>
+            <a href="#home" aria-label="Pinterest">PT</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Shop</h4>
+          <a href="#shades">The Noir Collection</a>
+          <a href="#finishes">Finishes</a>
+          <a href="#shop">Refills & cases</a>
+          <a href="#shop">Gift sets</a>
+        </div>
+        <div class="footer-col">
+          <h4>Maison</h4>
+          <a href="#campaign">The campaign</a>
+          <a href="#ritual">Application ritual</a>
+          <a href="#finder">Shade finder</a>
+          <a href="#home">Sustainability</a>
+        </div>
+        <div class="footer-col">
+          <h4>Visit</h4>
+          <p>Velvet Muse Atelier<br />14 Rue des Vertus<br />75003 Paris</p>
+          <p class="footer-hours">Mon–Sat · 11–19h<br />Sun · by appointment</p>
+        </div>
+      </div>
+      <div class="footer-bar">
+        <span>© 2026 Velvet Muse · A fictional beauty house, built as a demo.</span>
+        <span>Cruelty-free · Refillable · Made in France</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ================= CART DRAWER ================= -->
+  <div class="drawer-scrim" id="drawerScrim" hidden></div>
+  <aside class="drawer" id="drawer" aria-label="Shopping bag" aria-hidden="true">
+    <div class="drawer-head">
+      <h3>Your bag</h3>
+      <button class="drawer-close" id="drawerClose" aria-label="Close bag">×</button>
+    </div>
+    <div class="drawer-body" id="drawerBody">
+      <p class="drawer-empty" id="drawerEmpty">Nothing in the bag yet. Choose a shade and it will land here.</p>
+    </div>
+    <div class="drawer-foot">
+      <div class="drawer-total"><span>Subtotal</span><b id="drawerTotal">$0</b></div>
+      <a href="#shop" class="btn btn-gold btn-block" id="drawerCheckout">Complete the reservation</a>
+      <p class="drawer-fine">Complimentary shipping over $50 · 30-night trial</p>
+    </div>
+  </aside>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

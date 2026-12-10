@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>成分镜 LensINCI · 护肤品成分表分析工具</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="topnav" id="topnav">
+    <a class="brand" href="#top">
+      <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+        <circle cx="17" cy="17" r="11" fill="none" stroke="#0d9488" stroke-width="3.4"/>
+        <circle cx="17" cy="17" r="11" fill="#14b8a6" opacity=".12"/>
+        <rect x="24.6" y="24.6" width="12.5" height="5" rx="2.5" transform="rotate(45 24.6 24.6)" fill="#0f766e"/>
+        <text x="12.5" y="21.5" font-size="9" font-weight="900" fill="#0f766e" font-family="sans-serif">C</text>
+        <text x="18.5" y="21.5" font-size="9" font-weight="900" fill="#0f766e" font-family="sans-serif">₆</text>
+      </svg>
+      成分镜<span>LensINCI</span>
+    </a>
+    <nav class="nav-links">
+      <a href="#analyzer" data-spy="analyzer">分析台</a>
+      <a href="#compare" data-spy="compare">对比模式</a>
+      <a href="#labnotes" data-spy="labnotes">成分课堂</a>
+    </nav>
+    <div class="nav-right">
+      <a class="btn btn-primary btn-sm" href="#analyzer">开始分析</a>
+      <button class="nav-burger" id="navBurger" aria-label="菜单">☰</button>
+    </div>
+  </header>
+
+  <div class="mnav" id="mnav">
+    <a href="#analyzer">分析台</a>
+    <a href="#compare">对比模式</a>
+    <a href="#labnotes">成分课堂</a>
+  </div>
+
+  <main id="top">
+
+    <!-- ================= Hero ================= -->
+    <section class="hero">
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <p class="hero-kicker"><span class="pulse-dot"></span>成分表翻译器 · 15 秒看懂一瓶护肤品</p>
+          <h1>把成分表<br>放在<em>放大镜</em>下</h1>
+          <p class="hero-sub">粘贴全成分表，成分镜立刻告诉你：功效构成、风险成分、浓度排位信号、成分冲突，以及它到底适不适合你的肤质。数据全部在本地计算，不上传。</p>
+          <div class="hero-cta">
+            <a class="btn btn-primary btn-lg" href="#analyzer">粘贴成分表</a>
+            <button class="btn btn-ghost btn-lg" id="heroDemo">先看示例分析</button>
+          </div>
+          <div class="hero-trust">
+            <div class="ht"><b class="num-font"><span class="count" data-to="90">0</span>+</b><span>常见成分数据库</span></div>
+            <div class="ht"><b class="num-font"><span class="count" data-to="14">0</span> 类</b><span>功效维度拆解</span></div>
+            <div class="ht"><b class="num-font"><span class="count" data-to="8">0</span> 组</b><span>经典冲突检测</span></div>
+          </div>
+        </div>
+
+        <!-- 纯 CSS 放大镜插画 -->
+        <div class="hero-visual" aria-hidden="true">
+          <div class="hv-card">
+            <div class="hv-card-head">
+              <span class="hv-title">焕活修护精华 · 全成分</span>
+              <span class="hv-badge">INCI</span>
+            </div>
+            <ul class="hv-list" id="hvList">
+              <li><i class="rk">01</i>水<span class="hv-tag t-base">溶剂</span></li>
+              <li><i class="rk">02</i>烟酰胺<span class="hv-tag t-white">美白</span></li>
+              <li class="hot"><i class="rk">03</i>变性乙醇<span class="hv-tag t-alert">注意</span></li>
+              <li><i class="rk">04</i>丁二醇<span class="hv-tag t-hyd">保湿</span></li>
+              <li><i class="rk">05</i>泛醇<span class="hv-tag t-hyd">保湿</span></li>
+              <li><i class="rk">06</i>视黄醇<span class="hv-tag t-anti">抗老</span></li>
+              <li><i class="rk">07</i>苯氧乙醇<span class="hv-tag t-pres">防腐</span></li>
+            </ul>
+            <div class="maglens">
+              <div class="maglens-inner">
+                <div class="hv-card-head clone-head">
+                  <span class="hv-title">焕活修护精华 · 全成分</span>
+                  <span class="hv-badge">INCI</span>
+                </div>
+                <ul class="hv-list clone">
+                  <li><i class="rk">01</i>水<span class="hv-tag t-base">溶剂</span></li>
+                  <li><i class="rk">02</i>烟酰胺<span class="hv-tag t-white">美白</span></li>
+                  <li class="hot"><i class="rk">03</i>变性乙醇<span class="hv-tag t-alert">注意</span></li>
+                  <li><i class="rk">04</i>丁二醇<span class="hv-tag t-hyd">保湿</span></li>
+                  <li><i class="rk">05</i>泛醇<span class="hv-tag t-hyd">保湿</span></li>
+                  <li><i class="rk">06</i>视黄醇<span class="hv-tag t-anti">抗老</span></li>
+                  <li><i class="rk">07</i>苯氧乙醇<span class="hv-tag t-pres">防腐</span></li>
+                </ul>
+              </div>
+              <div class="maglens-glare"></div>
+            </div>
+            <div class="maglens-handle"></div>
+            <div class="hv-chip c1">酒精排位 #3 · 含量不低</div>
+            <div class="hv-chip c2">视黄醇 × 酸类冲突检测</div>
+          </div>
+          <div class="hv-cap"><span class="pulse-dot teal"></span>数据库已就绪 · 点上方按钮体验</div>
+        </div>
+      </div>
+      <svg class="hero-wave" viewBox="0 0 1440 64" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 32 Q180 64 360 40 T720 36 T1080 44 T1440 28 V64 H0 Z" fill="#ffffff"/>
+      </svg>
+    </section>
+
+    <!-- ================= 分析台 ================= -->
+    <section class="section" id="analyzer">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="kicker">ANALYZER</p>
+          <h2>分析台 <span class="head-note">粘贴即分析</span></h2>
+          <p class="section-sub">从产品包装或备案页面复制「全成分」列表粘贴进来。成分表按含量从高到低排列（1% 以下可乱序），所以排位本身就是一种信息。</p>
+        </div>
+
+        <div class="panel input-panel reveal">
+          <label class="ta-label" for="ingInput">全成分表 <span class="ta-hint" id="taHint">支持「、」逗号 空格 换行分隔，中英文 INCI 名都能识别</span></label>
+          <textarea id="ingInput" rows="7" spellcheck="false" placeholder="粘贴示例：&#10;水、丁二醇、甘油、烟酰胺、泛醇、透明质酸钠、苯氧乙醇……"></textarea>
+          <div class="input-actions">
+            <div class="sample-row">
+              <span class="sample-label">载入示例：</span>
+              <button class="chip chip-sample" data-sample="serum">🧪 某焕活修护精华</button>
+              <button class="chip chip-sample" data-sample="cleanser">🧼 某皂基净透洁面</button>
+              <button class="chip chip-sample" data-sample="power">⚡ 某高浓度焕肤猛药精华</button>
+            </div>
+            <div class="run-row">
+              <button class="btn btn-ghost btn-sm" id="clearInput">清空</button>
+              <button class="btn btn-primary btn-lg" id="analyzeBtn">开始分析 🔬</button>
+            </div>
+          </div>
+          <div class="skin-row">
+            <span class="skin-label">我是：</span>
+            <div class="skin-chips" id="skinChips">
+              <button class="chip on" data-skin="normal">普通肤质</button>
+              <button class="chip" data-skin="dry">干皮</button>
+              <button class="chip" data-skin="oily">油皮 / 痘肌</button>
+              <button class="chip" data-skin="sensitive">敏感肌</button>
+              <button class="chip" data-skin="pregnant">孕期 / 备孕</button>
+            </div>
+            <span class="skin-note" id="skinNote">肤质会影响风险权重：同一瓶产品，油皮和敏感肌得到的结论可能不同。</span>
+          </div>
+        </div>
+
+        <!-- 结果面板 -->
+        <div class="results" id="results" hidden>
+
+          <!-- 判定 -->
+          <div class="panel verdict-panel" id="verdictPanel">
+            <div class="verdict-left">
+              <div class="score-ring-wrap">
+                <svg viewBox="0 0 130 130" class="score-ring" id="scoreRing" aria-hidden="true"></svg>
+                <div class="score-center">
+                  <b class="num-font" id="scoreNum">--</b>
+                  <span>安心指数</span>
+                </div>
+              </div>
+              <div class="verdict-badge" id="verdictBadge">--</div>
+            </div>
+            <div class="verdict-right">
+              <h3 id="verdictTitle">--</h3>
+              <p class="verdict-text" id="verdictText">--</p>
+              <div class="verdict-fits" id="verdictFits"></div>
+              <div class="verdict-actions">
+                <button class="btn btn-teal btn-sm" id="copyReport">📋 复制分析报告</button>
+                <span class="verdict-meta" id="verdictMeta"></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="report-grid">
+            <!-- 功效构成 -->
+            <div class="panel comp-panel">
+              <h3>🧬 功效构成</h3>
+              <div class="comp-body">
+                <div class="donut-wrap">
+                  <svg viewBox="0 0 130 130" class="donut" id="compDonut" aria-hidden="true"></svg>
+                  <div class="donut-center">
+                    <b class="num-font" id="compTotal">0</b>
+                    <span>已识别成分</span>
+                  </div>
+                </div>
+                <ul class="donut-legend" id="compLegend"></ul>
+              </div>
+              <p class="comp-note">按「主功效」归位统计；一位多能的成分（如烟酰胺）按最主要用途归位。</p>
+            </div>
+
+            <!-- 提示卡片 -->
+            <div class="panel alert-panel">
+              <h3>🚦 成分提示 <span class="badge-count" id="alertCount">0</span></h3>
+              <div class="alert-list" id="alertList"></div>
+            </div>
+          </div>
+
+          <!-- 冲突检测 -->
+          <div class="panel conflict-panel" id="conflictPanel" hidden>
+            <h3>⚡ 成分冲突检测 <span class="conflict-sub">同一瓶里的「八字不合」</span></h3>
+            <div class="conflict-list" id="conflictList"></div>
+          </div>
+
+          <!-- 全成分逐条注解 -->
+          <div class="panel list-panel">
+            <div class="list-head">
+              <h3>🔍 全成分逐条注解 <span class="badge-count" id="listCount">0</span></h3>
+              <div class="list-filter" id="listFilter">
+                <button class="chip on" data-f="all">全部</button>
+                <button class="chip" data-f="top5">前 5 位（主力浓度区）</button>
+                <button class="chip" data-f="flagged">只看有提示</button>
+              </div>
+            </div>
+            <div class="ing-rows" id="ingRows"></div>
+            <div class="unknown-box" id="unknownBox" hidden>
+              <h4>🤷 未收录成分 <span class="badge-count gray" id="unknownCount">0</span></h4>
+              <p class="unknown-tip">这些成分不在本工具数据库中（多为小众聚合物、提取物或新原料），不代表有风险——建议到「化妆品监管」App 查询备案详情。</p>
+              <div class="unknown-chips" id="unknownChips"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="empty-results" id="emptyResults">
+          <div class="er-inner">
+            <div class="er-icon">🔬</div>
+            <h3>分析结果会出现在这里</h3>
+            <p>粘贴成分表，或点上方「载入示例」快速体验。</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ================= 对比模式 ================= -->
+    <section class="section section-alt" id="compare">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="kicker">COMPARE</p>
+          <h2>对比模式 <span class="head-note">两瓶放一起，差异立刻现形</span></h2>
+          <p class="section-sub">左边右边各贴一份成分表，成分镜帮你数清楚：共享了哪些骨架成分、各自的差异成分是什么、谁的提示更少。</p>
+        </div>
+
+        <div class="cmp-inputs reveal">
+          <div class="panel cmp-col">
+            <div class="cmp-col-head">
+              <h3><span class="cmp-dot a"></span>产品 A</h3>
+              <div class="cmp-load">
+                <button class="chip chip-mini" data-cmpsample="a-serum">修护精华</button>
+                <button class="chip chip-mini" data-cmpsample="a-power">猛药精华</button>
+              </div>
+            </div>
+            <input type="text" class="cmp-name" id="cmpNameA" maxlength="20" placeholder="给它起个名字，如：小棕瓶平替" autocomplete="off">
+            <textarea id="cmpInputA" rows="8" spellcheck="false" placeholder="粘贴产品 A 的全成分表…"></textarea>
+          </div>
+          <div class="cmp-vs" aria-hidden="true">VS</div>
+          <div class="panel cmp-col">
+            <div class="cmp-col-head">
+              <h3><span class="cmp-dot b"></span>产品 B</h3>
+              <div class="cmp-load">
+                <button class="chip chip-mini" data-cmpsample="b-cleanser">皂基洁面</button>
+                <button class="chip chip-mini" data-cmpsample="b-lotion">美白乳液</button>
+              </div>
+            </div>
+            <input type="text" class="cmp-name" id="cmpNameB" maxlength="20" placeholder="给它起个名字，如：贵妇乳液" autocomplete="off">
+            <textarea id="cmpInputB" rows="8" spellcheck="false" placeholder="粘贴产品 B 的全成分表…"></textarea>
+          </div>
+        </div>
+        <div class="cmp-run reveal">
+          <button class="btn btn-primary btn-lg" id="compareBtn">开始对比 ⚖️</button>
+        </div>
+
+        <div class="cmp-results" id="cmpResults" hidden>
+          <div class="panel cmp-stats-panel">
+            <h3>📊 对比总览</h3>
+            <div class="cmp-stats" id="cmpStats"></div>
+            <div class="cmp-overlap-bar-wrap">
+              <div class="cmp-overlap-bar" id="cmpOverlapBar"></div>
+              <p class="cmp-overlap-note" id="cmpOverlapNote"></p>
+            </div>
+          </div>
+          <div class="cmp-venn">
+            <div class="panel cmp-venn-col">
+              <h4 id="cmpOnlyATitle">仅 A 含有</h4>
+              <div class="cmp-chipbox" id="cmpOnlyA"></div>
+            </div>
+            <div class="panel cmp-venn-col shared">
+              <h4>🤝 共享成分 <span class="badge-count" id="cmpSharedCount">0</span></h4>
+              <div class="cmp-chipbox" id="cmpShared"></div>
+            </div>
+            <div class="panel cmp-venn-col">
+              <h4 id="cmpOnlyBTitle">仅 B 含有</h4>
+              <div class="cmp-chipbox" id="cmpOnlyB"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="empty-results" id="cmpEmpty">
+          <div class="er-inner">
+            <div class="er-icon">⚖️</div>
+            <h3>对比结果会出现在这里</h3>
+            <p>两份成分表都贴好之后点「开始对比」。可以先用小按钮载入示例。</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ================= 成分课堂 ================= -->
+    <section class="section" id="labnotes">
+      <div class="container narrow">
+        <div class="section-head reveal">
+          <p class="kicker">LAB NOTES</p>
+          <h2>成分课堂 <span class="head-note">看懂成分表的 6 个基本姿势</span></h2>
+        </div>
+        <div class="faq-list" id="faqList">
+          <div class="faq-item">
+            <button class="faq-q">成分表的排序真的能代表浓度吗？<span class="faq-plus"></span></button>
+            <div class="faq-a"><p>能，但有边界。按《化妆品标签管理办法》，含量大于 1% 的成分必须按降序排列；1% 以下的成分可以在 1% 分界线之后任意排序。所以「排位靠前」确实意味着含量高，但排位靠后的成分不代表无效——很多活性成分（肽类、视黄醇、377）本身起效浓度就在 0.1%~1%，它们出现在后半段完全正常。苯氧乙醇（限用 1%）常被当作一条「天然的分界线」参考物。</p></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q">「变性乙醇」排在前面，这瓶还能用吗？<span class="faq-plus"></span></button>
+            <div class="faq-a"><p>看肤质。酒精在配方里是优秀的溶剂和促渗剂，还能带来清爽的肤感——油皮夏天用含酒精的化妆水往往很舒服。但排位靠前（前 3~5 位）意味着含量不低：干皮、敏感肌、屏障受损期用了容易刺痛泛红，孕期也建议回避。一句话：酒精不是毒药，是「挑人」的成分。</p></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q">「致痘风险」到底怎么看？<span class="faq-plus"></span></button>
+            <div class="faq-a"><p>致痘性（comedogenicity）评级来自上世纪的兔耳实验和人体背部测试，0 级基本不致痘，5 级高风险。但要注意三点：一是评级基于单一原料的纯品测试，配方中的实际浓度低得多；二是致痘高度个体化，同成分有人闷痘有人无事；三是冲洗类产品（洁面、卸妆）接触时间短，影响很小。油痘肌参考意义最大，重点关注前 10 位里出现 3 级以上的油脂类成分，如肉豆蔻酸异丙酯、椰子油、部分植物油。</p></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q">孕妇需要避开哪些成分？<span class="faq-plus"></span></button>
+            <div class="faq-a"><p>主流共识建议孕期回避：维 A 类全家（视黄醇、视黄醛、视黄酯、HPR）——口服维 A 酸致畸证据明确，外用虽吸收有限但主流建议一律回避；高浓度水杨酸（尤其大面积长期使用）；化学防晒剂 OM桂皮酸盐存在争议、谨慎派建议回避。氢醌国内禁用于化妆品但海淘产品需注意。相对安全的替代：烟酰胺、VC 及衍生物、壬二酸、物理防晒。本工具分析时选择「孕期/备孕」会自动加重这些成分的权重。</p></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q">防腐剂是不是真的那么可怕？<span class="faq-plus"></span></button>
+            <div class="faq-a"><p>不是。不加防腐剂的护肤品才是真的危险——微生物污染带来的风险远大于合规防腐剂。需要理性看待的是：苯氧乙醇、parabens（羟苯酯类）在法规限值内安全性证据充分，parabens 的「致乳腺癌」传言源自设计有缺陷的研究，后续未能复现；真正值得注意的是甲基异噻唑啉酮（MIT/CMIT），致敏率高，欧盟已禁用于驻留型产品（面霜、精华等不冲洗的品类），但冲洗型产品中仍允许少量使用。看到「无防腐剂」宣称的产品，多半是用了不在防腐剂名录里的替代防腐体系（如多元醇+对羟基苯乙酮），不是真的无防腐。</p></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q">为什么有些成分「不能一起用」？<span class="faq-plus"></span></button>
+            <div class="faq-a"><p>三种情况：一是 pH 打架——原型 VC 需要 pH 3.5 以下的酸性环境，和碱性或中性环境成分同用会失活；二是刺激叠加——视黄醇和高浓度果酸/水杨酸都剥脱角质，同用烂脸率飙升，这不是「不能」而是「不建议同一次用」，可以早晚分开；三是历史误会——烟酰胺+VC「会产生烟酸烂脸」的说法源于早年纯度不足的原料，现代高纯度原料在常规条件下基本不会发生，本工具把它标注为「争议」而非「禁忌」。成分冲突检测是提示风险，不是宣判死刑，最终要看浓度、配方工艺和你的皮肤耐受。</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= Footer ================= -->
+    <footer class="footer">
+      <div class="container foot-grid">
+        <div class="foot-brand">
+          <a class="brand light" href="#top">
+            <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+              <circle cx="17" cy="17" r="11" fill="none" stroke="#2dd4bf" stroke-width="3.4"/>
+              <rect x="24.6" y="24.6" width="12.5" height="5" rx="2.5" transform="rotate(45 24.6 24.6)" fill="#2dd4bf"/>
+              <text x="12.5" y="21.5" font-size="9" font-weight="900" fill="#99f6e4" font-family="sans-serif">C</text>
+              <text x="18.5" y="21.5" font-size="9" font-weight="900" fill="#99f6e4" font-family="sans-serif">₆</text>
+            </svg>
+            成分镜<span>LensINCI</span>
+          </a>
+          <p>一面照见成分表的小镜子。数据在本地计算，不上传、不追踪。</p>
+        </div>
+        <div class="foot-col">
+          <h4>工具</h4>
+          <a href="#analyzer">成分分析台</a><a href="#compare">双瓶对比</a><a href="#labnotes">成分课堂</a>
+        </div>
+        <div class="foot-col">
+          <h4>数据库说明</h4>
+          <p class="foot-note">内置 90+ 常见化妆品成分资料，功效与风险标注参考公开文献及法规限值，供学习参考，不构成医疗建议。</p>
+        </div>
+        <div class="foot-col">
+          <h4>免责声明</h4>
+          <p class="foot-note">分析结果基于成分表文本与公开资料，无法获知实际浓度、配方工艺与原料纯度。个体差异巨大，严重皮肤问题请就医。本页面为虚构工具演示模板。</p>
+        </div>
+      </div>
+      <div class="foot-copy">© 2026 成分镜 LensINCI · 虚构工具演示模板</div>
+    </footer>
+  </main>
+
+  <button class="to-top" id="toTop" aria-label="回到顶部">↑</button>
+  <div class="toast" id="toast"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
