@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>装算 ZHUANGSUAN · 装修预算计算器｜动工之前，先把账算明白</title>
+  <meta name="description" content="装算 · 面向中国业主的硬装预算估算工具：建筑面积、户型、装修档次、承包方式、拆改与房龄六项参数实时联动，生成设计费/拆改/水电/泥木/油漆/主材软装六项费用明细清单。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Noto+Sans+SC:wght@300;400;500;700&family=Noto+Serif+SC:wght@600;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+
+<!-- 图标精灵 -->
+<svg width="0" height="0" aria-hidden="true" style="position:absolute">
+  <symbol id="i-ruler" viewBox="0 0 24 24">
+    <rect x="2" y="8.5" width="20" height="7" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.5"/>
+    <path d="M6.5 8.5v3M10.5 8.5v4.4M14.5 8.5v3M18.5 8.5v4.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="i-hammer" viewBox="0 0 24 24">
+    <path d="M13.6 4.2l6.2 6.2-2 2-1.4-1.4-8.6 8.6-2.2-2.2 8.6-8.6-1.4-1.4 2-2zM15 3l6 6-.9.9-6-6L15 3z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24">
+    <path d="M13.2 2.5L5.5 13.4h5.1l-1.6 8.1 7.7-10.9h-5.1l1.6-8.1z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="i-brick" viewBox="0 0 24 24">
+    <rect x="2.5" y="6" width="19" height="12" rx="1" fill="none" stroke="currentColor" stroke-width="1.5"/>
+    <path d="M2.5 10h19M2.5 14h19M8.5 6v4M15.5 6v4M5.5 10v4M12 10v4M18.5 10v4M8.5 14v4M15.5 14v4" stroke="currentColor" stroke-width="1.4"/>
+  </symbol>
+  <symbol id="i-roller" viewBox="0 0 24 24">
+    <rect x="3" y="3.5" width="13" height="5" rx="1.4" fill="none" stroke="currentColor" stroke-width="1.5"/>
+    <path d="M16 6h3.2a1.6 1.6 0 0 1 1.6 1.6V11l-7.3 2v2.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+    <rect x="12" y="15.2" width="3" height="6" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.5"/>
+  </symbol>
+  <symbol id="i-sofa" viewBox="0 0 24 24">
+    <path d="M5.5 11V8.8a2.6 2.6 0 0 1 2.6-2.6h7.8a2.6 2.6 0 0 1 2.6 2.6V11" fill="none" stroke="currentColor" stroke-width="1.5"/>
+    <path d="M3.2 13.2a1.9 1.9 0 0 1 3.8 0v1.6h10v-1.6a1.9 1.9 0 0 1 3.8 0v3a1.8 1.8 0 0 1-1.8 1.8H5a1.8 1.8 0 0 1-1.8-1.8v-3z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+    <path d="M5.6 20v1.2M18.4 20v1.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+  </symbol>
+</svg>
+
+<!-- 顶部行情公告条 -->
+<div class="ticker">
+  <div class="ticker-in">
+    <span>2026 年 12 月工费行情已更新</span><i></i><span>数据覆盖全国 300+ 城市</span><i></i><span>免费生成明细清单</span>
+  </div>
+</div>
+
+<!-- 导航 -->
+<header class="top" id="top">
+  <a class="brand" href="#" aria-label="装算首页">
+    <span class="brand-mark" aria-hidden="true">
+      <svg viewBox="0 0 40 40">
+        <path d="M9 31V9h22v22" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M9 9l7.5 7.5M13.5 12.5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+        <path d="M18.5 26.5l9.8-13 3.1 2.4-9.8 13-4.9 2.1 1.8-4.5z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+      </svg>
+    </span>
+    <span class="brand-txt"><b>装算</b><small>ZHUANGSUAN · BUDGET TOOL</small></span>
+  </a>
+  <nav id="nav" aria-label="主导航">
+    <a href="#calc" class="on">预算计算</a>
+    <a href="#breakdown">费用构成</a>
+    <a href="#pits">避坑指南</a>
+    <a href="#market">行情参考</a>
+  </nav>
+  <div class="top-tools">
+    <button class="copy-top" id="copyTop" type="button">复制预算单</button>
+    <button class="burger" id="burger" aria-label="打开菜单" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<main>
+  <!-- ============ 首屏：计算器 ============ -->
+  <section class="calc" id="calc">
+    <div class="calc-head">
+      <p class="kicker">HOME RENOVATION ESTIMATOR</p>
+      <h1>动工之前，<em>先把账算明白</em>。</h1>
+      <p class="calc-sub">六项参数实时联动，生成一份能拿在手里跟工长对账的硬装预算明细。<br>数据基于 2026 年 12 月全国工费行情，价格仅供估算参考。</p>
+    </div>
+
+    <div class="calc-grid">
+      <!-- 左栏：输入 -->
+      <div class="panel in-panel">
+        <div class="panel-head">
+          <b>房屋情况</b>
+          <span class="panel-tag">HOUSE DATA</span>
+        </div>
+
+        <!-- 面积 -->
+        <div class="field">
+          <div class="field-head">
+            <label for="areaRange">建筑面积</label>
+            <div class="area-input">
+              <input type="number" id="areaNum" min="50" max="180" step="1" value="96" inputmode="numeric" aria-label="建筑面积，单位平方米">
+              <span>㎡</span>
+            </div>
+          </div>
+          <div class="ruler" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <input type="range" id="areaRange" min="50" max="180" step="1" value="96" aria-label="建筑面积滑杆">
+          <div class="ruler-scale"><span>50</span><span>80</span><span>110</span><span>140</span><span>180</span></div>
+        </div>
+
+        <!-- 户型 -->
+        <div class="field">
+          <div class="field-head"><span class="field-label">户型</span><small id="layoutHint">两居 · 1 厨 1 卫</small></div>
+          <div class="pills" id="layoutRow" role="group" aria-label="户型选择">
+            <button class="pill" data-layout="1">一居</button>
+            <button class="pill is-active" data-layout="2">两居</button>
+            <button class="pill" data-layout="3">三居</button>
+            <button class="pill" data-layout="4">四居</button>
+          </div>
+        </div>
+
+        <!-- 装修档次 -->
+        <div class="field">
+          <div class="field-head"><span class="field-label">装修档次</span></div>
+          <div class="grade-row" id="gradeRow" role="group" aria-label="装修档次">
+            <button class="grade" data-grade="jian">
+              <b>简装</b><span class="g-price">¥750<small> /㎡</small></span>
+              <small>基础硬装，能住就行</small>
+            </button>
+            <button class="grade is-active" data-grade="jing">
+              <b>精装</b><span class="g-price">¥1,300<small> /㎡</small></span>
+              <small>主流选择，品质均衡</small>
+            </button>
+            <button class="grade" data-grade="she">
+              <b>轻奢</b><span class="g-price">¥2,000<small> /㎡</small></span>
+              <small>进口主材，工艺升级</small>
+            </button>
+          </div>
+        </div>
+
+        <!-- 承包方式 -->
+        <div class="field">
+          <div class="field-head"><span class="field-label">承包方式</span><small>参考系数 ×0.45 – ×1.0</small></div>
+          <div class="seg" id="contractRow" role="group" aria-label="承包方式">
+            <button class="seg-btn" data-contract="qing"><b>清包</b><small>×0.45</small></button>
+            <button class="seg-btn" data-contract="ban"><b>半包</b><small>×0.72</small></button>
+            <button class="seg-btn is-active" data-contract="quan"><b>全包</b><small>×1.0</small></button>
+          </div>
+          <p class="field-note" id="contractNote">全包：人工、辅料、主材全交给装修公司，省心但溢价最高。</p>
+        </div>
+
+        <!-- 拆改新建 -->
+        <div class="field">
+          <div class="field-head"><span class="field-label">拆改新建</span></div>
+          <div class="seg" id="demoRow" role="group" aria-label="拆改新建">
+            <button class="seg-btn is-active" data-demo="none"><b>不动结构</b><small>+¥0/㎡</small></button>
+            <button class="seg-btn" data-demo="part"><b>局部拆改</b><small>+¥40/㎡</small></button>
+            <button class="seg-btn" data-demo="big"><b>大改格局</b><small>+¥90/㎡</small></button>
+          </div>
+        </div>
+
+        <!-- 房龄 -->
+        <div class="field">
+          <div class="field-head"><span class="field-label">房龄</span></div>
+          <div class="seg" id="ageRow" role="group" aria-label="房龄">
+            <button class="seg-btn is-active" data-age="new"><b>新房毛坯</b></button>
+            <button class="seg-btn" data-age="mid"><b>10 年内</b></button>
+            <button class="seg-btn" data-age="old"><b>10 年以上</b><small>水电 +8%</small></button>
+          </div>
+          <p class="field-note dim">老房管线老化，水电改造通常需要全屋换线换管。</p>
+        </div>
+      </div>
+
+      <!-- 右栏：结果 -->
+      <div class="panel out-panel">
+        <div class="panel-head">
+          <b>预算估算</b>
+          <div class="view-switch" id="viewSwitch" role="group" aria-label="视图切换">
+            <button class="vs-btn is-active" data-view="total">总价</button>
+            <button class="vs-btn" data-view="unit">单价明细</button>
+          </div>
+        </div>
+
+        <div class="total-block">
+          <span class="total-label">预估总价（硬装）</span>
+          <div class="total-num"><small>¥</small><b id="totalNum">0</b></div>
+          <div class="total-meta"><span id="metaPre">折合</span> <b id="unitNum">0</b> <span id="metaSuf">元/㎡</span> · <span id="totalConf">精装 · 全包</span></div>
+        </div>
+
+        <div class="stack-wrap">
+          <div class="stack" id="stack" role="img" aria-label="费用构成堆叠条"></div>
+          <div class="stack-legend" id="stackLegend"></div>
+        </div>
+
+        <div class="acc" id="acc"><!-- JS 注入明细手风琴 --></div>
+
+        <button class="copy-btn" id="copyBtn" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="12" height="13" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M15.5 8.5v-3a2 2 0 0 0-2-2h-8a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h3" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+          复制预算单
+        </button>
+        <p class="out-fine">估算价 ≠ 合同价 · 实际报价以量房与施工图为准</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 费用构成 ============ -->
+  <section class="breakdown" id="breakdown">
+    <div class="sec-head">
+      <div>
+        <p class="kicker">COST BREAKDOWN</p>
+        <h2>钱花在哪，<em>一项一项看</em></h2>
+      </div>
+      <p class="sec-note">点击任意卡片，直接定位到上方明细清单的对应条目。<br>占比随你的参数实时变动。</p>
+    </div>
+    <div class="bd-grid" id="bdGrid"><!-- JS 注入六张卡 --></div>
+  </section>
+
+  <!-- ============ 避坑指南 ============ -->
+  <section class="pits" id="pits">
+    <div class="sec-head">
+      <div>
+        <p class="kicker">FIELD NOTES · 避坑指南</p>
+        <h2>装修公司的报价单里，<br><em>藏着这些字</em></h2>
+      </div>
+      <p class="sec-note">来自 300+ 位业主回访的高频纠纷点，<br>签合同时逐条核对。</p>
+    </div>
+    <div class="pit-grid">
+      <ol class="pit-col">
+        <li class="pit reveal">
+          <span class="pit-num">01</span>
+          <div><b>「水电按实结算」的猫腻</b><p>报价单上写水电「按实结算」而不给预估价，是最常见的低开高走。开工前务必要求按点位或按平米锁定预估上限，否则 96㎡ 的房子水电做到 2 万并不稀奇。</p></div>
+        </li>
+        <li class="pit reveal">
+          <span class="pit-num">02</span>
+          <div><b>承重墙是红线，不是建议</b><p>任何「敲掉一点没事」的说法都别信。承重墙、剪力墙、配重墙一律不能动，拆改前索要原始结构图并报物业审批——被邻居举报停工的代价远比设计费贵。</p></div>
+        </li>
+        <li class="pit reveal">
+          <span class="pit-num">03</span>
+          <div><b>套餐公司的漏项套路</b><p>「699 全包/㎡」通常不含铲墙皮、不含吊顶、不含美缝、柜子限量 10 延米。签约前逐条问「这个含吗」，把对方口头答应的每一项写进合同附件。</p></div>
+        </li>
+        <li class="pit reveal">
+          <span class="pit-num">04</span>
+          <div><b>防水面积会「长大」</b><p>卫生间防水规范是墙面至少上翻 30cm、淋浴区 1.8m，但很多报价只按地面面积算。问清楚防水按什么面积计、做多高，闭水试验必须满 48 小时再验收。</p></div>
+        </li>
+      </ol>
+      <ol class="pit-col" start="5">
+        <li class="pit reveal">
+          <span class="pit-num">05</span>
+          <div><b>乳胶漆「一底两面」不能省</b><p>底漆是抗碱封闭的关键，报价单不写底漆的只有两种可能：漏项，或者打算不刷。刷完用强光手电侧照墙面，波浪纹和砂眼无处遁形。</p></div>
+        </li>
+        <li class="pit reveal">
+          <span class="pit-num">06</span>
+          <div><b>瓷砖损耗率提前谈死</b><p>通铺损耗约 5–8%，斜铺、拼花 10% 以上。补砖不同批次大概率有色差，下单时按损耗一次性买足，合同里写清退补货的运费谁出。</p></div>
+        </li>
+        <li class="pit reveal">
+          <span class="pit-num">07</span>
+          <div><b>增项必须有你的签字</b><p>合同写明「未经业主书面确认的增项不予结算」。工长现场一句「这里要加钱」如果没有落在纸上，结算时你有权不认——但前提是合同里有这句话。</p></div>
+        </li>
+        <li class="pit reveal">
+          <span class="pit-num">08</span>
+          <div><b>尾款是你的唯一筹码</b><p>至少留 5–10% 尾款在竣工验收后支付。水电、泥木、油漆每个节点验收合格再付该阶段款项——钱付清的那天，就是你失去所有谈判地位的那天。</p></div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============ 行情参考 ============ -->
+  <section class="market" id="market">
+    <div class="sec-head">
+      <div>
+        <p class="kicker">MARKET INDEX · 行情参考</p>
+        <h2>同一套房子，<em>不同城市差多少</em></h2>
+      </div>
+      <p class="sec-note">2026 年 12 月全包口径参考单价（元/㎡），<br>含人工、辅料与主流品牌主材。</p>
+    </div>
+    <div class="mkt-card reveal">
+      <table class="mkt-table">
+        <thead>
+          <tr><th>城市梯队</th><th>简装</th><th>精装</th><th>轻奢</th><th class="th-note">典型城市</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><b>一线城市</b></td><td>¥850 – 1,050</td><td class="hl">¥1,450 – 1,800</td><td>¥2,200 – 2,800</td><td class="cities">北京 / 上海 / 深圳 / 广州</td></tr>
+          <tr><td><b>新一线</b></td><td>¥750 – 920</td><td class="hl">¥1,250 – 1,550</td><td>¥1,900 – 2,400</td><td class="cities">杭州 / 成都 / 苏州 / 南京</td></tr>
+          <tr><td><b>二线城市</b></td><td>¥680 – 850</td><td class="hl">¥1,100 – 1,400</td><td>¥1,700 – 2,100</td><td class="cities">武汉 / 西安 / 长沙 / 合肥</td></tr>
+          <tr><td><b>三四线城市</b></td><td>¥580 – 750</td><td class="hl">¥900 – 1,200</td><td>¥1,400 – 1,800</td><td class="cities">洛阳 / 株洲 / 绵阳 / 汕头</td></tr>
+        </tbody>
+      </table>
+      <p class="mkt-fine">注：上表为全包参考价；半包约为全包 65–75%，清包（纯人工辅料）约为 40–50%。工费逐季浮动，签约前以当地 3 家以上报价对比为准。</p>
+    </div>
+  </section>
+
+  <!-- 订阅 -->
+  <section class="newsletter">
+    <div class="nl-in">
+      <div>
+        <p class="kicker">PRICE WATCH</p>
+        <h2>每月一封工费行情，开工前再看看。</h2>
+        <p>人工与主材价格月度更新、各地增项纠纷案例、报价单审查清单。不推销装修公司。</p>
+      </div>
+      <form class="nl-form" id="nlForm" novalidate>
+        <input type="email" id="nlEmail" placeholder="你的邮箱地址" aria-label="邮箱地址">
+        <button type="submit">订阅</button>
+        <p class="nl-msg" id="nlMsg"></p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="foot-in">
+    <div class="foot-brand">
+      <a class="brand" href="#"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M9 31V9h22v22" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 9l7.5 7.5M13.5 12.5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M18.5 26.5l9.8-13 3.1 2.4-9.8 13-4.9 2.1 1.8-4.5z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></span><span class="brand-txt"><b>装算</b><small>ZHUANGSUAN</small></span></a>
+      <p>动工之前，先把账算明白。<br>预算估算 · 费用构成 · 行情参考。</p>
+    </div>
+    <div class="foot-col"><b>工具</b><a href="#calc">预算计算</a><a href="#breakdown">费用构成</a><a href="#market">行情参考</a></div>
+    <div class="foot-col"><b>指南</b><a href="#pits">避坑指南</a><a href="#calc">承包方式怎么选</a><a href="#market">城市价差</a></div>
+    <div class="foot-col"><b>关于</b><a href="#">数据口径说明</a><a href="#">工费采集方法</a><a href="#">联系校对</a></div>
+  </div>
+  <div class="foot-base">
+    <span>© 2026 装算 ZHUANGSUAN · 虚构演示模板，价格仅供参考</span>
+    <span>本页估算不构成任何报价承诺 · 沪 ICP 备 2026XXXXXX 号</span>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="app.js"></script>
+</body>
+</html>

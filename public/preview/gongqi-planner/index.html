@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>工期通 GONGQITONG · 装修施工工期规划台｜把装修工期排得明明白白</title>
+  <meta name="description" content="工期通：装修施工工期规划与主材采购节点工具。八大施工阶段甘特图、主材最迟下单日自动反推、阶段验收清单，帮业主与工长把工期排得明明白白。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+
+<!-- 顶部深色细条 -->
+<div class="topstrip">
+  <div class="topstrip-in">
+    <span>开工日期 · 主材下单日 · 阶段验收，一次排清</span><i></i>
+    <span>覆盖拆改到开荒保洁 8 大阶段</span><i></i>
+    <span>数据仅保存在你的浏览器本地</span>
+  </div>
+</div>
+
+<!-- 吸顶导航 -->
+<header class="top" id="top">
+  <a class="brand" href="#" aria-label="工期通首页">
+    <span class="brand-mark" aria-hidden="true">
+      <svg viewBox="0 0 44 44">
+        <path d="M8 36 L8 8 L36 36 Z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/>
+        <path d="M15.5 36 L15.5 25.5 L26 36" fill="none" stroke="currentColor" stroke-width="1.4" opacity=".55"/>
+        <path d="M13 31.5 l2.2 -2.2 M18 31.5 l2.2 -2.2 M23 31.5 l2.2 -2.2 M28 31.5 l2.2 -2.2" stroke="currentColor" stroke-width="1.1" opacity=".8"/>
+      </svg>
+    </span>
+    <span class="brand-txt"><b>工期通</b><small>GONGQITONG · 工期规划</small></span>
+  </a>
+  <nav id="nav" aria-label="主导航">
+    <a href="#gantt" class="on">工期甘特</a>
+    <a href="#materials">主材节点</a>
+    <a href="#checklist">验收清单</a>
+    <a href="#faq">工期 FAQ</a>
+  </nav>
+  <div class="top-tools">
+    <a class="top-note" href="#materials">主材表已联动 <span>↓</span></a>
+    <button class="burger" id="burger" aria-label="打开菜单" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<main>
+  <!-- ============ 首屏控制条 + KPI ============ -->
+  <section class="control" id="control">
+    <div class="ctl-copy">
+      <p class="kicker">RENOVATION SCHEDULER · 装修工期规划台</p>
+      <h1>开工那一天定了，<br><em>其余三百个日子，我来替你排。</em></h1>
+      <p class="ctl-sub">拆改、水电、防水、泥木、油漆、安装……每个阶段前后咬合，主材下单晚一天，全屋工期就要让路。选好三个参数，生成一张能落地的施工排期。</p>
+    </div>
+
+    <div class="ctl-board">
+      <div class="ctl-form" role="group" aria-label="排期参数">
+        <label class="ctl-field">
+          <span class="ctl-label">开工日期</span>
+          <input type="date" id="startDate" aria-label="开工日期">
+        </label>
+        <label class="ctl-field ctl-range">
+          <span class="ctl-label">房屋面积 <b id="areaOut">90 ㎡</b></span>
+          <input type="range" id="area" min="50" max="180" step="5" value="90" aria-label="房屋面积">
+          <span class="ctl-scale"><i>50</i><i>180 ㎡</i></span>
+        </label>
+        <div class="ctl-field">
+          <span class="ctl-label" id="crewLabel">施工队类型</span>
+          <div class="crew-row" id="crewRow" role="radiogroup" aria-labelledby="crewLabel">
+            <button class="crew is-active" data-f="1" role="radio" aria-checked="true">装修公司<small>标准工期 ×1.0</small></button>
+            <button class="crew" data-f="0.85" role="radio" aria-checked="false">工长队<small>紧凑排工 ×0.85</small></button>
+            <button class="crew" data-f="1.2" role="radio" aria-checked="false">精品慢工<small>细活出精 ×1.2</small></button>
+          </div>
+        </div>
+        <button class="regen" id="regenBtn">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 10a6.5 6.5 0 1 1-1.9-4.6M16.6 2.8v3h-3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          重新生成排期
+        </button>
+      </div>
+
+      <div class="kpis">
+        <div class="kpi">
+          <span class="kpi-label">总工期</span>
+          <div class="kpi-num"><b id="kpiDays">0</b><i>天</i></div>
+          <small id="kpiDaysSub">—</small>
+        </div>
+        <div class="kpi">
+          <span class="kpi-label">预计完工</span>
+          <div class="kpi-num kpi-date"><b id="kpiEnd">—</b></div>
+          <small id="kpiEndSub">—</small>
+        </div>
+        <div class="kpi">
+          <span class="kpi-label">主材采购节点</span>
+          <div class="kpi-num"><b id="kpiMat">0</b><i>个</i></div>
+          <small id="kpiMatSub">其中 2 项为长周期定制品</small>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 工期甘特图 ============ -->
+  <section class="gantt-sec" id="gantt">
+    <div class="sec-head">
+      <div>
+        <p class="kicker">GANTT · 施工总进度</p>
+        <h2>八个阶段，环环相扣的<em>工期甘特图</em></h2>
+      </div>
+      <p class="sec-note">水电、泥木、安装为关键路径（砖红描边）——任一延误，完工日顺延。<br>点击工期条可展开子任务细分，悬停查看起止日期与注意事项。</p>
+    </div>
+
+    <div class="gantt-card">
+      <div class="gantt-legend">
+        <span><i class="lg lg-bar"></i>常规阶段</span>
+        <span><i class="lg lg-crit"></i>关键路径</span>
+        <span><i class="lg lg-weekend"></i>周末</span>
+        <span><i class="lg lg-today"></i>今日</span>
+        <span class="legend-hint" id="ganttHint">时间轴可横向滚动 →</span>
+      </div>
+      <div class="gantt-wrap" id="ganttWrap">
+        <div class="gantt-inner" id="ganttInner"><!-- JS 注入 --></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 主材采购节点 ============ -->
+  <section class="mat-sec" id="materials">
+    <div class="sec-head">
+      <div>
+        <p class="kicker">PROCUREMENT · 主材采购节点</p>
+        <h2>晚下单一天，<em>全屋工期让路一周</em></h2>
+      </div>
+      <p class="sec-note">最迟下单日由甘特图按施工节点自动反推（含订货与定制周期）。<br>点击状态在「未订 → 已订 → 已到货」间循环，记录保存在本地。</p>
+    </div>
+
+    <div class="mat-card">
+      <div class="mat-explain">
+        <svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="8" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M9 8v5M9 5.2v.3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <span>联动逻辑：<b>最迟下单日 = 用料节点 − 订货周期</b>（橱柜、木门为定制品，周期 30 / 25 天，需复尺后下单）；到货验收日 = 用料节点前 2 天。修改上方开工日期、面积或队型，下表日期实时重算。</span>
+      </div>
+      <div class="mat-table-wrap">
+        <table class="mat-table" id="matTable">
+          <thead>
+            <tr>
+              <th class="c-name">主材</th>
+              <th>订货周期</th>
+              <th>最迟下单日</th>
+              <th>到货验收日</th>
+              <th>用途阶段</th>
+              <th class="c-status">状态</th>
+            </tr>
+          </thead>
+          <tbody id="matBody"><!-- JS 注入 --></tbody>
+        </table>
+      </div>
+      <div class="mat-cards" id="matCards"><!-- JS 注入（移动端卡片视图） --></div>
+    </div>
+  </section>
+
+  <!-- ============ 阶段验收清单 ============ -->
+  <section class="check-sec" id="checklist">
+    <div class="sec-head">
+      <div>
+        <p class="kicker">ACCEPTANCE · 阶段验收清单</p>
+        <h2>每个阶段验收完，<em>再付下一笔款</em></h2>
+      </div>
+      <p class="sec-note">对照要点逐项核对，勾选记录保存在本地。<br>全部完成的阶段会标记「已验收」——别忘了拍照留档。</p>
+    </div>
+    <div class="check-list" id="checkList"><!-- JS 注入 --></div>
+  </section>
+
+  <!-- ============ 工期 FAQ ============ -->
+  <section class="faq-sec" id="faq">
+    <div class="sec-head">
+      <div>
+        <p class="kicker">Q&amp;A · 工期常见问题</p>
+        <h2>工长不会主动告诉你的<em>六件事</em></h2>
+      </div>
+      <p class="sec-note">来自 200+ 个真实装修纠纷的高频问题，<br>签约前读一遍，少踩一半坑。</p>
+    </div>
+    <div class="faq-list" id="faqList"><!-- JS 注入 --></div>
+  </section>
+</main>
+
+<footer>
+  <div class="foot-in">
+    <div class="foot-brand">
+      <a class="brand" href="#">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 44 44"><path d="M8 36 L8 8 L36 36 Z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M15.5 36 L15.5 25.5 L26 36" fill="none" stroke="currentColor" stroke-width="1.4" opacity=".55"/></svg>
+        </span>
+        <span class="brand-txt"><b>工期通</b><small>GONGQITONG</small></span>
+      </a>
+      <p>装修工期规划与主材采购节点工具。<br>排得清的工期，才签得安心的合同。</p>
+    </div>
+    <div class="foot-col"><b>规划</b><a href="#gantt">工期甘特图</a><a href="#materials">主材采购节点</a><a href="#checklist">阶段验收清单</a></div>
+    <div class="foot-col"><b>了解</b><a href="#faq">工期常见问题</a><a href="#control">重新设置参数</a><a href="#top">回到顶部</a></div>
+    <div class="foot-col"><b>说明</b><span class="foot-note">工期天数为经验参考值，实际以施工合同为准</span><span class="foot-note">状态与验收记录仅存于浏览器本地</span></div>
+  </div>
+  <div class="foot-base">
+    <span>© 2026 工期通 GONGQITONG · 虚构演示模板 · 不构成装修合同要约</span>
+    <span>沪 ICP 备 2026XXXXXX 号</span>
+  </div>
+</footer>
+
+<div class="gantt-tip" id="ganttTip" role="tooltip" hidden></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="app.js"></script>
+</body>
+</html>

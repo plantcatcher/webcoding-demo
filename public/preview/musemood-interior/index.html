@@ -1,0 +1,523 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>栖色 MuseMood · 装修风格灵感图库｜先爱上一种风格，再开工</title>
+  <meta name="description" content="栖色 MuseMood：为装修业主准备的风格灵感工具站。6 种风格色票图库、实时换装间、5 题风格测试与个人灵感板，帮你先选对风格再开工。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Noto+Sans+SC:wght@300;400;500;700&family=Noto+Serif+SC:wght@600;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+
+<!-- 顶部公告 -->
+<div class="announce">
+  <div class="announce-in">
+    <span>2026 春季流行色票已更新</span><i></i><span>6 种风格 · 30 组配色免费取走</span><i></i><span>风格测试 2 分钟出结果</span><i></i><span>每周三更新灵感专题</span>
+  </div>
+</div>
+
+<!-- 导航 -->
+<header class="top" id="top">
+  <a class="brand" href="#" aria-label="栖色 MuseMood 首页">
+    <span class="brand-mark" aria-hidden="true">
+      <svg viewBox="0 0 44 44">
+        <path d="M10 24 L22 13 L34 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M14 23 V33 H30 V23" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/>
+        <circle cx="19" cy="27.5" r="2.2" fill="#b96a4b"/>
+        <circle cx="25" cy="27.5" r="2.2" fill="#7d8b74"/>
+        <circle cx="31.5" cy="9.5" r="1.8" fill="#b96a4b"/>
+        <circle cx="24.5" cy="6.5" r="1.8" fill="#c9a961"/>
+        <circle cx="36.5" cy="15.5" r="1.8" fill="#7d8b74"/>
+      </svg>
+    </span>
+    <span class="brand-txt"><b>栖色</b><small>MUSEMOOD · STYLE ATELIER</small></span>
+  </a>
+  <nav id="nav" aria-label="主导航">
+    <a href="#gallery" class="on">风格图库</a>
+    <a href="#studio">换装间</a>
+    <a href="#quiz">风格测试</a>
+    <a href="#board">灵感板</a>
+  </nav>
+  <div class="top-tools">
+    <a class="top-note" href="#quiz">测测你的风格 <span>→</span></a>
+    <button class="burger" id="burger" aria-label="打开菜单" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<main>
+  <!-- ============ 首屏 ============ -->
+  <section class="hero" id="hero">
+    <div class="hero-in">
+      <div class="hero-copy">
+        <p class="kicker">MUSEMOOD · 装修风格灵感图库</p>
+        <h1>先爱上一种风格，<br>再开工<em>。</em></h1>
+        <p class="hero-sub">装修最贵的不是材料，是返工。把 6 种经典风格拆成色票、材质与家具剪影，<br>先在这里试到心动，再把图纸交给设计师。</p>
+        <div class="hero-cta">
+          <a class="btn-primary" href="#gallery">逛风格图库</a>
+          <a class="btn-ghost" href="#quiz">2 分钟风格测试</a>
+        </div>
+        <div class="hero-meta">
+          <div><b>6</b><span>种经典风格</span></div>
+          <div><b>30</b><span>组可复用色票</span></div>
+          <div><b>¥850–2100</b><span>参考造价 /㎡</span></div>
+        </div>
+      </div>
+      <div class="hero-art" aria-label="风格色票预览">
+        <div class="swatch-stack" id="swatchStack">
+          <button class="hsw is-hot" data-style="cream" style="--a:#f6f0e5;--b:#e8d5bd;--c:#c8a97e;--d:#7d8b74;--e:#8a7a63">
+            <span class="hsw-strip"><i></i><i></i><i></i><i></i><i></i></span>
+            <span class="hsw-name">奶油风<small>米白 · 原木 · 羊羔绒</small></span>
+          </button>
+          <button class="hsw" data-style="midcentury" style="--a:#f0e6d4;--b:#b07a45;--c:#3f5142;--d:#c9a961;--e:#26241f">
+            <span class="hsw-strip"><i></i><i></i><i></i><i></i><i></i></span>
+            <span class="hsw-name">中古风<small>柚木 · 墨绿 · 黄铜</small></span>
+          </button>
+          <button class="hsw" data-style="nordic" style="--a:#f4f4f1;--b:#d8d8d3;--c:#26241f;--d:#c9b58e;--e:#7d8b74">
+            <span class="hsw-strip"><i></i><i></i><i></i><i></i><i></i></span>
+            <span class="hsw-name">北欧风<small>白 · 浅灰 · 黑线条</small></span>
+          </button>
+          <button class="hsw" data-style="newchinese" style="--a:#f4eee0;--b:#6b4a35;--c:#3e4f65;--d:#b08d57;--e:#8c8578">
+            <span class="hsw-strip"><i></i><i></i><i></i><i></i><i></i></span>
+            <span class="hsw-name">新中式<small>胡桃木 · 宣纸白 · 黛蓝</small></span>
+          </button>
+          <button class="hsw" data-style="wabi" style="--a:#c9c3b6;--b:#a89f8e;--c:#7c7263;--d:#5d564a;--e:#b96a4b">
+            <span class="hsw-strip"><i></i><i></i><i></i><i></i><i></i></span>
+            <span class="hsw-name">侘寂风<small>水泥灰 · 亚麻 · 枯木</small></span>
+          </button>
+          <button class="hsw" data-style="french" style="--a:#f5efe3;--b:#c9a961;--c:#8d5a6b;--d:#7d8b74;--e:#26241f">
+            <span class="hsw-strip"><i></i><i></i><i></i><i></i><i></i></span>
+            <span class="hsw-name">法式复古<small>奶白 · 雕花金 · 丝绒</small></span>
+          </button>
+        </div>
+        <p class="hero-art-hint">悬停点亮 · 点击进入对应风格</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 风格图库 ============ -->
+  <section class="gallery" id="gallery">
+    <div class="sec-head">
+      <div>
+        <p class="kicker">STYLE LIBRARY</p>
+        <h2>风格图库，<em>六种经得起时间的样子</em></h2>
+      </div>
+      <p class="sec-note">每种风格拆成 5 色色票、一幅客厅场景与一行造价区间。<br>点击色票直接复制色号，拿去买漆、选布、对色卡。</p>
+    </div>
+
+    <div class="style-tabs" id="styleTabs" role="tablist" aria-label="风格切换">
+      <button class="stab is-active" data-style="cream" role="tab" aria-selected="true"><i style="--dot:#e8d5bd"></i>奶油风</button>
+      <button class="stab" data-style="midcentury" role="tab" aria-selected="false"><i style="--dot:#3f5142"></i>中古风</button>
+      <button class="stab" data-style="nordic" role="tab" aria-selected="false"><i style="--dot:#d8d8d3"></i>北欧风</button>
+      <button class="stab" data-style="newchinese" role="tab" aria-selected="false"><i style="--dot:#3e4f65"></i>新中式</button>
+      <button class="stab" data-style="wabi" role="tab" aria-selected="false"><i style="--dot:#a89f8e"></i>侘寂风</button>
+      <button class="stab" data-style="french" role="tab" aria-selected="false"><i style="--dot:#c9a961"></i>法式复古</button>
+    </div>
+
+    <div class="style-panels" id="stylePanels">
+      <!-- 奶油风 -->
+      <article class="spanel is-active" data-style="cream" role="tabpanel"
+        data-cols="#f6f0e5,#e8d5bd,#c8a97e,#7d8b74,#8a7a63"
+        data-names="雾米白,燕麦奶茶,浅原木,雾绿点缀,亚麻棕">
+        <div class="spanel-grid">
+          <div class="spanel-info">
+            <p class="kicker">CREAM · 温润奶油</p>
+            <h3>奶油风</h3>
+            <p class="spanel-desc">像一杯温热的燕麦奶。全屋低饱和米白打底，原木与羊羔绒把棱角都磨圆，光进来的时候会变软。</p>
+            <div class="palette" data-copy-tip="点击色票复制色号"></div>
+            <div class="style-tags"><span>圆弧线条</span><span>羊羔绒</span><span>无主灯</span><span>微水泥</span><span>暖光 3000K</span></div>
+            <div class="style-facts">
+              <div class="sf"><span>适合谁</span><b>喜欢温柔包裹感、家里采光一般的年轻家庭</b></div>
+              <div class="sf"><span>参考造价</span><b class="num">¥850–1,400 /㎡</b></div>
+            </div>
+          </div>
+          <div class="spanel-scene" data-scene></div>
+        </div>
+      </article>
+
+      <!-- 中古风 -->
+      <article class="spanel" data-style="midcentury" role="tabpanel" hidden
+        data-cols="#f0e6d4,#b07a45,#3f5142,#c9a961,#26241f"
+        data-names="暖米墙面,柚木色,墨绿丝绒,黄铜,墨黑">
+        <div class="spanel-grid">
+          <div class="spanel-info">
+            <p class="kicker">MID-CENTURY · 时光中古</p>
+            <h3>中古风</h3>
+            <p class="spanel-desc">柚木的暖、墨绿的沉、黄铜的一点亮。五六十年代的设计语言，配黑胶与威士忌刚刚好，越住越有味道。</p>
+            <div class="palette"></div>
+            <div class="style-tags"><span>柚木家具</span><span>黄铜灯具</span><span>丝绒材质</span><span>人字拼地板</span><span>抽象挂画</span></div>
+            <div class="style-facts">
+              <div class="sf"><span>适合谁</span><b>爱老物件、对质感挑剔、不愿从众的品味派</b></div>
+              <div class="sf"><span>参考造价</span><b class="num">¥1,200–2,000 /㎡</b></div>
+            </div>
+          </div>
+          <div class="spanel-scene" data-scene></div>
+        </div>
+      </article>
+
+      <!-- 北欧风 -->
+      <article class="spanel" data-style="nordic" role="tabpanel" hidden
+        data-cols="#f4f4f1,#d8d8d3,#26241f,#c9b58e,#7d8b74"
+        data-names="纯白,浅灰,墨黑线条,浅橡木,植物绿">
+        <div class="spanel-grid">
+          <div class="spanel-info">
+            <p class="kicker">NORDIC · 明净北欧</p>
+            <h3>北欧风</h3>
+            <p class="spanel-desc">白色是底色，灰色做层次，黑色负责线条。东西不多，但每一件都有用——这是写给日常生活的设计。</p>
+            <div class="palette"></div>
+            <div class="style-tags"><span>功能主义</span><span>黑色细线</span><span>浅橡木</span><span>几何织物</span><span>大株绿植</span></div>
+            <div class="style-facts">
+              <div class="sf"><span>适合谁</span><b>追求实用清爽、预算有限但不愿将就的首置族</b></div>
+              <div class="sf"><span>参考造价</span><b class="num">¥900–1,500 /㎡</b></div>
+            </div>
+          </div>
+          <div class="spanel-scene" data-scene></div>
+        </div>
+      </article>
+
+      <!-- 新中式 -->
+      <article class="spanel" data-style="newchinese" role="tabpanel" hidden
+        data-cols="#f4eee0,#6b4a35,#3e4f65,#b08d57,#8c8578"
+        data-names="宣纸白,胡桃木,黛蓝,藤编金,砚台灰">
+        <div class="spanel-grid">
+          <div class="spanel-info">
+            <p class="kicker">NEW CHINESE · 当代东方</p>
+            <h3>新中式</h3>
+            <p class="spanel-desc">不要红木雕花，要宣纸白与胡桃木的留白。黛蓝做一处点睛，茶烟起时，家就是一方安静的庭院。</p>
+            <div class="palette"></div>
+            <div class="style-tags"><span>留白美学</span><span>胡桃木格栅</span><span>黛蓝点睛</span><span>茶席一隅</span><span>山水画境</span></div>
+            <div class="style-facts">
+              <div class="sf"><span>适合谁</span><b>喜欢东方意境、重视安静与秩序感的家庭</b></div>
+              <div class="sf"><span>参考造价</span><b class="num">¥1,100–1,800 /㎡</b></div>
+            </div>
+          </div>
+          <div class="spanel-scene" data-scene></div>
+        </div>
+      </article>
+
+      <!-- 侘寂风 -->
+      <article class="spanel" data-style="wabi" role="tabpanel" hidden
+        data-cols="#c9c3b6,#a89f8e,#7c7263,#5d564a,#b96a4b"
+        data-names="水泥灰,亚麻米,枯木褐,深灰影,赤陶">
+        <div class="spanel-grid">
+          <div class="spanel-info">
+            <p class="kicker">WABI-SABI · 侘寂之美</p>
+            <h3>侘寂风</h3>
+            <p class="spanel-desc">接受不完美：水泥的斑驳、亚麻的褶皱、枯枝的姿态。空间退到素色里，时间反而会说话。</p>
+            <div class="palette"></div>
+            <div class="style-tags"><span>微水泥</span><span>枯枝造景</span><span>亚麻织物</span><span>手工陶罐</span><span>低照度光</span></div>
+            <div class="style-facts">
+              <div class="sf"><span>适合谁</span><b>审美独立、喜欢冥想与独处时光的少数派</b></div>
+              <div class="sf"><span>参考造价</span><b class="num">¥1,300–2,100 /㎡</b></div>
+            </div>
+          </div>
+          <div class="spanel-scene" data-scene></div>
+        </div>
+      </article>
+
+      <!-- 法式复古 -->
+      <article class="spanel" data-style="french" role="tabpanel" hidden
+        data-cols="#f5efe3,#c9a961,#8d5a6b,#7d8b74,#26241f"
+        data-names="奶油白,雕花金,丝绒玫瑰,橄榄绿,墨黑">
+        <div class="spanel-grid">
+          <div class="spanel-info">
+            <p class="kicker">FRENCH RETRO · 法式复古</p>
+            <h3>法式复古</h3>
+            <p class="spanel-desc">石膏线、丝绒沙发与黄铜烛台。浪漫不是堆砌，是奶白墙面上那一圈刚刚好的雕花线条。</p>
+            <div class="palette"></div>
+            <div class="style-tags"><span>石膏线条</span><span>丝绒沙发</span><span>黄铜烛台</span><span>水晶吊灯</span><span>鱼骨拼地板</span></div>
+            <div class="style-facts">
+              <div class="sf"><span>适合谁</span><b>浪漫主义者，愿意为细节与仪式感投入的人</b></div>
+              <div class="sf"><span>参考造价</span><b class="num">¥1,200–2,000 /㎡</b></div>
+            </div>
+          </div>
+          <div class="spanel-scene" data-scene></div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============ 换装间 ============ -->
+  <section class="studio" id="studio">
+    <div class="sec-head">
+      <div>
+        <p class="kicker">MIX &amp; MATCH STUDIO</p>
+        <h2>换装间，<em>把客厅当成调色盘</em></h2>
+      </div>
+      <p class="sec-note">墙漆、地板、沙发分别换装，实时看效果。<br>调到顺眼的组合，一键存进下方灵感板。</p>
+    </div>
+
+    <div class="studio-in">
+      <div class="studio-stage">
+        <div class="studio-frame" id="studioFrame" data-scene></div>
+        <div class="studio-readout" id="studioReadout">
+          <span>墙面 <b id="roWall">杏子奶白</b></span>
+          <span>地板 <b id="roFloor">原木直拼</b></span>
+          <span>沙发 <b id="roSofa">雾米白</b></span>
+        </div>
+        <button class="btn-primary studio-save" id="saveCombo">生成灵感卡</button>
+      </div>
+
+      <div class="studio-ctrls">
+        <div class="ctrl-group">
+          <div class="ctrl-head"><span>01</span><b>墙面漆色</b></div>
+          <div class="ctrl-opts" id="wallOpts" role="radiogroup" aria-label="墙面漆色">
+            <button class="wopt is-active" data-wall="0" style="--c:#f2ead9"><i></i>杏子奶白</button>
+            <button class="wopt" data-wall="1" style="--c:#dedbd2"><i></i>浅滩灰</button>
+            <button class="wopt" data-wall="2" style="--c:#a9b39e"><i></i>雾绿</button>
+            <button class="wopt" data-wall="3" style="--c:#e4c9b2"><i></i>陶土粉</button>
+            <button class="wopt" data-wall="4" style="--c:#7f8a99"><i></i>黛蓝灰</button>
+            <button class="wopt" data-wall="5" style="--c:#a45f47"><i></i>砖红</button>
+          </div>
+        </div>
+        <div class="ctrl-group">
+          <div class="ctrl-head"><span>02</span><b>地板材质</b></div>
+          <div class="ctrl-opts floors" id="floorOpts" role="radiogroup" aria-label="地板材质">
+            <button class="fopt is-active" data-floor="wood" role="radio" aria-checked="true">
+              <span class="fthumb ft-wood"></span>原木直拼
+            </button>
+            <button class="fopt" data-floor="oak" role="radio" aria-checked="false">
+              <span class="fthumb ft-oak"></span>浅橡木
+            </button>
+            <button class="fopt" data-floor="herring" role="radio" aria-checked="false">
+              <span class="fthumb ft-herring"></span>人字拼
+            </button>
+            <button class="fopt" data-floor="cement" role="radio" aria-checked="false">
+              <span class="fthumb ft-cement"></span>水泥自流平
+            </button>
+          </div>
+        </div>
+        <div class="ctrl-group">
+          <div class="ctrl-head"><span>03</span><b>沙发色</b></div>
+          <div class="ctrl-opts" id="sofaOpts" role="radiogroup" aria-label="沙发色">
+            <button class="wopt is-active" data-sofa="0" style="--c:#efe7d8"><i></i>雾米白</button>
+            <button class="wopt" data-sofa="1" style="--c:#5a6e5e"><i></i>苔藓绿</button>
+            <button class="wopt" data-sofa="2" style="--c:#b96a4b"><i></i>赤陶</button>
+            <button class="wopt" data-sofa="3" style="--c:#4e5866"><i></i>灰蓝</button>
+          </div>
+        </div>
+        <p class="ctrl-tip">提示：深色墙面配浅色沙发更透气；人字拼地板自带复古感，适合搭墨绿或丝绒色。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 风格测试 ============ -->
+  <section class="quiz" id="quiz">
+    <div class="sec-head">
+      <div>
+        <p class="kicker">STYLE QUIZ</p>
+        <h2>五道题，<em>测出你的本命风格</em></h2>
+      </div>
+      <p class="sec-note">不用想预算和户型，只凭直觉选。<br>答案会加权计分，最后给你匹配度最高的两种风格。</p>
+    </div>
+
+    <div class="quiz-in">
+      <div class="quiz-progress"><i id="quizBar"></i><span id="quizStep">第 1 / 5 题</span></div>
+
+      <div class="quiz-stage" id="quizStage">
+        <!-- 题 1 -->
+        <div class="qstep is-active" data-q="0">
+          <h3>周末的理想午后，是哪一种？</h3>
+          <div class="qopts">
+            <button class="qopt" data-w='{"cream":3,"nordic":2,"wabi":1}' style="--c1:#f6f0e5;--c2:#e8d5bd;--c3:#c8a97e">
+              <span class="qopt-sw"><i></i><i></i><i></i></span>
+              <b>阳光、白纱帘与一杯手冲</b>
+              <small>窝在软乎乎的沙发里发呆</small>
+            </button>
+            <button class="qopt" data-w='{"midcentury":3,"french":2,"newchinese":1}' style="--c1:#3f5142;--c2:#b07a45;--c3:#c9a961">
+              <span class="qopt-sw"><i></i><i></i><i></i></span>
+              <b>老电影配威士忌</b>
+              <small>黑胶转着，灯光调暗一点</small>
+            </button>
+            <button class="qopt" data-w='{"newchinese":3,"wabi":2,"nordic":1}' style="--c1:#f4eee0;--c2:#3e4f65;--c3:#6b4a35">
+              <span class="qopt-sw"><i></i><i></i><i></i></span>
+              <b>茶室、线香与半卷书</b>
+              <small>什么都不做，也很好</small>
+            </button>
+          </div>
+        </div>
+
+        <!-- 题 2 -->
+        <div class="qstep" data-q="1" hidden>
+          <h3>挑一件家具，你会先摸哪里？</h3>
+          <div class="qopts">
+            <button class="qopt" data-w='{"cream":3,"french":1,"wabi":1}' style="--c1:#f6f0e5;--c2:#efe7d8;--c3:#c8a97e">
+              <span class="qopt-sw"><i></i><i></i><i></i></span>
+              <b>羊羔绒的软</b>
+              <small>指尖陷进去，像摸到云</small>
+            </button>
+            <button class="qopt" data-w='{"midcentury":2,"newchinese":3,"wabi":1}' style="--c1:#6b4a35;--c2:#b07a45;--c3:#3f5142">
+              <span class="qopt-sw"><i></i><i></i><i></i></span>
+              <b>老木头的温润</b>
+              <small>有包浆、有使用痕迹的那种</small>
+            </button>
+            <button class="qopt" data-w='{"nordic":3,"wabi":2,"midcentury":1}' style="--c1:#d8d8d3;--c2:#a89f8e;--c3:#26241f">
+              <span class="qopt-sw"><i></i><i></i><i></i></span>
+              <b>水泥与金属的利落</b>
+              <small>凉一点，但很清醒</small>
+            </button>
+          </div>
+        </div>
+
+        <!-- 题 3 -->
+        <div class="qstep" data-q="2" hidden>
+          <h3>家里最能让你安心的角落是？</h3>
+          <div class="qopts">
+            <button class="qopt" data-w='{"nordic":3,"cream":2,"french":1}' style="--c1:#f4f4f1;--c2:#d8d8d3;--c3:#c9b58e">
+              <span class="qopt-sw"><i></i><i></i><i></i></span>
+              <b>洒满阳光的窗边</b>
+              <small>明亮、通透、一览无余</small>
+            </button>
+            <button class="qopt" data-w='{"midcentury":3,"french":2,"newchinese":1}' style="--c1:#3f5142;--c2:#c9a961;--c3:#8d5a6b">
+              <span class="qopt-sw"><i></i><i></i><i></i></span>
+              <b>一盏暖光的阅读角</b>
+              <small>黄铜台灯，光圈只照亮书页</small>
+            </button>
+            <button class="qopt" data-w='{"wabi":3,"newchinese":2,"nordic":1}' style="--c1:#c9c3b6;--c2:#7c7263;--c3:#5d564a">
+              <span class="qopt-sw"><i></i><i></i><i></i></span>
+              <b>留白的茶席</b>
+              <small>器物不多，但每件都在该在的位置</small>
+            </button>
+          </div>
+        </div>
+
+        <!-- 题 4 -->
+        <div class="qstep" data-q="3" hidden>
+          <h3>选一组最戳你的颜色：</h3>
+          <div class="qopts">
+            <button class="qopt" data-w='{"cream":3,"nordic":1,"french":1}' style="--c1:#f6f0e5;--c2:#e8d5bd;--c3:#7d8b74">
+              <span class="qopt-sw"><i></i><i></i><i></i></span>
+              <b>米白 + 燕麦 + 一点雾绿</b>
+              <small>像刚出炉的吐司边</small>
+            </button>
+            <button class="qopt" data-w='{"midcentury":3,"french":2,"newchinese":1}' style="--c1:#3f5142;--c2:#b07a45;--c3:#c9a961">
+              <span class="qopt-sw"><i></i><i></i><i></i></span>
+              <b>墨绿 + 柚木 + 黄铜</b>
+              <small>沉稳里透着一点贵气</small>
+            </button>
+            <button class="qopt" data-w='{"newchinese":3,"wabi":2,"nordic":1}' style="--c1:#f4eee0;--c2:#3e4f65;--c3:#6b4a35">
+              <span class="qopt-sw"><i></i><i></i><i></i></span>
+              <b>宣纸白 + 黛蓝 + 胡桃木</b>
+              <small>克制，但很有余味</small>
+            </button>
+          </div>
+        </div>
+
+        <!-- 题 5 -->
+        <div class="qstep" data-q="4" hidden>
+          <h3>朋友第一次来你家，你希望他说：</h3>
+          <div class="qopts">
+            <button class="qopt" data-w='{"cream":2,"nordic":3,"french":1}' style="--c1:#f4f4f1;--c2:#d8d8d3;--c3:#7d8b74">
+              <span class="qopt-sw"><i></i><i></i><i></i></span>
+              <b>“好舒服，想赖着不走。”</b>
+              <small>松弛感是第一位的</small>
+            </button>
+            <button class="qopt" data-w='{"midcentury":2,"french":3,"wabi":1}' style="--c1:#8d5a6b;--c2:#c9a961;--c3:#26241f">
+              <span class="qopt-sw"><i></i><i></i><i></i></span>
+              <b>“哇，你家像杂志大片。”</b>
+              <small>每个角落都经得起打量</small>
+            </button>
+            <button class="qopt" data-w='{"wabi":3,"newchinese":3,"midcentury":1}' style="--c1:#c9c3b6;--c2:#3e4f65;--c3:#5d564a">
+              <span class="qopt-sw"><i></i><i></i><i></i></span>
+              <b>“一进来，心就静了。”</b>
+              <small>家是用来安顿情绪的</small>
+            </button>
+          </div>
+        </div>
+
+        <!-- 结果 -->
+        <div class="qresult" id="quizResult" hidden>
+          <p class="kicker">YOUR RESULT</p>
+          <h3>你的本命风格是——</h3>
+          <div class="result-cards" id="resultCards"></div>
+          <div class="quiz-actions">
+            <button class="btn-ghost" id="quizRetake">重新测一次</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 灵感板 ============ -->
+  <section class="board" id="board">
+    <div class="sec-head">
+      <div>
+        <p class="kicker">MOODBOARD</p>
+        <h2>灵感板，<em>把心动攒成方案</em></h2>
+      </div>
+      <p class="sec-note">你在换装间存下的组合、测试结果保存的风格都在这里。<br>数据只存在你自己的浏览器里。</p>
+    </div>
+
+    <div class="board-in">
+      <div class="board-tools" id="boardTools" hidden>
+        <span class="board-count" id="boardCount">已存 0 张</span>
+        <div class="board-btns">
+          <button class="btn-ghost small" id="copyAll">复制全部配色</button>
+          <button class="btn-ghost small danger" id="clearBoard">清空灵感板</button>
+        </div>
+      </div>
+      <div class="board-empty" id="boardEmpty">
+        <span class="be-icon" aria-hidden="true">
+          <svg viewBox="0 0 48 48"><rect x="8" y="10" width="32" height="28" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><rect x="14" y="17" width="9" height="15" rx="1.5" fill="#b96a4b" opacity=".8"/><rect x="26" y="17" width="8" height="6" rx="1.5" fill="#7d8b74" opacity=".8"/><rect x="26" y="26" width="8" height="6" rx="1.5" fill="#c9a961" opacity=".8"/></svg>
+        </span>
+        <b>灵感板还是空的</b>
+        <p>去「换装间」调一组配色，点「生成灵感卡」；<br>或者做完风格测试，把推荐风格存进来。</p>
+        <div class="be-cta">
+          <a class="btn-primary" href="#studio">去换装间</a>
+          <a class="btn-ghost" href="#quiz">先做测试</a>
+        </div>
+      </div>
+      <div class="board-grid" id="boardGrid"></div>
+    </div>
+  </section>
+
+  <!-- 订阅 -->
+  <section class="newsletter">
+    <div class="nl-in">
+      <div>
+        <p class="kicker">MUSEMOOD WEEKLY</p>
+        <h2>每周一封，只谈风格与配色。</h2>
+        <p>新风格专题、当季流行色票、软装避坑清单，偶尔一份粉丝专属的搭配手册。不发广告，随时退订。</p>
+      </div>
+      <form class="nl-form" id="nlForm">
+        <input type="email" id="nlEmail" placeholder="你的邮箱地址" aria-label="邮箱地址">
+        <button type="submit">订阅</button>
+        <p class="nl-msg" id="nlMsg"></p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="foot-in">
+    <div class="foot-brand">
+      <a class="brand" href="#">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 44 44">
+            <path d="M10 24 L22 13 L34 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M14 23 V33 H30 V23" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/>
+            <circle cx="19" cy="27.5" r="2.2" fill="#b96a4b"/>
+            <circle cx="25" cy="27.5" r="2.2" fill="#7d8b74"/>
+          </svg>
+        </span>
+        <span class="brand-txt"><b>栖色</b><small>MUSEMOOD</small></span>
+      </a>
+      <p>帮装修业主先选对风格，再开工。<br>色票 · 场景 · 测试 · 灵感板。</p>
+    </div>
+    <div class="foot-col"><b>灵感工具</b><a href="#gallery">风格图库</a><a href="#studio">换装间</a><a href="#quiz">风格测试</a></div>
+    <div class="foot-col"><b>风格速查</b><a href="#gallery">奶油风 / 中古风</a><a href="#gallery">北欧 / 新中式</a><a href="#gallery">侘寂 / 法式复古</a></div>
+    <div class="foot-col"><b>关于</b><a href="#board">我的灵感板</a><a href="#">配色方法论</a><a href="#">联系我们</a></div>
+  </div>
+  <div class="foot-base">
+    <span>© 2026 栖色 MuseMood · 虚构品牌演示模板</span>
+    <span>页面色票与造价仅为演示参考，请以实际选材与报价为准</span>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="app.js"></script>
+</body>
+</html>

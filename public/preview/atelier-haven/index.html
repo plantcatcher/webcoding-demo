@@ -1,0 +1,568 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Atelier Haven · Quiet-Luxury Interior Design Studio</title>
+  <meta name="description" content="Atelier Haven is a Shanghai-based interior design studio composing quiet, material-honest private residences across the Yangtze Delta.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Jost:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- Announcement bar -->
+  <div class="notice" id="notice">
+    <p>Now accepting Q2 2027 commissions — two slots remaining</p>
+  </div>
+
+  <!-- Nav -->
+  <header class="topnav" id="topnav">
+    <a class="brand" href="#top" aria-label="Atelier Haven home">
+      <svg class="brand-mark" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+        <path d="M11 33V19a9 9 0 0 1 18 0v14" stroke="#7d6420" stroke-width="1.5"/>
+        <path d="M15.5 33V21.5a4.5 4.5 0 0 1 9 0V33" stroke="#22211d" stroke-width="1.2"/>
+        <path d="M7 33h26" stroke="#22211d" stroke-width="1.2" stroke-linecap="round"/>
+        <circle cx="20" cy="14.5" r="1.3" fill="#a8862c"/>
+      </svg>
+      <span class="brand-word">Atelier <em>Haven</em></span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#projects">Projects</a>
+      <a href="#process">Process</a>
+      <a href="#studio">Studio</a>
+      <a href="#journal">Journal</a>
+      <a href="#enquire">Enquire</a>
+    </nav>
+    <div class="nav-right">
+      <a class="btn btn-line btn-sm" href="#enquire">Book a consultation</a>
+      <button class="nav-burger" id="navBurger" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <div class="mnav" id="mnav">
+    <a href="#projects">Projects</a>
+    <a href="#process">Process</a>
+    <a href="#studio">Studio</a>
+    <a href="#journal">Journal</a>
+    <a href="#enquire">Enquire</a>
+    <a class="btn btn-line" href="#enquire">Book a consultation</a>
+  </div>
+
+  <!-- ================= Hero ================= -->
+  <section class="hero" id="top">
+    <div class="hero-inner">
+      <div class="hero-art" id="heroArt" aria-hidden="true">
+        <svg class="hero-scene" viewBox="0 0 960 720" preserveAspectRatio="xMidYMid slice">
+          <defs>
+            <linearGradient id="hwWall" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#f2ede3"/>
+              <stop offset="1" stop-color="#e6ddcd"/>
+            </linearGradient>
+            <linearGradient id="hwSky" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#f7ecdb"/>
+              <stop offset="1" stop-color="#ecd9bd"/>
+            </linearGradient>
+            <linearGradient id="hwFloor" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#cdb694"/>
+              <stop offset="1" stop-color="#b2946e"/>
+            </linearGradient>
+            <linearGradient id="hwCurtain" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#f7f0e4"/>
+              <stop offset=".5" stop-color="#e9dfcc"/>
+              <stop offset="1" stop-color="#ddd1ba"/>
+            </linearGradient>
+            <linearGradient id="hwSofa" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#f4edde"/>
+              <stop offset="1" stop-color="#e4d8c2"/>
+            </linearGradient>
+            <linearGradient id="hwTrav" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#e0cfb0"/>
+              <stop offset="1" stop-color="#c7ae87"/>
+            </linearGradient>
+            <radialGradient id="hwLamp" cx=".5" cy=".5" r=".5">
+              <stop offset="0" stop-color="#ffedbe" stop-opacity=".8"/>
+              <stop offset="1" stop-color="#ffedbe" stop-opacity="0"/>
+            </radialGradient>
+            <radialGradient id="hwWin" cx=".5" cy=".3" r=".9">
+              <stop offset="0" stop-color="#fff6e2" stop-opacity=".55"/>
+              <stop offset="1" stop-color="#fff6e2" stop-opacity="0"/>
+            </radialGradient>
+            <clipPath id="hwArchClip">
+              <path d="M356 542V266a124 124 0 0 1 248 0v276Z"/>
+            </clipPath>
+          </defs>
+
+          <!-- ============ layer: back (wall, arch, window light) ============ -->
+          <g class="px px-back">
+            <rect width="960" height="720" fill="url(#hwWall)"/>
+            <!-- panel moulding lines -->
+            <path d="M120 150V540M840 150V540" stroke="#dcd2be" stroke-width="1.4"/>
+            <path d="M60 120V540M900 120V540" stroke="#e2d8c6" stroke-width="1"/>
+            <!-- floor -->
+            <rect x="0" y="540" width="960" height="180" fill="url(#hwFloor)"/>
+            <path d="M0 540h960" stroke="#a98c66" stroke-width="2"/>
+            <g stroke="#a4865e" stroke-width="1" opacity=".38">
+              <path d="M60 560l-40 160M200 556l-24 164M340 552l-10 168M480 550v170M620 552l10 168M760 556l24 164M900 560l40 160"/>
+            </g>
+            <path d="M0 540h960v10H0z" fill="#fff" opacity=".07"/>
+
+            <!-- grand arched doorway with depth -->
+            <path d="M330 542V266a150 150 0 0 1 300 0v276Z" fill="#d8cbb2"/>
+            <path d="M344 542V266a136 136 0 0 1 272 0v276Z" fill="#efe6d4"/>
+            <g clip-path="url(#hwArchClip)">
+              <rect x="356" y="120" width="248" height="422" fill="url(#hwSky)"/>
+              <!-- distant garden through the opening -->
+              <circle cx="492" cy="238" r="34" fill="#fbe7bd" opacity=".9"/>
+              <circle cx="492" cy="238" r="64" fill="url(#hwWin)"/>
+              <path d="M356 430c34-16 62-10 86 0s56 12 82 0 56-10 80 2v110H356z" fill="#a9a488" opacity=".55"/>
+              <path d="M356 470h248v72H356z" fill="#b3a98d" opacity=".5"/>
+              <path d="M356 486h248M356 506h248M356 526h248" stroke="#f7efdf" stroke-width="1.2" opacity=".4"/>
+              <!-- inner room hint: console against far wall -->
+              <rect x="416" y="392" width="128" height="6" fill="#8f7a5c"/>
+              <rect x="424" y="398" width="5" height="44" fill="#8f7a5c"/>
+              <rect x="531" y="398" width="5" height="44" fill="#8f7a5c"/>
+              <path d="M466 392v-30c0-8 6-12 14-12s14 4 14 12v30z" fill="#c9b48e" opacity=".8"/>
+              <!-- mullions -->
+              <path d="M356 542V266a124 124 0 0 1 248 0v276" fill="none" stroke="#fbf5e8" stroke-width="8"/>
+              <path d="M480 150v392M356 330h248" stroke="#fbf5e8" stroke-width="5"/>
+            </g>
+            <path d="M344 542V266a136 136 0 0 1 272 0v276" fill="none" stroke="#c4b294" stroke-width="3"/>
+
+            <!-- window light wash across floor -->
+            <path d="M380 542h200l120 178H260z" fill="url(#hwWin)" opacity=".5"/>
+          </g>
+
+          <!-- ============ layer: mid (curtains, sofa, lamp, shelf) ============ -->
+          <g class="px px-mid">
+            <!-- linen curtains -->
+            <g class="curtain-l">
+              <path d="M316 132c-30 8-44 30-42 66 3 60-10 118-4 186 4 48-6 96 2 158h66c-10-62-2-110-4-158-3-68 6-126 2-186-2-36-6-56-20-66z" fill="url(#hwCurtain)"/>
+              <path d="M300 150c-8 130-16 260-6 388M322 146c-4 132-10 264-2 392" stroke="#d4c7ae" stroke-width="2.4" fill="none" opacity=".7"/>
+            </g>
+            <g class="curtain-r">
+              <path d="M644 132c30 8 44 30 42 66-3 60 10 118 4 186-4 48 6 96-2 158h-66c10-62 2-110 4-158 3-68-6-126-2-186 2-36 6-56 20-66z" fill="url(#hwCurtain)"/>
+              <path d="M660 150c8 130 16 260 6 388M638 146c4 132 10 264 2 392" stroke="#d4c7ae" stroke-width="2.4" fill="none" opacity=".7"/>
+            </g>
+
+            <!-- floor lamp with warm halo -->
+            <g class="lamp">
+              <ellipse cx="742" cy="372" rx="120" ry="130" fill="url(#hwLamp)"/>
+              <rect x="739" y="330" width="5" height="212" fill="#7d6420"/>
+              <ellipse cx="741" cy="544" rx="26" ry="6" fill="#6e5a2c"/>
+              <path d="M712 330h58l-10-44h-38z" fill="#f0e3c8"/>
+              <path d="M712 330h58" stroke="#d9c9a6" stroke-width="2"/>
+              <path d="M718 300c6-8 40-8 46 0" stroke="#fff6de" stroke-width="2.4" fill="none" opacity=".8"/>
+            </g>
+
+            <!-- bouclé sofa -->
+            <g class="sofa">
+              <ellipse cx="486" cy="626" rx="212" ry="14" fill="#8f7c58" opacity=".28"/>
+              <rect x="318" y="470" width="336" height="86" rx="22" fill="url(#hwSofa)"/>
+              <path d="M318 522h336" stroke="#d9ccb2" stroke-width="2.5"/>
+              <rect x="330" y="520" width="152" height="60" rx="16" fill="#efe6d2"/>
+              <rect x="490" y="520" width="152" height="60" rx="16" fill="#ede3cd"/>
+              <path d="M486 528v46" stroke="#ddd0b6" stroke-width="2"/>
+              <rect x="300" y="496" width="34" height="104" rx="15" fill="#e9dec7"/>
+              <rect x="638" y="496" width="34" height="104" rx="15" fill="#e7dcc5"/>
+              <!-- cushions -->
+              <rect x="356" y="486" width="52" height="46" rx="13" fill="#c9ad83" transform="rotate(-4 382 509)"/>
+              <rect x="546" y="488" width="50" height="44" rx="13" fill="#b3a488" transform="rotate(5 571 510)"/>
+              <rect x="418" y="492" width="46" height="40" rx="12" fill="#a8862c" opacity=".8" transform="rotate(2 441 512)"/>
+              <rect x="318" y="596" width="10" height="22" rx="3" fill="#6e5a3d"/>
+              <rect x="644" y="596" width="10" height="22" rx="3" fill="#6e5a3d"/>
+            </g>
+
+            <!-- wall shelf with vessels, left -->
+            <g class="shelf">
+              <rect x="86" y="330" width="150" height="7" rx="2" fill="#a98c66"/>
+              <rect x="98" y="296" width="22" height="34" rx="8" fill="#c7ae87"/>
+              <rect x="132" y="306" width="16" height="24" rx="6" fill="#8f7a5c"/>
+              <path d="M162 330v-24c0-6 5-10 11-10s11 4 11 10v24z" fill="#d9c9a6"/>
+              <path d="M202 330c0-16 4-26 12-26s12 10 12 26z" fill="#b3a488"/>
+            </g>
+
+            <!-- tall branch in floor vase, right -->
+            <g class="branchvase">
+              <path d="M856 540c-2-52 6-84 24-108" stroke="#6e6a58" stroke-width="3" fill="none"/>
+              <path d="M880 432c14-8 26-8 36 2M874 452c-14-6-24-4-32 4M878 470c12-4 22-2 30 6" stroke="#7d7861" stroke-width="2.2" fill="none"/>
+              <ellipse cx="914" cy="430" rx="10" ry="5" fill="#98917a" transform="rotate(18 914 430)"/>
+              <ellipse cx="844" cy="452" rx="10" ry="5" fill="#a8a189" transform="rotate(-16 844 452)"/>
+              <ellipse cx="906" cy="472" rx="9" ry="4.6" fill="#98917a" transform="rotate(14 906 472)"/>
+              <path d="M838 540h40l-5 62h-30z" fill="#cbb892"/>
+              <path d="M838 540h40" stroke="#b3a077" stroke-width="2.5"/>
+            </g>
+          </g>
+
+          <!-- ============ layer: front (rug, travertine table, objects) ============ -->
+          <g class="px px-front">
+            <!-- rug -->
+            <ellipse cx="470" cy="660" rx="270" ry="34" fill="#e8ddc7"/>
+            <ellipse cx="470" cy="660" rx="270" ry="34" fill="none" stroke="#d6c7a9" stroke-width="2"/>
+            <ellipse cx="470" cy="660" rx="238" ry="27" fill="none" stroke="#d0c1a1" stroke-width="1.4" stroke-dasharray="3 6"/>
+            <!-- travertine coffee table -->
+            <g class="table">
+              <ellipse cx="470" cy="640" rx="118" ry="12" fill="#8f7c58" opacity=".3"/>
+              <path d="M382 596h176v14c0 6-40 10-88 10s-88-4-88-10z" fill="url(#hwTrav)"/>
+              <ellipse cx="470" cy="596" rx="88" ry="11" fill="#e6d5b4"/>
+              <path d="M420 606h100v30c0 4-22 8-50 8s-50-4-50-8z" fill="#c9b48e"/>
+              <path d="M398 592c30-5 110-5 144 0" stroke="#c4ae87" stroke-width="1.6" fill="none" opacity=".8"/>
+              <!-- objects: vessel + books + bowl -->
+              <rect x="428" y="566" width="52" height="9" rx="2" fill="#8f7a5c"/>
+              <rect x="432" y="557" width="44" height="9" rx="2" fill="#b3a488"/>
+              <path d="M502 592v-22c0-7 5-11 11-11s11 4 11 11v22z" fill="#a8862c" opacity=".85"/>
+              <ellipse cx="406" cy="588" rx="16" ry="6" fill="#d9c9a6"/>
+              <path d="M392 588c0 5 6 8 14 8s14-3 14-8" fill="#c7b48d"/>
+            </g>
+            <!-- foreground olive branch left corner -->
+            <g class="fg-plant">
+              <path d="M52 720c4-70 18-116 52-152" stroke="#6e6a58" stroke-width="3.6" fill="none"/>
+              <g fill="#8d8a72">
+                <ellipse cx="66" cy="664" rx="17" ry="8" transform="rotate(-26 66 664)"/>
+                <ellipse cx="88" cy="630" rx="17" ry="8" transform="rotate(20 88 630)"/>
+                <ellipse cx="76" cy="600" rx="15" ry="7" transform="rotate(-18 76 600)"/>
+                <ellipse cx="102" cy="576" rx="14" ry="7" transform="rotate(24 102 576)"/>
+              </g>
+            </g>
+          </g>
+        </svg>
+      </div>
+
+      <div class="hero-copy">
+        <p class="kicker"><span class="kicker-rule"></span>Est. 2014 · Shanghai — Interior architecture</p>
+        <h1 class="hero-title">Rooms that hold<br>their <em>silence.</em></h1>
+        <p class="hero-sub">Atelier Haven composes private residences across the Yangtze Delta — homes built from honest material, measured light and the discipline of leaving things out.</p>
+        <div class="hero-cta">
+          <a class="btn btn-solid" href="#projects">View selected works</a>
+          <a class="btn btn-ghost" href="#process">Our process</a>
+        </div>
+      </div>
+
+      <aside class="hero-card" id="heroCard">
+        <p class="hc-kicker">The studio in numbers</p>
+        <div class="hc-stats">
+          <div class="hc-stat"><b><span class="count" data-to="12">0</span></b><span>years of practice</span></div>
+          <div class="hc-stat"><b><span class="count" data-to="87">0</span></b><span>residences completed</span></div>
+          <div class="hc-stat"><b><span class="count" data-to="9">0</span></b><span>cities served</span></div>
+        </div>
+        <p class="hc-note">Currently booking full-home commissions for spring 2027.</p>
+      </aside>
+    </div>
+    <div class="hero-scroll" aria-hidden="true"><span>Scroll</span><i></i></div>
+  </section>
+
+  <!-- ================= Projects ================= -->
+  <section class="section projects-section" id="projects">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="kicker"><span class="kicker-rule"></span>Selected works</p>
+        <h2>Six residences,<br>six ways of <em>dwelling</em></h2>
+        <p class="section-sub">A cross-section of recent commissions — penthouse, villa, apartment and renovation — each drawn from the same vocabulary of stone, oak and quiet light.</p>
+      </div>
+      <div class="filter-row reveal" role="tablist" aria-label="Filter projects">
+        <button class="chip on" data-filter="all" role="tab" aria-selected="true">All</button>
+        <button class="chip" data-filter="penthouse" role="tab" aria-selected="false">Penthouse</button>
+        <button class="chip" data-filter="villa" role="tab" aria-selected="false">Villa</button>
+        <button class="chip" data-filter="apartment" role="tab" aria-selected="false">Apartment</button>
+        <button class="chip" data-filter="renovation" role="tab" aria-selected="false">Renovation</button>
+      </div>
+      <div class="proj-grid" id="projGrid"></div>
+    </div>
+  </section>
+
+  <!-- ================= Process ================= -->
+  <section class="section process-section" id="process">
+    <div class="container narrow">
+      <div class="section-head reveal">
+        <p class="kicker"><span class="kicker-rule"></span>How we work</p>
+        <h2>A measured <em>process</em></h2>
+        <p class="section-sub">Five phases, forty-some weeks, one unbroken line of responsibility — from the first conversation to the last stem placed in a vase.</p>
+      </div>
+      <div class="timeline" id="timeline">
+        <div class="tl-line" aria-hidden="true"><i id="tlProgress"></i></div>
+        <div class="tl-step reveal">
+          <span class="tl-num">01</span>
+          <div class="tl-body">
+            <div class="tl-head"><h3>Listening</h3><span class="tl-weeks">2–3 weeks</span></div>
+            <p>Before a single line is drawn, we learn how you live. Long conversations at the studio, a visit to the site, and honest questions about mornings, guests, noise and light.</p>
+            <ul class="tl-deliver"><li>Written design brief</li><li>Site survey &amp; measured drawings</li><li>Preliminary budget map</li></ul>
+          </div>
+        </div>
+        <div class="tl-step reveal">
+          <span class="tl-num">02</span>
+          <div class="tl-body">
+            <div class="tl-head"><h3>Concept</h3><span class="tl-weeks">4–6 weeks</span></div>
+            <p>The spatial narrative takes shape: how rooms sequence, where silence gathers, what the hand touches first. Presented as plans, material studies and a physical moodboard you can hold.</p>
+            <ul class="tl-deliver"><li>Spatial concept &amp; zoning plans</li><li>Material direction boards</li><li>Lighting intent study</li></ul>
+          </div>
+        </div>
+        <div class="tl-step reveal">
+          <span class="tl-num">03</span>
+          <div class="tl-body">
+            <div class="tl-head"><h3>Design development</h3><span class="tl-weeks">6–8 weeks</span></div>
+            <p>Every surface, junction and shadow gap is resolved. Joinery is designed piece by piece; stone is selected at the yard, not from a catalogue.</p>
+            <ul class="tl-deliver"><li>Full 3D interior model</li><li>Bespoke joinery drawings</li><li>Material &amp; finish schedule</li></ul>
+          </div>
+        </div>
+        <div class="tl-step reveal">
+          <span class="tl-num">04</span>
+          <div class="tl-body">
+            <div class="tl-head"><h3>Documentation</h3><span class="tl-weeks">4–5 weeks</span></div>
+            <p>The studio issues a complete construction package — drawings precise enough that nothing on site is left to improvisation or interpretation.</p>
+            <ul class="tl-deliver"><li>Construction drawing set</li><li>FF&amp;E specification book</li><li>Tender support &amp; contractor review</li></ul>
+          </div>
+        </div>
+        <div class="tl-step reveal">
+          <span class="tl-num">05</span>
+          <div class="tl-body">
+            <div class="tl-head"><h3>Site &amp; styling</h3><span class="tl-weeks">18–30 weeks</span></div>
+            <p>We walk the site weekly, defend details others find convenient to forget, and stay until the furniture is placed, the art is hung and the first lamp is lit.</p>
+            <ul class="tl-deliver"><li>Weekly site supervision</li><li>Installation &amp; final styling</li><li>Handover walk-through</li></ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= Studio ================= -->
+  <section class="section studio-section" id="studio">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="kicker"><span class="kicker-rule"></span>The studio</p>
+        <h2>Small by <em>choice</em></h2>
+        <p class="section-sub">Nine designers, one floor of a 1920s lane house in the former French Concession. We take on few commissions so that each one is finished properly.</p>
+      </div>
+
+      <blockquote class="studio-quote reveal">
+        <p>“A room is finished not when there is nothing more to add, but when nothing further can be taken away without loss.”</p>
+        <cite>— Vera Lin, founding principal</cite>
+      </blockquote>
+
+      <div class="team-grid">
+        <article class="team-card reveal">
+          <div class="team-ava" style="--ava:#7d6420"><span class="team-sil"></span><em>VL</em></div>
+          <h3>Vera Lin</h3>
+          <p class="team-role">Founding principal</p>
+          <p class="team-bio">Trained as an architect in Zurich, Vera founded the studio in 2014 after a decade on museum and private-house projects. She still draws every first sketch by hand.</p>
+        </article>
+        <article class="team-card reveal">
+          <div class="team-ava" style="--ava:#4c4a42"><span class="team-sil"></span><em>DM</em></div>
+          <h3>Daniel Marsh</h3>
+          <p class="team-role">Design director</p>
+          <p class="team-bio">Daniel leads spatial design and the studio's joinery workshop relationships. He is known for measuring a room by where the silence gathers.</p>
+        </article>
+        <article class="team-card reveal">
+          <div class="team-ava" style="--ava:#8a857a"><span class="team-sil"></span><em>CY</em></div>
+          <h3>Colette Yuan</h3>
+          <p class="team-role">Head of materials</p>
+          <p class="team-bio">Colette keeps the studio's material library — two hundred stones, timbers and textiles — and insists on touching every surface before it is specified.</p>
+        </article>
+      </div>
+
+      <div class="belief-grid">
+        <div class="belief reveal">
+          <h4>Material honesty</h4>
+          <p>Stone is stone, oak is oak. Nothing imitates anything else, and every surface is allowed to age into its own patina.</p>
+        </div>
+        <div class="belief reveal">
+          <h4>Light as structure</h4>
+          <p>We design daylight before we design furniture. A room that holds light well needs very little else.</p>
+        </div>
+        <div class="belief reveal">
+          <h4>Restraint</h4>
+          <p>The discipline of leaving things out is the most expensive thing we sell — and the thing our clients thank us for longest.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= Journal ================= -->
+  <section class="section journal-section" id="journal">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="kicker"><span class="kicker-rule"></span>Journal</p>
+        <h2>Notes on <em>dwelling</em></h2>
+      </div>
+      <div class="journal-grid">
+        <a class="j-card reveal" href="#journal" data-toast="Journal entries are illustrative in this demo.">
+          <p class="j-meta">Materials · 6 min read</p>
+          <h3>Why travertine never really left</h3>
+          <p class="j-date">November 2026</p>
+          <p class="j-ex">On the stone the Romans trusted, the holes you should not fill, and why a material that stains honestly outlives one that pretends not to.</p>
+          <span class="j-more">Read note →</span>
+        </a>
+        <a class="j-card reveal" href="#journal" data-toast="Journal entries are illustrative in this demo.">
+          <p class="j-meta">Process · 4 min read</p>
+          <h3>The case against the open plan, gently</h3>
+          <p class="j-date">October 2026</p>
+          <p class="j-ex">Walls are not the enemy of light. A short argument for rooms with doors — and for kitchens where the mess is allowed to be private.</p>
+          <span class="j-more">Read note →</span>
+        </a>
+        <a class="j-card reveal" href="#journal" data-toast="Journal entries are illustrative in this demo.">
+          <p class="j-meta">Light · 5 min read</p>
+          <h3>Measuring a room by its quietest hour</h3>
+          <p class="j-date">September 2026</p>
+          <p class="j-ex">Every home has an hour when the light is at its most honest. How we find it during the first site visit, and design the whole plan around keeping it.</p>
+          <span class="j-more">Read note →</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= Enquire ================= -->
+  <section class="section enquire-section" id="enquire">
+    <div class="container">
+      <div class="enquire-grid">
+        <div class="enquire-copy reveal">
+          <p class="kicker"><span class="kicker-rule"></span>Enquire</p>
+          <h2>Begin the<br><em>conversation</em></h2>
+          <p class="enquire-lede">We accept a small number of commissions each year. Write to us about your home — where it is, how you live in it now, and what you hope it might become.</p>
+          <ul class="enquire-facts">
+            <li><b>Studio</b><span>Lane 120, Wukang Road<br>Xuhui District, Shanghai</span></li>
+            <li><b>Email</b><span>studio@atelierhaven.cn</span></li>
+            <li><b>Hours</b><span>Mon–Fri, 10am–6pm</span></li>
+            <li><b>Consultation</b><span>Initial meeting at the studio or on site, without charge</span></li>
+          </ul>
+          <p class="enquire-note">We reply to every serious enquiry within 48 hours — usually sooner, always personally.</p>
+        </div>
+
+        <div class="enquire-panel reveal">
+          <form id="enquireForm" novalidate>
+            <div class="ef-row">
+              <div class="ef-field">
+                <label for="fName">Full name</label>
+                <input type="text" id="fName" placeholder="Alexandra Whitmore" autocomplete="name">
+                <span class="ef-err" id="eName"></span>
+              </div>
+              <div class="ef-field">
+                <label for="fEmail">Email</label>
+                <input type="email" id="fEmail" placeholder="you@example.com" autocomplete="email">
+                <span class="ef-err" id="eEmail"></span>
+              </div>
+            </div>
+            <div class="ef-row">
+              <div class="ef-field">
+                <label for="fType">Project type</label>
+                <select id="fType">
+                  <option value="">Select one…</option>
+                  <option value="full">Full home design</option>
+                  <option value="partial">Partial renovation</option>
+                  <option value="styling">Furniture &amp; styling</option>
+                </select>
+                <span class="ef-err" id="eType"></span>
+              </div>
+              <div class="ef-field">
+                <label for="fArea">Approximate area</label>
+                <select id="fArea">
+                  <option value="">Select range…</option>
+                  <option value="s">Under 120 m²</option>
+                  <option value="m">120–250 m²</option>
+                  <option value="l">250–500 m²</option>
+                  <option value="xl">Over 500 m²</option>
+                </select>
+                <span class="ef-err" id="eArea"></span>
+              </div>
+            </div>
+            <div class="ef-field">
+              <span class="ef-label" id="budgetLabel">Budget range</span>
+              <div class="budget-row" role="group" aria-labelledby="budgetLabel" id="budgetRow">
+                <button type="button" class="pill" data-budget="a">¥800k – 1.5M</button>
+                <button type="button" class="pill" data-budget="b">¥1.5M – 3M</button>
+                <button type="button" class="pill" data-budget="c">¥3M – 6M</button>
+                <button type="button" class="pill" data-budget="d">Above ¥6M</button>
+              </div>
+              <span class="ef-err" id="eBudget"></span>
+            </div>
+            <div class="ef-field">
+              <label for="fDesc">About the project</label>
+              <textarea id="fDesc" rows="4" placeholder="The location, the bones of the place, how you live now and what you hope will change…"></textarea>
+              <span class="ef-err" id="eDesc"></span>
+            </div>
+            <div class="ef-foot">
+              <p class="ef-draft" id="draftNote" hidden>Draft saved</p>
+              <button type="submit" class="btn btn-solid btn-lg ef-submit">Send enquiry</button>
+            </div>
+          </form>
+
+          <div class="ef-success" id="efSuccess" hidden>
+            <svg class="ef-check" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+              <circle cx="32" cy="32" r="29" stroke="#a8862c" stroke-width="1.6"/>
+              <circle cx="32" cy="32" r="24.5" stroke="#a8862c" stroke-width=".8" opacity=".5"/>
+              <path d="M20 32.5l8.5 8.5L45 24" stroke="#7d6420" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <h3>Thank you — your words are with us.</h3>
+            <p class="ef-ref">Reference <b id="refCode">AH-2027-000</b></p>
+            <p class="ef-msg">A principal of the studio — never an assistant — will reply within 48 hours to arrange your first consultation.</p>
+            <button class="btn btn-ghost" id="efAgain" type="button">Write another enquiry</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= Footer ================= -->
+  <footer class="footer">
+    <div class="container foot-grid">
+      <div class="foot-brand">
+        <a class="brand light" href="#top">
+          <svg class="brand-mark" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+            <path d="M11 33V19a9 9 0 0 1 18 0v14" stroke="#c9a94f" stroke-width="1.5"/>
+            <path d="M15.5 33V21.5a4.5 4.5 0 0 1 9 0V33" stroke="#efe9dc" stroke-width="1.2"/>
+            <path d="M7 33h26" stroke="#efe9dc" stroke-width="1.2" stroke-linecap="round"/>
+            <circle cx="20" cy="14.5" r="1.3" fill="#c9a94f"/>
+          </svg>
+          <span class="brand-word">Atelier <em>Haven</em></span>
+        </a>
+        <p>A quiet-luxury interior design studio in Shanghai, composing private residences across the Yangtze Delta since 2014.</p>
+      </div>
+      <div class="foot-col">
+        <h4>Studio</h4>
+        <a href="#projects">Selected works</a><a href="#process">Process</a><a href="#studio">The team</a><a href="#journal">Journal</a>
+      </div>
+      <div class="foot-col">
+        <h4>Enquire</h4>
+        <a href="#enquire">Book a consultation</a><a href="#enquire">Project types</a><a href="#enquire">Budget guidance</a><a href="#top">Back to top</a>
+      </div>
+      <div class="foot-col">
+        <h4>Visit</h4>
+        <p class="foot-addr">Lane 120, Wukang Road<br>Xuhui District, Shanghai<br>Mon–Fri, 10am–6pm<br>studio@atelierhaven.cn</p>
+      </div>
+    </div>
+    <div class="foot-copy">© 2026 Atelier Haven — a fictional studio for demonstration</div>
+  </footer>
+
+  <!-- ================= Project drawer ================= -->
+  <div class="drawer-root" id="drawerRoot" hidden>
+    <div class="drawer-overlay" data-close></div>
+    <aside class="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+      <button class="drawer-close" id="drawerClose" aria-label="Close project details">×</button>
+      <div class="drawer-scroll">
+        <div class="drawer-art" id="drawerArt" aria-hidden="true"></div>
+        <div class="drawer-body">
+          <p class="kicker" id="drawerKicker"><span class="kicker-rule"></span><span id="drawerCat">Penthouse</span></p>
+          <h3 id="drawerTitle">—</h3>
+          <dl class="drawer-facts" id="drawerFacts"></dl>
+          <p class="drawer-lede" id="drawerLede"></p>
+          <div class="drawer-paras" id="drawerParas"></div>
+          <div class="drawer-tags" id="drawerTags"></div>
+          <div class="drawer-navrow">
+            <button class="btn btn-ghost btn-sm" id="drawerPrev" type="button">← Previous project</button>
+            <button class="btn btn-ghost btn-sm" id="drawerNext" type="button">Next project →</button>
+          </div>
+          <a class="btn btn-solid drawer-cta" href="#enquire" id="drawerCta">Enquire about a similar project</a>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <button class="to-top" id="toTop" aria-label="Back to top">↑</button>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

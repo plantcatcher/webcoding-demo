@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // 静态模板自检：console 报错 / JS 异常 / 1280 与 375 两档横向溢出 / 外链资源检查
 // 用法: node scripts/check-template.mjs <slug> [<slug>...]
-import { readdirSync, readFileSync } from 'node:fs';
+import { readdirSync, readFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { chromium } from 'playwright';
@@ -35,9 +35,13 @@ for (const slug of slugs) {
         problems.push(`${f}: 外链资源 ${u.slice(0, 90)}`);
       }
     }
-    // 中文残留检查（英文模板应全英文；>20 个汉字视为问题）
-    const zh = (src.match(/[一-鿿]/g) ?? []).length;
-    if (zh > 20) problems.push(`${f}: 含 ${zh} 个汉字（英文模板应全英文文案）`);
+    // 中文残留检查（仅针对英文模板：index.html 声明 lang="en" 时，>20 个汉字视为问题；中文模板不适用）
+    const htmlSrc = f === 'index.html' ? src : (existsSync(join(dir, 'index.html')) ? readFileSync(join(dir, 'index.html'), 'utf8') : '');
+    const isEnglish = /<html[^>]*lang="en/.test(htmlSrc);
+    if (isEnglish) {
+      const zh = (src.match(/[一-鿿]/g) ?? []).length;
+      if (zh > 20) problems.push(`${f}: 含 ${zh} 个汉字（英文模板应全英文文案）`);
+    }
   }
 
   // --- 浏览器检查 ---
