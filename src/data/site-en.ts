@@ -55,6 +55,19 @@ export interface ChangelogEntry {
 
 export const CHANGELOG_EN: ChangelogEntry[] = [
   {
+    version: 'v3.8.0',
+    date: '2026-12-10',
+    title: '155 templates: wedding collection goes live',
+    summary:
+      'Four wedding templates covering the full journey — invitations, venues, planning and studios: a wax-sealed interactive digital invitation, a banquet-hall booking site, an all-in-one wedding-planning checklist & budget tool, and a quiet-luxury planning studio site (English). Each carries real logic or ceremonial interaction — 3D envelope opening, calendar-linked quotes, over-budget warnings, self-drawing line-art florals.',
+    changes: [
+      { type: 'New', text: 'Vow Invite interactive wedding invitation: wax-seal envelope 3D opening with petal rain, countdown, couple-story timeline + polaroid strip, RSVP reply card & blessings wall (localStorage)' },
+      { type: 'New', text: 'Aurea Banquet wedding-venue booking: pure-SVG chandeliered ballroom, four switchable hall scenes, availability calendar feeding the quote, table-count x menu-tier x add-ons estimator (weekend uplift/suite comping), three menu tiers' },
+      { type: 'New', text: 'LiCheng wedding-planner tool: countdown progress ring, 12-month editable task timeline, budget donut with over-spend warnings, guest-list table math, copy-ready planning summary' },
+      { type: 'New', text: 'Everafter Studio (English) quiet-luxury planning studio: self-drawing line-art botanical SVG, 9 line-art portfolio vignettes with filters + case-study modals, five-phase journey, serif testimonial carousel' },
+    ],
+  },
+  {
     version: 'v3.7.0',
     date: '2026-12-10',
     title: '151 templates: travel collection goes live',

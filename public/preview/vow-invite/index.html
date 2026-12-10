@@ -1,0 +1,463 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>陈以默 & 林小满 · 婚礼邀请函</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Noto+Serif+SC:wght@400;600;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="locked">
+
+  <!-- 桌面两侧氛围装饰 -->
+  <div class="side-decor left" aria-hidden="true">
+    <svg viewBox="0 0 120 760" class="vine-svg">
+      <path class="vine-path" d="M86 6 C 40 90, 96 170, 52 260 C 14 340, 90 420, 46 510 C 10 590, 84 670, 40 756" fill="none" stroke="#9fae8c" stroke-width="2" opacity=".55"/>
+      <g class="vine-leaves"></g>
+    </svg>
+    <div class="side-hanzi">囍</div>
+    <div class="side-hanzi h2">囍</div>
+  </div>
+  <div class="side-decor right" aria-hidden="true">
+    <svg viewBox="0 0 120 760" class="vine-svg">
+      <path class="vine-path" d="M34 6 C 80 90, 24 170, 68 260 C 106 340, 30 420, 74 510 C 110 590, 36 670, 80 756" fill="none" stroke="#d8a3ae" stroke-width="2" opacity=".5"/>
+      <g class="vine-leaves"></g>
+    </svg>
+    <div class="side-hanzi rose">囍</div>
+    <div class="side-hanzi rose h2">囍</div>
+  </div>
+
+  <!-- ============ 封缄场景：信封 ============ -->
+  <div class="envelope-scene" id="envScene" role="dialog" aria-label="婚礼邀请函信封">
+    <div class="petal-field" id="petalField" aria-hidden="true"></div>
+
+    <div class="scene-head">
+      <svg class="wreath" viewBox="0 0 120 120" aria-hidden="true">
+        <g class="wr-leaves">
+          <ellipse cx="30" cy="42" rx="15" ry="6" fill="#9fae8c" opacity=".8" transform="rotate(-38 30 42)"/>
+          <ellipse cx="22" cy="62" rx="14" ry="5.5" fill="#8a9a76" opacity=".8" transform="rotate(-70 22 62)"/>
+          <ellipse cx="88" cy="38" rx="15" ry="6" fill="#9fae8c" opacity=".8" transform="rotate(38 88 38)"/>
+          <ellipse cx="98" cy="60" rx="14" ry="5.5" fill="#8a9a76" opacity=".8" transform="rotate(70 98 60)"/>
+          <ellipse cx="60" cy="16" rx="13" ry="5" fill="#a9b894" opacity=".9" transform="rotate(0 60 16)"/>
+          <ellipse cx="42" cy="24" rx="11" ry="4.5" fill="#b3c19e" opacity=".85" transform="rotate(-20 42 24)"/>
+          <ellipse cx="78" cy="24" rx="11" ry="4.5" fill="#b3c19e" opacity=".85" transform="rotate(20 78 24)"/>
+        </g>
+        <g class="wr-roses">
+          <circle cx="60" cy="52" r="13" fill="#e8b7c1"/>
+          <circle cx="54" cy="48" r="7" fill="#d4899a"/>
+          <circle cx="66" cy="48" r="7" fill="#dc9aa8"/>
+          <circle cx="60" cy="55" r="6.5" fill="#c97e8e"/>
+          <circle cx="60" cy="51" r="3.2" fill="#f3d9de"/>
+          <circle cx="30" cy="88" r="8" fill="#eec8ce"/>
+          <circle cx="27" cy="86" r="4.2" fill="#d89aa7"/>
+          <circle cx="90" cy="88" r="8" fill="#eec8ce"/>
+          <circle cx="93" cy="86" r="4.2" fill="#d89aa7"/>
+          <circle cx="20" cy="34" r="3" fill="#c9a96e"/>
+          <circle cx="100" cy="34" r="3" fill="#c9a96e"/>
+          <circle cx="60" cy="98" r="2.6" fill="#c9a96e"/>
+        </g>
+      </svg>
+      <p class="scene-invite">你有一封婚礼请柬</p>
+      <h1 class="scene-names">陈以默 <em>&</em> 林小满</h1>
+      <p class="scene-date"><span>2027</span> 年 <span>5</span> 月 <span>20</span> 日 · 杭州</p>
+      <div class="scene-flourish" aria-hidden="true">
+        <svg viewBox="0 0 220 22">
+          <path d="M4 11 H86" stroke="#c9a96e" stroke-width="1"/>
+          <path d="M134 11 H216" stroke="#c9a96e" stroke-width="1"/>
+          <circle cx="110" cy="11" r="5.5" fill="#e8b7c1"/>
+          <circle cx="110" cy="11" r="2.6" fill="#c97e8e"/>
+          <path d="M96 11 q7 -8 12 0 q-7 8 -12 0" fill="none" stroke="#c9a96e" stroke-width="1"/>
+          <path d="M124 11 q-7 -8 -12 0 q7 8 12 0" fill="none" stroke="#c9a96e" stroke-width="1"/>
+        </svg>
+      </div>
+    </div>
+
+    <div class="envelope-wrap" id="envWrap">
+      <div class="envelope" id="envelope">
+        <!-- 信封后壁 -->
+        <div class="env-back"></div>
+        <!-- 内衬 -->
+        <div class="env-lining"></div>
+        <!-- 请柬卡（抽出） -->
+        <div class="env-card" id="envCard">
+          <div class="ec-inner">
+            <span class="ec-xi">囍</span>
+            <span class="ec-save">SAVE THE DATE</span>
+            <span class="ec-date">2027.05.20</span>
+          </div>
+        </div>
+        <!-- 信封前壁（左右下三边折起） -->
+        <div class="env-front"></div>
+        <!-- 邮票 -->
+        <div class="env-stamp" aria-hidden="true">
+          <svg viewBox="0 0 40 46">
+            <rect x="2" y="2" width="36" height="42" fill="#fdf6ea"/>
+            <rect x="5" y="5" width="30" height="36" fill="none" stroke="#c9a96e" stroke-width="1"/>
+            <text x="20" y="30" text-anchor="middle" font-size="17" fill="#b03a48" font-family="'Noto Serif SC',serif" font-weight="900">囍</text>
+          </svg>
+        </div>
+        <div class="env-postmark" aria-hidden="true">杭州 · 甲辰年冬 寄出</div>
+        <!-- 上盖 -->
+        <div class="env-flap" id="envFlap">
+          <div class="flap-inner"></div>
+        </div>
+        <!-- 火漆印 -->
+        <button class="wax-seal" id="waxSeal" aria-label="开启请柬">
+          <span class="seal-ring"></span>
+          <span class="seal-text">默<em>&</em>满</span>
+          <span class="seal-hint">轻 启</span>
+        </button>
+      </div>
+      <p class="scene-tip" id="sceneTip">— 点击火漆印，开启我们的请柬 —</p>
+    </div>
+
+    <div class="scene-foot">
+      <span>谨订佳期 · 恭候光临</span>
+    </div>
+  </div>
+
+  <!-- ============ 请柬正文 ============ -->
+  <main class="paper-main" id="main">
+
+    <!-- 首页：新人 -->
+    <section class="sec sec-hero reveal">
+      <p class="kicker">Wedding Invitation · 婚礼邀请函</p>
+      <div class="hero-mono" aria-hidden="true">
+        <svg viewBox="0 0 96 96">
+          <circle cx="48" cy="48" r="44" fill="none" stroke="#c9a96e" stroke-width="1.4"/>
+          <circle cx="48" cy="48" r="39.5" fill="none" stroke="#c9a96e" stroke-width=".7" stroke-dasharray="2.5 3.5"/>
+          <text x="48" y="57" text-anchor="middle" font-size="26" fill="#b03a48" font-family="'Noto Serif SC',serif" font-weight="900">囍</text>
+        </svg>
+      </div>
+      <h2 class="couple-names">
+        <span class="cname">陈以默</span>
+        <span class="camp">&</span>
+        <span class="cname">林小满</span>
+      </h2>
+      <p class="couple-latin">Yimo &amp; Xiaoman</p>
+      <p class="hero-copy">我们决定，把余下的每一个春天、每一顿晚饭、<br>每一次说走就走，都变成「我们」的事。<br>诚恳地邀请你，来见证这一天。</p>
+      <div class="flourish" aria-hidden="true">
+        <svg viewBox="0 0 220 22">
+          <path d="M4 11 H86" stroke="#c9a96e" stroke-width="1"/>
+          <path d="M134 11 H216" stroke="#c9a96e" stroke-width="1"/>
+          <circle cx="110" cy="11" r="5.5" fill="#e8b7c1"/>
+          <circle cx="110" cy="11" r="2.6" fill="#c97e8e"/>
+          <path d="M96 11 q7 -8 12 0 q-7 8 -12 0" fill="none" stroke="#c9a96e" stroke-width="1"/>
+          <path d="M124 11 q-7 -8 -12 0 q7 8 12 0" fill="none" stroke="#c9a96e" stroke-width="1"/>
+        </svg>
+      </div>
+    </section>
+
+    <!-- 倒计时 -->
+    <section class="sec sec-count reveal">
+      <p class="kicker">Countdown · 佳期倒计时</p>
+      <h3 class="sec-title">距离那一天，还有</h3>
+      <div class="cd-grid" id="countdown" aria-live="off">
+        <div class="cd-cell"><b class="cd-num" id="cdD">000</b><span class="cd-label">天</span></div>
+        <div class="cd-sep">·</div>
+        <div class="cd-cell"><b class="cd-num" id="cdH">00</b><span class="cd-label">时</span></div>
+        <div class="cd-sep">·</div>
+        <div class="cd-cell"><b class="cd-num" id="cdM">00</b><span class="cd-label">分</span></div>
+        <div class="cd-sep">·</div>
+        <div class="cd-cell"><b class="cd-num" id="cdS">00</b><span class="cd-label">秒</span></div>
+      </div>
+      <div class="date-panel">
+        <div class="dp-row"><span class="dp-label">阳历</span><span class="dp-value">2027 年 5 月 20 日 · 星期四</span></div>
+        <div class="dp-row"><span class="dp-label">农历</span><span class="dp-value">丁未年 四月十五 · 宜嫁娶</span></div>
+        <div class="dp-row"><span class="dp-label">地点</span><span class="dp-value">杭州 · 满陇桂雨山庄 宴会厅</span></div>
+      </div>
+      <div class="agenda">
+        <h4 class="agenda-title">当日流程</h4>
+        <ul class="agenda-list">
+          <li><span class="ag-time">10:18</span><div class="ag-dot"></div><div class="ag-body"><b>迎亲 & 敬茶</b><p>以默来接小满，可能会在门口被伴娘团为难——欢迎提前到场围观。</p></div></li>
+          <li><span class="ag-time">11:28</span><div class="ag-dot"></div><div class="ag-body"><b>证婚仪式</b><p>宴会厅前草坪，我们在桂花树下交换誓言。请备好纸巾，也备好掌声。</p></div></li>
+          <li><span class="ag-time">12:08</span><div class="ag-dot"></div><div class="ag-body"><b>午宴开席</b><p>十二道杭帮菜，主厨是吃了三十年酒席也不肯收山的外公故人。</p></div></li>
+          <li><span class="ag-time">13:30</span><div class="ag-dot"></div><div class="ag-body"><b>合影 & 敬茶礼成</b><p>自由合影时间。照片墙边备了拍立得，留下一张带走一张。</p></div></li>
+          <li><span class="ag-time">15:00</span><div class="ag-dot"></div><div class="ag-body"><b>礼成送客</b><p>伴手礼在签到处领取——是小满亲手做的桂花糖。</p></div></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 我们的故事 -->
+    <section class="sec sec-story reveal">
+      <p class="kicker">Our Story · 我们的故事</p>
+      <h3 class="sec-title">从一杯冷掉的拿铁开始</h3>
+      <ul class="story-list">
+        <li class="story-item">
+          <div class="st-badge" aria-hidden="true">
+            <svg viewBox="0 0 64 64">
+              <rect x="16" y="24" width="26" height="22" rx="3" fill="#fdf6ea" stroke="#8a6a35" stroke-width="2"/>
+              <path d="M42 28 h6 a5 5 0 0 1 0 10 h-6" fill="none" stroke="#8a6a35" stroke-width="2"/>
+              <path d="M22 24 c0-4 3-4 3-8 M30 24 c0-4 3-4 3-8" stroke="#c9a96e" stroke-width="2" fill="none" stroke-linecap="round"/>
+              <ellipse cx="29" cy="30" rx="9" ry="3" fill="#7a4a35"/>
+              <path d="M25 30 q4 -3 8 0" stroke="#e8b7c1" stroke-width="1.6" fill="none"/>
+            </svg>
+          </div>
+          <div class="st-card">
+            <span class="st-date">2019 · 秋</span>
+            <h4>相识 · 咖啡店的拼桌</h4>
+            <p>满觉陇路的小店只剩一张桌子。以默把椅子让出来，小满把冷掉的拿铁让了一半。后来我们都没再喝过那么甜的拿铁。</p>
+          </div>
+        </li>
+        <li class="story-item">
+          <div class="st-badge" aria-hidden="true">
+            <svg viewBox="0 0 64 64">
+              <path d="M10 40 L22 26 M22 40 L10 26" stroke="#8a9a76" stroke-width="2" stroke-linecap="round"/>
+              <g fill="#e8b7c1">
+                <circle cx="14" cy="18" r="3.4"/><circle cx="20" cy="14" r="3.4"/><circle cx="26" cy="18" r="3.4"/>
+                <circle cx="38" cy="12" r="3"/><circle cx="44" cy="16" r="3"/><circle cx="50" cy="12" r="3.2"/>
+              </g>
+              <circle cx="14" cy="18" r="1.2" fill="#c97e8e"/><circle cx="44" cy="16" r="1.2" fill="#c97e8e"/>
+              <path d="M30 44 q6 -8 12 0" stroke="#c9a96e" stroke-width="2" fill="none" stroke-linecap="round"/>
+              <path d="M48 38 l6 -2 -2 6 z" fill="#d4899a"/>
+            </svg>
+          </div>
+          <div class="st-card">
+            <span class="st-date">2020 · 跨年夜</span>
+            <h4>表白 · 江边的一束雏菊</h4>
+            <p>钱塘江边的风很大，以默揣着一束被挤扁的雏菊，说了三遍「我喜欢你」才被听见。小满说：「其实我第一遍就听见了。」</p>
+          </div>
+        </li>
+        <li class="story-item">
+          <div class="st-badge" aria-hidden="true">
+            <svg viewBox="0 0 64 64">
+              <circle cx="32" cy="26" r="17" fill="none" stroke="#8a6a35" stroke-width="2"/>
+              <circle cx="32" cy="26" r="2.4" fill="#c9a96e"/>
+              <g stroke="#8a6a35" stroke-width="1.4">
+                <path d="M32 9 v34 M15 26 h34 M20 14 l24 24 M44 14 l-24 24"/>
+              </g>
+              <g fill="#e8b7c1">
+                <rect x="29" y="7" width="6" height="5" rx="1.4"/>
+                <rect x="29" y="40" width="6" height="5" rx="1.4"/>
+                <rect x="13" y="23" width="5" height="6" rx="1.4"/>
+                <rect x="46" y="23" width="5" height="6" rx="1.4"/>
+              </g>
+              <path d="M26 43 L20 56 M38 43 L44 56" stroke="#8a6a35" stroke-width="2.4" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="st-card">
+            <span class="st-date">2022 · 夏</span>
+            <h4>摩天轮顶端的愿望</h4>
+            <p>游乐园检修日，我们是最后一班乘客。轿厢停在最高点的那五分钟里，两个人许了同一个愿望——后来才知道，许的都是对方。</p>
+          </div>
+        </li>
+        <li class="story-item">
+          <div class="st-badge" aria-hidden="true">
+            <svg viewBox="0 0 64 64">
+              <rect x="14" y="30" width="36" height="22" rx="4" fill="#7a4a35"/>
+              <rect x="14" y="30" width="36" height="6" rx="3" fill="#5c3524"/>
+              <rect x="18" y="22" width="28" height="12" rx="4" fill="#96593f"/>
+              <circle cx="32" cy="30" r="6" fill="#fdf6ea"/>
+              <circle cx="32" cy="30" r="4.4" fill="none" stroke="#c9a96e" stroke-width="2"/>
+              <circle cx="32" cy="25.2" r="1.8" fill="#e8f0f4" stroke="#c9a96e" stroke-width=".8"/>
+              <path d="M46 12 l2 4 4 2 -4 2 -2 4 -2 -4 -4 -2 4 -2 z" fill="#c9a96e"/>
+            </svg>
+          </div>
+          <div class="st-card">
+            <span class="st-date">2024 · 秋</span>
+            <h4>求婚 · 满陇桂雨</h4>
+            <p>又回到那家咖啡店，拼桌的位置摆上了戒指。以默单膝跪地的时候，窗外正好落了一场桂花雨。小满哭着说：「你终于问了。」</p>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <!-- 照片条 -->
+    <section class="sec sec-strip reveal">
+      <p class="kicker">Moments · 时光切片</p>
+      <h3 class="sec-title">没有摄影师的日子</h3>
+      <p class="sec-sub">我们都不太会拍照，好在这些瞬间自己会发光。以下为手绘画像，真人请以婚礼当日为准。</p>
+      <div class="polaroid-row" id="polaroidRow">
+        <figure class="polaroid" style="--rot:-4deg">
+          <div class="tape tl"></div>
+          <div class="ph-art art-firstmeet">
+            <div class="pa-sky"></div><div class="pa-table"></div><div class="pa-cup c1"></div><div class="pa-cup c2"></div><div class="pa-window"></div>
+          </div>
+          <figcaption>2019 · 拼桌</figcaption>
+        </figure>
+        <figure class="polaroid" style="--rot:3deg">
+          <div class="tape tr"></div>
+          <div class="ph-art art-river">
+            <div class="pa-night"></div><div class="pa-moon"></div><div class="pa-riverline"></div><div class="pa-figure f1"></div><div class="pa-figure f2"></div>
+          </div>
+          <figcaption>2020 · 江边</figcaption>
+        </figure>
+        <figure class="polaroid" style="--rot:-2.5deg">
+          <div class="tape tl"></div>
+          <div class="ph-art art-wheel">
+            <div class="pa-dusk"></div><div class="pa-wheel"></div><div class="pa-wheel-ring"></div><div class="pa-cabin cab1"></div><div class="pa-cabin cab2"></div>
+          </div>
+          <figcaption>2022 · 摩天轮</figcaption>
+        </figure>
+        <figure class="polaroid" style="--rot:4deg">
+          <div class="tape tr"></div>
+          <div class="ph-art art-osmanthus">
+            <div class="pa-garden"></div><div class="pa-tree"></div><div class="pa-canopy"></div><div class="pa-petal-pts"></div><div class="pa-kneel"></div>
+          </div>
+          <figcaption>2024 · 桂花雨</figcaption>
+        </figure>
+        <figure class="polaroid" style="--rot:-3deg">
+          <div class="tape tl"></div>
+          <div class="ph-art art-rings">
+            <div class="pa-ivory"></div><div class="pa-ring r1"></div><div class="pa-ring r2"></div><div class="pa-spark"></div>
+          </div>
+          <figcaption>2027 · 余生</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 交通与着装 -->
+    <section class="sec sec-venue reveal">
+      <p class="kicker">Venue · 交通与着装</p>
+      <h3 class="sec-title">怎么来，穿什么</h3>
+      <div class="venue-cards">
+        <div class="v-card">
+          <div class="v-icon" aria-hidden="true">
+            <svg viewBox="0 0 40 40"><path d="M20 4 C 12 4 7 10 7 18 c0 9 13 18 13 18 s13 -9 13 -18 c0 -8 -5 -14 -13 -14z" fill="none" stroke="#b03a48" stroke-width="2"/><circle cx="20" cy="17" r="5" fill="#d4899a"/></svg>
+          </div>
+          <div class="v-body">
+            <h4>地点</h4>
+            <p>杭州 · 满陇桂雨山庄 宴会厅<br>西湖区满觉陇路 88 号</p>
+          </div>
+        </div>
+        <div class="v-card">
+          <div class="v-icon" aria-hidden="true">
+            <svg viewBox="0 0 40 40"><rect x="7" y="8" width="26" height="18" rx="4" fill="none" stroke="#8a9a76" stroke-width="2"/><path d="M7 17 h26" stroke="#8a9a76" stroke-width="2"/><circle cx="14" cy="30" r="2.6" fill="#8a9a76"/><circle cx="26" cy="30" r="2.6" fill="#8a9a76"/><path d="M11 26 l-2 4 M29 26 l2 4" stroke="#8a9a76" stroke-width="2"/></svg>
+          </div>
+          <div class="v-body">
+            <h4>公共交通</h4>
+            <p>地铁 3 号线「黄龙洞」站换乘 87 路公交至「满觉陇」站；打车定位「满陇桂雨山庄南门」。</p>
+          </div>
+        </div>
+        <div class="v-card">
+          <div class="v-icon" aria-hidden="true">
+            <svg viewBox="0 0 40 40"><rect x="8" y="10" width="24" height="20" rx="3" fill="none" stroke="#c9a96e" stroke-width="2"/><text x="20" y="26" text-anchor="middle" font-size="13" fill="#c9a96e" font-weight="700" font-family="'Cormorant Garamond',serif">P</text></svg>
+          </div>
+          <div class="v-body">
+            <h4>自驾停车</h4>
+            <p>山庄停车场免费开放，车位 120 个。满觉陇路窄，建议 10 点前到场，门口有引导员。</p>
+          </div>
+        </div>
+      </div>
+      <div class="dress-code">
+        <h4 class="dc-title">着装建议 <span>Dress Code · 春日花园</span></h4>
+        <p class="dc-desc">浅色系的春日着装最好看。为了合影效果，建议从下面的色卡里取色——请把正红色与白色蕾丝留给新娘。</p>
+        <div class="dc-chips">
+          <div class="dc-chip"><i style="background:#e8b7c1"></i>雾粉</div>
+          <div class="dc-chip"><i style="background:#d9bc82"></i>香槟金</div>
+          <div class="dc-chip"><i style="background:#a9b894"></i>鼠尾草绿</div>
+          <div class="dc-chip"><i style="background:#f0e6d2"></i>米白</div>
+          <div class="dc-chip"><i style="background:#b9c7d4"></i>雾霾蓝</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RSVP -->
+    <section class="sec sec-rsvp reveal">
+      <p class="kicker">RSVP · 敬请回执</p>
+      <h3 class="sec-title">席位有限，先回先得</h3>
+      <p class="sec-sub">请在 <b>2027 年 4 月 20 日</b> 前回复。你的回执会存在这台设备上，方便随时修改。</p>
+
+      <form class="rsvp-form" id="rsvpForm" novalidate>
+        <div class="rf-attend" role="group" aria-label="是否出席">
+          <button type="button" class="att-btn on" id="attYes" data-v="yes">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 12.5 l2.6 2.6 L16 9.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            我会到场
+          </button>
+          <button type="button" class="att-btn" id="attNo" data-v="no">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9 9 l6 6 M15 9 l-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            遗憾缺席
+          </button>
+        </div>
+
+        <div class="rf-row">
+          <div class="rf-field">
+            <label for="rName">你的姓名</label>
+            <input type="text" id="rName" placeholder="怎么称呼你？" autocomplete="name" maxlength="12">
+            <span class="rf-err" id="eName"></span>
+          </div>
+          <div class="rf-field" id="partyField">
+            <label>同行人数（含你）</label>
+            <div class="stepper">
+              <button type="button" class="st-btn" id="stMinus" aria-label="减少人数">−</button>
+              <span class="st-num" id="stNum">1</span>
+              <button type="button" class="st-btn" id="stPlus" aria-label="增加人数">＋</button>
+              <span class="st-unit">人</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="rf-field" id="dietField">
+          <label>饮食偏好（可多选）</label>
+          <div class="diet-row" id="dietRow">
+            <button type="button" class="diet-chip on" data-v="无特殊">无特殊</button>
+            <button type="button" class="diet-chip" data-v="素食">素食</button>
+            <button type="button" class="diet-chip" data-v="不吃辣">不吃辣</button>
+            <button type="button" class="diet-chip" data-v="坚果过敏">坚果过敏</button>
+            <button type="button" class="diet-chip" data-v="清真">清真</button>
+          </div>
+        </div>
+
+        <div class="rf-field">
+          <label for="rMsg">想对我们说的话 <i>（会出现在下方祝福墙）</i></label>
+          <textarea id="rMsg" rows="3" maxlength="80" placeholder="写一句祝福吧，哪怕只有四个字——"></textarea>
+          <span class="rf-err" id="eMsg"></span>
+        </div>
+
+        <button type="submit" class="rf-submit" id="rfSubmit">寄出我的回执</button>
+      </form>
+
+      <!-- 回执卡成功态 -->
+      <div class="receipt-wrap" id="receiptWrap" hidden>
+        <div class="receipt" id="receipt">
+          <div class="rc-stamp" aria-hidden="true">
+            <svg viewBox="0 0 44 50">
+              <rect x="2" y="2" width="40" height="46" fill="#fdf6ea"/>
+              <rect x="5" y="5" width="34" height="40" fill="none" stroke="#c9a96e" stroke-width="1"/>
+              <text x="22" y="33" text-anchor="middle" font-size="19" fill="#b03a48" font-family="'Noto Serif SC',serif" font-weight="900">囍</text>
+            </svg>
+          </div>
+          <div class="rc-postmark" aria-hidden="true"></div>
+          <p class="rc-head">回执 · RSVP RECEIVED</p>
+          <div class="rc-rows">
+            <div class="rc-row"><span>来宾</span><b id="rcName">—</b></div>
+            <div class="rc-row"><span>状态</span><b id="rcAttend">—</b></div>
+            <div class="rc-row" id="rcPartyRow"><span>人数</span><b id="rcParty">—</b></div>
+            <div class="rc-row" id="rcDietRow"><span>饮食</span><b id="rcDiet">—</b></div>
+            <div class="rc-row rc-msg-row" id="rcMsgRow"><span>留言</span><b id="rcMsg">—</b></div>
+          </div>
+          <div class="rc-foot">
+            <span class="rc-date" id="rcDate">—</span>
+            <span class="rc-thanks">我们收到啦，婚礼见。</span>
+          </div>
+        </div>
+        <button type="button" class="rc-edit" id="rcEdit">想改一下？重新填写</button>
+      </div>
+    </section>
+
+    <!-- 祝福墙 -->
+    <section class="sec sec-wall reveal">
+      <p class="kicker">Wishes · 祝福墙</p>
+      <h3 class="sec-title">你们的话，我们都裱起来</h3>
+      <div class="wall-grid" id="wallGrid"></div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="foot reveal">
+      <svg class="foot-mono" viewBox="0 0 120 120" aria-hidden="true">
+        <circle cx="60" cy="60" r="52" fill="none" stroke="#c9a96e" stroke-width="1.2"/>
+        <text x="60" y="70" text-anchor="middle" font-size="30" fill="#b03a48" font-family="'Noto Serif SC',serif" font-weight="900">囍</text>
+      </svg>
+      <p class="foot-names">陈以默 <em>&</em> 林小满</p>
+      <p class="foot-date">2027.05.20 · 杭州满陇桂雨山庄</p>
+      <p class="foot-note">执子之手，与子偕老。期待与你相见。</p>
+      <p class="foot-copy">本页为虚构婚礼演示模板 · 誓约请柬 Vow Invite</p>
+    </footer>
+  </main>
+
+  <div class="toast" id="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>

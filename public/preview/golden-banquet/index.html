@@ -1,0 +1,541 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>鎏金宴会中心 · 一生一次的殿堂</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="topnav" id="topnav">
+    <a class="brand" href="#">
+      <svg class="brand-mark" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+        <rect x="4" y="4" width="32" height="32" rx="4" stroke="#d4b98a" stroke-width="1.6"/>
+        <path d="M20 9c-4 4.6-8 7-8 12a8 8 0 0 0 16 0c0-5-4-7.4-8-12z" fill="#c9a96e" opacity=".92"/>
+        <path d="M20 14c-2.4 2.9-4.6 4.6-4.6 7.6a4.6 4.6 0 0 0 9.2 0c0-3-2.2-4.7-4.6-7.6z" fill="#0c1420"/>
+      </svg>
+      <span class="brand-text">鎏金宴会<small>AUREA BANQUET</small></span>
+    </a>
+    <nav class="nav-links">
+      <a href="#halls">宴会厅</a>
+      <a href="#calendar">档期</a>
+      <a href="#quote">估价</a>
+      <a href="#menus">菜单</a>
+      <a href="#faq">问答</a>
+    </nav>
+    <div class="nav-right">
+      <span class="nav-tel">婚宴专线 <b>021-6688-5210</b></span>
+      <a class="btn btn-gold btn-sm" href="#inquiry">预约看场</a>
+      <button class="nav-burger" id="navBurger" aria-label="菜单">☰</button>
+    </div>
+  </header>
+
+  <div class="mnav" id="mnav">
+    <a href="#halls">宴会厅</a>
+    <a href="#calendar">档期</a>
+    <a href="#quote">估价</a>
+    <a href="#menus">菜单</a>
+    <a href="#faq">问答</a>
+    <a class="btn btn-gold" href="#inquiry">预约看场</a>
+  </div>
+
+  <!-- ================= Hero：纯 SVG 宴会厅场景 ================= -->
+  <section class="hero" id="hero">
+    <div class="hero-scene-wrap" aria-hidden="true">
+      <svg class="hero-scene" viewBox="0 0 1200 640" preserveAspectRatio="xMidYMax slice">
+        <defs>
+          <linearGradient id="wallG" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#16233d"/>
+            <stop offset=".55" stop-color="#101c33"/>
+            <stop offset="1" stop-color="#0a1220"/>
+          </linearGradient>
+          <linearGradient id="floorG" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#3a2c18"/>
+            <stop offset="1" stop-color="#191007"/>
+          </linearGradient>
+          <linearGradient id="winG" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#f4cf7e"/>
+            <stop offset=".5" stop-color="#c98d4a"/>
+            <stop offset="1" stop-color="#5c3a20"/>
+          </linearGradient>
+          <radialGradient id="candleGlow" cx=".5" cy=".5" r=".5">
+            <stop offset="0" stop-color="#ffdf9e" stop-opacity=".9"/>
+            <stop offset="1" stop-color="#ffdf9e" stop-opacity="0"/>
+          </radialGradient>
+          <radialGradient id="chandelierGlow" cx=".5" cy=".35" r=".65">
+            <stop offset="0" stop-color="#ffdf9e" stop-opacity=".5"/>
+            <stop offset="1" stop-color="#ffdf9e" stop-opacity="0"/>
+          </radialGradient>
+          <linearGradient id="stageG" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#2b1c3e"/>
+            <stop offset="1" stop-color="#150d22"/>
+          </linearGradient>
+        </defs>
+
+        <!-- 墙面 -->
+        <rect width="1200" height="470" fill="url(#wallG)"/>
+        <!-- 地板 -->
+        <rect y="470" width="1200" height="170" fill="url(#floorG)"/>
+        <path d="M0 470h1200" stroke="#c9a96e" stroke-width="1" opacity=".35"/>
+        <g opacity=".14" stroke="#d4b98a" stroke-width="1">
+          <path d="M100 640 420 470M380 640 520 470M600 640 600 470M820 640 680 470M1100 640 780 470"/>
+        </g>
+
+        <!-- 拱形窗 ×5 -->
+        <g class="arches">
+          <g transform="translate(90,120)">
+            <path d="M0 220 V70 Q45 0 90 70 V220 Z" fill="url(#winG)" opacity=".9"/>
+            <path d="M0 220 V70 Q45 0 90 70 V220 Z" fill="none" stroke="#d4b98a" stroke-width="3"/>
+            <path d="M45 25 V220 M8 120 h74 M8 170 h74" stroke="#3d2c14" stroke-width="2.4" opacity=".85"/>
+            <circle cx="45" cy="60" r="14" fill="none" stroke="#3d2c14" stroke-width="2.2"/>
+          </g>
+          <g transform="translate(330,120)">
+            <path d="M0 220 V70 Q45 0 90 70 V220 Z" fill="url(#winG)" opacity=".9"/>
+            <path d="M0 220 V70 Q45 0 90 70 V220 Z" fill="none" stroke="#d4b98a" stroke-width="3"/>
+            <path d="M45 25 V220 M8 120 h74 M8 170 h74" stroke="#3d2c14" stroke-width="2.4" opacity=".85"/>
+            <circle cx="45" cy="60" r="14" fill="none" stroke="#3d2c14" stroke-width="2.2"/>
+          </g>
+          <g transform="translate(780,120)">
+            <path d="M0 220 V70 Q45 0 90 70 V220 Z" fill="url(#winG)" opacity=".9"/>
+            <path d="M0 220 V70 Q45 0 90 70 V220 Z" fill="none" stroke="#d4b98a" stroke-width="3"/>
+            <path d="M45 25 V220 M8 120 h74 M8 170 h74" stroke="#3d2c14" stroke-width="2.4" opacity=".85"/>
+            <circle cx="45" cy="60" r="14" fill="none" stroke="#3d2c14" stroke-width="2.2"/>
+          </g>
+          <g transform="translate(1020,120)">
+            <path d="M0 220 V70 Q45 0 90 70 V220 Z" fill="url(#winG)" opacity=".9"/>
+            <path d="M0 220 V70 Q45 0 90 70 V220 Z" fill="none" stroke="#d4b98a" stroke-width="3"/>
+            <path d="M45 25 V220 M8 120 h74 M8 170 h74" stroke="#3d2c14" stroke-width="2.4" opacity=".85"/>
+            <circle cx="45" cy="60" r="14" fill="none" stroke="#3d2c14" stroke-width="2.2"/>
+          </g>
+        </g>
+
+        <!-- 中央仪式舞台 -->
+        <g class="stage">
+          <rect x="505" y="150" width="190" height="280" rx="8" fill="url(#stageG)"/>
+          <rect x="505" y="150" width="190" height="280" rx="8" fill="none" stroke="#c9a96e" stroke-width="1.6" opacity=".8"/>
+          <!-- 太阳放射 deco -->
+          <g stroke="#d4b98a" stroke-width="1.3" opacity=".75">
+            <path d="M600 260 L600 176M600 260 L652 190M600 260 L548 190M600 260 L672 236M600 260 L528 236M600 260 L668 282M600 260 L532 282"/>
+          </g>
+          <circle cx="600" cy="260" r="30" fill="none" stroke="#d4b98a" stroke-width="1.6"/>
+          <circle cx="600" cy="260" r="5" fill="#e8cf9a"/>
+          <!-- 花拱 -->
+          <path d="M530 430 V330 Q600 268 670 330 V430" fill="none" stroke="#c9a96e" stroke-width="2.6"/>
+          <g class="arch-florals">
+            <circle cx="530" cy="330" r="9" fill="#a4455e"/><circle cx="540" cy="316" r="7" fill="#d4b98a"/><circle cx="522" cy="346" r="6" fill="#e8b6c4"/>
+            <circle cx="670" cy="330" r="9" fill="#a4455e"/><circle cx="660" cy="316" r="7" fill="#e8b6c4"/><circle cx="678" cy="346" r="6" fill="#d4b98a"/>
+            <circle cx="600" cy="292" r="8" fill="#e8b6c4"/><circle cx="583" cy="298" r="6" fill="#a4455e"/><circle cx="617" cy="298" r="6" fill="#d4b98a"/>
+          </g>
+          <rect x="495" y="430" width="210" height="10" rx="3" fill="#3d2c14"/>
+          <rect x="495" y="430" width="210" height="10" rx="3" fill="none" stroke="#c9a96e" stroke-width="1" opacity=".7"/>
+        </g>
+
+        <!-- 吊灯（带微光闪烁） -->
+        <g class="chandelier">
+          <ellipse class="ch-glow" cx="600" cy="95" rx="210" ry="105" fill="url(#chandelierGlow)"/>
+          <path d="M600 0 V34" stroke="#d4b98a" stroke-width="2.4"/>
+          <path d="M520 120 Q600 158 680 120" fill="none" stroke="#c9a96e" stroke-width="2.6"/>
+          <path d="M548 92 Q600 118 652 92" fill="none" stroke="#c9a96e" stroke-width="2.2"/>
+          <circle cx="600" cy="40" r="7" fill="#d4b98a"/>
+          <g class="ch-candles">
+            <g class="flame f1"><rect x="517" y="112" width="6" height="14" rx="2" fill="#e8cf9a"/><circle cx="520" cy="106" r="4.6" fill="#ffdf9e"/></g>
+            <g class="flame f2"><rect x="597" y="140" width="6" height="14" rx="2" fill="#e8cf9a"/><circle cx="600" cy="134" r="4.6" fill="#ffdf9e"/></g>
+            <g class="flame f3"><rect x="677" y="112" width="6" height="14" rx="2" fill="#e8cf9a"/><circle cx="680" cy="106" r="4.6" fill="#ffdf9e"/></g>
+            <g class="flame f4"><rect x="545" y="84" width="6" height="12" rx="2" fill="#e8cf9a"/><circle cx="548" cy="79" r="4" fill="#ffdf9e"/></g>
+            <g class="flame f5"><rect x="649" y="84" width="6" height="12" rx="2" fill="#e8cf9a"/><circle cx="652" cy="79" r="4" fill="#ffdf9e"/></g>
+          </g>
+          <!-- 水晶坠 -->
+          <g fill="#ffe9c0" opacity=".9">
+            <circle class="spark s1" cx="540" cy="134" r="2.6"/>
+            <circle class="spark s2" cx="570" cy="146" r="2.6"/>
+            <circle class="spark s3" cx="630" cy="146" r="2.6"/>
+            <circle class="spark s1" cx="660" cy="134" r="2.6"/>
+            <circle class="spark s2" cx="600" cy="112" r="2.2"/>
+          </g>
+        </g>
+        <!-- 两侧小吊灯 -->
+        <g class="chandelier side" opacity=".85" transform="translate(210,20) scale(.55)">
+          <path d="M600 0 V34" stroke="#d4b98a" stroke-width="2.4"/>
+          <path d="M520 120 Q600 158 680 120" fill="none" stroke="#c9a96e" stroke-width="2.6"/>
+          <g class="flame f3"><circle cx="520" cy="106" r="5" fill="#ffdf9e"/><circle cx="600" cy="134" r="5" fill="#ffdf9e"/><circle cx="680" cy="106" r="5" fill="#ffdf9e"/></g>
+        </g>
+        <g class="chandelier side" opacity=".85" transform="translate(560,20) scale(.55)">
+          <path d="M600 0 V34" stroke="#d4b98a" stroke-width="2.4"/>
+          <path d="M520 120 Q600 158 680 120" fill="none" stroke="#c9a96e" stroke-width="2.6"/>
+          <g class="flame f1"><circle cx="520" cy="106" r="5" fill="#ffdf9e"/><circle cx="600" cy="134" r="5" fill="#ffdf9e"/><circle cx="680" cy="106" r="5" fill="#ffdf9e"/></g>
+        </g>
+
+        <!-- 宴会圆桌 ×3（含烛台光晕） -->
+        <g class="tables">
+          <g transform="translate(215,470)">
+            <ellipse cx="0" cy="78" rx="118" ry="22" fill="#000" opacity=".4"/>
+            <path d="M-95 0 Q-95 74 0 74 Q95 74 95 0 Z" fill="#7a1f2e"/>
+            <path d="M-95 0 Q-95 74 0 74 Q95 74 95 0 Z" fill="none" stroke="#d4b98a" stroke-width="1" opacity=".4"/>
+            <ellipse cx="0" cy="0" rx="95" ry="24" fill="#f3ead2"/>
+            <ellipse cx="0" cy="0" rx="95" ry="24" fill="none" stroke="#c9a96e" stroke-width="1.6"/>
+            <ellipse cx="0" cy="-2" rx="30" ry="8" fill="url(#candleGlow)"/>
+            <rect x="-2.4" y="-30" width="4.8" height="26" fill="#d4b98a"/>
+            <circle class="flame f4" cx="0" cy="-35" r="4.6" fill="#ffdf9e"/>
+            <circle cx="-30" cy="-4" r="4" fill="#a4455e"/><circle cx="30" cy="-4" r="4" fill="#a4455e"/><circle cx="0" cy="6" r="4" fill="#e8b6c4"/>
+          </g>
+          <g transform="translate(985,470)">
+            <ellipse cx="0" cy="78" rx="118" ry="22" fill="#000" opacity=".4"/>
+            <path d="M-95 0 Q-95 74 0 74 Q95 74 95 0 Z" fill="#7a1f2e"/>
+            <ellipse cx="0" cy="0" rx="95" ry="24" fill="#f3ead2"/>
+            <ellipse cx="0" cy="0" rx="95" ry="24" fill="none" stroke="#c9a96e" stroke-width="1.6"/>
+            <ellipse cx="0" cy="-2" rx="30" ry="8" fill="url(#candleGlow)"/>
+            <rect x="-2.4" y="-30" width="4.8" height="26" fill="#d4b98a"/>
+            <circle class="flame f2" cx="0" cy="-35" r="4.6" fill="#ffdf9e"/>
+            <circle cx="-30" cy="-4" r="4" fill="#a4455e"/><circle cx="30" cy="-4" r="4" fill="#a4455e"/><circle cx="0" cy="6" r="4" fill="#e8b6c4"/>
+          </g>
+          <g transform="translate(600,545) scale(1.15)">
+            <ellipse cx="0" cy="78" rx="118" ry="22" fill="#000" opacity=".42"/>
+            <path d="M-95 0 Q-95 74 0 74 Q95 74 95 0 Z" fill="#8a2436"/>
+            <ellipse cx="0" cy="0" rx="95" ry="24" fill="#f7efdc"/>
+            <ellipse cx="0" cy="0" rx="95" ry="24" fill="none" stroke="#c9a96e" stroke-width="1.6"/>
+            <ellipse cx="0" cy="-2" rx="30" ry="8" fill="url(#candleGlow)"/>
+            <rect x="-2.4" y="-30" width="4.8" height="26" fill="#d4b98a"/>
+            <circle class="flame f5" cx="0" cy="-35" r="4.6" fill="#ffdf9e"/>
+            <circle cx="-30" cy="-4" r="4" fill="#a4455e"/><circle cx="30" cy="-4" r="4" fill="#a4455e"/><circle cx="0" cy="6" r="4" fill="#e8b6c4"/>
+          </g>
+        </g>
+
+        <!-- 顶部装饰线条 -->
+        <path d="M0 8 H1200" stroke="#c9a96e" stroke-width="1" opacity=".5"/>
+      </svg>
+      <div class="hero-scrim"></div>
+    </div>
+
+    <div class="hero-inner">
+      <p class="hero-kicker reveal">沪上十年 · 一站式婚礼艺术中心</p>
+      <h1 class="reveal">把一生一次，<br>安放在<em>配得上它</em>的殿堂</h1>
+      <p class="hero-sub reveal">四大主题宴会厅 · 米其林星厨团队 · 专属婚礼管家全程陪同。自 2016 年起，我们承办了 1,286 场婚礼，零失误是我们唯一的及格线。</p>
+      <div class="hero-cta reveal">
+        <a class="btn btn-gold btn-lg" href="#quote">立即估价</a>
+        <a class="btn btn-ghost btn-lg" href="#halls">参观宴会厅</a>
+      </div>
+      <div class="hero-trust reveal">
+        <div class="ht"><b><span class="count" data-to="1286">0</span></b><span>场婚礼零失误</span></div>
+        <div class="ht"><b><span class="count" data-to="4">0</span></b><span>大主题宴会厅</span></div>
+        <div class="ht"><b><span class="count" data-to="98.6" data-suffix="%">0</span></b><span>新人满意度</span></div>
+        <div class="ht"><b><span class="count" data-to="10" data-suffix=" 年">0</span></b><span>深耕沪上</span></div>
+      </div>
+    </div>
+    <div class="hero-bottomline"></div>
+  </section>
+
+  <!-- ================= 四大宴会厅 ================= -->
+  <section class="section section-light" id="halls">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="kicker">Four Signature Halls</p>
+        <h2>四大宴会厅，四种截然不同的仪式感</h2>
+        <p class="section-sub">每一张场景图都是纯代码绘制的示意插画。切换标签，找到属于你婚礼的那一束光。</p>
+      </div>
+      <div class="hall-tabs reveal" id="hallTabs" role="tablist">
+        <button class="hall-tab active" data-hall="crystal" role="tab">水晶厅</button>
+        <button class="hall-tab" data-hall="lawn" role="tab">草坪花园</button>
+        <button class="hall-tab" data-hall="chapel" role="tab">礼堂仪式厅</button>
+        <button class="hall-tab" data-hall="chinese" role="tab">锦绣中式厅</button>
+      </div>
+      <div class="hall-detail reveal" id="hallDetail">
+        <div class="hall-visual" id="hallVisual"></div>
+        <div class="hall-info">
+          <h3 id="hallName">水晶厅</h3>
+          <p class="hall-tagline" id="hallTagline"></p>
+          <ul class="hall-specs" id="hallSpecs"></ul>
+          <div class="hall-price-row">
+            <div class="hp"><span>餐标起价</span><b id="hallPrice"></b></div>
+            <div class="hp"><span>容纳桌数</span><b id="hallCap"></b></div>
+            <div class="hp"><span>层高 / 面积</span><b id="hallDim"></b></div>
+          </div>
+          <p class="hall-desc" id="hallDesc"></p>
+          <div class="hall-actions">
+            <a class="btn btn-gold" href="#quote" id="hallQuoteBtn">用这个厅估价</a>
+            <a class="btn btn-outline-dark" href="#inquiry">预约实地看场</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 档期日历 ================= -->
+  <section class="section section-dark" id="calendar">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="kicker">Availability</p>
+        <h2>婚宴档期日历</h2>
+        <p class="section-sub">以下档期为实时模拟演示。点击金色「可订」日期，会自动带入下方估价器与咨询表单。</p>
+      </div>
+      <div class="cal-wrap reveal">
+        <div class="cal-panel">
+          <div class="cal-head">
+            <button class="cal-nav" id="calPrev" aria-label="上个月">‹</button>
+            <h3 id="calTitle">2026 年 12 月</h3>
+            <button class="cal-nav" id="calNext" aria-label="下个月">›</button>
+          </div>
+          <div class="cal-weeks">
+            <span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span class="we">六</span><span class="we">日</span>
+          </div>
+          <div class="cal-grid" id="calGrid"></div>
+          <div class="cal-legend">
+            <span><i class="dot dot-open"></i>可订</span>
+            <span><i class="dot dot-tight"></i>档期紧张</span>
+            <span><i class="dot dot-full"></i>已满</span>
+            <span class="cal-we-note">周末及法定节假日餐标上浮 5%</span>
+          </div>
+        </div>
+        <div class="cal-side">
+          <div class="cal-selected" id="calSelected">
+            <span class="cs-label">当前选择</span>
+            <b id="calSelText">尚未选择日期</b>
+            <p id="calSelHint">周末与黄道吉日通常提前 8-12 个月订满，建议尽早锁定。</p>
+          </div>
+          <ul class="cal-tips">
+            <li>订金为宴席总价的 30%，锁定档期即保留 72 小时免费考虑期</li>
+            <li>婚礼前 30 天可免费调整 ±2 桌</li>
+            <li>满 30 桌赠送当晚江景婚房一间</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 估价器 ================= -->
+  <section class="section section-light" id="quote">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="kicker">Instant Estimate</p>
+        <h2>婚宴估价器</h2>
+        <p class="section-sub">拖动桌数、选择餐标与增值服务，右侧实时生成明细账单。所有价格为演示价，最终以到店洽谈为准。</p>
+      </div>
+      <div class="quote-wrap reveal">
+        <div class="quote-inputs">
+          <div class="q-field">
+            <label>婚宴日期</label>
+            <div class="q-date-display" id="qDateText">未选择 — 请先在上方日历点选日期</div>
+          </div>
+          <div class="q-field">
+            <label>宴会厅</label>
+            <div class="hall-pick" id="qHallPick">
+              <button class="hp-btn active" data-hall="crystal">水晶厅</button>
+              <button class="hp-btn" data-hall="lawn">草坪花园</button>
+              <button class="hp-btn" data-hall="chapel">礼堂仪式厅</button>
+              <button class="hp-btn" data-hall="chinese">锦绣中式厅</button>
+            </div>
+          </div>
+          <div class="q-field">
+            <label>宴席桌数 <b id="qTablesLabel">18 桌 · 约 180 位宾客</b></label>
+            <input type="range" id="qTables" min="8" max="58" step="1" value="18">
+            <div class="q-scale"><span>8 桌</span><span>每桌 10 位</span><span>58 桌</span></div>
+          </div>
+          <div class="q-field">
+            <label>餐标套餐</label>
+            <div class="tier-cards" id="tierCards">
+              <button class="tier-card active" data-tier="0">
+                <b>鎏金宴</b><span class="tier-price">¥3,299<i>/桌</i></span>
+                <span class="tier-note">经典本帮风味 · 十人席</span>
+              </button>
+              <button class="tier-card" data-tier="1">
+                <b>御品宴</b><span class="tier-price">¥4,599<i>/桌</i></span>
+                <span class="tier-note">粤沪融合 · 鲍参位上</span>
+              </button>
+              <button class="tier-card" data-tier="2">
+                <b>至尊宴</b><span class="tier-price">¥6,599<i>/桌</i></span>
+                <span class="tier-note">星厨定制 · 龙虾帝王蟹</span>
+              </button>
+            </div>
+          </div>
+          <div class="q-field">
+            <label>增值服务</label>
+            <div class="extras" id="extras">
+              <label class="extra"><input type="checkbox" data-key="decor"><span class="ex-box"></span><span class="ex-text">主题婚庆布置<b>+¥18,800</b></span></label>
+              <label class="extra"><input type="checkbox" data-key="lightshow"><span class="ex-box"></span><span class="ex-text">沉浸式灯光秀<b>+¥12,000</b></span></label>
+              <label class="extra"><input type="checkbox" data-key="drinks"><span class="ex-box"></span><span class="ex-text">酒水畅饮（红酒/啤酒/软饮）<b>+¥388/桌</b></span></label>
+              <label class="extra"><input type="checkbox" data-key="suite"><span class="ex-box"></span><span class="ex-text">江景婚房一晚（含双早）<b>+¥2,999</b></span></label>
+            </div>
+          </div>
+        </div>
+        <div class="quote-result" id="quoteResult">
+          <div class="qr-head">
+            <span>预估总价</span>
+            <b class="qr-total" id="qTotal">¥0</b>
+            <span class="qr-per" id="qPerTable">每桌 ¥0 · 每位 ¥0</span>
+          </div>
+          <ul class="qr-lines" id="qLines"></ul>
+          <p class="qr-note">满 30 桌赠送江景婚房一晚，已自动抵扣。账单含 6% 服务费。此估价仅供参考演示。</p>
+          <a class="btn btn-gold btn-lg qr-cta" href="#inquiry" id="qrBook">按此方案咨询</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 菜单套餐 + 婚礼实拍 ================= -->
+  <section class="section section-dark" id="menus">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="kicker">Menus &amp; Moments</p>
+        <h2>三档菜单，道道有名堂</h2>
+        <p class="section-sub">行政总厨沈师傅，前米其林一星中餐厅主理人。每季根据时令微调菜单，婚宴前 45 天提供免费试菜。</p>
+      </div>
+      <div class="menu-tabs reveal" id="menuTabs">
+        <button class="menu-tab active" data-tier="0">鎏金宴 ¥3,299</button>
+        <button class="menu-tab" data-tier="1">御品宴 ¥4,599</button>
+        <button class="menu-tab" data-tier="2">至尊宴 ¥6,599</button>
+      </div>
+      <div class="menu-panel reveal" id="menuPanel"></div>
+
+      <div class="stories reveal">
+        <div class="stories-head">
+          <h3>最近的婚礼现场</h3>
+          <div class="stories-nav">
+            <button id="storyPrev" aria-label="上一场">‹</button>
+            <button id="storyNext" aria-label="下一场">›</button>
+          </div>
+        </div>
+        <div class="story-viewport">
+          <div class="story-track" id="storyTrack"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FAQ ================= -->
+  <section class="section section-light" id="faq">
+    <div class="container narrow">
+      <div class="section-head reveal">
+        <p class="kicker">Questions</p>
+        <h2>新人最常问的六件事</h2>
+      </div>
+      <div class="faq-list reveal" id="faqList">
+        <div class="faq-item">
+          <button class="faq-q">订金要付多少？万一婚期有变能退吗？<span class="faq-icon"></span></button>
+          <div class="faq-a"><p>订金为宴席总价的 30%，支付后我们为您保留 72 小时免费考虑期，期间可无条件全额退款。考虑期后如需改期，婚期前 90 天以上可免费改期一次；前 30-90 天改期收取 10% 手续费；前 30 天内原则上不可退改，但可转让名额或转为酒店餐饮储值。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">桌数还没确定，可以先订档吗？<span class="faq-icon"></span></button>
+          <div class="faq-a"><p>可以，这也是大多数新人的做法。签约时按预估桌数签订合同，婚礼前 30 天可免费调整 ±2 桌，前 15 天可再微调 ±1 桌。若最终桌数比签约桌数少超过 3 桌，差额部分按 60% 收取场地占用费；多出的桌数我们有 3 桌机动备席，几乎不会坐不下。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">可以自带婚庆公司进场布置吗？<span class="faq-icon"></span></button>
+          <div class="faq-a"><p>可以。我们有自己的驻场宴会设计团队，但也完全欢迎外部婚庆进场，不收取任何「进场费」——这一点欢迎写进合同。外部团队需提前 14 天提交施工方案与用电负荷表，布置进场时间为婚礼前一日 14:00 后，撤场需在当晚 23:30 前完成。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">婚宴菜品可以提前试吃吗？<span class="faq-icon"></span></button>
+          <div class="faq-a"><p>每对签约新人可在婚礼前 45 天预约一次免费双人试菜（价值 ¥888），试菜菜单即为您当日的婚宴菜单。若有长辈忌口、清真或素食需求，可提前告知，星厨团队会为指定宾客单独备餐，不额外收费。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">停车和住宿方便吗？外地宾客怎么安排？<span class="faq-icon"></span></button>
+          <div class="faq-a"><p>酒店地下三层共 420 个车位，婚宴当天宾客免费停车 6 小时。酒店本身是五星级客房配置，签约婚宴可享协议房价（约为门市价 6.5 折），满 30 桌赠送当晚江景婚房一间含双早。距离地铁 14 号线「云锦路」站步行 6 分钟。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">草坪婚礼下雨怎么办？<span class="faq-icon"></span></button>
+          <div class="faq-a"><p>草坪花园每场都会同步预留水晶厅作为室内备份方案，婚礼前 48 小时由您与婚礼管家共同根据天气预报做最终决定，切换场地不收取任何费用。十年间我们执行过 217 场草坪婚礼，其中 31 场启用雨备，没有一场因此留遗憾。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 咨询表单 ================= -->
+  <section class="section section-dark inquiry-section" id="inquiry">
+    <div class="container narrow">
+      <div class="inquiry-panel reveal">
+        <p class="kicker">Book a Visit</p>
+        <h2>预约看场 / 索取报价</h2>
+        <p class="inquiry-sub">留下您的信息，婚礼管家将在 30 分钟内（工作时间 9:00-21:00）回电确认看场时间，并为您保留 72 小时意向档期。</p>
+        <form id="bkForm" novalidate>
+          <div class="bf-row">
+            <div class="bf-field">
+              <label for="fName">您的称呼</label>
+              <input type="text" id="fName" placeholder="如：陈女士 / 陈先生与陈小姐" autocomplete="name">
+              <span class="bf-err" id="eName"></span>
+            </div>
+            <div class="bf-field">
+              <label for="fPhone">手机号码</label>
+              <input type="tel" id="fPhone" placeholder="用于管家回电确认" autocomplete="tel">
+              <span class="bf-err" id="ePhone"></span>
+            </div>
+          </div>
+          <div class="bf-row">
+            <div class="bf-field">
+              <label for="fDate">意向婚期</label>
+              <input type="date" id="fDate">
+              <span class="bf-err" id="eDate"></span>
+            </div>
+            <div class="bf-field">
+              <label for="fHall">意向宴会厅</label>
+              <select id="fHall">
+                <option value="">还没想好，想都看看</option>
+                <option value="crystal">水晶厅</option>
+                <option value="lawn">草坪花园</option>
+                <option value="chapel">礼堂仪式厅</option>
+                <option value="chinese">锦绣中式厅</option>
+              </select>
+            </div>
+          </div>
+          <div class="bf-row">
+            <div class="bf-field">
+              <label for="fTables">预估桌数 <i>（选填）</i></label>
+              <input type="number" id="fTables" min="1" max="80" placeholder="如 20">
+              <span class="bf-err" id="eTables"></span>
+            </div>
+            <div class="bf-field">
+              <label for="fContact">方便回电时段</label>
+              <select id="fContact">
+                <option value="any">工作时间均可</option>
+                <option value="noon">午间 12:00-14:00</option>
+                <option value="evening">晚间 18:00-21:00</option>
+                <option value="weekend">周末</option>
+              </select>
+            </div>
+          </div>
+          <div class="bf-field">
+            <label for="fMsg">想对管家说的话 <i>（选填）</i></label>
+            <textarea id="fMsg" rows="3" placeholder="如：想要草坪仪式 + 室内晚宴的组合，家里有两位老人行动不便…"></textarea>
+          </div>
+          <button type="submit" class="btn btn-gold btn-lg bf-submit">提交预约</button>
+          <p class="bf-success" id="bkSuccess" hidden></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= Footer ================= -->
+  <footer class="footer">
+    <div class="container foot-grid">
+      <div class="foot-brand">
+        <a class="brand light" href="#">
+          <svg class="brand-mark" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+            <rect x="4" y="4" width="32" height="32" rx="4" stroke="#d4b98a" stroke-width="1.6"/>
+            <path d="M20 9c-4 4.6-8 7-8 12a8 8 0 0 0 16 0c0-5-4-7.4-8-12z" fill="#c9a96e" opacity=".92"/>
+          </svg>
+          <span class="brand-text">鎏金宴会<small>AUREA BANQUET</small></span>
+        </a>
+        <p>上海市徐汇区云锦路 688 号 · 地铁 14 号线云锦路站 3 号口步行 6 分钟。本页面为虚构品牌演示模板，所有价格与档期均为示例，不构成任何商业承诺。</p>
+      </div>
+      <div class="foot-col">
+        <h4>宴会厅</h4>
+        <a href="#halls">水晶厅</a><a href="#halls">草坪花园</a><a href="#halls">礼堂仪式厅</a><a href="#halls">锦绣中式厅</a>
+      </div>
+      <div class="foot-col">
+        <h4>服务</h4>
+        <a href="#quote">在线估价</a><a href="#menus">菜单套餐</a><a href="#calendar">查询档期</a><a href="#faq">常见问题</a>
+      </div>
+      <div class="foot-col">
+        <h4>联系</h4>
+        <p class="foot-addr">婚宴专线 021-6688-5210<br>微信客服 AUREA-688<br>每日 9:00 - 21:00</p>
+      </div>
+    </div>
+    <div class="foot-copy">© 2026 鎏金宴会中心 · 虚构品牌 Demo 模板</div>
+  </footer>
+
+  <button class="to-top" id="toTop" aria-label="回到顶部">↑</button>
+  <div class="toast" id="toast"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

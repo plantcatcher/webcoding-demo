@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>礼成 · 备婚清单：进度、预算、宾客一站式</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&family=Quicksand:wght@500;600;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="topnav" id="topnav">
+    <a class="brand" href="#top">
+      <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+        <circle cx="15.5" cy="20" r="9.5" fill="none" stroke="#c98a8e" stroke-width="3.4"/>
+        <circle cx="24.5" cy="20" r="9.5" fill="none" stroke="#7d9b76" stroke-width="3.4"/>
+        <circle cx="20" cy="11" r="2.6" fill="#c9a05a"/>
+        <path d="M20 15.5 q-2.4 -3.4 -5 -1.6 q2 2.6 5 1.6 q-2.4 -3.4 -5 -1.6 Z" fill="#c9a05a" opacity=".0"/>
+        <path d="M20 16.2 l-2.6 -2.2 q-1.1 2 .8 3 z" fill="#e2b13f"/>
+        <path d="M20 16.2 l2.6 -2.2 q1.1 2 -.8 3 z" fill="#e2b13f"/>
+      </svg>
+      礼成<span>LiCheng</span>
+    </a>
+    <nav class="nav-links">
+      <a href="#timeline" data-spy="timeline">时间线</a>
+      <a href="#budget" data-spy="budget">预算</a>
+      <a href="#guests" data-spy="guests">宾客</a>
+      <a href="#tips" data-spy="tips">小贴士</a>
+    </nav>
+    <div class="nav-right">
+      <button class="btn btn-rose btn-sm" id="navExport">导出小结</button>
+      <button class="nav-burger" id="navBurger" aria-label="菜单">☰</button>
+    </div>
+  </header>
+
+  <div class="mnav" id="mnav">
+    <a href="#timeline">时间线</a>
+    <a href="#budget">预算</a>
+    <a href="#guests">宾客</a>
+    <a href="#tips">小贴士</a>
+    <button class="btn btn-rose" id="mnavExport">导出小结</button>
+  </div>
+
+  <main id="top">
+
+    <!-- ================= Hero ================= -->
+    <section class="hero">
+      <div class="petals" aria-hidden="true">
+        <span class="petal p1"></span><span class="petal p2"></span><span class="petal p3"></span>
+        <span class="petal p4"></span><span class="petal p5"></span><span class="petal p6"></span>
+      </div>
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <p class="hero-kicker"><span class="pulse-dot"></span>备婚进度 · 预算 · 宾客 一站式</p>
+          <h1>把婚礼装进<br><em>一张清单</em>里</h1>
+          <p class="hero-sub">订酒店、试妆、发请柬、算桌数……备婚的一百件小事，「礼成」帮你按倒计时排好。预算花到哪了、宾客谁来谁不来，一屏看清。数据只存在你自己的浏览器里。</p>
+          <div class="hero-cta">
+            <a class="btn btn-rose btn-lg" href="#timeline">开始备婚</a>
+            <button class="btn btn-ghost btn-lg" id="heroSample">载入示例婚礼</button>
+          </div>
+          <div class="hero-trust">
+            <div class="ht"><b class="num-font"><span class="count" data-to="31">0</span> 项</b><span>预置备婚任务</span></div>
+            <div class="ht"><b class="num-font"><span class="count" data-to="8">0</span> 类</b><span>预算科目覆盖</span></div>
+            <div class="ht"><b class="num-font"><span class="count" data-to="0">0</span> 注册</b><span>打开就能用</span></div>
+          </div>
+        </div>
+
+        <!-- 倒计时环 -->
+        <div class="hero-visual">
+          <div class="ring-card reveal in">
+            <svg class="rings-deco" viewBox="0 0 300 300" aria-hidden="true">
+              <circle cx="150" cy="150" r="118" fill="none" stroke="rgba(201,160,90,.35)" stroke-width="1.4" stroke-dasharray="2 7"/>
+              <circle cx="150" cy="150" r="132" fill="none" stroke="rgba(201,138,142,.3)" stroke-width="1.2" stroke-dasharray="1 9"/>
+            </svg>
+            <div class="count-ring-wrap">
+              <svg class="count-ring" viewBox="0 0 200 200" aria-hidden="true">
+                <circle cx="100" cy="100" r="84" fill="none" stroke="rgba(64,48,63,.08)" stroke-width="13"/>
+                <circle id="ringProgress" cx="100" cy="100" r="84" fill="none" stroke="url(#ringGrad)" stroke-width="13" stroke-linecap="round" stroke-dasharray="527.8" stroke-dashoffset="527.8" transform="rotate(-90 100 100)"/>
+                <defs>
+                  <linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stop-color="#e07a82"/>
+                    <stop offset=".6" stop-color="#c95f6e"/>
+                    <stop offset="1" stop-color="#c9a05a"/>
+                  </linearGradient>
+                </defs>
+              </svg>
+              <div class="ring-center">
+                <span class="ring-label">距离婚礼还有</span>
+                <b class="num-font" id="daysLeft">--</b>
+                <span class="ring-unit">天</span>
+                <span class="ring-sub" id="ringSub">设置婚期开始倒数</span>
+              </div>
+            </div>
+            <div class="date-row">
+              <label class="date-field">
+                <span>婚期</span>
+                <input type="date" id="weddingDate">
+              </label>
+              <div class="prep-stats">
+                <span class="ps-item">已过 <b class="num-font" id="daysPassed">--</b> 天</span>
+                <span class="ps-divider"></span>
+                <span class="ps-item">总筹备 <b class="num-font" id="daysTotal">--</b> 天</span>
+              </div>
+            </div>
+            <div class="sticker st1">礼成在即</div>
+            <div class="sticker st2">we said yes ♥</div>
+          </div>
+        </div>
+      </div>
+      <svg class="hero-wave" viewBox="0 0 1440 64" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 32 Q180 64 360 40 T720 36 T1080 44 T1440 28 V64 H0 Z" fill="#fffdf9"/>
+      </svg>
+    </section>
+
+    <!-- ================= 总进度 + 时间线 ================= -->
+    <section class="section" id="timeline">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="kicker">TIMELINE</p>
+          <h2>备婚时间线 <span class="hand-accent">一件一件来，不慌</span></h2>
+          <p class="section-sub">按倒计时阶段分组的备婚清单。勾选即完成，可改可删，每个阶段都能加你们自己的任务——比如「给狗狗订婚礼当天的寄养」。</p>
+        </div>
+
+        <!-- 总进度条 -->
+        <div class="overall-card reveal">
+          <div class="overall-left">
+            <div class="overall-num"><b class="num-font" id="overallPct">0%</b><span>总进度</span></div>
+            <div class="overall-bar"><div class="overall-fill" id="overallFill"></div></div>
+            <p class="overall-note" id="overallNote">已完成 0 / 0 项任务</p>
+          </div>
+          <div class="overall-actions">
+            <button class="btn btn-sage btn-sm" id="loadSampleBtn">💐 载入示例</button>
+            <button class="btn btn-ghost btn-sm" id="copySummaryBtn">📋 复制备婚小结</button>
+            <button class="link-btn danger" id="resetAllBtn">清空重置</button>
+          </div>
+        </div>
+
+        <div class="phase-grid" id="phaseGrid"></div>
+      </div>
+    </section>
+
+    <!-- ================= 预算分配器 ================= -->
+    <section class="section section-cream" id="budget">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="kicker">BUDGET</p>
+          <h2>预算分配器 <span class="hand-accent">钱花在哪，心里有数</span></h2>
+          <p class="section-sub">先定总预算，再分到八个科目。「预算」是你打算花的，「已花」是实际付出去的——哪个科目超了，一眼就是红色警报。</p>
+        </div>
+
+        <div class="budget-total-card reveal">
+          <div class="bt-field">
+            <label for="totalBudgetInput">婚礼总预算（元）</label>
+            <input type="text" id="totalBudgetInput" inputmode="numeric" placeholder="如 200000" autocomplete="off">
+          </div>
+          <div class="bt-quick">
+            <span>常见档位：</span>
+            <button class="chip" data-budget="100000">10 万</button>
+            <button class="chip" data-budget="150000">15 万</button>
+            <button class="chip" data-budget="200000">20 万</button>
+            <button class="chip" data-budget="300000">30 万</button>
+          </div>
+          <div class="bt-remainder" id="remainderBox">
+            <span class="bt-rem-label" id="remainderLabel">未分配</span>
+            <b class="num-font" id="remainderVal">¥0</b>
+            <span class="bt-rem-hint" id="remainderHint"></span>
+          </div>
+        </div>
+
+        <div class="budget-grid">
+          <div class="budget-cats reveal" id="budgetCats"></div>
+          <div class="budget-side">
+            <div class="donut-card reveal">
+              <h3>预算分配占比</h3>
+              <div class="donut-wrap">
+                <svg viewBox="0 0 130 130" class="donut" id="budgetDonut" aria-hidden="true"></svg>
+                <div class="donut-center">
+                  <b class="num-font" id="donutAlloc">¥0</b>
+                  <span>已分配预算</span>
+                </div>
+              </div>
+              <ul class="donut-legend" id="budgetLegend"></ul>
+            </div>
+            <div class="spend-card reveal">
+              <h3>实际支出</h3>
+              <div class="spend-row"><span>已花合计</span><b class="num-font" id="spendTotal">¥0</b></div>
+              <div class="spend-row"><span>占已分配预算</span><b class="num-font" id="spendPct">--%</b></div>
+              <div class="spend-bar"><div class="spend-fill" id="spendFill"></div></div>
+              <p class="spend-note" id="spendNote">录入「已花」后这里会显示执行进度</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 宾客名单 ================= -->
+    <section class="section" id="guests">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="kicker">GUEST LIST</p>
+          <h2>宾客名单 <span class="hand-accent">谁来谁不来，桌数早知道</span></h2>
+          <p class="section-sub">按 10 人一桌估算桌数。桌数按「出席 + 待确认」保守计算——宁可多备一桌，别让舅舅站着吃。</p>
+        </div>
+
+        <div class="guest-stats reveal" id="guestStats">
+          <div class="gs-tile"><span class="gs-emoji">💌</span><b class="num-font" id="gsTotal">0</b><span>发出邀请</span></div>
+          <div class="gs-tile ok"><span class="gs-emoji">🎉</span><b class="num-font" id="gsYes">0</b><span>确认出席</span></div>
+          <div class="gs-tile wait"><span class="gs-emoji">⏳</span><b class="num-font" id="gsPending">0</b><span>待确认</span></div>
+          <div class="gs-tile no"><span class="gs-emoji">🙏</span><b class="num-font" id="gsNo">0</b><span>无法出席</span></div>
+          <div class="gs-tile tables"><span class="gs-emoji">🍽️</span><b class="num-font" id="gsTables">0</b><span>预计桌数（10 人/桌）</span></div>
+        </div>
+
+        <div class="guest-grid">
+          <form class="guest-form reveal" id="guestForm" novalidate>
+            <h3 id="guestFormTitle">添加宾客</h3>
+            <div class="ef-field">
+              <label for="gName">姓名 / 称呼</label>
+              <input type="text" id="gName" maxlength="12" placeholder="如：大舅一家" autocomplete="off">
+            </div>
+            <div class="ef-row">
+              <div class="ef-field ef-grow">
+                <label for="gSide">关系方</label>
+                <select id="gSide">
+                  <option value="hers">女方亲友</option>
+                  <option value="his">男方亲友</option>
+                  <option value="both">共同朋友</option>
+                </select>
+              </div>
+              <div class="ef-field ef-table">
+                <label for="gTable">桌号</label>
+                <input type="text" id="gTable" inputmode="numeric" placeholder="待定" autocomplete="off">
+              </div>
+            </div>
+            <div class="ef-field">
+              <label>RSVP 状态</label>
+              <div class="rsvp-toggle" id="rsvpToggle">
+                <button type="button" class="rsvp-btn on" data-rsvp="pending">待确认</button>
+                <button type="button" class="rsvp-btn" data-rsvp="yes">出席</button>
+                <button type="button" class="rsvp-btn" data-rsvp="no">缺席</button>
+              </div>
+            </div>
+            <div class="ef-actions">
+              <button type="submit" class="btn btn-rose btn-lg ef-submit" id="guestSubmit">加入名单</button>
+              <button type="button" class="btn btn-ghost" id="guestCancel" hidden>取消编辑</button>
+            </div>
+          </form>
+
+          <div class="guest-list-card reveal">
+            <div class="guest-list-head">
+              <h3>名单 <span class="num-font badge-count" id="guestCount">0</span></h3>
+              <div class="guest-filter" id="guestFilter">
+                <button class="chip on" data-f="all">全部</button>
+                <button class="chip" data-f="yes">🎉 出席</button>
+                <button class="chip" data-f="pending">⏳ 待确认</button>
+                <button class="chip" data-f="no">🙏 缺席</button>
+              </div>
+            </div>
+            <div class="guest-table-wrap">
+              <table class="guest-table">
+                <thead>
+                  <tr><th>宾客</th><th>关系方</th><th>桌号</th><th>RSVP</th><th></th></tr>
+                </thead>
+                <tbody id="guestRows"></tbody>
+              </table>
+            </div>
+            <div class="empty-state" id="guestEmpty" hidden>
+              <div class="empty-emoji">🪑</div>
+              <h4>名单还是空的</h4>
+              <p>先添加几位宾客，或者载入示例婚礼看看效果。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 备婚小贴士 ================= -->
+    <section class="section section-cream" id="tips">
+      <div class="container narrow">
+        <div class="section-head reveal">
+          <p class="kicker">WEDDING TIPS</p>
+          <h2>备婚小贴士 <span class="hand-accent">过来人踩过的坑</span></h2>
+        </div>
+        <div class="faq-list" id="faqList">
+          <div class="faq-item">
+            <button class="faq-q">酒店到底要提前多久订？<span class="faq-plus"></span></button>
+            <div class="faq-a"><p>热门日子（五一、国庆、9月9日这类「好意头」日期）建议提前 10~12 个月，普通周末 6~8 个月也来得及。谈价格时重点问三件事：低消能不能谈、备桌怎么收费、婚庆进场有没有「进场费」。合同里一定写清定金退还条款——疫情那几年教会了所有新人这一课。</p></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q">预算最容易在哪些地方失控？<span class="faq-plus"></span></button>
+            <div class="faq-a"><p>三个高发区：一是婚宴临时加桌（备桌按原价收费很常见）；二是婚庆布置的「升级项」，报价单里 8000 的套餐，加鲜花、加灯光、加吊顶很容易翻倍；三是婚纱照的选片加精修。对策是签约前把「总价封顶」写进合同，并在预算里留 10% 机动金，专门吸收这些意外。</p></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q">桌数怎么估才不被酒店「套牢」？<span class="faq-plus"></span></button>
+            <div class="faq-a"><p>发请柬时按「确定来的人数 ÷ 10」再加 1~2 桌备桌订合同。婚前两周逐个电话确认一遍 RSVP——口头说「到时候看」的长辈，按出席算；异地恋的朋友按缺席算。多数酒店允许婚前一周微调一次桌数，合同里确认这个条款，能省下真金白银。</p></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q">请柬提前多久发比较合适？<span class="faq-plus"></span></button>
+            <div class="faq-a"><p>纸质请柬提前 4~6 周送到，给外地亲友留订车票酒店的时间；电子请柬可以 3~4 周。发完一周后开始第一轮 RSVP 确认，婚前两周第二轮。重要长辈的请柬建议新人亲自上门送，这是礼数，也是确认出席率的最好机会。</p></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q">婚礼当天最容易忘带什么？<span class="faq-plus"></span></button>
+            <div class="faq-a"><p>过来人票选前五：戒指（真的有新人忘在洗手台）、充电宝、别针针线包（救婚纱救西装）、红包零钱（给工作人员和小朋友）、新娘的平底鞋。建议提前一天把所有物品按清单装箱，指定一位靠谱的伴郎或伴娘当「物资官」，新人当天只管美和帅。</p></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q">预算有限，哪些钱该花哪些能省？<span class="faq-plus"></span></button>
+            <div class="faq-a"><p>该花：摄影摄像（婚礼结束后唯一留得下来的东西）、婚宴菜品（宾客体验的核心）、化妆师（决定你当天的状态）。能省：纸质请柬改电子请柬、婚车车队缩短为一辆主车、喜糖自己买散装配好看的盒子（比成品礼盒便宜一半）。最怕的是反过来——布置砸了重金，照片却没拍好，几年后什么都想不起来。</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= Footer ================= -->
+    <footer class="footer">
+      <div class="container foot-grid">
+        <div class="foot-brand">
+          <a class="brand light" href="#top">
+            <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+              <circle cx="15.5" cy="20" r="9.5" fill="none" stroke="#e8a8ac" stroke-width="3.4"/>
+              <circle cx="24.5" cy="20" r="9.5" fill="none" stroke="#a8c4a0" stroke-width="3.4"/>
+              <circle cx="20" cy="11" r="2.6" fill="#e2c07f"/>
+            </svg>
+            礼成<span>LiCheng</span>
+          </a>
+          <p>一件一件来，不慌。愿你们的婚礼，礼成，人也成。</p>
+        </div>
+        <div class="foot-col">
+          <h4>工具</h4>
+          <a href="#timeline">备婚时间线</a><a href="#budget">预算分配器</a><a href="#guests">宾客名单</a>
+        </div>
+        <div class="foot-col">
+          <h4>阅读</h4>
+          <a href="#tips">备婚小贴士</a><a href="#tips">预算避坑指南</a>
+        </div>
+        <div class="foot-col">
+          <h4>说明</h4>
+          <p class="foot-note">所有数据仅保存在你的浏览器 localStorage 中，不上传、不追踪。换设备或清缓存前，记得先「复制备婚小结」备份。</p>
+        </div>
+      </div>
+      <div class="foot-copy">© 2026 礼成 LiCheng · 虚构工具演示模板</div>
+    </footer>
+  </main>
+
+  <button class="to-top" id="toTop" aria-label="回到顶部">↑</button>
+  <div class="toast" id="toast"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
