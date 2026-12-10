@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>摸摸乐园 · 亲子餐厅与室内乐园</title>
+<meta name="description" content="摸摸乐园：一楼认真做饭，二楼放心撒欢。亲子餐厅与 320㎡ 室内乐园，按年龄分区，餐位与乐园时段一次预约。" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700&family=Caveat:wght@500;600&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;700;900&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+
+<header class="nav" id="nav">
+  <a class="brand" href="#top" aria-label="摸摸乐园首页">
+    <span class="brand-mark" aria-hidden="true">
+      <svg viewBox="0 0 48 48" fill="none">
+        <path d="M9 25c0-9 6.6-15 15-15s15 6 15 15c0 8.4-6.6 14-15 14S9 33.4 9 25Z" fill="#F0A06A"/>
+        <circle cx="18.5" cy="24" r="2.2" fill="#3A322B"/>
+        <circle cx="29.5" cy="24" r="2.2" fill="#3A322B"/>
+        <path d="M19 30c2.6 2.8 7.4 2.8 10 0" stroke="#3A322B" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="M33.5 8.5c3.2-3.4 8.6-2.6 9.4 1.2-2.8 3.6-8 3.2-9.4-1.2Z" fill="#7C9A76"/>
+      </svg>
+    </span>
+    <span class="brand-txt"><b>摸摸乐园</b><small>MOMO PLAY · 亲子餐厅</small></span>
+  </a>
+  <nav class="links" id="links" aria-label="主导航">
+    <a href="#play">玩什么</a>
+    <a href="#menu">吃什么</a>
+    <a href="#party">办派对</a>
+    <a href="#book">预约</a>
+    <a href="#faq">常见问题</a>
+  </nav>
+  <a href="#book" class="btn btn-primary nav-cta">预约到店 <span>→</span></a>
+  <button class="menu-btn" id="menuBtn" aria-label="打开菜单" aria-expanded="false"><span></span><span></span><span></span></button>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="hero-copy">
+    <div class="kicker"><span class="pulse-dot"></span> 杭州 · 运河天地 · 一层餐厅 二层乐园</div>
+    <h1>大人好好吃饭，<br /><em class="scribble">小孩好好玩。</em></h1>
+    <p class="lede">一楼是现点现做的家庭餐厅，二楼是 320㎡ 的室内乐园。餐位和乐园时段一次约好，大人可以安心吃完一顿热饭，孩子也不会在等菜时坐不住。</p>
+    <div class="hero-actions">
+      <a href="#book" class="btn btn-primary">预约餐位与乐园 <span>→</span></a>
+      <a href="#menu" class="btn btn-ghost">看看今天吃什么</a>
+    </div>
+    <div class="hero-facts">
+      <div><b>320<small>㎡</small></b><span>室内乐园</span></div>
+      <div><b>3<small>次</small></b><span>每日消毒</span></div>
+      <div><b>4.9<small>分</small></b><span>家长口碑</span></div>
+      <div><b>0<small>元</small></b><span>乐园门票</span></div>
+    </div>
+    <p class="hero-note"><span class="hand">用餐即含 90 分钟乐园时段</span> · 工作日不限时</p>
+  </div>
+
+  <div class="hero-scene" aria-label="摸摸乐园室内场景插画：滑梯、海洋球池与餐桌" role="img">
+    <div class="scene-card">
+      <div class="scene-wall"></div>
+      <div class="bunting" aria-hidden="true">
+        <span class="flag f1"></span><span class="flag f2"></span><span class="flag f3"></span>
+        <span class="flag f4"></span><span class="flag f5"></span><span class="flag f6"></span>
+      </div>
+      <div class="scene-sun" aria-hidden="true"></div>
+      <div class="scene-cloud sc1" aria-hidden="true"></div>
+      <div class="scene-cloud sc2" aria-hidden="true"></div>
+
+      <svg class="scene-slide" viewBox="0 0 300 260" aria-hidden="true">
+        <path d="M214 40c-4 32-18 46-38 58l-64 38" stroke="#4E6B4C" stroke-width="18" stroke-linecap="round" fill="none"/>
+        <path d="M212 42c-3 30-16 43-36 55l-62 37" stroke="#9DB897" stroke-width="7" stroke-linecap="round" fill="none"/>
+        <path d="M104 140c-16 8-28 18-30 32h92c-4-16-20-26-40-30l-22-2Z" fill="#F0A06A"/>
+        <path d="M108 144c-12 7-20 15-23 26h68c-3-11-14-20-28-24l-17-2Z" fill="#F8D4B8"/>
+        <path d="M218 36h30v66" stroke="#4E6B4C" stroke-width="7" stroke-linecap="round" fill="none"/>
+        <path d="M224 40v58M232 40v58M240 40v58M248 40v58" stroke="#4E6B4C" stroke-width="2.4" stroke-linecap="round"/>
+      </svg>
+      <div class="slider-kid" aria-hidden="true">
+        <span class="sk-head"></span><span class="sk-body"></span><span class="sk-arm"></span>
+      </div>
+
+      <div class="scene-ballpit" id="heroBallpit" aria-hidden="true"></div>
+
+      <div class="scene-table" aria-hidden="true">
+        <div class="cake"><span class="candle"><i class="flame"></i></span><span class="icing"></span></div>
+        <div class="plate p1"></div><div class="plate p2"></div>
+        <div class="tabletop"></div><div class="table-leg"></div>
+      </div>
+
+      <div class="scene-rug" aria-hidden="true"></div>
+      <div class="scene-block b1" aria-hidden="true">M</div>
+      <div class="scene-block b2" aria-hidden="true">O</div>
+
+      <div class="float-chip fc1"><span class="chip-dot"></span><b>今日余位 12 组</b></div>
+      <div class="float-chip fc2"><span>🌿</span><b>乐园已消毒 08:40</b></div>
+      <div class="float-chip fc3"><span>🌡️</span><b>室内恒温 24℃</b></div>
+    </div>
+  </div>
+</section>
+
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track">
+    <span>🥕 今日食材：临安农场胡萝卜已到店</span>
+    <span>🧼 10:30 乐园第二次消毒完成</span>
+    <span>🎂 本周生日角还有 3 个时段</span>
+    <span>🍼 0–2 岁爬爬区上午人少，适合小月龄</span>
+    <span>☕ 家长休息区咖啡续杯免费</span>
+    <span>🥕 今日食材：临安农场胡萝卜已到店</span>
+    <span>🧼 10:30 乐园第二次消毒完成</span>
+    <span>🎂 本周生日角还有 3 个时段</span>
+    <span>🍼 0–2 岁爬爬区上午人少，适合小月龄</span>
+    <span>☕ 家长休息区咖啡续杯免费</span>
+  </div>
+</div>
+
+<section class="section" id="play">
+  <div class="section-head">
+    <div>
+      <span class="eyebrow">THE PLAY FLOOR</span>
+      <h2>二楼 320㎡，<br />按年龄分了区。</h2>
+    </div>
+    <p>不是把玩具堆在一起。我们把攀爬、球池、角色扮演和安静角分开摆放，每个区域都有老师值守，也都有明确的适龄提示。</p>
+  </div>
+
+  <div class="age-tabs" role="tablist" aria-label="按年龄筛选乐园区域">
+    <button class="age-tab is-active" role="tab" aria-selected="true" data-band="0-2"><span class="at-age">0–2 岁</span><span class="at-label">爬爬与感官</span></button>
+    <button class="age-tab" role="tab" aria-selected="false" data-band="2-4"><span class="at-age">2–4 岁</span><span class="at-label">攀爬与球池</span></button>
+    <button class="age-tab" role="tab" aria-selected="false" data-band="4-6"><span class="at-age">4–6 岁</span><span class="at-label">角色扮演</span></button>
+    <button class="age-tab" role="tab" aria-selected="false" data-band="all"><span class="at-age">全年龄</span><span class="at-label">全家一起</span></button>
+  </div>
+
+  <div class="zone-meta">
+    <p class="zone-summary" id="zoneSummary"></p>
+    <div class="zone-legend"><span class="lg-dot"></span> 当前年龄段推荐 · 其余区域也可使用</div>
+  </div>
+
+  <div class="zone-grid" id="zoneGrid"></div>
+
+  <div class="play-rules">
+    <div class="rule"><span class="rule-ic">🧦</span><div><b>大人小孩都要穿防滑袜</b><p>忘带也没关系，前台 5 元一双，收入捐给儿童阅读基金。</p></div></div>
+    <div class="rule"><span class="rule-ic">👀</span><div><b>孩子玩，大人要看得见</b><p>每个区域都有视线通透的休息座位，不隔玻璃、不挡视线。</p></div></div>
+    <div class="rule"><span class="rule-ic">🧼</span><div><b>每 2 小时一次清洁</b><p>球池每周整体消毒，玩具每天闭店后清洗晾晒，记录贴在前台。</p></div></div>
+  </div>
+</section>
+
+<section class="section menu-section" id="menu">
+  <div class="section-head">
+    <div>
+      <span class="eyebrow">FROM THE KITCHEN</span>
+      <h2>儿童套餐，<br />先看配料表再点。</h2>
+    </div>
+    <p>少盐、不额外加糖、酱料分装。每份套餐都标了过敏原，点单前可以按「无坚果 / 无乳制品 / 素食」筛选，后厨会换掉对应食材。</p>
+  </div>
+
+  <div class="menu-toolbar">
+    <div class="diet-toggles" role="group" aria-label="过敏原与饮食筛选">
+      <button class="diet-chip" data-diet="nut">🥜 无坚果</button>
+      <button class="diet-chip" data-diet="dairy">🥛 无乳制品</button>
+      <button class="diet-chip" data-diet="veg">🌱 素食</button>
+    </div>
+    <p class="menu-count" id="menuCount"></p>
+  </div>
+
+  <div class="menu-grid" id="menuGrid"></div>
+  <p class="menu-empty" id="menuEmpty" hidden>没有同时满足这些条件的套餐，试试少选一个筛选，或到店告诉服务员，后厨可以单独调整。</p>
+
+  <div class="menu-foot">
+    <div class="menu-foot-copy"><span class="hand">过敏原提示</span><p>标注仅针对常规配方。严重过敏请务必在预约备注里写明，我们会由主厨当面确认食材。</p></div>
+    <a href="#book" class="btn btn-ghost">带着饮食需求预约 <span>→</span></a>
+  </div>
+</section>
+
+<section class="section party-section" id="party">
+  <div class="section-head">
+    <div>
+      <span class="eyebrow">BIRTHDAY & GATHERINGS</span>
+      <h2>办一场不用自己收场的生日会。</h2>
+    </div>
+    <p>场地、布置、餐食、主持、清场我们全包。你只需要带孩子来，和在最后签个字。</p>
+  </div>
+
+  <div class="party-cards" id="partyCards"></div>
+
+  <div class="party-compare">
+    <div class="compare-head">
+      <h3>三档差在哪？</h3>
+      <p>点选套餐，逐项对比包含内容</p>
+    </div>
+    <div class="compare-switch" id="compareSwitch" role="tablist" aria-label="对比套餐"></div>
+    <div class="compare-table" id="compareTable"></div>
+  </div>
+</section>
+
+<section class="section book-section" id="book">
+  <div class="book-wrap">
+    <div class="book-copy">
+      <span class="eyebrow light">RESERVE A TABLE</span>
+      <h2>把周末的<br />两个小时约下来。</h2>
+      <p>餐位和乐园时段一起约。提交后 15 分钟内，会有店员打电话或发短信和你确认，确认后名额才会锁住。</p>
+      <ul class="book-perks">
+        <li><span>🕑</span> 15 分钟人工确认</li>
+        <li><span>🧦</span> 到店送防滑袜一双</li>
+        <li><span>🎈</span> 生日月到店有气球</li>
+        <li><span>🅿️</span> 商场停车 2 小时免费</li>
+      </ul>
+      <div class="book-hours">
+        <b>营业时间</b>
+        <span>周一至周五 10:00–21:00</span>
+        <span>周六周日 09:00–21:30</span>
+      </div>
+    </div>
+
+    <form class="book-form" id="bookForm" novalidate>
+      <div class="form-progress" aria-hidden="true">
+        <span class="fp-step is-on" data-step="1"><i>1</i>时间与人数</span>
+        <span class="fp-line"></span>
+        <span class="fp-step" data-step="2"><i>2</i>孩子与联系</span>
+      </div>
+
+      <div class="form-block">
+        <div class="form-block-head"><span class="fb-num">01</span><b>哪天来、几点来</b></div>
+        <div class="field-grid">
+          <label class="field">到店日期
+            <input type="date" name="date" id="bookDate" required />
+            <span class="field-hint">最早可约明天，最多可约 30 天内</span>
+            <span class="field-error" data-err="date"></span>
+          </label>
+          <label class="field">用餐时段
+            <select name="slot" id="bookSlot" required>
+              <option value="">请选择时段</option>
+            </select>
+            <span class="field-hint">乐园时段自动衔接在用餐后</span>
+            <span class="field-error" data-err="slot"></span>
+          </label>
+        </div>
+
+        <div class="field">
+          <span class="field-label">同行人数</span>
+          <div class="party-size" id="partySize" role="radiogroup" aria-label="同行人数">
+            <button type="button" data-size="2" class="ps-btn">2 人</button>
+            <button type="button" data-size="3" class="ps-btn is-active">3 人</button>
+            <button type="button" data-size="4" class="ps-btn">4 人</button>
+            <button type="button" data-size="5" class="ps-btn">5 人</button>
+            <button type="button" data-size="6" class="ps-btn">6 人+</button>
+          </div>
+          <span class="field-hint" id="sizeHint">3 人：建议 1 位大人 + 2 个孩子，或 2 位大人 + 1 个孩子</span>
+        </div>
+      </div>
+
+      <div class="form-block">
+        <div class="form-block-head"><span class="fb-num">02</span><b>孩子多大、怎么联系你</b></div>
+        <div class="field-grid">
+          <label class="field">孩子年龄
+            <select name="childAge" id="childAge" required>
+              <option value="">请选择</option>
+              <option value="0-2">0–2 岁</option>
+              <option value="2-4">2–4 岁</option>
+              <option value="4-6">4–6 岁</option>
+              <option value="6+">6 岁以上</option>
+            </select>
+            <span class="field-error" data-err="childAge"></span>
+          </label>
+          <label class="field">家长称呼
+            <input type="text" name="name" id="bookName" placeholder="例如：乐乐妈妈" required />
+            <span class="field-error" data-err="name"></span>
+          </label>
+        </div>
+        <label class="field">手机号
+          <input type="tel" name="phone" id="bookPhone" inputmode="numeric" maxlength="11" placeholder="11 位手机号，用于确认预约" required />
+          <span class="field-error" data-err="phone"></span>
+        </label>
+        <label class="field">备注（选填）
+          <textarea name="note" rows="2" placeholder="过敏原、需要儿童椅、生日布置等，都可以写在这里"></textarea>
+        </label>
+      </div>
+
+      <label class="consent">
+        <input type="checkbox" name="agree" id="bookAgree" />
+        <span class="consent-box" aria-hidden="true"></span>
+        <span>我同意摸摸乐园通过电话或短信联系我确认预约，并已阅读《到店须知》。</span>
+      </label>
+      <p class="form-error" id="formError" role="alert"></p>
+
+      <button class="btn btn-primary submit-btn" type="submit" id="submitBtn">确认预约 <span>→</span></button>
+
+      <div class="form-success" id="formSuccess" hidden>
+        <div class="success-badge">✓</div>
+        <h3>约好了，<span id="successName">家长</span>！</h3>
+        <p id="successMsg"></p>
+        <div class="success-ticket" id="successTicket"></div>
+        <button type="button" class="btn btn-ghost" id="resetForm">再约一次</button>
+      </div>
+    </form>
+  </div>
+</section>
+
+<section class="section faq-section" id="faq">
+  <div class="section-head">
+    <div>
+      <span class="eyebrow">GOOD TO KNOW</span>
+      <h2>来之前，<br />你可能想问。</h2>
+    </div>
+    <p>还有一些没写到的，可以直接打电话问前台：0571-8866-2130。</p>
+  </div>
+  <div class="faq-list" id="faqList"></div>
+</section>
+
+<section class="closing">
+  <div class="closing-inner">
+    <span class="hand closing-hand">see you at momo</span>
+    <h2>周六的位子不多了，<br />先把时间留住吧。</h2>
+    <div class="closing-actions">
+      <a href="#book" class="btn btn-primary">预约本周末 <span>→</span></a>
+      <a href="#play" class="btn btn-ghost">再看看乐园</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="foot-grid">
+    <div class="foot-brand">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none">
+            <path d="M9 25c0-9 6.6-15 15-15s15 6 15 15c0 8.4-6.6 14-15 14S9 33.4 9 25Z" fill="#F0A06A"/>
+            <circle cx="18.5" cy="24" r="2.2" fill="#3A322B"/><circle cx="29.5" cy="24" r="2.2" fill="#3A322B"/>
+            <path d="M19 30c2.6 2.8 7.4 2.8 10 0" stroke="#3A322B" stroke-width="2.4" stroke-linecap="round"/>
+            <path d="M33.5 8.5c3.2-3.4 8.6-2.6 9.4 1.2-2.8 3.6-8 3.2-9.4-1.2Z" fill="#7C9A76"/>
+          </svg>
+        </span>
+        <span class="brand-txt"><b>摸摸乐园</b><small>MOMO PLAY · 亲子餐厅</small></span>
+      </div>
+      <p>一楼认真做饭，二楼放心撒欢。<br />一个大人孩子都能好好待着的地方。</p>
+    </div>
+    <div class="foot-col">
+      <b>到店</b>
+      <p>杭州市拱墅区运河天地 3 号楼 1F–2F<br />地铁 5 号线大运河站 B 口步行 6 分钟</p>
+    </div>
+    <div class="foot-col">
+      <b>联系</b>
+      <p>前台 0571-8866-2130<br />合作 hello@momoplay.demo</p>
+    </div>
+    <div class="foot-col">
+      <b>须知</b>
+      <p>本页面为虚构品牌演示模板，所有品牌、价格、电话与地址均为示例，不构成任何真实服务承诺。</p>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    <span>© 2026 摸摸乐园 MOMO PLAY · 虚构品牌 Demo</span>
+    <span>杭州 · 运河天地</span>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,520 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>芽芽记 · 宝宝成长与疫苗记录台</title>
+<meta name="description" content="芽芽记 Growbook — 为新手爸妈准备的宝宝成长记录台：成长曲线、喂养睡眠日志、疫苗接种时间轴与里程碑相册。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700;800&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar" id="sidebar" aria-label="主导航">
+    <a class="brand" href="#" data-view="overview" aria-label="芽芽记首页">
+      <span class="logo" aria-hidden="true">
+        <svg viewBox="0 0 40 40" width="38" height="38">
+          <path d="M20 34V17" stroke="#2f7d6c" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+          <path d="M20 20C13.5 20 9.5 15.5 9.5 9.5c6 0 10.5 4 10.5 10.5Z" fill="#7ecdb4"/>
+          <path d="M20 25c6.2 0 10-4.2 10-10-5.7 0-10 3.8-10 10Z" fill="#b7e3c9"/>
+          <circle cx="28.5" cy="29.5" r="4.6" fill="#f0c98f"/>
+        </svg>
+      </span>
+      <span class="brand-txt">芽芽记<small>GROWBOOK</small></span>
+    </a>
+
+    <nav class="side-nav">
+      <span class="nav-cap">今天</span>
+      <button class="nav-item active" data-view="overview" aria-current="page">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg>
+        <span>概览</span>
+      </button>
+      <button class="nav-item" data-view="growth">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5"/><path d="M4 19h16"/><path d="M7 15.5l3.4-4.2 3 2.3L20 7"/><circle cx="20" cy="7" r="1.6"/></svg>
+        <span>成长曲线</span>
+      </button>
+      <button class="nav-item" data-view="logs">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 3.5h5"/><path d="M10 3.5v2.2c0 .7-.4 1.3-1 1.7-1.6 1-2.5 2.7-2.5 4.6v6.3a2.2 2.2 0 0 0 2.2 2.2h6.6a2.2 2.2 0 0 0 2.2-2.2V12c0-1.9-.9-3.6-2.5-4.6-.6-.4-1-1-1-1.7V3.5"/><path d="M8.6 14.5h6.8"/></svg>
+        <span>喂养睡眠</span>
+      </button>
+      <button class="nav-item" data-view="vaccines">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2 19 6v5.4c0 4.3-2.9 7.7-7 9.4-4.1-1.7-7-5.1-7-9.4V6l7-2.8Z"/><path d="M8.8 12.1l2.2 2.2 4.2-4.4"/></svg>
+        <span>疫苗</span>
+      </button>
+      <button class="nav-item" data-view="milestones">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 21V4"/><path d="M6 4.8h10.8l-1.6 3.4 1.6 3.4H6"/><circle cx="6" cy="21" r="1.2"/></svg>
+        <span>里程碑</span>
+      </button>
+    </nav>
+
+    <div class="side-foot">
+      <div class="baby-card">
+        <span class="baby-avatar" aria-hidden="true">🌱</span>
+        <div class="baby-meta">
+          <b>芽芽</b>
+          <small>女宝 · 8 个月 4 天</small>
+        </div>
+        <span class="live-dot" title="正在同步"></span>
+      </div>
+      <div class="sync-note"><span class="sync-ico">☁</span> 上次同步 2 分钟前</div>
+    </div>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <div class="greet">
+        <h1 id="greetTitle">早上好，妈妈</h1>
+        <p id="todayLine">正在读取今天…</p>
+      </div>
+      <div class="top-actions">
+        <button class="quick-add" data-goto="logs">＋ 记一笔</button>
+        <button class="icon-btn" id="bellBtn" aria-label="通知">🔔<i class="dot"></i></button>
+        <span class="avatar" aria-hidden="true">芽</span>
+      </div>
+    </header>
+
+    <main class="content">
+      <!-- ============ 概览 ============ -->
+      <section class="view" id="view-overview" aria-labelledby="ovTitle">
+        <div class="view-head">
+          <div>
+            <span class="eyebrow">今日概览 · OVERVIEW</span>
+            <h2 id="ovTitle">芽芽今天怎么样？</h2>
+            <p class="view-sub">出生第 <b id="dayCount">248</b> 天 · 一切按着小小的节奏生长</p>
+          </div>
+          <button class="btn primary" data-goto="logs">＋ 记录喂养</button>
+        </div>
+
+        <div class="stat-grid">
+          <article class="card stat">
+            <div class="stat-top">
+              <span class="stat-ico mint" aria-hidden="true">🍼</span>
+              <span class="stat-label">今日奶量</span>
+              <span class="stat-pill good" id="ovMilkPill">达标</span>
+            </div>
+            <div class="stat-value"><b id="ovMilk">650</b><span>ml</span></div>
+            <div class="meter"><i id="ovMilkBar" style="width:93%"></i></div>
+            <p class="stat-foot" id="ovMilkFoot">目标 700 ml · 已完成 93%</p>
+          </article>
+
+          <article class="card stat">
+            <div class="stat-top">
+              <span class="stat-ico sand" aria-hidden="true">🌙</span>
+              <span class="stat-label">睡眠时长</span>
+              <span class="stat-pill" id="ovSleepPill">12.4 h</span>
+            </div>
+            <div class="stat-value"><b id="ovSleep">12.4</b><span>小时</span></div>
+            <div class="meter sleep"><i id="ovSleepBar" style="width:88%"></i></div>
+            <p class="stat-foot" id="ovSleepFoot">夜间 10.2 h · 日间小睡 2.3 h</p>
+          </article>
+
+          <article class="card stat">
+            <div class="stat-top">
+              <span class="stat-ico sky" aria-hidden="true">📏</span>
+              <span class="stat-label">身高百分位</span>
+              <span class="stat-pill sky" id="ovHeightPill">P58</span>
+            </div>
+            <div class="stat-value"><b id="ovHeight">71.5</b><span>cm</span></div>
+            <div class="pct-scale" aria-hidden="true"><i style="left:58%"></i></div>
+            <p class="stat-foot">超过同月龄 <b>58%</b> 的女童 · 中位 68.7 cm</p>
+          </article>
+
+          <article class="card stat">
+            <div class="stat-top">
+              <span class="stat-ico coral" aria-hidden="true">⚖️</span>
+              <span class="stat-label">体重百分位</span>
+              <span class="stat-pill coral" id="ovWeightPill">P62</span>
+            </div>
+            <div class="stat-value"><b id="ovWeight">8.9</b><span>kg</span></div>
+            <div class="pct-scale coral" aria-hidden="true"><i style="left:62%"></i></div>
+            <p class="stat-foot">超过同月龄 <b>62%</b> 的女童 · 中位 8.2 kg</p>
+          </article>
+        </div>
+
+        <div class="ov-grid">
+          <article class="card chart-card">
+            <div class="card-head">
+              <div>
+                <h3>近 7 天奶量</h3>
+                <p>每日累计 · 虚线为 700 ml 参考目标</p>
+              </div>
+              <span class="pill mint" id="weekAvgPill">日均 656 ml</span>
+            </div>
+            <div class="bar-chart" id="feedBars" role="img" aria-label="近七天奶量柱状图"></div>
+          </article>
+
+          <article class="card next-vax" id="nextVaxCard">
+            <div class="card-head">
+              <div>
+                <h3>下一针疫苗</h3>
+                <p id="nextVaxSub">按国家免疫规划自动排期</p>
+              </div>
+              <span class="pill sand" id="nextVaxState">还有 10 天</span>
+            </div>
+            <div class="vax-countdown">
+              <div class="ring-wrap">
+                <svg viewBox="0 0 120 120" class="ring" aria-hidden="true">
+                  <circle cx="60" cy="60" r="50" class="ring-bg"/>
+                  <circle cx="60" cy="60" r="50" class="ring-fg" id="vaxRing" stroke-dasharray="314" stroke-dashoffset="80"/>
+                </svg>
+                <div class="ring-center">
+                  <b id="nextVaxDays">10</b>
+                  <small id="nextVaxUnit">天</small>
+                </div>
+              </div>
+              <div class="vax-info">
+                <b id="nextVaxName">麻腮风疫苗 · 第 1 剂</b>
+                <span id="nextVaxDate">2026 年 12 月 20 日 · 周日</span>
+                <span class="vax-site" id="nextVaxSite">社区卫生服务中心 · 预防接种门诊</span>
+              </div>
+            </div>
+            <div class="vax-actions">
+              <button class="btn soft" data-goto="vaccines">查看接种表</button>
+              <button class="btn ghost" id="markNextBtn">标记已接种</button>
+            </div>
+          </article>
+        </div>
+
+        <div class="ov-grid2">
+          <article class="card growth-peek">
+            <div class="card-head">
+              <div>
+                <h3>成长速览</h3>
+                <p>体重曲线 · 0—8 月龄</p>
+              </div>
+              <button class="btn ghost sm" data-goto="growth">查看曲线 →</button>
+            </div>
+            <div class="peek-chart" id="peekChart" aria-hidden="true"></div>
+            <div class="peek-facts">
+              <div><span>出生体重</span><b>3.4 kg</b></div>
+              <div><span>最近测量</span><b>8.9 kg</b></div>
+              <div><span>月均增长</span><b>+0.69 kg</b></div>
+            </div>
+          </article>
+
+          <article class="card milestone-peek">
+            <div class="card-head">
+              <div>
+                <h3>最近里程碑</h3>
+                <p>每一个“第一次”都值得被记住</p>
+              </div>
+              <button class="btn ghost sm" data-goto="milestones">全部 →</button>
+            </div>
+            <ul class="mini-miles" id="miniMiles">
+              <li>
+                <span class="mini-photo p1" aria-hidden="true">🐣</span>
+                <div><b>第一次独立坐稳</b><small>2026.10.05 · 6 个月</small></div>
+                <span class="mini-tag">大运动</span>
+              </li>
+              <li>
+                <span class="mini-photo p2" aria-hidden="true">💬</span>
+                <div><b>第一次叫“妈妈”</b><small>2026.11.16 · 7 个月</small></div>
+                <span class="mini-tag">语言</span>
+              </li>
+              <li>
+                <span class="mini-photo p3" aria-hidden="true">🐛</span>
+                <div><b>第一次手膝爬行</b><small>2026.12.02 · 7 个月</small></div>
+                <span class="mini-tag">大运动</span>
+              </li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <!-- ============ 成长曲线 ============ -->
+      <section class="view" id="view-growth" aria-labelledby="grTitle" hidden>
+        <div class="view-head">
+          <div>
+            <span class="eyebrow">成长曲线 · GROWTH</span>
+            <h2 id="grTitle">慢慢长，也在好好长</h2>
+            <p class="view-sub">对照 WHO 0—24 月龄生长标准 · 数据点来自每月儿保测量</p>
+          </div>
+          <div class="seg" id="growthSeg" role="group" aria-label="切换指标">
+            <button class="active" data-metric="weight">体重</button>
+            <button data-metric="height">身高</button>
+            <button data-metric="head">头围</button>
+          </div>
+        </div>
+
+        <article class="card growth-card">
+          <div class="card-head">
+            <div>
+              <h3 id="growthTitle">体重曲线 · kg</h3>
+              <p>芽芽的数据点以深青色标记，点击圆点查看具体数值</p>
+            </div>
+            <div class="legend">
+              <span><i class="lg-line band"></i>P3—P97 正常区间</span>
+              <span><i class="lg-line mid"></i>P50 中位数</span>
+              <span><i class="lg-line baby"></i>芽芽</span>
+            </div>
+          </div>
+          <div class="growth-wrap">
+            <div class="growth-stage" id="growthStage">
+              <svg id="growthSvg" viewBox="0 0 720 380" role="img" aria-label="宝宝体重百分位曲线图"></svg>
+              <div class="chart-tip" id="chartTip" hidden>
+                <b id="tipVal">8.9 kg</b>
+                <span id="tipDate">2026.12.06</span>
+                <em id="tipPct">第 62 百分位</em>
+              </div>
+            </div>
+          </div>
+          <div class="growth-facts" id="growthFacts"></div>
+        </article>
+
+        <div class="growth-lower">
+          <article class="card">
+            <div class="card-head">
+              <div><h3>测量记录</h3><p>最近 6 次儿保数据</p></div>
+              <span class="pill">0—8 月</span>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>日期</th><th>月龄</th><th>体重</th><th>身高</th><th>头围</th><th>百分位</th></tr></thead>
+                <tbody id="measureRows"></tbody>
+              </table>
+            </div>
+          </article>
+          <article class="card tip-card">
+            <span class="tip-emoji" aria-hidden="true">🌿</span>
+            <h3>儿保小贴士</h3>
+            <p id="growthTipText">连续两个月体重增速放缓不必焦虑，只要百分位曲线没有大幅下滑，就属于正常生长节奏。</p>
+            <div class="tip-tags"><span>WHO 标准</span><span>定期测量</span><span>别和别人家比</span></div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ============ 喂养睡眠 ============ -->
+      <section class="view" id="view-logs" aria-labelledby="lgTitle" hidden>
+        <div class="view-head">
+          <div>
+            <span class="eyebrow">喂养睡眠 · LOGS</span>
+            <h2 id="lgTitle">今天吃了什么，睡了多久</h2>
+            <p class="view-sub">随手记一笔，晚上再也不用回忆</p>
+          </div>
+        </div>
+
+        <div class="log-totals">
+          <div class="lt-item"><span>今日奶量</span><b id="logMilkTotal">650<small>ml</small></b></div>
+          <div class="lt-item"><span>喂养次数</span><b id="logFeedCount">6<small>次</small></b></div>
+          <div class="lt-item"><span>睡眠合计</span><b id="logSleepTotal">12.4<small>h</small></b></div>
+          <div class="lt-item"><span>辅食记录</span><b id="logSolidCount">2<small>顿</small></b></div>
+          <div class="lt-item"><span>尿布更换</span><b id="logDiaperCount">7<small>次</small></b></div>
+        </div>
+
+        <div class="logs-grid">
+          <article class="card log-form-card">
+            <div class="card-head">
+              <div><h3>记一笔</h3><p>选择类型后填写时间与数量</p></div>
+              <span class="pill mint">今日</span>
+            </div>
+            <form id="logForm" class="log-form" novalidate>
+              <div class="field">
+                <label for="logType">记录类型</label>
+                <div class="type-chips" id="typeChips" role="radiogroup" aria-label="记录类型">
+                  <button type="button" class="chip active" data-type="milk" role="radio" aria-checked="true">🍼 母乳/配方奶</button>
+                  <button type="button" class="chip" data-type="solid" role="radio" aria-checked="false">🥣 辅食</button>
+                  <button type="button" class="chip" data-type="sleep" role="radio" aria-checked="false">🌙 睡眠</button>
+                  <button type="button" class="chip" data-type="diaper" role="radio" aria-checked="false">🧷 尿布</button>
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="field">
+                  <label for="logTime">时间</label>
+                  <input type="time" id="logTime" value="09:30" required>
+                </div>
+                <div class="field">
+                  <label for="logAmount"><span id="amountLabel">奶量</span> <span class="hint" id="amountUnit">(ml)</span></label>
+                  <input type="number" id="logAmount" min="1" max="600" step="10" value="180" inputmode="numeric">
+                </div>
+              </div>
+              <div class="field">
+                <label for="logNote">备注 <span class="hint">(可选)</span></label>
+                <input type="text" id="logNote" maxlength="24" placeholder="例如：喝得很香，剩了 20 ml">
+              </div>
+              <p class="form-error" id="logError" hidden></p>
+              <button type="submit" class="btn primary full">保存记录</button>
+            </form>
+          </article>
+
+          <article class="card log-list-card">
+            <div class="card-head">
+              <div><h3>今日时间线</h3><p id="logListSub">按时间倒序 · 最新的在最上面</p></div>
+              <div class="seg sm" id="logFilter" role="group" aria-label="筛选记录">
+                <button class="active" data-f="all">全部</button>
+                <button data-f="milk">喂养</button>
+                <button data-f="sleep">睡眠</button>
+              </div>
+            </div>
+            <ul class="log-list" id="logList" aria-live="polite"></ul>
+          </article>
+        </div>
+      </section>
+
+      <!-- ============ 疫苗 ============ -->
+      <section class="view" id="view-vaccines" aria-labelledby="vxTitle" hidden>
+        <div class="view-head">
+          <div>
+            <span class="eyebrow">疫苗接种 · VACCINES</span>
+            <h2 id="vxTitle">接种时间表</h2>
+            <p class="view-sub">国家免疫规划 + 自费推荐 · 共 <b id="vaxDoneCount">6</b> / <b id="vaxTotalCount">12</b> 已完成</p>
+          </div>
+          <div class="vax-progress-wrap">
+            <div class="vax-progress"><i id="vaxProgressBar" style="width:50%"></i></div>
+            <span id="vaxProgressTxt">50%</span>
+          </div>
+        </div>
+
+        <div class="vax-layout">
+          <article class="card vax-list-card">
+            <ul class="vax-timeline" id="vaxTimeline"></ul>
+          </article>
+
+          <aside class="vax-side">
+            <article class="card side-note">
+              <h3>接种提醒</h3>
+              <ul class="note-list">
+                <li><span>💧</span><div><b>接种后留观 30 分钟</b><small>观察有无急性过敏反应</small></div></li>
+                <li><span>🌡️</span><div><b>48 小时内注意体温</b><small>低热属常见反应，多喂水</small></div></li>
+                <li><span>🩹</span><div><b>当天不洗澡、不揉搓针眼</b><small>保持接种部位清洁干燥</small></div></li>
+              </ul>
+            </article>
+            <article class="card side-stat">
+              <span class="eyebrow">本月计划</span>
+              <b>1 剂</b>
+              <p>麻腮风疫苗第 1 剂，请提前 3 天在社区医院小程序预约。</p>
+              <button class="btn soft full" id="vaxRemindBtn">设置提醒</button>
+            </article>
+          </aside>
+        </div>
+      </section>
+
+      <!-- ============ 里程碑 ============ -->
+      <section class="view" id="view-milestones" aria-labelledby="msTitle" hidden>
+        <div class="view-head">
+          <div>
+            <span class="eyebrow">里程碑 · MILESTONES</span>
+            <h2 id="msTitle">小小的“第一次”</h2>
+            <p class="view-sub">相册占位图全部由 CSS 绘制 · 真实上线可替换为家庭照片</p>
+          </div>
+          <span class="pill mint">已记录 8 个</span>
+        </div>
+
+        <div class="mile-grid" id="mileGrid">
+          <article class="mile-card">
+            <div class="mile-photo mp1" aria-hidden="true">
+              <span class="mp-sun"></span><span class="mp-hill"></span><span class="mp-figure"></span>
+              <span class="mp-label">DAY 1</span>
+            </div>
+            <div class="mile-body">
+              <span class="mile-date">2026.04.07</span>
+              <h3>你来到我们身边</h3>
+              <p>3.4 kg · 50 cm，第一声啼哭把整个产房都点亮了。</p>
+              <span class="mile-tag">出生</span>
+            </div>
+          </article>
+          <article class="mile-card">
+            <div class="mile-photo mp2" aria-hidden="true">
+              <span class="mp-moon"></span><span class="mp-star s1"></span><span class="mp-star s2"></span>
+              <span class="mp-label">第一次笑</span>
+            </div>
+            <div class="mile-body">
+              <span class="mile-date">2026.06.02</span>
+              <h3>第一次笑出声</h3>
+              <p>爸爸学小狗叫的时候，你笑得眼睛弯成月牙。</p>
+              <span class="mile-tag">社交</span>
+            </div>
+          </article>
+          <article class="mile-card">
+            <div class="mile-photo mp3" aria-hidden="true">
+              <span class="mp-blob b1"></span><span class="mp-blob b2"></span><span class="mp-blob b3"></span>
+              <span class="mp-label">会翻身</span>
+            </div>
+            <div class="mile-body">
+              <span class="mile-date">2026.07.18</span>
+              <h3>第一次翻身</h3>
+              <p>从仰卧翻到俯卧，然后卡住了，气鼓鼓地叫妈妈。</p>
+              <span class="mile-tag">大运动</span>
+            </div>
+          </article>
+          <article class="mile-card">
+            <div class="mile-photo mp4" aria-hidden="true">
+              <span class="mp-bowl"></span><span class="mp-spoon"></span>
+              <span class="mp-label">第一口辅食</span>
+            </div>
+            <div class="mile-body">
+              <span class="mile-date">2026.09.12</span>
+              <h3>第一口米粉</h3>
+              <p>尝了尝，皱了皱眉，然后张嘴要第二勺。</p>
+              <span class="mile-tag">辅食</span>
+            </div>
+          </article>
+          <article class="mile-card">
+            <div class="mile-photo mp5" aria-hidden="true">
+              <span class="mp-cushion"></span><span class="mp-sun"></span>
+              <span class="mp-label">坐稳啦</span>
+            </div>
+            <div class="mile-body">
+              <span class="mile-date">2026.10.05</span>
+              <h3>第一次独立坐稳</h3>
+              <p>松手 40 秒没倒，全家屏住呼吸，像看奥运决赛。</p>
+              <span class="mile-tag">大运动</span>
+            </div>
+          </article>
+          <article class="mile-card">
+            <div class="mile-photo mp6" aria-hidden="true">
+              <span class="mp-bubble b1"></span><span class="mp-bubble b2"></span><span class="mp-bubble b3"></span>
+              <span class="mp-label">叫妈妈</span>
+            </div>
+            <div class="mile-body">
+              <span class="mile-date">2026.11.16</span>
+              <h3>第一次叫“妈妈”</h3>
+              <p>连续叫了七遍，妈妈一边哭一边录了十七个视频。</p>
+              <span class="mile-tag">语言</span>
+            </div>
+          </article>
+          <article class="mile-card">
+            <div class="mile-photo mp7" aria-hidden="true">
+              <span class="mp-road"></span><span class="mp-figure crawl"></span>
+              <span class="mp-label">爬行</span>
+            </div>
+            <div class="mile-body">
+              <span class="mile-date">2026.12.02</span>
+              <h3>第一次手膝爬行</h3>
+              <p>目标明确：爸爸的手机。速度惊人，路线笔直。</p>
+              <span class="mile-tag">大运动</span>
+            </div>
+          </article>
+          <article class="mile-card next">
+            <div class="mile-photo mp8" aria-hidden="true">
+              <span class="mp-plant"></span><span class="mp-question">?</span>
+              <span class="mp-label">下一个</span>
+            </div>
+            <div class="mile-body">
+              <span class="mile-date">期待中</span>
+              <h3>第一次独立站立</h3>
+              <p>儿保医生说，接下来几周随时可能发生。相机已就位。</p>
+              <span class="mile-tag waiting">待解锁</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <footer class="page-foot">芽芽记 Growbook · 虚构演示模板 · 所有数据仅作展示，不构成任何医疗建议</footer>
+    </main>
+  </div>
+</div>
+
+<nav class="tabbar" aria-label="移动端导航">
+  <button class="tab active" data-view="overview"><span>▦</span>概览</button>
+  <button class="tab" data-view="growth"><span>◠</span>曲线</button>
+  <button class="tab" data-view="logs"><span>◔</span>喂养</button>
+  <button class="tab" data-view="vaccines"><span>◈</span>疫苗</button>
+  <button class="tab" data-view="milestones"><span>✦</span>里程碑</button>
+</nav>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="app.js"></script>
+</body>
+</html>

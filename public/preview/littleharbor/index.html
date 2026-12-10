@@ -1,0 +1,571 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Little Harbor · Postpartum Care &amp; Newborn Retreat</title>
+  <meta name="description" content="Little Harbor is a twelve-suite postpartum retreat on Seaforth Bay. Around-the-clock nursing, slow food and unhurried rest for the first forty days.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Karla:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="topnav" id="topnav">
+    <a class="brand" href="#top" aria-label="Little Harbor home">
+      <svg class="brand-mark" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+        <path d="M20 5c-8.3 0-15 6.7-15 15v13h30V20c0-8.3-6.7-15-15-15Z" stroke="#8c4f37" stroke-width="1.4"/>
+        <path d="M8 23c4 3.6 8 5.4 12 5.4s8-1.8 12-5.4" stroke="#6d8273" stroke-width="1.4" stroke-linecap="round"/>
+        <path d="M14 28.5v3.2M20 30v3.2M26 28.5v3.2" stroke="#6d8273" stroke-width="1.4" stroke-linecap="round"/>
+        <circle cx="20" cy="14" r="1.7" fill="#b06a4e"/>
+      </svg>
+      <span class="brand-word">Little <em>Harbor</em></span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#philosophy">Our care</a>
+      <a href="#day">A day here</a>
+      <a href="#packages">Packages</a>
+      <a href="#suites">Suites</a>
+      <a href="#stories">Stories</a>
+    </nav>
+    <div class="nav-right">
+      <a class="btn btn-clay btn-sm" href="#booking">Book a tour</a>
+      <button class="nav-burger" id="navBurger" aria-label="Open menu" aria-expanded="false">☰</button>
+    </div>
+  </header>
+
+  <div class="mnav" id="mnav">
+    <a href="#philosophy">Our care</a>
+    <a href="#day">A day here</a>
+    <a href="#packages">Packages</a>
+    <a href="#suites">Suites</a>
+    <a href="#stories">Stories</a>
+    <a href="#faq">FAQ</a>
+    <a class="btn btn-clay" href="#booking">Book a tour</a>
+  </div>
+
+  <!-- ================= Hero ================= -->
+  <section class="hero" id="top">
+    <div class="hero-inner">
+      <div class="hero-copy">
+        <p class="eyebrow">Postpartum care · Seaforth Bay</p>
+        <h1>The softest landing<br>after <em>birth.</em></h1>
+        <p class="hero-sub">Twelve private suites on the quiet side of the bay, where the first forty days are spent being fed, held and looked after. You bring the baby. We bring everything else.</p>
+        <div class="hero-cta">
+          <a class="btn btn-clay btn-lg" href="#packages">Explore care packages</a>
+          <a class="btn btn-ghost btn-lg" href="#suites">Tour the suites</a>
+        </div>
+        <div class="hero-trust">
+          <div class="ht"><b><span class="count" data-to="460">0</span>+</b><span>families welcomed</span></div>
+          <div class="ht"><b>24/7</b><span>nursing care</span></div>
+          <div class="ht"><b>12</b><span>private suites</span></div>
+        </div>
+      </div>
+
+      <div class="hero-visual" id="heroVisual" aria-hidden="true">
+        <div class="hero-scene" id="heroScene">
+          <svg viewBox="0 0 520 600" class="harbor-scene">
+            <defs>
+              <linearGradient id="hWall" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#f4ebdd"/>
+                <stop offset="1" stop-color="#eadfcb"/>
+              </linearGradient>
+              <linearGradient id="hSky" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#f6e3c8"/>
+                <stop offset=".55" stop-color="#f0c9a2"/>
+                <stop offset="1" stop-color="#e8b28d"/>
+              </linearGradient>
+              <linearGradient id="hSea" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#a9bcae"/>
+                <stop offset="1" stop-color="#7d9a8b"/>
+              </linearGradient>
+              <linearGradient id="hWood" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#c48f6b"/>
+                <stop offset="1" stop-color="#a9704f"/>
+              </linearGradient>
+              <radialGradient id="hGlow" cx=".5" cy=".5" r=".5">
+                <stop offset="0" stop-color="#fff4dd" stop-opacity=".95"/>
+                <stop offset="1" stop-color="#fff4dd" stop-opacity="0"/>
+              </radialGradient>
+              <clipPath id="hArch">
+                <path d="M150 400V220a110 110 0 0 1 220 0v180Z"/>
+              </clipPath>
+            </defs>
+
+            <rect width="520" height="600" fill="url(#hWall)"/>
+            <path d="M0 470h520v130H0z" fill="#e3d6c0"/>
+            <path d="M0 470h520" stroke="#d6c7ae" stroke-width="2"/>
+            <path d="M40 40v430M480 40v430" stroke="#e0d3bd" stroke-width="1"/>
+
+            <!-- window -->
+            <g class="scene-window">
+              <path d="M140 400V220a120 120 0 0 1 240 0v180Z" fill="#d9cbb4"/>
+              <g clip-path="url(#hArch)">
+                <rect x="150" y="100" width="220" height="300" fill="url(#hSky)"/>
+                <circle cx="300" cy="235" r="30" fill="#fbe8c4" opacity=".95"/>
+                <circle cx="300" cy="235" r="52" fill="url(#hGlow)"/>
+                <path d="M150 300c30-14 55-8 78 2s52 10 76 0 46-10 66-2v100H150z" fill="#c7b9a0" opacity=".55"/>
+                <rect x="150" y="300" width="220" height="100" fill="url(#hSea)"/>
+                <path d="M150 316h220M150 336h220M150 356h220M150 376h220" stroke="#f7efe2" stroke-width="1.2" opacity=".35"/>
+                <path d="M0 0h150v300H0z" fill="#efe4d2" opacity=".35"/>
+                <path d="M370 0h150v300H370z" fill="#efe4d2" opacity=".35"/>
+                <path d="M150 400V220a110 110 0 0 1 220 0v180" fill="none" stroke="#fff8ec" stroke-width="7"/>
+                <path d="M260 110v290M150 300h220" stroke="#fff8ec" stroke-width="5"/>
+              </g>
+              <path d="M150 400V220a110 110 0 0 1 220 0v180" fill="none" stroke="#c9b99f" stroke-width="3"/>
+              <rect x="134" y="396" width="252" height="10" rx="3" fill="#cdbda4"/>
+            </g>
+
+            <!-- eucalyptus branches -->
+            <g class="branch branch-l">
+              <path d="M96 430C80 340 92 250 130 180" stroke="#5d7466" stroke-width="3" fill="none"/>
+              <g fill="#7d9384">
+                <ellipse cx="92" cy="386" rx="15" ry="9" transform="rotate(-24 92 386)"/>
+                <ellipse cx="108" cy="356" rx="15" ry="9" transform="rotate(18 108 356)"/>
+                <ellipse cx="96" cy="322" rx="15" ry="9" transform="rotate(-20 96 322)"/>
+                <ellipse cx="112" cy="292" rx="15" ry="9" transform="rotate(22 112 292)"/>
+                <ellipse cx="104" cy="256" rx="14" ry="8" transform="rotate(-16 104 256)"/>
+                <ellipse cx="120" cy="226" rx="14" ry="8" transform="rotate(24 120 226)"/>
+                <ellipse cx="116" cy="196" rx="12" ry="7" transform="rotate(-12 116 196)"/>
+              </g>
+            </g>
+            <g class="branch branch-r">
+              <path d="M424 430C440 350 432 260 398 196" stroke="#5d7466" stroke-width="3" fill="none"/>
+              <g fill="#8ba08f">
+                <ellipse cx="428" cy="384" rx="15" ry="9" transform="rotate(24 428 384)"/>
+                <ellipse cx="412" cy="352" rx="15" ry="9" transform="rotate(-18 412 352)"/>
+                <ellipse cx="426" cy="320" rx="15" ry="9" transform="rotate(20 426 320)"/>
+                <ellipse cx="410" cy="288" rx="14" ry="8" transform="rotate(-22 410 288)"/>
+                <ellipse cx="418" cy="252" rx="14" ry="8" transform="rotate(16 418 252)"/>
+                <ellipse cx="404" cy="222" rx="12" ry="7" transform="rotate(-14 404 222)"/>
+              </g>
+            </g>
+
+            <!-- hanging mobile -->
+            <g class="mobile" stroke="#a9704f" stroke-width="1.6">
+              <path d="M260 128v46" />
+              <path d="M220 174h80" />
+              <path d="M220 174v26M260 174v40M300 174v26" />
+              <ellipse class="mob-leaf l1" cx="220" cy="206" rx="7" ry="11" fill="#8ba08f" stroke="none"/>
+              <ellipse class="mob-leaf l2" cx="260" cy="220" rx="7" ry="11" fill="#d9a58c" stroke="none"/>
+              <ellipse class="mob-leaf l3" cx="300" cy="206" rx="7" ry="11" fill="#8ba08f" stroke="none"/>
+            </g>
+
+            <!-- cradle -->
+            <g class="cradle">
+              <ellipse cx="260" cy="512" rx="150" ry="16" fill="#cdbda4" opacity=".55"/>
+              <path d="M166 430c0 52 40 84 94 84s94-32 94-84" fill="none" stroke="#8c5b3d" stroke-width="10" stroke-linecap="round"/>
+              <path d="M160 486c14 6 28 6 42 0M318 486c14 6 28 6 42 0" stroke="#8c5b3d" stroke-width="6" stroke-linecap="round"/>
+              <path d="M176 392h168v46c0 20-16 34-38 34H214c-22 0-38-14-38-34z" fill="url(#hWood)"/>
+              <path d="M176 392h168" stroke="#8c5b3d" stroke-width="5"/>
+              <path d="M190 414h140" stroke="#b07c59" stroke-width="1.5" opacity=".7"/>
+              <path d="M198 438h124" stroke="#b07c59" stroke-width="1.5" opacity=".5"/>
+              <path d="M206 404h108c8 0 14 5 14 12v8c0 9-7 15-16 15H208c-9 0-16-6-16-15v-8c0-7 6-12 14-12z" fill="#f4ead9"/>
+              <path d="M220 404c-4 8-4 16 0 24M244 404c-4 8-4 16 0 24M268 404c-4 8-4 16 0 24M292 404c-4 8-4 16 0 24" stroke="#e3d2b8" stroke-width="2"/>
+              <circle cx="222" cy="420" r="4" fill="#d9a58c"/>
+            </g>
+
+            <!-- floating leaves -->
+            <g class="float-leaf f1" fill="#8ba08f" opacity=".55"><ellipse cx="0" cy="0" rx="9" ry="5"/></g>
+            <g class="float-leaf f2" fill="#d9a58c" opacity=".5"><ellipse cx="0" cy="0" rx="7" ry="4"/></g>
+            <g class="float-leaf f3" fill="#7d9384" opacity=".45"><ellipse cx="0" cy="0" rx="8" ry="4.5"/></g>
+          </svg>
+        </div>
+        <div class="hero-badge">
+          <span class="pulse-dot"></span>
+          <div><b>Now welcoming spring families</b><small>3 suites remaining for March</small></div>
+        </div>
+        <div class="hero-note">“You are allowed to do nothing here.”</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= Philosophy ================= -->
+  <section class="section philosophy" id="philosophy">
+    <div class="container">
+      <div class="philo-head reveal">
+        <p class="eyebrow">Why we exist</p>
+        <h2>Care that begins<br>where the hospital ends.</h2>
+      </div>
+      <div class="philo-grid">
+        <div class="philo-item reveal">
+          <span class="philo-num">01</span>
+          <h3>Rest, protected</h3>
+          <p>Your only job is to recover. Our nurses handle the 2am changes, the swaddling, the quiet rocking — and they knock before they enter.</p>
+        </div>
+        <div class="philo-item reveal">
+          <span class="philo-num">02</span>
+          <h3>Fed, properly</h3>
+          <p>Three warm meals and two snacks a day from our kitchen, built around healing and lactation — plus a stocked pantry you're welcome to raid at midnight.</p>
+        </div>
+        <div class="philo-item reveal">
+          <span class="philo-num">03</span>
+          <h3>Taught, gently</h3>
+          <p>No lectures, no clipboards. Just a lactation consultant and a newborn specialist who answer the same question as many times as you need.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= A day at Little Harbor ================= -->
+  <section class="section day-section" id="day">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow">A day at Little Harbor</p>
+        <h2>Slow hours, held softly</h2>
+        <p class="section-sub">Every day is yours to shape. This is simply how one might unfold — no schedule is ever enforced.</p>
+      </div>
+
+      <div class="day-wrap reveal">
+        <div class="day-tabs" role="tablist" aria-label="Time of day">
+          <button class="day-tab on" id="tab-morning" role="tab" aria-selected="true" aria-controls="panel-morning" data-tab="morning">Morning</button>
+          <button class="day-tab" id="tab-afternoon" role="tab" aria-selected="false" aria-controls="panel-afternoon" data-tab="afternoon" tabindex="-1">Afternoon</button>
+          <button class="day-tab" id="tab-evening" role="tab" aria-selected="false" aria-controls="panel-evening" data-tab="evening" tabindex="-1">Evening</button>
+        </div>
+
+        <div class="day-body">
+          <div class="day-art" aria-hidden="true">
+            <svg viewBox="0 0 300 360" class="day-svg" id="daySvg">
+              <defs>
+                <linearGradient id="daySky" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#f7e6cd" id="skyA"/>
+                  <stop offset="1" stop-color="#eec6a4" id="skyB"/>
+                </linearGradient>
+                <clipPath id="dayArch"><path d="M56 300V150a94 94 0 0 1 188 0v150Z"/></clipPath>
+              </defs>
+              <rect width="300" height="360" fill="#f3ead9"/>
+              <path d="M56 300V150a94 94 0 0 1 188 0v150Z" fill="url(#daySky)"/>
+              <g clip-path="url(#dayArch)">
+                <rect x="56" y="60" width="188" height="240" fill="url(#daySky)"/>
+                <circle id="daySun" cx="200" cy="140" r="26" fill="#f6cf95"/>
+                <path d="M56 250c30-12 56-6 78 4s52 12 74 2 40-10 56-4v50H56z" fill="#8aa091" opacity=".85"/>
+                <path d="M56 268h188v32H56z" fill="#7d9a8b"/>
+                <path d="M56 282h188M56 296h188" stroke="#f4ead9" stroke-width="1.4" opacity=".4"/>
+              </g>
+              <path d="M56 300V150a94 94 0 0 1 188 0v150" fill="none" stroke="#fff8ec" stroke-width="6"/>
+              <path d="M150 70v230M56 208h188" stroke="#fff8ec" stroke-width="4"/>
+              <path d="M40 300h220" stroke="#cbb99f" stroke-width="4"/>
+              <g id="dayPlant">
+                <path d="M232 330c-2-40 4-64 18-80" stroke="#5d7466" stroke-width="2.4" fill="none"/>
+                <ellipse cx="234" cy="300" rx="13" ry="7" fill="#7d9384" transform="rotate(-20 234 300)"/>
+                <ellipse cx="248" cy="276" rx="13" ry="7" fill="#8ba08f" transform="rotate(18 248 276)"/>
+                <ellipse cx="252" cy="252" rx="11" ry="6" fill="#7d9384" transform="rotate(-12 252 252)"/>
+                <path d="M220 330h34l-4 26h-26z" fill="#c48f6b"/>
+              </g>
+            </svg>
+            <div class="day-caption" id="dayCaption">Sunrise over the bay · 6:30 am</div>
+          </div>
+
+          <div class="day-panels">
+            <div class="day-panel on" id="panel-morning" role="tabpanel" aria-labelledby="tab-morning">
+              <ol class="timeline">
+                <li><span class="t-time">7:00</span><div><h3>Breakfast in bed, unhurried</h3><p>Steel-cut oats with poached pear, or eggs and sourdough if you'd rather. Left outside the door if you're finally asleep.</p></div></li>
+                <li><span class="t-time">9:30</span><div><h3>Nursery handover</h3><p>Hand us the baby and close the door. Two hours of guaranteed sleep while our nurses watch the monitor in the next room.</p></div></li>
+                <li><span class="t-time">11:00</span><div><h3>Gentle movement</h3><p>A slow, seated stretch with our physiotherapist — or stay in bed. Both count as a good morning.</p></div></li>
+              </ol>
+            </div>
+            <div class="day-panel" id="panel-afternoon" role="tabpanel" aria-labelledby="tab-afternoon" hidden>
+              <ol class="timeline">
+                <li><span class="t-time">1:00</span><div><h3>Lunch with a view</h3><p>Roasted squash and barley salad, sea air through the window, and a lactation consultant who pulls up a chair if you want company.</p></div></li>
+                <li><span class="t-time">3:00</span><div><h3>The quiet hour</h3><p>Suites go dark and the halls go silent. Massage, a warm compress, or simply a long bath with the door locked.</p></div></li>
+                <li><span class="t-time">4:30</span><div><h3>Newborn care, hands-on</h3><p>Bathing, burping, nail-trimming — practiced on a doll first, then on your baby with a nurse beside you.</p></div></li>
+              </ol>
+            </div>
+            <div class="day-panel" id="panel-evening" role="tabpanel" aria-labelledby="tab-evening" hidden>
+              <ol class="timeline">
+                <li><span class="t-time">6:30</span><div><h3>Dinner for two</h3><p>A proper meal at a set table, partner included, while a nurse takes the baby for a stroll down the corridor.</p></div></li>
+                <li><span class="t-time">8:00</span><div><h3>Golden-hour feed</h3><p>Dimmed lights and a rocking chair by the window. A nurse is one call away, never hovering.</p></div></li>
+                <li><span class="t-time">10:00</span><div><h3>Night nursery opens</h3><p>From ten to six, your baby can sleep with our night team so you can sleep through. Wake us the moment you'd rather have them close.</p></div></li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= Packages ================= -->
+  <section class="section packages-section" id="packages">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow">Care packages</p>
+        <h2>Choose your length of stay</h2>
+        <p class="section-sub">Every package includes a private suite, round-the-clock nursing and all meals. Longer stays simply mean more of the same quiet.</p>
+      </div>
+
+      <div class="billing-toggle reveal" role="group" aria-label="Billing period">
+        <button class="bt-opt on" id="billWeekly" aria-pressed="true">Weekly</button>
+        <button class="bt-opt" id="billMonthly" aria-pressed="false">Monthly <span class="bt-save">save 12%</span></button>
+      </div>
+
+      <div class="pkg-grid">
+        <article class="pkg reveal">
+          <div class="pkg-top">
+            <h3>Harbor Light</h3>
+            <p class="pkg-desc">A gentle first week to find your footing, with help on hand whenever you need it.</p>
+            <p class="pkg-price"><span class="pkg-amt" data-weekly="3200" data-monthly="11264">$3,200</span><span class="pkg-per">/ week</span></p>
+            <p class="pkg-min">7-night minimum · 1 guest suite</p>
+          </div>
+          <ul class="pkg-feats">
+            <li class="yes">Private sea-view suite</li>
+            <li class="yes">24/7 on-call nursing</li>
+            <li class="yes">All meals &amp; snacks</li>
+            <li class="yes">Night nursery, 10pm–6am</li>
+            <li class="yes">Daily newborn check-in</li>
+            <li class="no">Lactation clinic sessions</li>
+            <li class="no">In-suite massage</li>
+          </ul>
+          <a class="btn btn-outline pkg-cta" href="#booking" data-package="Harbor Light">Enquire about Harbor Light</a>
+        </article>
+
+        <article class="pkg pkg-featured reveal">
+          <span class="pkg-flag">Most chosen</span>
+          <div class="pkg-top">
+            <h3>Full Tide</h3>
+            <p class="pkg-desc">Our signature three-week stay — enough time to truly rest, heal and learn your baby.</p>
+            <p class="pkg-price"><span class="pkg-amt" data-weekly="2950" data-monthly="10384">$2,950</span><span class="pkg-per">/ week</span></p>
+            <p class="pkg-min">21-night stay · partner bed included</p>
+          </div>
+          <ul class="pkg-feats">
+            <li class="yes">Everything in Harbor Light</li>
+            <li class="yes">Partner stays overnight</li>
+            <li class="yes">Weekly lactation clinic</li>
+            <li class="yes">Two in-suite massages</li>
+            <li class="yes">Postpartum physiotherapy</li>
+            <li class="yes">Private chef dinner, once</li>
+            <li class="no">Take-home care plan</li>
+          </ul>
+          <a class="btn btn-clay pkg-cta" href="#booking" data-package="Full Tide">Enquire about Full Tide</a>
+        </article>
+
+        <article class="pkg reveal">
+          <div class="pkg-top">
+            <h3>Deep Water</h3>
+            <p class="pkg-desc">The full forty days, with a gradual handover to home and a care team that stays in touch.</p>
+            <p class="pkg-price"><span class="pkg-amt" data-weekly="2750" data-monthly="9680">$2,750</span><span class="pkg-per">/ week</span></p>
+            <p class="pkg-min">28-night stay · partner bed included</p>
+          </div>
+          <ul class="pkg-feats">
+            <li class="yes">Everything in Full Tide</li>
+            <li class="yes">Take-home care plan</li>
+            <li class="yes">Two home visits after discharge</li>
+            <li class="yes">Unlimited lactation sessions</li>
+            <li class="yes">Weekly in-suite massage</li>
+            <li class="yes">Sibling care on weekends</li>
+            <li class="yes">Priority rebooking</li>
+          </ul>
+          <a class="btn btn-outline pkg-cta" href="#booking" data-package="Deep Water">Enquire about Deep Water</a>
+        </article>
+      </div>
+
+      <div class="compare reveal">
+        <h3 class="compare-title">Compare at a glance</h3>
+        <div class="compare-scroll">
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th scope="col">Included</th>
+                <th scope="col">Harbor Light</th>
+                <th scope="col" class="col-feat">Full Tide</th>
+                <th scope="col">Deep Water</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Private sea-view suite</th><td>✓</td><td class="col-feat">✓</td><td>✓</td></tr>
+              <tr><th scope="row">24/7 nursing care</th><td>✓</td><td class="col-feat">✓</td><td>✓</td></tr>
+              <tr><th scope="row">All meals &amp; snacks</th><td>✓</td><td class="col-feat">✓</td><td>✓</td></tr>
+              <tr><th scope="row">Night nursery</th><td>10pm–6am</td><td class="col-feat">10pm–6am</td><td>10pm–6am</td></tr>
+              <tr><th scope="row">Partner overnight</th><td>—</td><td class="col-feat">✓</td><td>✓</td></tr>
+              <tr><th scope="row">Lactation clinic</th><td>—</td><td class="col-feat">Weekly</td><td>Unlimited</td></tr>
+              <tr><th scope="row">In-suite massage</th><td>—</td><td class="col-feat">2 sessions</td><td>Weekly</td></tr>
+              <tr><th scope="row">Physiotherapy</th><td>—</td><td class="col-feat">✓</td><td>✓</td></tr>
+              <tr><th scope="row">Take-home care plan</th><td>—</td><td class="col-feat">—</td><td>✓</td></tr>
+              <tr><th scope="row">Home visits</th><td>—</td><td class="col-feat">—</td><td>2 visits</td></tr>
+              <tr><th scope="row">Sibling care</th><td>—</td><td class="col-feat">—</td><td>Weekends</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="compare-note">Prices shown are per week of stay. A 12% discount applies to full monthly bookings. Insurance receipts provided for out-of-network reimbursement.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= Suites ================= -->
+  <section class="section suites-section" id="suites">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow">The suites</p>
+        <h2>Six suites, six ways to rest</h2>
+        <p class="section-sub">Twelve rooms in all, each facing water or garden. Choose the one that feels like the version of rest you've been imagining.</p>
+      </div>
+      <div class="suite-grid" id="suiteGrid"></div>
+    </div>
+  </section>
+
+  <!-- ================= Testimonials ================= -->
+  <section class="section stories-section" id="stories">
+    <div class="container narrow">
+      <div class="section-head reveal">
+        <p class="eyebrow">Stories from the harbor</p>
+        <h2>What families tell us</h2>
+      </div>
+      <div class="carousel reveal" id="carousel" aria-roledescription="carousel" aria-label="Family testimonials">
+        <div class="carousel-track" id="carouselTrack"></div>
+        <div class="carousel-controls">
+          <button class="car-btn" id="carPrev" aria-label="Previous story">←</button>
+          <div class="car-dots" id="carDots" role="tablist" aria-label="Choose a story"></div>
+          <button class="car-btn" id="carNext" aria-label="Next story">→</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= Booking ================= -->
+  <section class="section booking-section" id="booking">
+    <div class="container">
+      <div class="booking-grid">
+        <div class="booking-copy reveal">
+          <p class="eyebrow">Book a visit</p>
+          <h2>Come and see<br>the quiet.</h2>
+          <p>Tours run Tuesday to Saturday, 11am and 3pm, and last about an hour. Bring the baby, bring your mother, bring nothing at all — we'll put the kettle on.</p>
+          <ul class="booking-facts">
+            <li><b>Address</b><span>41 Harbor Walk, Seaforth Bay</span></li>
+            <li><b>Phone</b><span>(555) 018-4420</span></li>
+            <li><b>Email</b><span>hello@littleharbor.co</span></li>
+            <li><b>Hours</b><span>Tue–Sat, 9am–5pm</span></li>
+          </ul>
+        </div>
+        <div class="booking-panel reveal">
+          <form id="bookForm" novalidate>
+            <div class="bf-row">
+              <div class="bf-field">
+                <label for="bName">Your name</label>
+                <input type="text" id="bName" placeholder="Mara Ellison" autocomplete="name">
+                <span class="bf-err" id="eBName"></span>
+              </div>
+              <div class="bf-field">
+                <label for="bEmail">Email</label>
+                <input type="email" id="bEmail" placeholder="mara@example.com" autocomplete="email">
+                <span class="bf-err" id="eBEmail"></span>
+              </div>
+            </div>
+            <div class="bf-row">
+              <div class="bf-field">
+                <label for="bDate">Due date <i>(or birth date)</i></label>
+                <input type="date" id="bDate">
+                <span class="bf-err" id="eBDate"></span>
+              </div>
+              <div class="bf-field">
+                <label for="bPackage">Package of interest</label>
+                <select id="bPackage">
+                  <option value="">Still deciding</option>
+                  <option>Harbor Light</option>
+                  <option>Full Tide</option>
+                  <option>Deep Water</option>
+                </select>
+                <span class="bf-err" id="eBPackage"></span>
+              </div>
+            </div>
+            <div class="bf-field">
+              <label for="bNote">Anything you'd like us to know? <i>(optional)</i></label>
+              <textarea id="bNote" rows="3" placeholder="Twins, a toddler at home, a very specific request about pillows…"></textarea>
+            </div>
+            <button type="submit" class="btn btn-clay btn-lg bf-submit">Request a tour</button>
+            <p class="bf-success" id="bSuccess" hidden>Thank you — we've saved your request. A member of our care team will email within one working day to arrange your visit. 🌿</p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FAQ ================= -->
+  <section class="section faq-section" id="faq">
+    <div class="container narrow">
+      <div class="section-head reveal">
+        <p class="eyebrow">Good questions</p>
+        <h2>Before you arrive</h2>
+      </div>
+      <div class="faq-list reveal">
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false"><span>When should we book?</span><i aria-hidden="true">+</i></button>
+          <div class="faq-a"><p>Most families book between 20 and 30 weeks, though we hold a small number of suites for last-minute stays. If you're already home with your baby and struggling, call us — we'll find room.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false"><span>Can my partner or family stay?</span><i aria-hidden="true">+</i></button>
+          <div class="faq-a"><p>Partners are welcome overnight in the Full Tide and Deep Water packages. Grandparents and siblings can visit daily between 10am and 7pm, with quiet hours enforced in the corridors.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false"><span>Is this only for first-time parents?</span><i aria-hidden="true">+</i></button>
+          <div class="faq-a"><p>Not at all. Many of our families are on their second or third baby and come precisely because they know how hard the first weeks are. Sibling care is included on weekends with Deep Water.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false"><span>What if I'm recovering from a caesarean?</span><i aria-hidden="true">+</i></button>
+          <div class="faq-a"><p>Our nursing team is experienced with surgical recovery. We coordinate with your obstetrician, provide wound checks, and adjust meals and movement sessions to your healing timeline.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false"><span>Do you support formula feeding?</span><i aria-hidden="true">+</i></button>
+          <div class="faq-a"><p>Wholeheartedly. Our lactation consultants are here if you want them and equally happy to help with bottle-feeding, combination feeding or simply making sure everyone is fed. No judgment, ever.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false"><span>Can we visit before booking?</span><i aria-hidden="true">+</i></button>
+          <div class="faq-a"><p>Please do. Tours run Tuesday to Saturday at 11am and 3pm. Use the form above or call the front desk — we'll show you a suite, the nursery and the kitchen, and answer everything.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= Footer ================= -->
+  <footer class="footer">
+    <div class="container foot-grid">
+      <div class="foot-brand">
+        <a class="brand light" href="#top">
+          <svg class="brand-mark" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+            <path d="M20 5c-8.3 0-15 6.7-15 15v13h30V20c0-8.3-6.7-15-15-15Z" stroke="#e9dcc8" stroke-width="1.4"/>
+            <path d="M8 23c4 3.6 8 5.4 12 5.4s8-1.8 12-5.4" stroke="#b9c7b4" stroke-width="1.4" stroke-linecap="round"/>
+            <path d="M14 28.5v3.2M20 30v3.2M26 28.5v3.2" stroke="#b9c7b4" stroke-width="1.4" stroke-linecap="round"/>
+            <circle cx="20" cy="14" r="1.7" fill="#d9a58c"/>
+          </svg>
+          <span class="brand-word">Little <em>Harbor</em></span>
+        </a>
+        <p>A postpartum retreat on Seaforth Bay. Twelve suites, one very slow pace, and care for the whole family in the first forty days.</p>
+      </div>
+      <div class="foot-col">
+        <h4>Explore</h4>
+        <a href="#philosophy">Our care</a><a href="#day">A day here</a><a href="#packages">Packages</a><a href="#suites">Suites</a>
+      </div>
+      <div class="foot-col">
+        <h4>Visit</h4>
+        <a href="#booking">Book a tour</a><a href="#faq">FAQ</a><a href="#stories">Family stories</a><a href="#top">Gift a stay</a>
+      </div>
+      <div class="foot-col">
+        <h4>Find us</h4>
+        <p class="foot-addr">41 Harbor Walk<br>Seaforth Bay, CA<br>Tue–Sat, 9am–5pm<br>(555) 018-4420</p>
+      </div>
+    </div>
+    <div class="foot-copy">© 2026 Little Harbor Postpartum Retreat · A fictional demo, made with care</div>
+  </footer>
+
+  <button class="to-top" id="toTop" aria-label="Back to top">↑</button>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- ================= Suite modal ================= -->
+  <div class="modal" id="suiteModal" hidden>
+    <div class="modal-overlay" data-close></div>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-describedby="modalDesc">
+      <button class="modal-close" id="modalClose" aria-label="Close suite details">×</button>
+      <div class="modal-art" id="modalArt" aria-hidden="true"></div>
+      <div class="modal-body">
+        <p class="eyebrow" id="modalKicker">Suite</p>
+        <h3 id="modalTitle">—</h3>
+        <p id="modalDesc" class="modal-desc">—</p>
+        <div class="modal-facts" id="modalFacts"></div>
+        <ul class="modal-list" id="modalList"></ul>
+        <a class="btn btn-clay" href="#booking" id="modalBook">Enquire about this suite</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -55,6 +55,19 @@ export interface ChangelogEntry {
 
 export const CHANGELOG_EN: ChangelogEntry[] = [
   {
+    version: 'v3.10.0',
+    date: '2026-12-10',
+    title: '163 templates: parenting & baby collection goes live',
+    summary:
+      'Four parenting and baby templates covering family dining, baby-care commerce, growth tracking and postpartum care: a family restaurant & indoor-play booking site, a baby bath-and-skincare product page, a baby growth & vaccination dashboard, and an English postpartum retreat landing page. Each carries real working logic — age-band-linked play zones, a size x scent price state machine with a cart drawer, WHO percentile growth curves and a vaccine countdown, and weekly/monthly pricing with a suite lightbox.',
+    changes: [
+      { type: 'New', text: 'Momo Play family restaurant & indoor-play booking: pure-CSS/SVG slide and ball-pit scene with 45 bouncing balls, four age bands (0-2/2-4/4-6/all) reordering 9 play zones, kids-menu allergen triple-filter, party packages driving a comparison table, two-step booking form with a success ticket' },
+      { type: 'New', text: 'MilkMoon baby bath & skincare product page: 4 SVG bottle gallery, size x scent state machine updating price/SKU/stock live, merged add-to-cart with cart drawer, 10-ingredient accordion with efficacy ring, star-rating distribution and review form, mobile sticky buy bar' },
+      { type: 'New', text: 'Growbook baby growth & vaccination dashboard: five-view sidebar switching, SVG 7-day feeding bar chart, WHO P3-P97 growth curves (weight/height/head toggle + hover tooltips), live feeding & sleep log totals, vaccination timeline synced to a countdown, CSS-drawn milestone wall' },
+      { type: 'New', text: 'Little Harbor (English) postpartum retreat: arched-window cradle & eucalyptus SVG hero with mouse parallax, Morning/Afternoon/Evening tabs shifting the sky and schedule, weekly/monthly three-tier pricing with an 11-row comparison, parametric SVG suites with an accessible lightbox, testimonial carousel and validated enquiry form' },
+    ],
+  },
+  {
     version: 'v3.9.0',
     date: '2026-12-10',
     title: '159 templates: beauty & skincare collection goes live',
