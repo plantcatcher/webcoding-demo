@@ -82,6 +82,9 @@ const en: typeof zh = {
     clearSearch: 'Clear search',
     empty: 'No templates match your filters',
     reset: 'Clear all filters',
+    sortHint: 'Sort',
+    sortLatest: 'Latest',
+    sortHot: 'Most viewed',
   },
   categoryPage: {
     titleSuffix: 'Templates',
@@ -106,6 +109,7 @@ const en: typeof zh = {
     titleSuffix: 'Free Website Template',
     breadcrumb: 'Breadcrumb',
     slidesUnit: 'slides',
+    views: 'views',
     slidesHint: 'Use ← → arrow keys to flip pages, or click the left/right edges; press G for an overview.',
     pptxNote:
       'The <strong>PPTX version</strong> can be edited directly in PowerPoint / WPS — text and shapes match the web version, with built-in fade transitions and cascading entrance animations (click the first element during a slideshow to auto-play). Interactive quizzes and light effects are web-only; download the web ZIP if you need them.',
@@ -120,6 +124,7 @@ const en: typeof zh = {
     featured: 'Featured',
     slidesCount: '{count} slides',
     coverAlt: '{title} preview',
+    views: '{count} views',
   },
   free: {
     title: 'Free is our long-term commitment',
@@ -148,6 +153,8 @@ const en: typeof zh = {
     sitemap: 'Sitemap',
     copyright: '© {year} WebCoding · Released free under the MIT license',
     maintained: 'Carefully maintained by the WebCoding team',
+    sitePv: '{count} total visits',
+    siteUv: '{count} visitors',
     allTemplates: 'All templates',
     pptTemplates: 'PPT templates',
     docs: 'Docs',

@@ -61,6 +61,18 @@ const alternates = is404
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImageUrl} />
     {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+    <!-- 不蒜子兼容计数（官方 busuanzi 接口已失效，使用兼容的 vercount 服务）：仅生产域名统计，避免本地/预览环境污染数据 -->
+    <script is:inline>
+      (function () {
+        var h = window.location.hostname;
+        if (h === 'webcoding.com.cn' || h === 'www.webcoding.com.cn') {
+          var s = document.createElement('script');
+          s.async = true;
+          s.src = 'https://cn.vercount.one/js';
+          document.head.appendChild(s);
+        }
+      })();
+    </script>
   </head>
   <body class="min-h-screen flex flex-col font-sans antialiased">
     <Header />

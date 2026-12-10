@@ -79,6 +79,9 @@ export default {
     clearSearch: '清空搜索',
     empty: '没有找到匹配的模板',
     reset: '清除全部筛选条件',
+    sortHint: '排序',
+    sortLatest: '最新',
+    sortHot: '最热',
   },
   categoryPage: {
     titleSuffix: '模板',
@@ -103,6 +106,7 @@ export default {
     titleSuffix: '免费网页模板',
     breadcrumb: '面包屑',
     slidesUnit: '页',
+    views: '次浏览',
     slidesHint: '用键盘 ← → 翻页，或点击画面左右两侧；按 G 查看全部幻灯片。',
     pptxNote:
       '<strong>PPTX 版本</strong>可在 PowerPoint / WPS 中直接编辑文字与形状，排版和配色与网页版一致，并内置页面淡入切换与元素级联入场动画（放映时点击首元素即可自动级联）；网页版的互动答题与光效属于网页专属，如需请下载网页版 ZIP。',
@@ -117,6 +121,7 @@ export default {
     featured: '精选',
     slidesCount: '{count} 页幻灯片',
     coverAlt: '{title} 预览图',
+    views: '{count} 次浏览',
   },
   free: {
     title: '免费，是我们对这件事的长期承诺',
@@ -143,6 +148,8 @@ export default {
     sitemap: '站点地图',
     copyright: '© {year} WebCoding · 以 MIT 协议免费发布',
     maintained: '由 WebCoding 团队认真维护',
+    sitePv: '总访问 {count} 次',
+    siteUv: '访客 {count} 人',
     allTemplates: '全部模板',
     pptTemplates: 'PPT 模板',
     docs: '使用文档',

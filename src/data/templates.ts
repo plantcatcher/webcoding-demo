@@ -27,12 +27,19 @@ const metaSchema = z.object({
 
 export type TemplateMeta = z.infer<typeof metaSchema>;
 
+// 构建期由 scripts/fetch-popularity.mjs 生成的全站浏览量汇总（不蒜子/vercount 数据）
+import popularityData from './popularity.json';
+
+const popularity: Record<string, number> = (popularityData as { views?: Record<string, number> }).views ?? {};
+
 export interface Template extends TemplateMeta {
   previewUrl: string;
   coverUrl: string;
   zipUrl: string;
   /** 演示文稿模板专属：可在 PowerPoint / WPS 中编辑的 .pptx 文件 */
   pptxUrl?: string;
+  /** 详情页累计浏览量（中英文合并，构建期快照；无数据时为 0） */
+  views: number;
 }
 
 // 模板原始文件即唯一事实来源：public/preview/<slug>/
@@ -59,6 +66,7 @@ export function getAllTemplates(): Template[] {
       coverUrl: `/preview/${meta.slug}/cover.png`,
       zipUrl: `/zips/${meta.slug}.zip`,
       ...(meta.kind === 'slides' ? { pptxUrl: `/pptx/${meta.slug}.pptx` } : {}),
+      views: popularity[meta.slug] ?? 0,
     });
   }
   return templates.sort((a, b) => b.createdAt.localeCompare(a.createdAt));
@@ -81,6 +89,22 @@ export function getRelated(template: Template, limit = 3): Template[] {
 
 export function getTemplatesByKind(kind: Template['kind']): Template[] {
   return getAllTemplates().filter((t) => t.kind === kind);
+}
+
+/** 按浏览量降序；浏览量相同或无数据时回退到上新时间，保证排序稳定 */
+export function byPopularity(templates: Template[]): Template[] {
+  return [...templates].sort((a, b) => b.views - a.views || b.createdAt.localeCompare(a.createdAt));
+}
+
+/** 浏览量的简短展示：中文 ≥1 万用「x.x万」，英文 ≥1000 用「x.xk」 */
+export function formatViews(views: number, locale: Locale): string {
+  if (locale === 'zh' && views >= 10000) {
+    return `${(views / 10000).toFixed(1).replace(/\.0$/, '')}万`;
+  }
+  if (locale !== 'zh' && views >= 1000) {
+    return `${(views / 1000).toFixed(1).replace(/\.0$/, '')}k`;
+  }
+  return String(views);
 }
 
 import type { Locale } from '../i18n';

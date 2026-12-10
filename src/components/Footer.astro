@@ -68,5 +68,12 @@ const copyright = copy.footer.copyright.replace('{year}', String(year));
   </div>
   <div class="border-t border-slate-100 py-4 text-center text-xs text-slate-400">
     {copyright}
+    <!-- 不蒜子（vercount）全站统计，生产环境注入计数脚本后自动显示 -->
+    <span id="busuanzi_container_site_pv" style="display:none" class="ml-3">
+      · {copy.footer.sitePv.split('{count}')[0]}<span id="busuanzi_value_site_pv"></span>{copy.footer.sitePv.split('{count}')[1]}
+    </span>
+    <span id="busuanzi_container_site_uv" style="display:none" class="ml-1">
+      · {copy.footer.siteUv.split('{count}')[0]}<span id="busuanzi_value_site_uv"></span>{copy.footer.siteUv.split('{count}')[1]}
+    </span>
   </div>
 </footer>

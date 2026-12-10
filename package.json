@@ -10,7 +10,8 @@
     "astro": "astro",
     "zip": "node scripts/zip-templates.mjs",
     "pptx": "node scripts/generate-pptx.mjs",
-    "prebuild": "node scripts/zip-templates.mjs && node scripts/generate-pptx.mjs",
+    "popularity": "node scripts/fetch-popularity.mjs",
+    "prebuild": "node scripts/fetch-popularity.mjs && node scripts/zip-templates.mjs && node scripts/generate-pptx.mjs",
     "thumbs": "node scripts/screenshots.mjs"
   },
   "dependencies": {

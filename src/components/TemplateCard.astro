@@ -1,7 +1,7 @@
 ---
 import { getLocaleFromUrl, getCopy, urlFor } from '../i18n';
 import { kindLabel } from '../i18n/labels';
-import { displayOf, type Template } from '../data/templates';
+import { displayOf, formatViews, type Template } from '../data/templates';
 
 interface Props {
   template: Template;
@@ -19,6 +19,8 @@ const d = displayOf(template, locale);
   data-kind={template.kind}
   data-tags={d.tags.join(',')}
   data-style={template.style ?? ''}
+  data-views={template.views}
+  data-created={template.createdAt}
   data-search={`${d.title} ${d.description} ${d.tags.join(' ')}`.toLowerCase()}
 >
   <a href={urlFor(`/templates/${template.slug}/`, locale)} class="block">
@@ -56,6 +58,17 @@ const d = displayOf(template, locale);
         </span>
       </div>
       <p class="mt-1.5 line-clamp-2 text-sm text-ink-soft">{d.description}</p>
+      {
+        template.views >= 10 && (
+          <div class="mt-1.5 flex items-center gap-1 text-xs text-slate-400">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z" />
+              <circle cx="12" cy="12" r="3" />
+            </svg>
+            {copy.card.views.replace('{count}', formatViews(template.views, locale))}
+          </div>
+        )
+      }
       {
         d.tags.length > 0 && (
           <ul class="mt-2.5 flex flex-wrap gap-1.5">
