@@ -57,7 +57,13 @@ try {
   const up = await waitForServer(BASE);
   if (!up) throw new Error('dev server 未就绪');
 
-  const browser = await chromium.launch();
+  // 优先用随 Playwright 下载的浏览器；若未下载则回退到本机 Chrome
+  let browser;
+  try {
+    browser = await chromium.launch();
+  } catch {
+    browser = await chromium.launch({ channel: 'chrome' });
+  }
   const page = await browser.newPage({ viewport: { width: 1200, height: 750 } });
 
   for (const { dir, slug } of targets) {

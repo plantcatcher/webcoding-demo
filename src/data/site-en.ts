@@ -55,6 +55,20 @@ export interface ChangelogEntry {
 
 export const CHANGELOG_EN: ChangelogEntry[] = [
   {
+    version: 'v3.12.0',
+    date: '2026-12-14',
+    title: '171 templates: pet life collection goes live',
+    summary:
+      'Four pet-life templates covering adoption decisions, health management, boarding and pet supplies: an adoption match quiz, a pet health dashboard, a boarding booking site and a pet-supplies store. Each carries real working logic — a seven-question weighted compatibility quiz with an adoption checklist, vaccine countdowns and a weight curve, a hand-built booking calendar with live quotes, and a spec state machine with a cart drawer.',
+    changes: [
+      { type: 'New', text: 'Yuanfen Paw adoption match quiz: seven scenario questions scored into top dog/cat profile matches, four trait bars and a first-month cost estimate, a six-item adoption checklist, 12 pure-SVG pet cards highlighted by match and filterable, and copyable report text' },
+      { type: 'New', text: 'Maoqiu pet health dashboard: two switchable pet profiles, a health-score ring and four KPIs, three-state vaccine/deworming countdowns with 7/15/30-day thresholds, a hoverable SVG weight chart (3–12 month range, kg/jin toggle), a visit timeline, medication checkoffs — all persisted in localStorage' },
+      { type: 'New', text: 'Tail Inn pet boarding: six pure-SVG room cards, a hand-built calendar (month paging, blocked dates, check-in/out range with full-date interception), six per-day add-ons with a live quote, dog/cat room validation and a booking ticket modal' },
+      { type: 'New', text: 'Paw Paws pet-supplies store: 12 pure-SVG product illustrations, three stackable filters and four sorts, a detail drawer with a multi-spec price state machine and stock states, a cart drawer merging identical specs with free-shipping progress, and instant search' },
+      { type: 'Improved', text: 'check-template.mjs and screenshots.mjs now fall back to a locally installed Chrome when the Playwright browser binary is missing' },
+    ],
+  },
+  {
     version: 'v3.10.0',
     date: '2026-12-10',
     title: '163 templates: parenting & baby collection goes live',

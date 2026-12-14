@@ -13,7 +13,13 @@ if (!slugs.length) {
   process.exit(2);
 }
 
-const browser = await chromium.launch();
+// 优先用随 Playwright 下载的浏览器；若未下载则回退到本机 Chrome，避免自检因缺二进制中断
+let browser;
+try {
+  browser = await chromium.launch();
+} catch {
+  browser = await chromium.launch({ channel: 'chrome' });
+}
 let fail = 0;
 
 for (const slug of slugs) {

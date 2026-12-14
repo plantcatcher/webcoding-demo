@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>尾巴旅馆 · 宠物寄养预约</title>
+  <meta name="description" content="尾巴旅馆：城市里的宠物短住酒店——房型选择、日期日历、服务加购与实时报价，三步完成寄养预约。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Noto+Sans+SC:wght@400;500;600;700;800&family=Noto+Serif+SC:wght@600;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="announce">春节寄养档期已开放 · 早鸟价立减 50 元 <span>·</span> 入住前 48 小时可免费取消 <span class="announce-right">日报视频每日 18:00 发送</span></div>
+  <header class="nav" id="nav">
+    <div class="wrap nav-inner">
+      <a href="#top" class="brand">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 44 44" width="44" height="44"><rect x="2" y="2" width="40" height="40" rx="12" fill="#2f4c42"/><path d="M22 32c-5 0-8 4.5-8 7 0 1.5 1.5 2.5 3.5 2.5h9c2 0 3.5-1 3.5-2.5 0-2.5-3-7-8-7Z" fill="#f3c98b"/><ellipse cx="12" cy="17" rx="3" ry="4.2" fill="#f3c98b" transform="rotate(-20 12 17)"/><ellipse cx="18" cy="12" rx="3" ry="4.5" fill="#f3c98b"/><ellipse cx="26" cy="12" rx="3" ry="4.5" fill="#f3c98b"/><ellipse cx="32" cy="17" rx="3" ry="4.2" fill="#f3c98b" transform="rotate(20 32 17)"/></svg></span>
+        <span><strong>尾巴旅馆</strong><small>TAIL INN · PET BOARDING</small></span>
+      </a>
+      <nav class="nav-links" id="navLinks"><a href="#rooms">房型</a><a href="#service">照护服务</a><a href="#booking">在线预约</a><a href="#faq">常见问题</a></nav>
+      <a href="#booking" class="btn btn-primary nav-cta">立即预约</a>
+      <button class="hamburger" id="hamburger" aria-label="展开菜单" aria-expanded="false"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="wrap hero-inner">
+        <div class="hero-copy">
+          <p class="kicker"><span></span>TAIL INN · 城市宠物短住</p>
+          <h1>你出差的日子，<br>它也有<span class="accent">自己的假期</span>。</h1>
+          <p class="hero-desc">独立套房、每日两次户外散步、24 小时值守与实时视频日报。入住前先填一份生活习惯卡，让它的临时室友比你还懂它。</p>
+          <div class="hero-actions"><a href="#booking" class="btn btn-primary btn-lg">查看档期与报价 →</a><a href="#rooms" class="btn btn-ghost btn-lg">逛逛房型</a></div>
+          <div class="hero-trust"><span>✦ 24h 值守</span><span>✦ 每日视频日报</span><span>✦ 疫苗审核入住</span><span>✦ 48h 免费取消</span></div>
+        </div>
+        <div class="hero-art">
+          <div class="art-card">
+            <div class="art-window"><span class="sun"></span><span class="cloud c1"></span><span class="cloud c2"></span></div>
+            <div class="art-room">
+              <svg viewBox="0 0 460 330" aria-label="一只猫和一只狗在旅馆房间里的插画">
+                <defs><linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6efe2"/><stop offset="1" stop-color="#e9dcc7"/></linearGradient></defs>
+                <rect x="0" y="0" width="460" height="330" rx="16" fill="url(#wall)"/>
+                <rect x="270" y="38" width="150" height="120" rx="8" fill="#cfe0d4" stroke="#7e9c8c" stroke-width="5"/>
+                <path d="M345 38v120M270 98h150" stroke="#7e9c8c" stroke-width="4"/>
+                <circle cx="383" cy="73" r="17" fill="#f2d492"/>
+                <rect x="38" y="52" width="120" height="94" rx="4" fill="#fff9ed" stroke="#c4aa86" stroke-width="4"/>
+                <path d="M58 118c16-30 36-44 58-31 12 7 18 20 22 31" stroke="#d9a876" stroke-width="3" fill="none"/>
+                <circle cx="122" cy="78" r="9" fill="#d9a876"/>
+                <path d="M0 240h460v90H0Z" fill="#d9b98f"/><path d="M0 240h460" stroke="#b99369" stroke-width="3"/>
+                <path d="M28 278h120M188 286h120M330 272h110" stroke="#c8a57a" stroke-width="2"/>
+                <rect x="46" y="196" width="184" height="54" rx="14" fill="#a86f52"/><rect x="52" y="192" width="172" height="32" rx="12" fill="#f3e5d0"/>
+                <ellipse cx="138" cy="220" rx="60" ry="11" fill="#e0c3a1"/>
+                <path d="M296 224c-6-26 3-43 24-46 21 3 30 20 24 46-13 8-35 8-48 0Z" fill="#e3b77e"/>
+                <ellipse cx="320" cy="190" rx="26" ry="24" fill="#e3b77e"/>
+                <path d="M300 172c-4-14-2-22 2-21 4 1 7 8 8 16M340 172c4-14 2-22-2-21-4 1-7 8-8 16" fill="#c9905c"/>
+                <ellipse cx="310" cy="188" rx="3" ry="4" fill="#3b332c"/><ellipse cx="330" cy="188" rx="3" ry="4" fill="#3b332c"/>
+                <ellipse cx="320" cy="200" rx="8" ry="6" fill="#fdf3e5"/><ellipse cx="320" cy="197" rx="4" ry="3" fill="#3b332c"/>
+                <path d="M320 203v4m0 0c-4 4-8 4-10 1m10-1c4 4 8 4 10 1" stroke="#7a6553" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+                <path d="M392 230c-5-19 2-32 17-34 15 2 22 15 17 34-10 6-24 6-34 0Z" fill="#a8a39a"/>
+                <ellipse cx="409" cy="205" rx="19" ry="18" fill="#a8a39a"/>
+                <path d="M394 192l-3-14 12 8M424 192l3-14-12 8" fill="#a8a39a"/>
+                <ellipse cx="402" cy="204" rx="2.6" ry="3.5" fill="#3b332c"/><ellipse cx="416" cy="204" rx="2.6" ry="3.5" fill="#3b332c"/>
+                <path d="m409 214-2 1h4l-2-1Z" fill="#c98f8b"/>
+                <path d="M409 215v3m0 0c-3 3-6 3-7 1m7-1c3 3 6 3 7 1" stroke="#6e655d" stroke-width="1.3" fill="none"/>
+                <rect x="80" y="272" width="46" height="9" rx="4" fill="#fff8ea"/><rect x="152" y="276" width="38" height="8" rx="4" fill="#e9c9a3"/>
+                <path d="M438 178v62M428 178h20" stroke="#7e9c8c" stroke-width="3"/>
+                <circle cx="438" cy="168" r="7" fill="#f2d492"/>
+              </svg>
+            </div>
+            <div class="art-label"><span>ROOM 03 · 向阳套房</span><span class="live">● LIVE 摄像头</span></div>
+          </div>
+          <div class="floating-badge"><b>98%</b><span>家长好评率</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section stats-strip"><div class="wrap strip-inner">
+      <div><b>6</b><span>年照护经验</span></div><div><b>1,200+</b><span>次安心寄养</span></div><div><b>24h</b><span>人工值守</span></div><div><b>4.9<small>/5</small></b><span>家长评分</span></div>
+    </div></section>
+
+    <section class="section rooms" id="rooms">
+      <div class="wrap">
+        <div class="section-head"><div><p class="kicker"><span></span>OUR ROOMS</p><h2>不是笼子，是<span class="accent">临时的家</span></h2></div><p class="head-note">所有房型均含每日两次散步、定时喂食与光照夜灯。点击房卡可直接带入下方预约单。</p></div>
+        <div class="room-grid" id="roomGrid"></div>
+      </div>
+    </section>
+
+    <section class="section service" id="service">
+      <div class="wrap service-grid">
+        <div class="service-copy"><p class="kicker"><span></span>CARE SERVICES</p><h2>照顾得细一点，<br>你就<span class="accent">少担心一点</span></h2><p>每项服务都由固定照护人执行，并在日报中留下记录。勾选你需要的加购项，报价会实时更新。</p>
+          <div class="service-features"><div><span>01</span><b>生活习惯卡</b><p>入住前记录作息、喜好与禁忌，照护人提前熟悉。</p></div><div><span>02</span><b>同频照护</b><p>沿用原有主粮与喂食节奏，不擅自更换。</p></div><div><span>03</span><b>透明日报</b><p>每日 18:00 发送照片、活动量与进食情况。</p></div></div>
+        </div>
+        <div class="service-art card">
+          <svg viewBox="0 0 420 320" aria-hidden="true">
+            <rect x="26" y="22" width="368" height="276" rx="18" fill="#fbf6ed" stroke="#d9c7ad" stroke-width="2"/>
+            <rect x="26" y="22" width="368" height="46" rx="18" fill="#2f4c42"/>
+            <circle cx="50" cy="45" r="5" fill="#f3c98b"/><circle cx="68" cy="45" r="5" fill="#e2b2a2"/><circle cx="86" cy="45" r="5" fill="#a6c3b0"/>
+            <text x="108" y="50" font-size="13" fill="#f5efe2" font-family="sans-serif">宠物日报 · 2026-12-14 · 豆包</text>
+            <text x="52" y="108" font-size="13" fill="#6d7e73" font-family="sans-serif">今日活动</text>
+            <rect x="52" y="122" width="152" height="9" rx="4" fill="#e7ded0"/><rect x="52" y="122" width="124" height="9" rx="4" fill="#7fb3a3"/>
+            <text x="52" y="164" font-size="13" fill="#6d7e73" font-family="sans-serif">进食情况</text>
+            <rect x="52" y="178" width="152" height="9" rx="4" fill="#e7ded0"/><rect x="52" y="178" width="138" height="9" rx="4" fill="#e9b872"/>
+            <circle cx="292" cy="170" r="56" fill="#e6f0e9" stroke="#b9d2c1" stroke-width="2"/>
+            <path d="M270 174c-4-18 3-29 17-31 14 2 21 13 17 31-10 6-24 6-34 0Z" fill="#d9a876"/>
+            <ellipse cx="287" cy="155" rx="19" ry="18" fill="#d9a876"/>
+            <ellipse cx="280" cy="154" rx="2.3" ry="3" fill="#3b332c"/><ellipse cx="294" cy="154" rx="2.3" ry="3" fill="#3b332c"/>
+            <ellipse cx="287" cy="165" rx="6" ry="4" fill="#fdf3e5"/><ellipse cx="287" cy="163" rx="3" ry="2" fill="#3b332c"/>
+            <text x="52" y="230" font-size="12" fill="#4b5d54" font-family="sans-serif">散步 2 次 · 共 86 分钟</text>
+            <text x="52" y="255" font-size="12" fill="#4b5d54" font-family="sans-serif">情绪：放松，主动找照护人互动</text>
+            <text x="52" y="278" font-size="11" fill="#9aa79f" font-family="sans-serif">照护人：小满 · 签名确认</text>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <section class="section booking" id="booking">
+      <div class="wrap">
+        <div class="section-head"><div><p class="kicker"><span></span>BOOK NOW</p><h2>三步，<span class="accent">订好它的假期</span></h2></div><p class="head-note">选择房型与日期 → 填写宠物信息 → 确认报价。演示站不产生真实支付。</p></div>
+        <div class="booking-layout">
+          <form class="booking-form card" id="bookingForm">
+            <div class="step">
+              <div class="step-head"><span class="step-num">1</span><div><h3>选择房型</h3><p>点击上方房卡，或在这里重新选择</p></div></div>
+              <div class="room-select" id="roomSelect"></div>
+            </div>
+            <div class="step">
+              <div class="step-head"><span class="step-num">2</span><div><h3>选择入住日期</h3><p>点击日历中的入住日与离店日，最少 1 晚</p></div></div>
+              <div class="calendar">
+                <div class="cal-head"><button type="button" id="calPrev" aria-label="上个月">‹</button><b id="calTitle"></b><button type="button" id="calNext" aria-label="下个月">›</button></div>
+                <div class="cal-week"><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span><span>日</span></div>
+                <div class="cal-days" id="calDays"></div>
+                <p class="cal-hint"><i class="dot-in"></i> 入住日 <i class="dot-out"></i> 离店日 <i class="dot-full"></i> 已满房</p>
+              </div>
+            </div>
+            <div class="step">
+              <div class="step-head"><span class="step-num">3</span><div><h3>宠物信息</h3><p>带星号项为必填，用于入住审核</p></div></div>
+              <div class="form-grid">
+                <label>宠物名字 *<input id="petName" placeholder="例如：豆包" required></label>
+                <label>类型 *<select id="petType"><option value="dog">狗狗</option><option value="cat">猫咪</option></select></label>
+                <label>品种<input id="petBreed" placeholder="例如：柯基串串"></label>
+                <label>体重（kg）<input id="petWeight" type="number" step="0.1" placeholder="例如：12.5"></label>
+                <label class="full">生活习惯与禁忌<textarea id="petHabit" rows="2" placeholder="例如：怕打雷、早晚各遛一次、不能吃鸡肉"></textarea></label>
+              </div>
+            </div>
+            <div class="step">
+              <div class="step-head"><span class="step-num">4</span><div><h3>加购服务</h3><p>按需勾选，按天计费</p></div></div>
+              <div class="extras" id="extras"></div>
+            </div>
+            <button class="btn btn-primary submit-btn" type="submit">确认预约并生成订单 →</button>
+          </form>
+
+          <aside class="quote card" id="quote">
+            <div class="quote-head"><p class="kicker">YOUR QUOTE</p><h3>实时报价</h3></div>
+            <div class="quote-room" id="quoteRoom"></div>
+            <div class="quote-rows" id="quoteRows"></div>
+            <div class="quote-total"><span>预估合计</span><b id="quoteTotal">¥0</b></div>
+            <p class="quote-note" id="quoteNote">选择房型与日期后显示明细</p>
+            <div class="quote-trust"><span>✓ 疫苗审核后确认</span><span>✓ 48 小时免费取消</span><span>✓ 无隐藏费用</span></div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section faq" id="faq"><div class="wrap faq-wrap">
+      <div class="faq-copy"><p class="kicker"><span></span>FAQ</p><h2>还有顾虑？<br>这里<span class="accent">先回答</span></h2><p>第一次寄养，担心是正常的。我们把家长最常问的 6 个问题放在这里。</p></div>
+      <div class="faq-list" id="faqList">
+        <details><summary>入住需要哪些健康证明？<span></span></summary><p>需提供近 1 年内的狂犬疫苗与犬瘟/猫三联免疫记录，以及入住前 7 天内的驱虫证明。未完成的可以先到合作医院补办。</p></details>
+        <details><summary>可以每天看到它的状态吗？<span></span></summary><p>可以。每日 18:00 发送图文日报，房间可选配实时摄像头（加购项），你随时都能打开看一眼。</p></details>
+        <details><summary>它会吃到什么？<span></span></summary><p>建议自带主粮，我们按你写的分量与时间点喂食。忘记带也没关系，可选用我们备用的同档位主粮。</p></details>
+        <details><summary>生病了怎么处理？<span></span></summary><p>24 小时值守人员会第一时间联系你，并按你预留的授权医院送医。所有医疗支出凭票据实结算，不加价。</p></details>
+        <details><summary>可以中途探视吗？<span></span></summary><p>可以，提前 2 小时告知即可。为减少宠物情绪波动，建议每次探视控制在 20 分钟内。</p></details>
+        <details><summary>临时取消怎么收费？<span></span></summary><p>入住前 48 小时以上取消全额退款；48 小时内取消收取首晚房费；入住后提前离店按实际住宿天数结算。</p></details>
+      </div>
+    </div></section>
+  </main>
+
+  <footer class="footer"><div class="wrap footer-inner">
+    <div class="footer-brand"><strong>尾巴旅馆</strong><p>城市里的宠物短住酒店。<br>虚构品牌演示模板 · 页面内容仅作展示。</p></div>
+    <div class="footer-links"><h4>快速导航</h4><a href="#rooms">房型介绍</a><a href="#service">照护服务</a><a href="#booking">在线预约</a></div>
+    <div class="footer-links"><h4>入住须知</h4><a href="#faq">健康证明</a><a href="#faq">取消政策</a><a href="#faq">探视规则</a></div>
+  </div><div class="wrap footer-bottom"><span>© 2026 尾巴旅馆 TAIL INN · 虚构品牌演示模板</span><span>报价与档期仅为演示参考，请以实际门店为准</span></div></footer>
+
+  <div class="modal-backdrop" id="successBackdrop" hidden><div class="modal card" role="dialog" aria-modal="true" aria-labelledby="successTitle">
+    <button class="modal-close" id="successClose" aria-label="关闭">×</button>
+    <div class="success-icon">✓</div><p class="kicker">BOOKING CONFIRMED</p><h3 id="successTitle">预约申请已生成</h3>
+    <p class="success-lead" id="successLead"></p>
+    <div class="ticket" id="successTicket"></div>
+    <p class="success-note">演示站点不会发送短信或邮件，也不产生真实支付。截图即可保存你的预约单。</p>
+    <button class="btn btn-primary" id="successDone">好的</button>
+  </div></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>

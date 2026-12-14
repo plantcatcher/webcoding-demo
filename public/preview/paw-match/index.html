@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>缘分爪 · 宠物领养匹配问卷</title>
+  <meta name="description" content="缘聚堂旗下领养匹配工具：回答 7 道生活场景题，找到最适合你的猫狗性格与品种，并获取领养准备清单。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700;800&family=Noto+Serif+SC:wght@600;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="topbar">
+    <div class="wrap topbar-inner">
+      <span>本周 12 只毛孩子等待一个家</span>
+      <span class="topbar-dot">·</span>
+      <span>领养代替购买</span>
+      <span class="topbar-dot">·</span>
+      <span>匹配问卷免费开放</span>
+      <span class="topbar-right">周一至周日 09:00–18:00</span>
+    </div>
+  </div>
+
+  <header class="nav" id="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="#top" aria-label="缘分爪首页">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40" width="40" height="40"><path d="M20 21c-5.2 0-8.5 4.4-8.5 8.2 0 3.3 2.8 5.4 6.2 5.4 1.3 0 2-.6 2.3-1.4.3.8 1 1.4 2.3 1.4 3.4 0 6.2-2.1 6.2-5.4 0-3.8-3.3-8.2-8.5-8.2Z" fill="currentColor"/><ellipse cx="9.5" cy="15.5" rx="3.1" ry="4.4" transform="rotate(-22 9.5 15.5)" fill="currentColor"/><ellipse cx="16" cy="10.5" rx="3" ry="4.6" transform="rotate(-9 16 10.5)" fill="currentColor"/><ellipse cx="24" cy="10.5" rx="3" ry="4.6" transform="rotate(9 24 10.5)" fill="currentColor"/><ellipse cx="30.5" cy="15.5" rx="3.1" ry="4.4" transform="rotate(22 30.5 15.5)" fill="currentColor"/></svg>
+        </span>
+        <span class="brand-words"><strong>缘分爪</strong><small>YUANFEN PAW · 领养匹配</small></span>
+      </a>
+      <nav class="nav-links" id="navLinks">
+        <a href="#how">匹配方式</a>
+        <a href="#quiz">开始测试</a>
+        <a href="#pets">等待领养</a>
+        <a href="#guide">领养指南</a>
+      </nav>
+      <a href="#quiz" class="btn btn-primary nav-cta">2 分钟测缘分</a>
+      <button class="hamburger" id="hamburger" aria-label="展开菜单" aria-expanded="false"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-bg" aria-hidden="true"></div>
+      <div class="wrap hero-inner">
+        <div class="hero-copy">
+          <p class="kicker"><span></span>ADOPTION MATCH · 领养匹配问卷</p>
+          <h1>对的那个毛孩子，<br>其实早就<span class="accent">在等你</span>。</h1>
+          <p class="hero-desc">不用凭眼缘碰运气。7 道生活场景题，把你的作息、居住空间和陪伴期待，换算成一份有据可依的领养匹配报告——附性格适配、饲养成本预估和领养准备清单。</p>
+          <div class="hero-actions">
+            <a href="#quiz" class="btn btn-primary btn-lg">开始匹配测试 <span aria-hidden="true">→</span></a>
+            <a href="#pets" class="btn btn-ghost btn-lg">先看看它们</a>
+          </div>
+          <div class="hero-stats">
+            <div><b>7</b><span>道场景题</span></div>
+            <div><b>2<small>分钟</small></b><span>平均用时</span></div>
+            <div><b>12</b><span>只待领养</span></div>
+            <div><b>100<small>%</small></b><span>免费开放</span></div>
+          </div>
+        </div>
+        <div class="hero-art" aria-label="一只等待领养的小狗插画">
+          <div class="art-frame">
+            <span class="art-tag">NO. 07 · 豆包</span>
+            <svg viewBox="0 0 500 470" class="hero-svg" role="img" aria-label="趴在地毯上的柯基犬插画">
+              <defs>
+                <radialGradient id="halo" cx="50%" cy="45%" r="55%"><stop offset="0" stop-color="#f5c9a8" stop-opacity=".62"/><stop offset="1" stop-color="#f5c9a8" stop-opacity="0"/></radialGradient>
+                <linearGradient id="fur" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e6a973"/><stop offset="1" stop-color="#cf8b54"/></linearGradient>
+              </defs>
+              <circle cx="250" cy="220" r="205" fill="url(#halo)"/>
+              <circle cx="250" cy="220" r="172" fill="none" stroke="#dcc7ae" stroke-width="1.2" stroke-dasharray="5 7"/>
+              <ellipse cx="252" cy="392" rx="150" ry="22" fill="#c98d6a" opacity=".14"/>
+              <ellipse cx="252" cy="380" rx="130" ry="20" fill="#fff8ee" stroke="#e4d5c2" stroke-width="2"/>
+              <path d="M168 320c-8-42 6-92 38-111 28-17 82-17 110 2 33 22 44 65 33 109-32 19-147 20-181 0Z" fill="url(#fur)"/>
+              <path d="M187 225c14 22 25 46 26 84M313 225c-14 22-25 46-26 84" stroke="#c47d49" stroke-width="2" fill="none" opacity=".6"/>
+              <path d="M188 317c-27 5-46 21-44 38 2 16 24 19 41 9M316 317c27 5 46 21 44 38-2 16-24 19-41 9" fill="#fbf2e5" stroke="#e0cbb1" stroke-width="2"/>
+              <path d="M214 230c-9-28-4-53 9-62 13-9 32-4 37 10M286 230c9-28 4-53-9-62-13-9-32-4-37 10" fill="#d59059"/>
+              <path d="M178 191c-14-30-10-55 4-53 13 2 26 22 27 47M322 191c14-30 10-55-4-53-13 2-26 22-27 47" fill="#b96f43"/>
+              <ellipse cx="250" cy="218" rx="72" ry="66" fill="#efb481"/>
+              <path d="M250 166c-25-14-52-9-62 8-10 17-1 44 17 53 12 6 27 5 45-2V166Z" fill="#f7c99d" opacity=".75"/>
+              <path d="M250 166c25-14 52-9 62 8 10 17 1 44-17 53-12 6-27 5-45-2V166Z" fill="#e8a46f" opacity=".6"/>
+              <ellipse cx="250" cy="245" rx="31" ry="25" fill="#fff4e6"/>
+              <ellipse cx="250" cy="237" rx="12" ry="9" fill="#352c28"/>
+              <path d="M250 246v8m0 0c-7 8-17 8-23 2m23-2c7 8 17 8 23 2" stroke="#352c28" stroke-width="3" fill="none" stroke-linecap="round"/>
+              <ellipse cx="217" cy="211" rx="7" ry="9" fill="#352c28"/><ellipse cx="283" cy="211" rx="7" ry="9" fill="#352c28"/>
+              <circle cx="219" cy="208" r="2.4" fill="#fff"/><circle cx="285" cy="208" r="2.4" fill="#fff"/>
+              <path d="M210 233c-8-6-18-5-24 1m104-1c8-6 18-5 24 1" stroke="#c48353" stroke-width="2" fill="none" stroke-linecap="round"/>
+              <path d="M236 276c9 8 19 8 28 0" stroke="#c48353" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+              <path d="M320 318c28-17 44-8 40 12-3 15-19 22-33 17" fill="#e8a46f"/>
+              <path d="M348 328c14-6 21-19 18-29" stroke="#d59059" stroke-width="8" fill="none" stroke-linecap="round"/>
+              <circle cx="364" cy="296" r="10" fill="#f7c99d"/>
+              <ellipse cx="185" cy="345" rx="20" ry="12" fill="#fbf2e5" stroke="#e0cbb1" stroke-width="2"/><ellipse cx="315" cy="345" rx="20" ry="12" fill="#fbf2e5" stroke="#e0cbb1" stroke-width="2"/>
+              <g class="art-spark"><circle cx="91" cy="117" r="4" fill="#e59b6b"/><circle cx="408" cy="98" r="5" fill="#9baf87"/><circle cx="430" cy="246" r="3" fill="#e59b6b"/></g>
+            </svg>
+          </div>
+          <div class="art-caption"><span>豆包 · 2 岁 · 柯基串串</span><span>「喜欢趴在门口等人回家」</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section how" id="how">
+      <div class="wrap">
+        <div class="section-head">
+          <div><p class="kicker"><span></span>HOW IT WORKS</p><h2>不是挑品种，是挑<span class="accent">相处方式</span></h2></div>
+          <p class="head-note">我们把领养顾问最常问的 7 个问题搬到了线上。答案没有标准解，只有更适合你的那一组。</p>
+        </div>
+        <div class="how-grid">
+          <div class="how-card"><b class="num">01</b><h3>回答场景题</h3><p>从工作日作息到周末安排，7 道题拼出你的真实生活节奏。</p></div>
+          <div class="how-card"><b class="num">02</b><h3>得到匹配报告</h3><p>按体型、活跃度、掉毛量、独立性四维算法，给出性格与犬猫类型推荐。</p></div>
+          <div class="how-card"><b class="num">03</b><h3>带着清单去见面</h3><p>附首月花费预估和领养准备清单，见面之前先把家准备好。</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section quiz-section" id="quiz">
+      <div class="wrap quiz-wrap">
+        <div class="section-head quiz-head">
+          <div><p class="kicker"><span></span>TAKE THE QUIZ</p><h2>测一测，你和谁的<span class="accent">缘分最深</span></h2></div>
+          <p class="head-note">共 7 题，约 2 分钟。选项按直觉选就好，没有正确答案。</p>
+        </div>
+
+        <div class="quiz-card" id="quizCard">
+          <div class="quiz-top">
+            <div class="quiz-progress-label"><span id="progressLabel">第 1 题 / 共 7 题</span><span id="progressPercent">14%</span></div>
+            <div class="progress-track"><div class="progress-fill" id="progressFill" style="width:14.28%"></div></div>
+            <div class="quiz-dots" id="quizDots" aria-hidden="true"></div>
+          </div>
+          <div class="quiz-body" id="quizBody" aria-live="polite"></div>
+          <div class="quiz-bottom">
+            <button class="btn btn-ghost btn-sm" id="prevBtn" disabled>← 上一题</button>
+            <span class="quiz-hint" id="quizHint">选一个最像你的答案</span>
+            <button class="btn btn-primary btn-sm" id="nextBtn" disabled>下一题 →</button>
+          </div>
+        </div>
+
+        <div class="result-card" id="resultCard" hidden>
+          <div class="result-top">
+            <p class="kicker"><span></span>YOUR MATCH · 匹配报告</p>
+            <h2>你的本命毛孩子画像</h2>
+            <p class="result-sub" id="resultSub"></p>
+          </div>
+          <div class="result-grid">
+            <div class="result-main card">
+              <div class="match-head"><div><span class="match-label">TOP MATCH</span><h3 id="matchName"></h3><p id="matchEn"></p></div><div class="match-score"><b id="matchScore"></b><span>匹配度</span></div></div>
+              <p class="match-desc" id="matchDesc"></p>
+              <div class="trait-bars" id="traitBars"></div>
+            </div>
+            <div class="result-side">
+              <div class="card alt-card"><span class="match-label">SECOND MATCH</span><h3 id="secondName"></h3><p id="secondDesc"></p></div>
+              <div class="card cost-card"><span class="match-label">首月预算预估</span><b id="costValue"></b><p id="costNote"></p></div>
+            </div>
+          </div>
+          <div class="checklist card">
+            <div class="checklist-head"><div><span class="match-label">BEFORE YOU MEET</span><h3>领养前准备清单</h3></div><span class="checklist-count" id="checklistCount">0 / 6 已完成</span></div>
+            <div class="checklist-items" id="checklistItems"></div>
+            <div class="checklist-bar"><div id="checklistBarFill"></div></div>
+          </div>
+          <div class="result-actions">
+            <button class="btn btn-primary" id="restartBtn">重新测一次</button>
+            <button class="btn btn-ghost" id="copyResultBtn">复制匹配报告</button>
+            <a href="#pets" class="btn btn-ghost">看看待领养的它们 →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section pets-section" id="pets">
+      <div class="wrap">
+        <div class="section-head">
+          <div><p class="kicker"><span></span>MEET THEM</p><h2>它们，正在<span class="accent">等一个名字</span></h2></div>
+          <p class="head-note">点击卡片查看性格标签；完成匹配测试后，与你的报告最契合的一只会亮起「推荐」标记。</p>
+        </div>
+        <div class="filter-row" id="petFilters">
+          <button class="filter-chip active" data-type="all">全部</button>
+          <button class="filter-chip" data-type="dog">狗狗</button>
+          <button class="filter-chip" data-type="cat">猫咪</button>
+        </div>
+        <div class="pet-grid" id="petGrid"></div>
+      </div>
+    </section>
+
+    <section class="section guide-section" id="guide">
+      <div class="wrap guide-wrap">
+        <div class="guide-copy">
+          <p class="kicker"><span></span>ADOPTION GUIDE</p>
+          <h2>领养不是一时心动，<br>是十余年的<span class="accent">互相托底</span></h2>
+          <p>缘分爪是虚构的领养匹配演示站，但下面的流程参考了正规救助机构的通行做法：见面、试养、签协议、回访，每一步都不该省。</p>
+          <div class="guide-faq" id="guideFaq">
+            <details><summary>领养需要哪些条件？<span></span></summary><p>年满 22 周岁、有稳定住所与收入、家庭成员一致同意。租房需房东书面许可；宿舍与合租暂不接受。</p></details>
+            <details><summary>为什么要先试养两周？<span></span></summary><p>性格合不合，只有住在一起才知道。试养期内如确实无法适应，由救助方接回，不收取额外费用。</p></details>
+            <details><summary>领养后还有后续支持吗？<span></span></summary><p>有。签署协议后 12 个月内可随时咨询行为与喂养问题，疫苗接种与绝育会有时间提醒。</p></details>
+          </div>
+        </div>
+        <div class="guide-art card">
+          <svg viewBox="0 0 420 350" aria-hidden="true">
+            <rect x="28" y="28" width="364" height="294" rx="22" fill="#fbf4e8" stroke="#e5d7c2" stroke-width="2"/>
+            <path d="M28 96h364" stroke="#e5d7c2" stroke-width="2"/>
+            <circle cx="58" cy="62" r="7" fill="#e59268"/><circle cx="82" cy="62" r="7" fill="#e8c9a0"/><circle cx="106" cy="62" r="7" fill="#9baf87"/>
+            <text x="130" y="68" font-size="14" fill="#8a7b6a" font-family="sans-serif">领养协议 · 摘要</text>
+            <g font-size="14" fill="#4a4138" font-family="sans-serif">
+              <text x="58" y="136">01  面对面见面，观察彼此状态</text>
+              <path d="M58 148h304" stroke="#eadcc8"/>
+              <text x="58" y="176">02  两周试养，不合适可无条件退回</text>
+              <path d="M58 188h304" stroke="#eadcc8"/>
+              <text x="58" y="216">03  签署协议，承诺绝育与疫苗</text>
+              <path d="M58 228h304" stroke="#eadcc8"/>
+              <text x="58" y="256">04  12 个月回访与行为咨询支持</text>
+            </g>
+            <path d="M254 300c10-16 28-16 38 0m-19 0v22" stroke="#d59059" stroke-width="3" fill="none" stroke-linecap="round"/>
+            <circle cx="273" cy="326" r="4" fill="#d59059"/>
+          </svg>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <div class="footer-brand"><strong>缘分爪</strong><p>让每一次相遇，都有迹可循。<br>虚构品牌演示模板 · 页面内容仅作展示。</p></div>
+      <div class="footer-links"><h4>快速导航</h4><a href="#quiz">匹配问卷</a><a href="#pets">待领养名单</a><a href="#guide">领养指南</a></div>
+      <div class="footer-links"><h4>领养小贴士</h4><a href="#guide">准备工作</a><a href="#guide">试养流程</a><a href="#guide">后续支持</a></div>
+    </div>
+    <div class="wrap footer-bottom"><span>© 2026 缘分爪 YUANFEN PAW · 虚构品牌演示模板</span><span>匹配结果仅为演示参考，请以实际领养沟通为准</span></div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>毛球档案 · 宠物健康管理台</title>
+  <meta name="description" content="毛球档案：为猫狗建立健康档案——疫苗驱虫倒计时、体重曲线、就诊记录、用药提醒，一页管好它的全生命周期。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" id="sidebar">
+      <div class="side-brand">
+        <span class="logo" aria-hidden="true"><svg viewBox="0 0 44 44" width="44" height="44"><rect x="2" y="2" width="40" height="40" rx="13" fill="#7fb3a3"/><path d="M22 30c-6 0-9 5-9 8 0 2 2 3 4 3h10c2 0 4-1 4-3 0-3-3-8-9-8Z" fill="#fff"/><ellipse cx="12" cy="18" rx="3" ry="4" fill="#fff" transform="rotate(-20 12 18)"/><ellipse cx="18" cy="13" rx="3" ry="4.2" fill="#fff"/><ellipse cx="26" cy="13" rx="3" ry="4.2" fill="#fff"/><ellipse cx="32" cy="18" rx="3" ry="4" fill="#fff" transform="rotate(20 32 18)"/></svg></span>
+        <span><strong>毛球档案</strong><small>HEALTH RECORD</small></span>
+      </div>
+      <nav class="side-nav" id="sideNav">
+        <button class="nav-item active" data-view="overview"><span class="ico">◫</span> 健康总览</button>
+        <button class="nav-item" data-view="vaccines"><span class="ico">✚</span> 疫苗驱虫</button>
+        <button class="nav-item" data-view="weight"><span class="ico">⌁</span> 体重曲线</button>
+        <button class="nav-item" data-view="visits"><span class="ico">▤</span> 就诊记录</button>
+        <button class="nav-item" data-view="meds"><span class="ico">◷</span> 用药提醒</button>
+      </nav>
+      <div class="side-pet">
+        <span class="side-label">当前档案</span>
+        <button class="pet-switch" id="petSwitch">
+          <span class="pet-switch-avatar" id="petSwitchAvatar"></span>
+          <span class="pet-switch-name" id="petSwitchName">豆包</span>
+          <span class="pet-switch-arrow">⇅</span>
+        </button>
+        <span class="side-hint">点击切换示例宠物</span>
+      </div>
+      <div class="side-foot">虚构演示数据<br>© 2026 毛球档案</div>
+    </aside>
+
+    <div class="main">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu" aria-label="打开侧栏">☰</button>
+        <div><p class="crumb">宠物健康 / <span id="crumbView">健康总览</span></p><h1 id="pageTitle">健康总览</h1></div>
+        <div class="topbar-right">
+          <span class="today" id="todayText"></span>
+          <button class="btn btn-primary" id="addRecordBtn">＋ 新增记录</button>
+        </div>
+      </header>
+
+      <main class="content">
+        <!-- ============ 健康总览 ============ -->
+        <section class="view active" id="view-overview">
+          <div class="pet-hero card">
+            <div class="pet-hero-art" id="petHeroArt"></div>
+            <div class="pet-hero-info">
+              <p class="kicker">MY PET · 我的毛孩子</p>
+              <h2 id="petHeroName">豆包</h2>
+              <p class="pet-hero-meta" id="petHeroMeta">柯基串串 · 2 岁 · 绝育</p>
+              <div class="pet-tags" id="petHeroTags"></div>
+              <p class="pet-hero-note" id="petHeroNote"></p>
+            </div>
+            <div class="pet-score">
+              <svg viewBox="0 0 110 110" class="score-ring"><circle cx="55" cy="55" r="45" fill="none" stroke="#e4f0e9" stroke-width="9"/><circle id="scoreArc" cx="55" cy="55" r="45" fill="none" stroke="#7fb3a3" stroke-width="9" stroke-linecap="round" stroke-dasharray="282.7" stroke-dashoffset="282.7" transform="rotate(-90 55 55)"/></svg>
+              <div class="score-text"><b id="healthScore">0</b><span>健康分</span></div>
+            </div>
+          </div>
+
+          <div class="kpi-grid">
+            <div class="kpi card"><span class="kpi-ico pink">✚</span><div><p>下次疫苗</p><b id="kpiVaccine">—</b><small id="kpiVaccineSub">—</small></div></div>
+            <div class="kpi card"><span class="kpi-ico mint">⌁</span><div><p>当前体重</p><b id="kpiWeight">—</b><small id="kpiWeightSub">—</small></div></div>
+            <div class="kpi card"><span class="kpi-ico gold">▤</span><div><p>累计就诊</p><b id="kpiVisits">—</b><small id="kpiVisitsSub">—</small></div></div>
+            <div class="kpi card"><span class="kpi-ico blue">◷</span><div><p>待办提醒</p><b id="kpiMeds">—</b><small id="kpiMedsSub">—</small></div></div>
+          </div>
+
+          <div class="dash-grid">
+            <div class="card chart-card">
+              <div class="card-head"><div><p class="kicker">WEIGHT TREND</p><h3>体重曲线</h3></div><span class="chip" id="weightRangeChip">近 6 个月</span></div>
+              <div class="chart-wrap" id="overviewChart"></div>
+            </div>
+            <div class="card">
+              <div class="card-head"><div><p class="kicker">UPCOMING</p><h3>近期待办</h3></div></div>
+              <div class="todo-list" id="todoList"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============ 疫苗驱虫 ============ -->
+        <section class="view" id="view-vaccines">
+          <div class="view-intro"><p class="kicker">VACCINATION · 疫苗驱虫</p><h2>按时接种，是第一道防线</h2><p>倒计时按今天（<span id="todayInline"></span>）与档案中的计划日期自动计算。犬猫免疫程序不同，具体请以兽医建议为准。</p></div>
+          <div class="vaccine-grid" id="vaccineGrid"></div>
+          <div class="card reminder-card"><div><p class="kicker">REMINDER SETTINGS</p><h3>提醒偏好</h3><p>到期前多少天开始高亮提醒（演示设置保存在本页状态）。</p></div><div class="reminder-ctrl"><button class="rem-btn" data-days="7">提前 7 天</button><button class="rem-btn" data-days="15">提前 15 天</button><button class="rem-btn" data-days="30">提前 30 天</button></div></div>
+        </section>
+
+        <!-- ============ 体重曲线 ============ -->
+        <section class="view" id="view-weight">
+          <div class="view-intro"><p class="kicker">GROWTH CURVE · 体重曲线</p><h2>每一两变化，都看得见</h2><p>拖动下方日期滑块查看不同区间的记录，鼠标悬停折线点可查看当日体重与增重。虚线为该年龄段的参考体重区间。</p></div>
+          <div class="card big-chart-card">
+            <div class="card-head"><div><p class="kicker">BODY WEIGHT</p><h3 id="weightChartTitle">近 6 个月体重记录</h3></div><div class="unit-toggle"><button class="active" data-unit="kg">kg</button><button data-unit="jin">斤</button></div></div>
+            <div class="chart-wrap big" id="weightChart"></div>
+            <div class="chart-ctrl"><label>查看区间</label><input type="range" id="rangeSlider" min="3" max="12" step="1" value="6"><span id="rangeLabel">近 6 个月 · 6 条记录</span></div>
+          </div>
+          <div class="weight-notes card"><h3>本阶段小结</h3><p id="weightSummary"></p></div>
+        </section>
+
+        <!-- ============ 就诊记录 ============ -->
+        <section class="view" id="view-visits">
+          <div class="view-intro"><p class="kicker">CLINIC VISITS · 就诊记录</p><h2>每次看病，都有据可查</h2><p>点击任一记录展开详情；支持按类型筛选，新增的记录会自动插入到时间线顶部。</p></div>
+          <div class="filter-row" id="visitFilters"><button class="filter-chip active" data-type="all">全部</button><button class="filter-chip" data-type="常规体检">常规体检</button><button class="filter-chip" data-type="疫苗接种">疫苗接种</button><button class="filter-chip" data-type="皮肤问题">皮肤问题</button><button class="filter-chip" data-type="肠胃不适">肠胃不适</button></div>
+          <div class="timeline" id="visitTimeline"></div>
+        </section>
+
+        <!-- ============ 用药提醒 ============ -->
+        <section class="view" id="view-meds">
+          <div class="view-intro"><p class="kicker">MEDICATION · 用药提醒</p><h2>谨遵医嘱，按时按量</h2><p>勾选表示今日已完成；所有宠物、完成状态与自定义记录都保存在浏览器本地（localStorage），刷新不丢失。</p></div>
+          <div class="med-grid" id="medGrid"></div>
+          <div class="card add-card"><div><p class="kicker">QUICK ADD</p><h3>添加一条用药提醒</h3></div><form id="medForm" class="med-form"><input id="medName" placeholder="药品名称，如：体外驱虫滴剂" required><input id="medDose" placeholder="剂量，如：一次一支" required><input id="medTime" type="time" value="20:00" required><button class="btn btn-primary" type="submit">添加提醒</button></form></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="modalBackdrop" hidden>
+    <div class="modal card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" id="modalClose" aria-label="关闭">×</button>
+      <p class="kicker">NEW RECORD</p>
+      <h3 id="modalTitle">新增健康记录</h3>
+      <form id="recordForm">
+        <label>记录类型<select id="recType"><option value="weight">体重记录</option><option value="visit">就诊记录</option><option value="med">用药提醒</option></select></label>
+        <label>日期 / 时间<input id="recDate" type="date" required></label>
+        <label id="recValueLabel">数值（kg）<input id="recValue" type="number" step="0.1" placeholder="例如 12.4" required></label>
+        <label>备注<input id="recNote" placeholder="选填，如：饭后称重"></label>
+        <button class="btn btn-primary" type="submit">保存到当前档案</button>
+      </form>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
