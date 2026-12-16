@@ -70,7 +70,14 @@ for (const slug of slugs) {
         continue;
       }
     }
-    await page.waitForTimeout(1200);
+    // 重型 WebGL 模板：等待首帧就绪，确保能捕获初始化阶段的 console 报错
+    const heavy = await page.locator('meta[name="wc-heavy"]').count();
+    if (heavy) {
+      await page.waitForFunction(() => window.__ALLEY_READY__ === true, null, { timeout: 30000 }).catch(() => {});
+      await page.waitForTimeout(600);
+    } else {
+      await page.waitForTimeout(1200);
+    }
     const overflow = await page.evaluate(
       () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
     );

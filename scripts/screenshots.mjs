@@ -78,7 +78,14 @@ try {
         continue;
       }
     }
-    await page.waitForTimeout(1800); // 等字体与动效进入稳定帧
+    // 重型 WebGL 模板（带 meta[name="wc-heavy"]）需要等待纹理/着色器编译与曝光稳定
+    const heavy = await page.locator('meta[name="wc-heavy"]').count();
+    if (heavy) {
+      await page.waitForFunction(() => window.__ALLEY_READY__ === true, null, { timeout: 30000 }).catch(() => {});
+      await page.waitForTimeout(2600);
+    } else {
+      await page.waitForTimeout(1800); // 等字体与动效进入稳定帧
+    }
     await page.screenshot({ path: join(previewDir, dir, 'cover.png') });
     console.log(`[thumbs] ${slug}/cover.png`);
   }

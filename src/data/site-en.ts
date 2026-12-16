@@ -55,6 +55,16 @@ export interface ChangelogEntry {
 
 export const CHANGELOG_EN: ChangelogEntry[] = [
   {
+    version: 'v3.13.0',
+    date: '2026-12-16',
+    title: '172 templates: a real-time rainy Japanese alley in Three.js',
+    summary:
+      'A flagship real-time 3D template, "Amebare Alley": walk a rain-soaked Japanese residential lane at magic hour. A linear HDR pipeline with GPU log-luminance auto exposure, planar reflections on wet asphalt and puddles, PMREM sky ambient light, a procedural nyūdōgumo sunset sky, ten runtime-generated PBR texture sets, and 24 houses, utility poles with overhead wires, garden pines, potted plants and a parked car with blazing headlights.',
+    changes: [
+      { type: 'New', text: 'Amebare Alley — real-time first-person Three.js walk: locally bundled r170 with zero external requests; HDR HalfFloat pipeline with auto exposure, bloom, lens distortion, chromatic aberration and film grain; mirror-camera planar reflections on wet asphalt and puddles; PMREM sky IBL, shadowed sun, hemisphere bounce and lamp/headlight/window glow; ten procedural PBR texture sets; six utility poles with sagging wire webs, five vintage lamps, AC units, Japanese door plates and mailboxes, potted plants, black pines and broadleaf trees, a lit kei car at the bend, vending machine and traffic mirror; WASD/drag/touch joystick/auto-stroll, three quality tiers, PNG photo capture, HUD toggle, reduced-motion support and WebGL fallback' },
+    ],
+  },
+  {
     version: 'v3.12.0',
     date: '2026-12-14',
     title: '171 templates: pet life collection goes live',

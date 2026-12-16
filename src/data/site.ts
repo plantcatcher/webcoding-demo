@@ -55,6 +55,15 @@ export interface ChangelogEntry {
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    version: 'v3.13.0',
+    date: '2026-12-16',
+    title: '模板总数达 172 个，Three.js 雨後小巷 3D 体验上线',
+    summary: '旗舰级实时 3D 模板「雨晴横丁 Amebare Alley」：一条雨后的日本住宅区窄巷，在黄金时刻与蓝色时刻之间第一人称漫步。线性 HDR 管线、基于 GPU 对数亮度的自动曝光、实时平面反射的湿沥青与积水、PMREM 环境光、程序化入道云天空、10 套全程序化 PBR 纹理，以及 24 栋民居、电线杆与入户线、庭院松树、亮灯小车等细节。',
+    changes: [
+      { type: '新增', text: '雨晴横丁 Amebare Alley · 雨後黄昏日式小巷 3D 实时漫步：Three.js r170 本地打包零外链；HDR HalfFloat 管线 + 自动曝光 + Bloom + 镜头畸变/色散/胶片颗粒；镜像相机平面反射湿路面与水洼；PMREM 天空环境光 + 平行光阴影 + 半球反弹 + 路灯/车灯/窗光；10 套运行时生成 PBR 纹理；6 根电线杆与悬链线架空线、5 盏复古路灯、空调外机、日文门牌信箱、花盆绿植、黑松与阔叶树、巷尾亮灯小车、自动售货机与反光镜；WASD/拖动/触屏摇杆/自动漫步/三档画质/PNG 拍照/隐藏界面，支持 reduced-motion 与 WebGL 降级说明' },
+    ],
+  },
+  {
     version: 'v3.12.0',
     date: '2026-12-14',
     title: '模板总数达 171 个，宠物生活专题上线',
