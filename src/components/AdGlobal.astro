@@ -1,8 +1,12 @@
 ---
 /**
- * 全站一次性广告脚本（Popunder + Social Bar）。
+ * 全站一次性广告脚本（Popunder）。
  * 仅在 webcoding.com.cn / www.webcoding.com.cn 加载，本地开发不请求广告资源。
  * Popunder 频率为 1 次 / 24 小时 / 浏览器（按用户建议，避免影响工具站体验）。
+ *
+ * 注意：原先这里的 `/21/` 脚本 + `container-*` 容器是 Adsterra Native Banner，
+ * 会自动在页面顶部插入一条 4:1 原生广告，已按广告位调整方案移除。
+ * 横幅广告位统一由 AdSlot.astro 手动摆放（顶部 728×90、详情页 300×250、两侧 160×600）。
  */
 ---
 
@@ -10,17 +14,6 @@
   (function () {
     var host = location.hostname;
     if (host !== 'webcoding.com.cn' && host !== 'www.webcoding.com.cn') return;
-
-    // --- 通用展示脚本 ---
-    var display = document.createElement('script');
-    display.setAttribute('data-cfasync', 'false');
-    display.src = 'https://bellnewyork.org/21/25e6c064bd771cb08e3239d26fe779f0';
-    document.head.appendChild(display);
-
-    // --- Social Bar 容器 ---
-    var social = document.createElement('div');
-    social.id = 'container-25e6c064bd771cb08e3239d26fe779f0';
-    document.body.appendChild(social);
 
     // --- Popunder：每 24 小时最多一次 ---
     var KEY = 'wc-ad-popunder-at';

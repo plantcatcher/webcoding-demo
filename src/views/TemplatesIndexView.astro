@@ -1,7 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import TemplateCard from '../components/TemplateCard.astro';
-import AdSlot from '../components/AdSlot.astro';
 import { getAllTemplates } from '../data/templates';
 import { CATEGORIES, FILTERS, STYLES, type Category, type Style } from '../consts';
 import { getLocaleFromUrl, getCopy } from '../i18n';
@@ -142,11 +141,6 @@ const kindLabels = filterLabels(locale);
           </button>
         ))
       }
-    </div>
-
-    <!-- 广告：筛选栏与模板网格之间 -->
-    <div class="mt-8">
-      <AdSlot format="728x90" />
     </div>
 
     <div class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3" id="template-grid">

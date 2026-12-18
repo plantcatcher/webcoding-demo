@@ -4,66 +4,111 @@
  * 仅在 webcoding.com.cn / www.webcoding.com.cn 加载，本地开发不请求广告资源。
  *
  * 用法：
- *   <AdSlot format="728x90" />
- *   <AdSlot format="300x250" />
+ *   <AdSlot format="728x90" />                   顶部横幅（BaseLayout 全站统一）
+ *   <AdSlot format="300x250" />                  详情页正文内
+ *   <AdSlot format="160x600" slot="left" />      宽屏左侧竖幅（≥1536px 显示）
+ *   <AdSlot format="160x600" slot="right" />     宽屏右侧竖幅（≥1536px 显示）
+ *
+ * 160×600 需要在 Adsterra 后台新建对应尺寸的横幅广告位，把 key 填到下方 AD_KEYS 即可；
+ * key 为空时该广告位不渲染（页面布局保持不变）。
  */
+type Format = '728x90' | '300x250' | '160x600';
+
 interface Props {
-  format: '728x90' | '300x250';
+  format: Format;
+  /** 仅 160x600 使用：区分左右两侧的广告位 key，默认 left */
+  slot?: 'left' | 'right';
   class?: string;
 }
 
-const { format, class: className = '' } = Astro.props;
+const { format, slot = 'left', class: className = '' } = Astro.props;
 
-const config = {
-  '728x90': {
-    key: 'f64c092f1f39a060c8471e3b95a99f98',
-    width: 728,
-    height: 90,
-    label: 'Advertisement',
-  },
-  '300x250': {
-    key: '7cfd1a7cd7a8b3372d129e027f86aeb0',
-    width: 300,
-    height: 250,
-    label: 'Advertisement',
-  },
-}[format];
+// Adsterra 广告位 key（按广告位分别配置）
+const AD_KEYS: Record<
+  '728x90' | '300x250' | '160x600-left' | '160x600-right',
+  string
+> = {
+  '728x90': 'f64c092f1f39a060c8471e3b95a99f98',
+  '300x250': '7cfd1a7cd7a8b3372d129e027f86aeb0',
+  // 160×600 竖幅（Adsterra 横幅广告位）：左右暂共用同一个 key；
+  // 如之后在 Adsterra 另建了右侧专属广告位，把新 key 填到 '160x600-right' 即可。
+  '160x600-left': 'f32f49a17841da2057493df91d354c4b',
+  '160x600-right': 'f32f49a17841da2057493df91d354c4b',
+};
+
+const SIZE: Record<Format, { width: number; height: number }> = {
+  '728x90': { width: 728, height: 90 },
+  '300x250': { width: 300, height: 250 },
+  '160x600': { width: 160, height: 600 },
+};
+
+const configKey = format === '160x600' ? `160x600-${slot}` : format;
+const adKey = AD_KEYS[configKey];
+const { width, height } = SIZE[format];
 ---
 
-<div
-  class:list={['ad-slot mx-auto text-center', className]}
-  id={`ad-slot-${config.key}`}
-  data-ad-format={format}
-  data-ad-key={config.key}
-  style={`max-width:${config.width}px; min-height:${config.height}px;`}
-  aria-label={config.label}
->
-  <div class="mb-1 text-[10px] uppercase tracking-widest text-slate-400">{config.label}</div>
-  <div class="ad-slot-container" data-width={config.width} data-height={config.height}></div>
-</div>
+{
+  adKey && (
+    <div
+      class:list={['ad-slot mx-auto text-center', className]}
+      data-ad-format={format}
+      data-ad-key={adKey}
+      style={`max-width:${width}px; min-height:${height}px;`}
+      aria-label="Advertisement"
+    >
+      <div class="mb-1 text-[10px] uppercase tracking-widest text-slate-400">Advertisement</div>
+      <div class="ad-slot-container" data-width={width} data-height={height} />
+      <script is:inline define:vars={{ adKey, adWidth: width, adHeight: height }}>
+        (function () {
+          var host = location.hostname;
+          if (host !== 'webcoding.com.cn' && host !== 'www.webcoding.com.cn') return;
 
-<script is:inline define:vars={{ adKey: config.key, adWidth: config.width, adHeight: config.height }}>
-  (function () {
-    var host = location.hostname;
-    if (host !== 'webcoding.com.cn' && host !== 'www.webcoding.com.cn') return;
+          var current = document.currentScript;
+          var root = current && current.closest('.ad-slot');
+          if (!root) return;
+          var container = root.querySelector('.ad-slot-container');
+          if (!container) return;
 
-    var root = document.getElementById('ad-slot-' + adKey);
-    if (!root) return;
-    var container = root.querySelector('.ad-slot-container');
-    if (!container) return;
+          // 同一页面可能有多个广告位，而 Adsterra 的 atOptions 是全局对象：
+          // 用队列依次加载，等上一个脚本执行完再写入下一个配置，避免互相覆盖。
+          var queue = (window.__wcAdQueue = window.__wcAdQueue || []);
+          queue.push({ key: adKey, width: adWidth, height: adHeight, container: container });
+          if (window.__wcAdRunning) return;
+          window.__wcAdRunning = true;
 
-    // 防止 Adsterra atOptions 全局对象被页面上其他广告位覆盖：每个广告位独立加载自己的配置
-    window.atOptions = {
-      key: adKey,
-      format: 'iframe',
-      height: adHeight,
-      width: adWidth,
-      params: {},
-    };
-    var script = document.createElement('script');
-    script.async = true;
-    script.setAttribute('data-cfasync', 'false');
-    script.src = 'https://bellnewyork.org/22/' + adKey;
-    container.appendChild(script);
-  })();
-</script>
+          function next() {
+            var job = queue.shift();
+            if (!job) {
+              window.__wcAdRunning = false;
+              return;
+            }
+            window.atOptions = {
+              key: job.key,
+              format: 'iframe',
+              height: job.height,
+              width: job.width,
+              params: {},
+            };
+            var script = document.createElement('script');
+            script.async = true;
+            script.setAttribute('data-cfasync', 'false');
+            script.src = 'https://bellnewyork.org/22/' + job.key;
+
+            var advanced = false;
+            function done() {
+              if (advanced) return;
+              advanced = true;
+              next();
+            }
+            script.onload = done;
+            script.onerror = done;
+            job.container.appendChild(script);
+            // 兜底：脚本加载异常时不阻塞队列里的后续广告位
+            setTimeout(done, 8000);
+          }
+          next();
+        })();
+      </script>
+    </div>
+  )
+}

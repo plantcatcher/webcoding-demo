@@ -5,6 +5,7 @@ import { getLocaleFromUrl, LOCALE_META, HREFLANG, alternatePath, type Locale } f
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import AdGlobal from '../components/AdGlobal.astro';
+import AdSlot from '../components/AdSlot.astro';
 
 interface Props {
   title?: string;
@@ -78,9 +79,22 @@ const alternates = is404
   <body class="min-h-screen flex flex-col font-sans antialiased">
     <AdGlobal />
     <Header />
-    <main class="flex-1">
-      <slot />
-    </main>
+    <!-- 顶部横幅广告：728×90，全站统一，紧贴导航栏下方；<768px 放不下，隐藏 -->
+    <div class="hidden border-b border-slate-200 bg-white py-3 md:block">
+      <AdSlot format="728x90" />
+    </div>
+    <div class="mx-auto flex w-full max-w-[1536px] flex-1 items-start justify-center gap-4 px-4">
+      <!-- 左右竖幅 160×600：仅宽屏 ≥1536px（2xl）显示，正文 1152px 两侧各剩 160px + 16px 间距 -->
+      <aside class="sticky top-[72px] hidden w-40 shrink-0 self-start 2xl:block" aria-label="Advertisement">
+        <AdSlot format="160x600" slot="left" />
+      </aside>
+      <main class="w-full min-w-0 2xl:w-[1152px] 2xl:flex-none">
+        <slot />
+      </main>
+      <aside class="sticky top-[72px] hidden w-40 shrink-0 self-start 2xl:block" aria-label="Advertisement">
+        <AdSlot format="160x600" slot="right" />
+      </aside>
+    </div>
     <Footer />
   </body>
 </html>
