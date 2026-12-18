@@ -91,12 +91,13 @@ const jsonLd = {
           </span>
         </div>
       </div>
-      <div class="flex flex-wrap gap-2.5">
+      <div class="flex flex-wrap gap-2.5" id="detail-actions">
         {
           template.pptxUrl && (
             <a
               href={template.pptxUrl}
               download
+              data-track-download="pptx"
               class="inline-flex items-center gap-1.5 rounded-full bg-emerald-600 px-4 py-2 text-sm font-medium text-white shadow-sm transition-colors hover:bg-emerald-700"
             >
               {copy.detail.downloadPptx} <span class="text-xs opacity-80">{copy.detail.pptxEditable}</span>
@@ -106,6 +107,7 @@ const jsonLd = {
         <a
           href={template.zipUrl}
           download
+          data-track-download="zip"
           class:list={[
             'inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-sm font-medium transition-opacity hover:opacity-85',
             template.pptxUrl
@@ -118,6 +120,7 @@ const jsonLd = {
         <a
           href={githubSrc}
           rel="noopener"
+          data-track-download="github"
           class="inline-flex items-center gap-1.5 rounded-full border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-ink transition-colors hover:border-brand hover:text-brand"
         >
           {copy.detail.source} ↗
@@ -196,3 +199,18 @@ const jsonLd = {
   </div>
   <Toast />
 </BaseLayout>
+
+<script define:vars={{ trackingSlug: template.slug, trackingLocale: locale }}>
+  // 下载 / 源码按钮埋点：捕获阶段上报，避免 download 导致页面离开时事件丢失
+  document.getElementById('detail-actions')?.addEventListener('click', (e) => {
+    const link = e.target.closest('[data-track-download]');
+    if (!link) return;
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({
+      event: 'download_template',
+      template_slug: trackingSlug,
+      file_type: link.getAttribute('data-track-download'),
+      locale: trackingLocale,
+    });
+  }, true);
+</script>

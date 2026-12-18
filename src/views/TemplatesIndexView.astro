@@ -161,22 +161,27 @@ const kindLabels = filterLabels(locale);
   </section>
 </BaseLayout>
 
-<script>
-  const btns = document.querySelectorAll<HTMLButtonElement>('.filter-btn');
-  const kindBtns = document.querySelectorAll<HTMLButtonElement>('.kind-btn');
-  const styleBtns = document.querySelectorAll<HTMLButtonElement>('.style-btn');
-  const sortBtns = document.querySelectorAll<HTMLButtonElement>('.sort-btn');
-  const cards = document.querySelectorAll<HTMLElement>('#template-grid article');
+<script define:vars={{ trackingLocale: locale }}>
+  const track = (event, params) => {
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ event, locale: trackingLocale, ...params });
+  };
+
+  const btns = document.querySelectorAll('.filter-btn');
+  const kindBtns = document.querySelectorAll('.kind-btn');
+  const styleBtns = document.querySelectorAll('.style-btn');
+  const sortBtns = document.querySelectorAll('.sort-btn');
+  const cards = document.querySelectorAll('#template-grid article');
   const grid = document.getElementById('template-grid');
   const emptyHint = document.getElementById('empty-hint');
-  const searchInput = document.getElementById('search-input') as HTMLInputElement | null;
+  const searchInput = document.getElementById('search-input');
   const searchClear = document.getElementById('search-clear');
   const resetAll = document.getElementById('reset-all');
   let currentKind = 'all';
   let currentStyle = 'all';
   let query = '';
 
-  function activate(btn: HTMLButtonElement, all: NodeListOf<HTMLButtonElement>, activeCls: string[]) {
+  function activate(btn, all, activeCls) {
     all.forEach((b) => {
       const active = b === btn;
       activeCls.forEach((c) => b.classList.toggle(c, active));
@@ -207,6 +212,7 @@ const kindLabels = filterLabels(locale);
       currentKind = btn.dataset.kind ?? 'all';
       activate(btn, kindBtns, ['bg-ink', 'text-white']);
       apply();
+      track('filter_templates', { filter_type: 'kind', filter_value: currentKind, result_count: [...cards].filter(c => !c.classList.contains('hidden')).length });
     });
   });
 
@@ -214,6 +220,7 @@ const kindLabels = filterLabels(locale);
     btn.addEventListener('click', () => {
       activate(btn, btns, ['bg-brand', 'text-white']);
       apply();
+      track('filter_templates', { filter_type: 'category', filter_value: btn.dataset.filter ?? 'all', result_count: [...cards].filter(c => !c.classList.contains('hidden')).length });
     });
   });
 
@@ -222,6 +229,7 @@ const kindLabels = filterLabels(locale);
       currentStyle = btn.dataset.style ?? 'all';
       activate(btn, styleBtns, ['bg-violet-600', 'text-white']);
       apply();
+      track('filter_templates', { filter_type: 'style', filter_value: currentStyle, result_count: [...cards].filter(c => !c.classList.contains('hidden')).length });
     });
   });
 
@@ -230,6 +238,7 @@ const kindLabels = filterLabels(locale);
     btn.addEventListener('click', () => {
       const mode = btn.dataset.sort ?? 'latest';
       activate(btn, sortBtns, ['bg-amber-500', 'text-white']);
+      track('sort_templates', { sort_by: mode });
       if (!grid) return;
       const sorted = [...cards].sort((a, b) => {
         if (mode === 'hot') {
@@ -249,12 +258,19 @@ const kindLabels = filterLabels(locale);
     query = initialQuery.toLowerCase();
     searchClear?.classList.remove('hidden');
     apply();
+    track('search', { search_term: initialQuery, surface: 'hero_landing' });
   }
 
+  // 输入框搜索：防抖，仅在用户停止输入 400ms 后上报一次
+  let searchTimer;
   searchInput?.addEventListener('input', () => {
     query = searchInput.value.trim().toLowerCase();
     searchClear?.classList.toggle('hidden', !query);
     apply();
+    clearTimeout(searchTimer);
+    if (query) searchTimer = setTimeout(() => {
+      track('search', { search_term: query, surface: 'list_input', result_count: [...cards].filter(c => !c.classList.contains('hidden')).length });
+    }, 400);
   });
 
   searchClear?.addEventListener('click', () => {
@@ -287,5 +303,6 @@ const kindLabels = filterLabels(locale);
         .forEach((card) => grid.appendChild(card));
     }
     apply();
+    track('filter_templates', { filter_type: 'reset', filter_value: 'all', result_count: cards.length });
   });
 </script>

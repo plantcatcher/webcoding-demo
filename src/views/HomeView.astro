@@ -52,7 +52,7 @@ const detailBase = urlFor('/templates/', locale);
       </p>
 
       <!-- 大搜索框 -->
-      <form action={searchAction} method="get" role="search" class="relative mx-auto mt-10 max-w-2xl" id="hero-search-form">
+      <form action={searchAction} method="get" role="search" class="relative mx-auto mt-10 max-w-2xl" id="hero-search-form" data-track-search-form="hero">
         <div class="relative">
           <svg
             class="pointer-events-none absolute left-5 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-400"
@@ -93,6 +93,7 @@ const detailBase = urlFor('/templates/', locale);
           hotTags.map((tag) => (
             <a
               href={`${searchAction}?q=${encodeURIComponent(tag)}`}
+              data-track-hot-tag={tag}
               class="rounded-full bg-white px-3 py-1 text-ink-soft ring-1 ring-slate-200 transition-colors hover:text-brand hover:ring-brand"
             >
               {tag}
@@ -248,7 +249,12 @@ const detailBase = urlFor('/templates/', locale);
   </section>
 </BaseLayout>
 
-<script define:vars={{ searchIndex, detailBase, noSuggestion: copy.hero.noSuggestion }}>
+<script define:vars={{ searchIndex, detailBase, noSuggestion: copy.hero.noSuggestion, trackingLocale: locale }}>
+  const track = (event, params) => {
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ event, locale: trackingLocale, ...params });
+  };
+
   const input = document.getElementById('hero-search-input');
   const list = document.getElementById('hero-search-results');
   if (input && list) {
@@ -306,7 +312,15 @@ const detailBase = urlFor('/templates/', locale);
 
     function go(index) {
       const t = matches[index];
-      if (t) window.location.href = detailBase + t.slug + '/';
+      if (t) {
+        track('search_result_click', {
+          search_term: input.value.trim(),
+          template_slug: t.slug,
+          position: index + 1,
+          surface: 'hero',
+        });
+        setTimeout(() => { window.location.href = detailBase + t.slug + '/'; }, 150);
+      }
     }
 
     function syncActive() {
@@ -353,4 +367,15 @@ const detailBase = urlFor('/templates/', locale);
 
     input.addEventListener('blur', () => close());
   }
+
+  // 表单提交与热门标签点击（捕获阶段，先于跳转到列表页）
+  document.getElementById('hero-search-form')?.addEventListener('submit', (e) => {
+    const term = new FormData(e.currentTarget).get('q')?.toString().trim() ?? '';
+    if (term) track('search', { search_term: term, surface: 'hero' });
+  }, true);
+  document.querySelectorAll('[data-track-hot-tag]').forEach((el) => {
+    el.addEventListener('click', () => {
+      track('search', { search_term: el.getAttribute('data-track-hot-tag') ?? '', surface: 'hot_tag' });
+    }, true);
+  });
 </script>
