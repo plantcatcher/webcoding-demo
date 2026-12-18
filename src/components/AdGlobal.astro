@@ -1,0 +1,38 @@
+---
+/**
+ * 全站一次性广告脚本（Popunder + Social Bar）。
+ * 仅在 webcoding.com.cn / www.webcoding.com.cn 加载，本地开发不请求广告资源。
+ * Popunder 频率为 1 次 / 24 小时 / 浏览器（按用户建议，避免影响工具站体验）。
+ */
+---
+
+<script is:inline>
+  (function () {
+    var host = location.hostname;
+    if (host !== 'webcoding.com.cn' && host !== 'www.webcoding.com.cn') return;
+
+    // --- 通用展示脚本 ---
+    var display = document.createElement('script');
+    display.setAttribute('data-cfasync', 'false');
+    display.src = 'https://bellnewyork.org/21/25e6c064bd771cb08e3239d26fe779f0';
+    document.head.appendChild(display);
+
+    // --- Social Bar 容器 ---
+    var social = document.createElement('div');
+    social.id = 'container-25e6c064bd771cb08e3239d26fe779f0';
+    document.body.appendChild(social);
+
+    // --- Popunder：每 24 小时最多一次 ---
+    var KEY = 'wc-ad-popunder-at';
+    var now = Date.now();
+    var last = 0;
+    try { last = Number(localStorage.getItem(KEY) || 0); } catch (e) {}
+    if (now - last > 24 * 60 * 60 * 1000) {
+      try { localStorage.setItem(KEY, String(now)); } catch (e) {}
+      var pop = document.createElement('script');
+      pop.setAttribute('data-cfasync', 'false');
+      pop.src = 'https://accountut.com/1/26ea44820021a2ebdd2f2063894f3907';
+      document.head.appendChild(pop);
+    }
+  })();
+</script>

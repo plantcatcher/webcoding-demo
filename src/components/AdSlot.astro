@@ -1,0 +1,69 @@
+---
+/**
+ * Adsterra 横幅广告位（iframe 格式）。
+ * 仅在 webcoding.com.cn / www.webcoding.com.cn 加载，本地开发不请求广告资源。
+ *
+ * 用法：
+ *   <AdSlot format="728x90" />
+ *   <AdSlot format="300x250" />
+ */
+interface Props {
+  format: '728x90' | '300x250';
+  class?: string;
+}
+
+const { format, class: className = '' } = Astro.props;
+
+const config = {
+  '728x90': {
+    key: 'f64c092f1f39a060c8471e3b95a99f98',
+    width: 728,
+    height: 90,
+    label: 'Advertisement',
+  },
+  '300x250': {
+    key: '7cfd1a7cd7a8b3372d129e027f86aeb0',
+    width: 300,
+    height: 250,
+    label: 'Advertisement',
+  },
+}[format];
+---
+
+<div
+  class:list={['ad-slot mx-auto text-center', className]}
+  id={`ad-slot-${config.key}`}
+  data-ad-format={format}
+  data-ad-key={config.key}
+  style={`max-width:${config.width}px; min-height:${config.height}px;`}
+  aria-label={config.label}
+>
+  <div class="mb-1 text-[10px] uppercase tracking-widest text-slate-400">{config.label}</div>
+  <div class="ad-slot-container" data-width={config.width} data-height={config.height}></div>
+</div>
+
+<script is:inline define:vars={{ adKey: config.key, adWidth: config.width, adHeight: config.height }}>
+  (function () {
+    var host = location.hostname;
+    if (host !== 'webcoding.com.cn' && host !== 'www.webcoding.com.cn') return;
+
+    var root = document.getElementById('ad-slot-' + adKey);
+    if (!root) return;
+    var container = root.querySelector('.ad-slot-container');
+    if (!container) return;
+
+    // 防止 Adsterra atOptions 全局对象被页面上其他广告位覆盖：每个广告位独立加载自己的配置
+    window.atOptions = {
+      key: adKey,
+      format: 'iframe',
+      height: adHeight,
+      width: adWidth,
+      params: {},
+    };
+    var script = document.createElement('script');
+    script.async = true;
+    script.setAttribute('data-cfasync', 'false');
+    script.src = 'https://bellnewyork.org/22/' + adKey;
+    container.appendChild(script);
+  })();
+</script>

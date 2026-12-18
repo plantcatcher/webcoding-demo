@@ -3,11 +3,12 @@ import { getLocaleFromUrl, getCopy } from '../i18n';
 
 interface Props {
   prompt: string;
+  slug?: string;
 }
 
 const locale = getLocaleFromUrl(Astro.url);
 const copy = getCopy(locale);
-const { prompt } = Astro.props;
+const { prompt, slug } = Astro.props;
 ---
 
 <button
@@ -24,7 +25,7 @@ const { prompt } = Astro.props;
   {copy.detail.copyPrompt}
 </button>
 
-<script>
+<script define:vars={{ trackingSlug: slug ?? '', trackingLocale: locale }}>
   const btn = document.getElementById('copy-prompt-btn');
   btn?.addEventListener('click', async () => {
     const text = btn.getAttribute('data-prompt') ?? '';
@@ -39,6 +40,8 @@ const { prompt } = Astro.props;
       document.execCommand('copy');
       ta.remove();
     }
-    (window as any).showToast?.(btn.getAttribute('data-copied-msg') ?? 'copied');
+    window.showToast?.(btn.getAttribute('data-copied-msg') ?? 'copied');
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ event: 'copy_prompt', template_slug: trackingSlug, locale: trackingLocale });
   });
 </script>

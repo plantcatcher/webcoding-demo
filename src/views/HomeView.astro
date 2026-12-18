@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import TemplateGrid from '../components/TemplateGrid.astro';
+import AdSlot from '../components/AdSlot.astro';
 import { getAllTemplates, displayOf } from '../data/templates';
 import { CATEGORIES, GITHUB_REPO, type Category } from '../consts';
 import { CHANGELOG } from '../data/site';
@@ -178,6 +179,11 @@ const detailBase = urlFor('/templates/', locale);
       </a>
     </div>
   </section>
+
+  <!-- 广告：首页中部（精选模板与分类之间） -->
+  <div class="mx-auto max-w-6xl px-4 py-2 sm:px-6">
+    <AdSlot format="728x90" />
+  </div>
 
   <!-- 分类 -->
   <section class="mx-auto max-w-6xl px-4 py-14 sm:px-6">
