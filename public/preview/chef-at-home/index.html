@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>灶边 ZAOBIAN · 私厨到家预约</title>
+  <meta name="description" content="灶边 ZAOBIAN：认证私厨上门做家宴——四人家常宴、六人团圆宴、十人府宴与生日派对宴，在线自选日期、场次、加购与饮食偏好，实时估算上门费用。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700;800&family=Noto+Serif+SC:wght@600;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <!-- 公告条 -->
+  <div class="announce">
+    <div class="wrap announce-inner">
+      <span class="announce-main">
+        <span><b>12 月档期开放中</b></span><i aria-hidden="true">◆</i>
+        <span>提前 3 天预约</span><i aria-hidden="true">◆</i>
+        <span>食材实报实销</span>
+      </span>
+      <span class="announce-right">客服 09:00–21:00</span>
+    </div>
+  </div>
+
+  <!-- 导航 -->
+  <header class="nav" id="nav">
+    <div class="wrap nav-inner">
+      <a href="#top" class="brand" aria-label="灶边首页">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 48 48" width="44" height="44">
+            <rect x="2" y="2" width="44" height="44" rx="14" fill="#2e4f3f"/>
+            <path d="M12 28h24c0 6-5 9.5-12 9.5S12 34 12 28Z" fill="#f8f3ea"/>
+            <path d="M9 27.5h30" stroke="#f8f3ea" stroke-width="3" stroke-linecap="round"/>
+            <path d="M36 28.5c3.4.4 5 1.8 5 3.4" stroke="#b98a45" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+            <path class="logo-steam s1" d="M18 22c-2-2.4 2-3.8 0-6.4" stroke="#e2b76c" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+            <path class="logo-steam s2" d="M24 22c-2-2.4 2-3.8 0-6.4" stroke="#e2b76c" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+            <path class="logo-steam s3" d="M30 22c-2-2.4 2-3.8 0-6.4" stroke="#e2b76c" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+          </svg>
+        </span>
+        <span class="brand-text"><strong>灶边</strong><small>ZAOBIAN · 私厨到家</small></span>
+      </a>
+      <nav class="nav-links" aria-label="主导航">
+        <a href="#process">服务流程</a>
+        <a href="#menu">私厨菜单</a>
+        <a href="#chefs">主厨团队</a>
+        <a href="#faq">常见问题</a>
+      </nav>
+      <div class="nav-tools">
+        <a href="#booking" class="btn btn-primary btn-nav">预约私厨</a>
+        <button class="hamburger" id="hamburger" aria-label="展开菜单" aria-expanded="false" aria-controls="mobileMenu"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+    <div class="mobile-menu" id="mobileMenu" hidden>
+      <nav class="mobile-links" aria-label="移动端导航">
+        <a href="#process">服务流程</a>
+        <a href="#menu">私厨菜单</a>
+        <a href="#chefs">主厨团队</a>
+        <a href="#faq">常见问题</a>
+        <a href="#booking" class="mobile-cta">预约私厨 →</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero" id="top">
+      <div class="wrap hero-inner">
+        <div class="hero-copy">
+          <p class="kicker"><span></span>私厨到家 · 家宴定制</p>
+          <h1>把餐厅的后厨，<br>请回<span class="accent">自己家</span>的厨房。</h1>
+          <p class="hero-desc">不用订位，不用赶场。灶边的认证主厨带着刀具与配方上门，从挑菜、掌勺到收拾灶台一手包办——你只需要摆好碗筷，等一家人入席。</p>
+          <div class="hero-actions">
+            <a href="#menu" class="btn btn-outline btn-lg">看看菜单</a>
+            <a href="#booking" class="btn btn-primary btn-lg">立即预约 →</a>
+          </div>
+          <ul class="hero-stats" aria-label="灶边服务数据">
+            <li><strong>1,200<span>+</span></strong><small>已服务家宴场次</small></li>
+            <li><strong>4.9</strong><small>食客平均好评</small></li>
+            <li><strong>48</strong><small>位认证上门主厨</small></li>
+          </ul>
+        </div>
+
+        <div class="hero-art" aria-hidden="true">
+          <div class="art-glow"></div>
+          <svg class="hero-scene" viewBox="0 0 560 520" role="img" aria-label="暖光餐桌上的砂锅与家宴菜肴插画">
+            <defs>
+              <radialGradient id="hGlow" cx="50%" cy="38%" r="62%">
+                <stop offset="0" stop-color="#f6dfb4"/><stop offset="1" stop-color="#f1e4cc" stop-opacity="0"/>
+              </radialGradient>
+              <linearGradient id="hTable" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#e9d2ae"/><stop offset="1" stop-color="#d7b88c"/>
+              </linearGradient>
+              <linearGradient id="hWood" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#8a5a36"/><stop offset="1" stop-color="#5f3a21"/>
+              </linearGradient>
+              <linearGradient id="hPot" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#3d3a37"/><stop offset="1" stop-color="#1d1c1a"/>
+              </linearGradient>
+              <linearGradient id="hSoup" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#d9823b"/><stop offset="1" stop-color="#a84a22"/>
+              </linearGradient>
+              <filter id="hShadow" x="-30%" y="-30%" width="160%" height="160%">
+                <feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#5a3a1a" flood-opacity=".22"/>
+              </filter>
+            </defs>
+
+            <rect x="20" y="10" width="520" height="500" rx="36" fill="#f3e6cf"/>
+            <rect x="20" y="10" width="520" height="500" rx="36" fill="url(#hGlow)"/>
+            <circle cx="410" cy="120" r="92" fill="#f7d9a0" opacity=".55"/>
+            <circle cx="410" cy="120" r="62" fill="#f9e7c2" opacity=".8"/>
+            <!-- 吊灯 -->
+            <path d="M410 0v54" stroke="#6b5038" stroke-width="3"/>
+            <path d="M374 82c0-18 16-30 36-30s36 12 36 30Z" fill="#b98a45"/>
+            <path d="M380 82h60" stroke="#8c6530" stroke-width="4" stroke-linecap="round"/>
+            <ellipse cx="410" cy="86" rx="20" ry="5" fill="#fff3d6" opacity=".9"/>
+
+            <!-- 背景挂画 -->
+            <rect x="58" y="48" width="96" height="120" rx="10" fill="#fffaf0" stroke="#d9c4a2" stroke-width="3"/>
+            <circle cx="106" cy="92" r="20" fill="#c24a2c" opacity=".85"/>
+            <path d="M74 142c14-22 26-28 36-14 10-16 22-8 32 14" fill="none" stroke="#2e4f3f" stroke-width="4" stroke-linecap="round"/>
+            <!-- 小置物架 -->
+            <path d="M468 196h56" stroke="#b08b5e" stroke-width="6" stroke-linecap="round"/>
+            <rect x="476" y="164" width="16" height="30" rx="4" fill="#2e4f3f"/>
+            <rect x="496" y="156" width="16" height="38" rx="4" fill="#c24a2c"/>
+            <rect x="482" y="145" width="4" height="19" fill="#2e4f3f"/>
+            <rect x="502" y="136" width="4" height="20" fill="#c24a2c"/>
+
+            <!-- 餐桌 -->
+            <ellipse cx="280" cy="430" rx="236" ry="66" fill="#c8a678" opacity=".45"/>
+            <ellipse cx="280" cy="406" rx="236" ry="64" fill="url(#hTable)"/>
+            <ellipse cx="280" cy="406" rx="214" ry="52" fill="none" stroke="#f5e7cf" stroke-width="2.5" opacity=".7"/>
+
+            <!-- 餐盘：左 -->
+            <g filter="url(#hShadow)">
+              <ellipse cx="112" cy="388" rx="58" ry="20" fill="#fffaf0"/>
+              <ellipse cx="112" cy="385" rx="44" ry="14" fill="#f4ead6"/>
+              <path d="M84 383c8-12 16-12 22-2 7-12 18-10 30 2-16 8-38 8-52 0Z" fill="#c24a2c"/>
+              <path d="M94 382c5-6 10-6 14-1 5-7 11-6 18 1" fill="none" stroke="#f0c26a" stroke-width="3" stroke-linecap="round"/>
+              <circle cx="124" cy="380" r="3.5" fill="#2e4f3f"/>
+            </g>
+            <!-- 餐盘：右 -->
+            <g filter="url(#hShadow)">
+              <ellipse cx="448" cy="384" rx="58" ry="20" fill="#fffaf0"/>
+              <ellipse cx="448" cy="381" rx="44" ry="14" fill="#f4ead6"/>
+              <path d="M424 380c10-11 20-10 26-1 8-8 18-6 26 2-16 8-36 8-52-1Z" fill="#6f9a5a"/>
+              <path d="M432 378c6-5 12-5 16 0M450 378c5-4 10-3 14 1" stroke="#2e4f3f" stroke-width="3" stroke-linecap="round" fill="none"/>
+              <circle cx="446" cy="374" r="4" fill="#e7a33c"/>
+            </g>
+
+            <!-- 砂锅主体 -->
+            <g class="hero-pot" filter="url(#hShadow)">
+              <ellipse cx="280" cy="406" rx="120" ry="26" fill="#a78560" opacity=".35"/>
+              <path d="M188 336c0 40 36 64 92 64s92-24 92-64v-26H188Z" fill="url(#hPot)"/>
+              <rect x="172" y="300" width="216" height="26" rx="13" fill="#2c2a27"/>
+              <ellipse cx="280" cy="300" rx="108" ry="26" fill="#4a4641"/>
+              <ellipse cx="280" cy="300" rx="96" ry="20" fill="url(#hSoup)"/>
+              <!-- 汤料 -->
+              <ellipse cx="244" cy="298" rx="18" ry="7" fill="#f0c26a"/>
+              <ellipse cx="304" cy="294" rx="15" ry="6" fill="#f6d98c"/>
+              <circle cx="276" cy="304" r="9" fill="#7a2e18"/>
+              <circle cx="330" cy="302" r="8" fill="#7a2e18"/>
+              <path d="M256 306c8 5 20 5 28 0" stroke="#f8e2b0" stroke-width="3" stroke-linecap="round" fill="none"/>
+              <circle cx="220" cy="304" r="6" fill="#5f8f4e"/>
+              <circle cx="300" cy="308" r="5" fill="#5f8f4e"/>
+              <path d="M358 318c14 0 24 6 26 14" stroke="#2c2a27" stroke-width="10" stroke-linecap="round" fill="none"/>
+              <path d="M202 318c-14 0-24 6-26 14" stroke="#2c2a27" stroke-width="10" stroke-linecap="round" fill="none"/>
+              <path d="M186 356c16 24 48 34 94 34s78-10 94-34" fill="none" stroke="#55514b" stroke-width="2.5" opacity=".6"/>
+              <rect x="228" y="340" width="104" height="16" rx="8" fill="#c24a2c" opacity=".9"/>
+              <text x="280" y="352" text-anchor="middle" font-size="11" fill="#fff3dd" font-family="serif" letter-spacing="3">灶边家宴</text>
+            </g>
+            <!-- 蒸汽 -->
+            <g class="hero-steam" fill="none" stroke="#fffaf0" stroke-width="7" stroke-linecap="round" opacity=".8">
+              <path class="st st1" d="M234 286c-16-22 14-34-2-58-10-15 2-28 8-38"/>
+              <path class="st st2" d="M280 282c-18-26 16-38-2-64-10-16 4-30 10-42"/>
+              <path class="st st3" d="M326 288c-14-20 12-30-2-52-8-14 2-24 8-34"/>
+            </g>
+
+            <!-- 筷子 -->
+            <g>
+              <path d="M52 344l88-16" stroke="#5f3a21" stroke-width="5" stroke-linecap="round"/>
+              <path d="M56 356l86-14" stroke="#8a5a36" stroke-width="5" stroke-linecap="round"/>
+            </g>
+            <!-- 食材装饰 -->
+            <g class="float-a">
+              <circle cx="82" cy="252" r="17" fill="#c24a2c"/>
+              <path d="M82 236c4-6 10-8 14-6-3 5-8 8-14 6Z" fill="#2e4f3f"/>
+              <path d="M74 252c5-4 11-4 16 0" stroke="#f4b27a" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+            </g>
+            <g class="float-b">
+              <circle cx="146" cy="214" r="15" fill="#e7a33c"/>
+              <circle cx="146" cy="214" r="7" fill="#f8d88a"/>
+              <path d="M146 199v30M131 214h30M135 203l22 22M157 203l-22 22" stroke="#c9842a" stroke-width="1.6"/>
+            </g>
+            <g class="float-a">
+              <path d="M472 258c-16-22 14-30 2-56 18 10 26 30 14 50-4 8-10 10-16 6Z" fill="#5f8f4e"/>
+              <path d="M476 256c-2-18 2-32 10-44" stroke="#2e4f3f" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+            </g>
+          </svg>
+
+          <!-- 漂浮菜单卡 -->
+          <div class="float-card card-menu">
+            <span class="fc-tag">今晚菜单 · 六人团圆宴</span>
+            <strong>8 道菜 · 约 3.5 小时</strong>
+            <span class="fc-sub">松鼠鳜鱼 / 盐焗鸡 / 腌笃鲜…</span>
+          </div>
+          <div class="float-card card-score">
+            <span class="fc-stars">★★★★★</span>
+            <strong>4.9</strong>
+            <span class="fc-sub">近 30 天 86 场家宴</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 套餐 -->
+    <section class="section packages" id="packages">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="kicker"><span></span>家宴套餐</p>
+            <h2 class="section-title">按人数选一桌，<em>口味随你定。</em></h2>
+          </div>
+          <p class="section-note">每一档套餐都包含主厨上门、备菜掌勺与灶台清洁。人数超出基础档位，每位加收 ¥98。</p>
+        </div>
+        <div class="package-grid" id="packageGrid"></div>
+        <p class="packages-foot">食材费用按当日采买单据实报实销，主厨会在出发前把采购清单发给你确认。</p>
+      </div>
+    </section>
+
+    <!-- 招牌菜单 -->
+    <section class="section menu-sec" id="menu">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="kicker"><span></span>私厨菜单</p>
+            <h2 class="section-title">十二道招牌，<em>现炒现上桌。</em></h2>
+          </div>
+          <p class="section-note">菜单会随季节微调。预约时勾选饮食偏好，主厨会提前调整配方与替代食材。</p>
+        </div>
+        <div class="menu-tabs" id="menuTabs" role="tablist" aria-label="菜品分类"></div>
+        <p class="menu-count" id="menuCount" aria-live="polite"></p>
+        <div class="menu-grid" id="menuGrid"></div>
+      </div>
+    </section>
+
+    <!-- 服务流程 -->
+    <section class="process" id="process">
+      <div class="wrap">
+        <div class="process-head">
+          <p class="kicker light"><span></span>服务流程</p>
+          <h2 class="section-title light">从一通电话，<em>到一桌热菜。</em></h2>
+          <p class="process-sub">一次家宴通常只需提前 3 天预约。每一步都有专属管家对接，不让你在厨房里手忙脚乱。</p>
+        </div>
+        <ol class="process-list" id="processList">
+          <li class="step reveal">
+            <span class="step-no">01</span>
+            <span class="step-icon" aria-hidden="true">
+              <svg viewBox="0 0 48 48" width="40" height="40" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 14c0-4 3-7 7-7h10c4 0 7 3 7 7v13H12V14Z"/><path d="M18 33v4M30 33v4M16 37h16"/><path d="M19 18h10M19 22h6"/></svg>
+            </span>
+            <h3>预约沟通</h3>
+            <p>确认人数、场次与忌口，管家根据你的厨房条件匹配主厨，并给出当日采购清单。</p>
+            <span class="step-meta">约 10 分钟</span>
+          </li>
+          <li class="step reveal">
+            <span class="step-no">02</span>
+            <span class="step-icon" aria-hidden="true">
+              <svg viewBox="0 0 48 48" width="40" height="40" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 17h30l-3 24H12L9 17Z"/><path d="M17 17l7-10 7 10"/><path d="M18 25c4 4 8 4 12 0"/></svg>
+            </span>
+            <h3>食材采买</h3>
+            <p>主厨当天清晨去市场挑鲜货，活鱼现杀、时蔬现拣，小票拍照留存，实报实销。</p>
+            <span class="step-meta">当日清晨</span>
+          </li>
+          <li class="step reveal">
+            <span class="step-no">03</span>
+            <span class="step-icon" aria-hidden="true">
+              <svg viewBox="0 0 48 48" width="40" height="40" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 28h30c0 7-6 12-15 12S9 35 9 28Z"/><path d="M6 27h36"/><path d="M37 29c4 0 6 2 6 4"/><path d="M17 22c-2-3 2-4 0-7M24 22c-2-3 2-4 0-7M31 22c-2-3 2-4 0-7"/></svg>
+            </span>
+            <h3>上门烹饪</h3>
+            <p>主厨自带刀具与常用调料，提前 30 分钟到场，按上菜节奏现做现上，热菜不等人。</p>
+            <span class="step-meta">约 3–4.5 小时</span>
+          </li>
+          <li class="step reveal">
+            <span class="step-no">04</span>
+            <span class="step-icon" aria-hidden="true">
+              <svg viewBox="0 0 48 48" width="40" height="40" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m12 25 8 8 16-18"/><path d="M10 39h28"/><path d="M34 12c3-3 8-2 8-2s1 5-2 8-8 2-8 2"/></svg>
+            </span>
+            <h3>清洁收尾</h3>
+            <p>用过的锅碗、灶台与台面一并收拾归位，厨余垃圾打包带走，厨房比开火前更干净。</p>
+            <span class="step-meta">约 40 分钟</span>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 主厨团队 -->
+    <section class="section chefs" id="chefs">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="kicker"><span></span>主厨团队</p>
+            <h2 class="section-title">48 位认证主厨，<em>各有拿手戏。</em></h2>
+          </div>
+          <p class="section-note">每位主厨都经过后厨实操考核、健康证核验与家宴服务培训，才会被派到你家的灶台前。</p>
+        </div>
+        <div class="chef-grid" id="chefGrid"></div>
+      </div>
+    </section>
+
+    <!-- 预约估价 -->
+    <section class="booking" id="booking">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="kicker"><span></span>预约估价</p>
+            <h2 class="section-title">选好日子与人数，<em>费用当场算清。</em></h2>
+          </div>
+          <p class="section-note">没有隐形消费：套餐价、超员加价、加购与上门费一目了然，食材另按实际采买单据结算。</p>
+        </div>
+
+        <div class="booking-grid">
+          <!-- 表单 -->
+          <form class="booking-form card" id="bookingForm" novalidate>
+            <!-- ① 套餐 -->
+            <fieldset class="field-group">
+              <legend><span class="fg-no">01</span>选择套餐</legend>
+              <div class="pkg-choose" id="pkgChoose" role="radiogroup" aria-label="选择套餐"></div>
+            </fieldset>
+
+            <!-- ② 人数 -->
+            <fieldset class="field-group">
+              <legend><span class="fg-no">02</span>用餐人数</legend>
+              <div class="stepper-row">
+                <div class="stepper">
+                  <button type="button" class="step-btn" id="guestMinus" aria-label="减少一位用餐人数">−</button>
+                  <output class="step-num" id="guestNum" aria-live="polite">6</output>
+                  <button type="button" class="step-btn" id="guestPlus" aria-label="增加一位用餐人数">＋</button>
+                </div>
+                <p class="field-hint" id="guestHint">2–16 人，超出基础人数每位 +¥98</p>
+              </div>
+            </fieldset>
+
+            <!-- ③ 日期 -->
+            <fieldset class="field-group">
+              <legend><span class="fg-no">03</span>选择日期</legend>
+              <div class="calendar" id="calendar">
+                <div class="cal-head">
+                  <button type="button" class="cal-nav" id="calPrev" aria-label="上一个月">‹</button>
+                  <strong class="cal-title" id="calTitle" aria-live="polite">2026 年 12 月</strong>
+                  <button type="button" class="cal-nav" id="calNext" aria-label="下一个月">›</button>
+                </div>
+                <div class="cal-week" aria-hidden="true"><span>日</span><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span></div>
+                <div class="cal-grid" id="calGrid" role="grid" aria-label="可选日期"></div>
+              </div>
+              <p class="cal-selected" id="calSelected">尚未选择日期</p>
+              <p class="field-error" id="dateError" role="alert" hidden></p>
+            </fieldset>
+
+            <!-- ④ 场次 -->
+            <fieldset class="field-group">
+              <legend><span class="fg-no">04</span>用餐场次</legend>
+              <div class="chip-row" id="sessionRow" role="radiogroup" aria-label="选择场次"></div>
+            </fieldset>
+
+            <!-- ⑤ 加购 -->
+            <fieldset class="field-group">
+              <legend><span class="fg-no">05</span>加购服务</legend>
+              <div class="addon-grid" id="addonGrid"></div>
+            </fieldset>
+
+            <!-- ⑥ 饮食偏好 -->
+            <fieldset class="field-group">
+              <legend><span class="fg-no">06</span>饮食偏好 <small>可多选</small></legend>
+              <div class="chip-row" id="prefRow"></div>
+            </fieldset>
+
+            <!-- ⑦ 联系人 -->
+            <fieldset class="field-group">
+              <legend><span class="fg-no">07</span>联系人信息</legend>
+              <div class="contact-grid">
+                <label class="text-field">
+                  <span>联系人称呼</span>
+                  <input type="text" id="contactName" name="name" placeholder="如：林女士" autocomplete="name" maxlength="20">
+                  <em class="field-error" id="nameError" role="alert" hidden></em>
+                </label>
+                <label class="text-field">
+                  <span>手机号码</span>
+                  <input type="tel" id="contactPhone" name="phone" placeholder="用于主厨出发前联系" inputmode="numeric" autocomplete="tel" maxlength="11">
+                  <em class="field-error" id="phoneError" role="alert" hidden></em>
+                </label>
+              </div>
+              <label class="text-field full">
+                <span>备注 <small>选填，如厨房情况、忌口细节</small></span>
+                <textarea id="bookingNote" name="note" rows="2" placeholder="例：家里是电磁炉，没有蒸箱；孩子对花生过敏。" maxlength="160"></textarea>
+              </label>
+            </fieldset>
+          </form>
+
+          <!-- 费用明细 -->
+          <aside class="summary card" aria-label="费用明细">
+            <div class="summary-head">
+              <p class="kicker"><span></span>费用明细</p>
+              <h3 id="summaryPkgName">六人团圆宴</h3>
+              <p class="summary-sub" id="summarySub">8 道菜 · 约 3.5 小时 · 适合 6 人</p>
+            </div>
+            <dl class="summary-lines">
+              <div class="sum-line"><dt>套餐价</dt><dd id="sumBase">¥1,088</dd></div>
+              <div class="sum-line" id="sumOverageLine"><dt id="sumOverageLabel">超员加价（超 0 位 × ¥98）</dt><dd id="sumOverage">¥0</dd></div>
+              <div class="sum-line"><dt>加购服务</dt><dd id="sumAddons">¥0</dd></div>
+              <div class="sum-line" id="sumFeeLine"><dt>上门费 <small>满 ¥888 免收</small></dt><dd id="sumFee">¥60</dd></div>
+            </dl>
+            <div class="summary-total">
+              <span>合计</span>
+              <strong id="sumTotal">¥1,148</strong>
+            </div>
+            <p class="summary-tip" id="sumFeeHint">再选 ¥0 即可免上门费</p>
+            <ul class="summary-meta">
+              <li><span>预计菜品</span><b id="sumDishes">8 道</b></li>
+              <li><span>用餐日期</span><b id="sumDate">未选择</b></li>
+              <li><span>用餐场次</span><b id="sumSession">晚宴 17:30</b></li>
+              <li><span>用餐人数</span><b id="sumGuests">6 人</b></li>
+              <li><span>饮食偏好</span><b id="sumPrefs">暂无</b></li>
+            </ul>
+            <button type="button" class="btn btn-primary btn-block btn-lg" id="submitBtn">提交预约</button>
+            <p class="summary-note">提交即表示同意管家在 30 分钟内电话确认档期；本页为演示模板，不会产生真实订单。</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 食客评价 -->
+    <section class="section reviews" id="reviews">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="kicker"><span></span>食客评价</p>
+            <h2 class="section-title">灶台热不热，<em>吃过的人最清楚。</em></h2>
+          </div>
+        </div>
+        <div class="review-grid">
+          <figure class="review-card reveal">
+            <div class="review-stars" aria-label="五星好评"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+            <blockquote>“爸妈结婚三十周年，我们订了六人团圆宴。林师傅上门三个半小时，腌笃鲜端上来的时候我妈眼眶都红了，说比老字号还鲜。”</blockquote>
+            <figcaption><span class="avatar av-a" aria-hidden="true"><svg viewBox="0 0 40 40" width="40" height="40"><circle cx="20" cy="20" r="20" fill="#f1e3cc"/><circle cx="20" cy="16" r="7" fill="#c24a2c"/><path d="M7 37c2-8 7-11 13-11s11 3 13 11" fill="#2e4f3f"/></svg></span><div><strong>沈知夏</strong><small>上海 · 六人团圆宴</small></div></figcaption>
+          </figure>
+          <figure class="review-card reveal">
+            <div class="review-stars" aria-label="五星好评"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+            <blockquote>“女儿十岁生日订了派对宴，主厨把生日布置和儿童餐都安排好了。黑松露意面一端上来，小朋友全围过去了，厨房最后干净得像没开过火。”</blockquote>
+            <figcaption><span class="avatar av-b" aria-hidden="true"><svg viewBox="0 0 40 40" width="40" height="40"><circle cx="20" cy="20" r="20" fill="#e4ecd9"/><circle cx="20" cy="16" r="7" fill="#b98a45"/><path d="M7 37c2-8 7-11 13-11s11 3 13 11" fill="#c24a2c"/></svg></span><div><strong>周牧野</strong><small>杭州 · 生日派对宴</small></div></figcaption>
+          </figure>
+          <figure class="review-card reveal">
+            <div class="review-stars" aria-label="五星好评"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+            <blockquote>“第一次请私厨，本来担心家里厨房小施展不开。陈师傅带着自己的刀和锅铲，四菜一汤做得利利索索，连抽油烟机都顺手擦了一遍。”</blockquote>
+            <figcaption><span class="avatar av-c" aria-hidden="true"><svg viewBox="0 0 40 40" width="40" height="40"><circle cx="20" cy="20" r="20" fill="#f4e1d6"/><circle cx="20" cy="16" r="7" fill="#2e4f3f"/><path d="M7 37c2-8 7-11 13-11s11 3 13 11" fill="#b98a45"/></svg></span><div><strong>顾清和</strong><small>苏州 · 四人家常宴</small></div></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section faq" id="faq">
+      <div class="wrap faq-inner">
+        <div class="faq-intro">
+          <p class="kicker"><span></span>常见问题</p>
+          <h2 class="section-title">预约前，<em>你可能想问。</em></h2>
+          <p class="section-note">还有别的疑问？预约后在订单页可直接联系专属管家，或拨打 400-820-1799。</p>
+        </div>
+        <div class="faq-list" id="faqList">
+          <div class="faq-item">
+            <button type="button" class="faq-q" aria-expanded="false" aria-controls="faqA1" id="faqQ1"><span>食材费用怎么算？</span><i aria-hidden="true"></i></button>
+            <div class="faq-a" id="faqA1" role="region" aria-labelledby="faqQ1"><p>套餐价只包含主厨上门、备菜与烹饪服务。食材按当日市场采购的小票实报实销，主厨会在预约确认后把采购清单发给你过目，你也可以自己提前买好部分食材，由主厨现场核验新鲜度。</p></div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-q" aria-expanded="false" aria-controls="faqA2" id="faqQ2"><span>临时有事可以取消或改期吗？</span><i aria-hidden="true"></i></button>
+            <div class="faq-a" id="faqA2" role="region" aria-labelledby="faqQ2"><p>用餐前 48 小时可免费改期一次；提前 24 小时取消全额退还定金。若在用餐前 24 小时内取消，因主厨已按清单备货，会收取套餐价 30% 的备料损耗费，具体以管家电话确认为准。</p></div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-q" aria-expanded="false" aria-controls="faqA3" id="faqQ3"><span>家里厨房需要什么条件？</span><i aria-hidden="true"></i></button>
+            <div class="faq-a" id="faqA3" role="region" aria-labelledby="faqQ3"><p>有一处能正常使用的灶台（燃气或电磁炉均可）、一个水槽和约 1.2 米的操作台面即可。主厨会自带刀具、砧板和常用调料；如果家里没有蒸箱或烤箱，下单时在备注里写明，主厨会换成明火做法。</p></div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-q" aria-expanded="false" aria-controls="faqA4" id="faqQ4"><span>可以自带酒水吗？需要开瓶服务吗？</span><i aria-hidden="true"></i></button>
+            <div class="faq-a" id="faqA4" role="region" aria-labelledby="faqQ4"><p>当然可以，酒水完全由你自备，我们不收取开瓶费。若希望有人帮忙醒酒、按菜品搭配斟酒，可以在加购里选「侍酒服务」，会由随行侍酒师负责全程酒水服务。</p></div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-q" aria-expanded="false" aria-controls="faqA5" id="faqQ5"><span>家人有过敏或特殊忌口怎么办？</span><i aria-hidden="true"></i></button>
+            <div class="faq-a" id="faqA5" role="region" aria-labelledby="faqQ5"><p>预约时选择饮食偏好（不吃辣、无海鲜、素食、少油少盐等），并在备注里写清过敏原。主厨会单独准备替代食材和独立砧板，避免交叉接触；严重过敏（如花生、坚果）建议提前与管家再次确认。</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 页脚 -->
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <div class="footer-brand">
+        <a href="#top" class="brand light" aria-label="回到顶部">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 48 48" width="42" height="42"><rect x="2" y="2" width="44" height="44" rx="14" fill="#f8f3ea"/><path d="M12 28h24c0 6-5 9.5-12 9.5S12 34 12 28Z" fill="#2e4f3f"/><path d="M9 27.5h30" stroke="#2e4f3f" stroke-width="3" stroke-linecap="round"/><path d="M36 28.5c3.4.4 5 1.8 5 3.4" stroke="#b98a45" stroke-width="2.4" stroke-linecap="round" fill="none"/><path d="M18 22c-2-2.4 2-3.8 0-6.4M24 22c-2-2.4 2-3.8 0-6.4M30 22c-2-2.4 2-3.8 0-6.4" stroke="#c24a2c" stroke-width="2.2" stroke-linecap="round" fill="none"/></svg>
+          </span>
+          <span class="brand-text"><strong>灶边</strong><small>ZAOBIAN · 私厨到家</small></span>
+        </a>
+        <p>灶边是一个连接认证私厨与家庭餐桌的上门家宴品牌。我们相信，最好的一顿饭不在餐厅，而在自家的灯下。</p>
+        <div class="footer-contact">
+          <span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg>400-820-1799</span>
+          <span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>预约 09:00–21:00</span>
+          <span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16v12H4z"/><path d="m4 7 8 6 8-6"/></svg>hello@zaobian.example</span>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>服务</h4>
+        <a href="#packages">家宴套餐</a>
+        <a href="#menu">私厨菜单</a>
+        <a href="#booking">预约估价</a>
+        <a href="#process">服务流程</a>
+      </div>
+      <div class="footer-col">
+        <h4>品牌</h4>
+        <a href="#chefs">主厨团队</a>
+        <a href="#reviews">食客评价</a>
+        <a href="#faq">常见问题</a>
+        <a href="#booking">企业团建家宴</a>
+      </div>
+      <div class="footer-col">
+        <h4>服务范围</h4>
+        <p>上海 · 杭州 · 苏州<br>南京 · 无锡 · 宁波<br>更多城市陆续开放</p>
+      </div>
+    </div>
+    <div class="wrap footer-bottom">
+      <span>© 2026 灶边 ZAOBIAN · 私厨到家</span>
+      <span>本页为演示模板，提交预约不会产生真实订单。</span>
+    </div>
+  </footer>
+
+  <!-- 预约成功模态框 -->
+  <div class="modal" id="successModal" hidden>
+    <div class="modal-mask" data-close></div>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button type="button" class="modal-x" id="modalClose" data-close aria-label="关闭预约成功弹窗">×</button>
+      <div class="modal-check" aria-hidden="true">
+        <svg viewBox="0 0 64 64" width="64" height="64"><circle cx="32" cy="32" r="30" fill="#e6efe6"/><circle cx="32" cy="32" r="22" fill="#2e4f3f"/><path d="m21 32.5 7.5 7.5L43 25" fill="none" stroke="#fffaf0" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <p class="kicker center"><span></span>预约已提交<span></span></p>
+      <h3 id="modalTitle">灶边已为你留好档期</h3>
+      <p class="modal-desc">专属管家会在 30 分钟内致电确认细节，以下是本次预约摘要。</p>
+      <div class="modal-receipt">
+        <p class="receipt-no">预约编号 <strong id="receiptNo">ZB-20261222-0000</strong></p>
+        <dl id="receiptList"></dl>
+        <div class="receipt-total"><span>预估合计</span><strong id="receiptTotal">¥0</strong></div>
+        <p class="receipt-tip">食材费用按当日采买单据实报实销，主厨出发前会与你核对采购清单。</p>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-outline" id="copyReceipt">复制预约信息</button>
+        <button type="button" class="btn btn-primary" data-close>好的，知道了</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>余味 · 冰箱剩菜菜谱助手</title>
+  <meta name="description" content="余味 YUWEI：选出手头现有的食材，实时算出 12 道家常菜的匹配度，缺什么一键加入采购清单，还能跟着计时器一步步把饭做好。">
+  <meta name="theme-color" content="#fbf6ec">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700;800&family=Noto+Serif+SC:wght@600;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <header class="nav" id="nav">
+    <div class="wrap nav-inner">
+      <a href="#top" class="brand" aria-label="余味首页">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 44 44" width="42" height="42">
+            <rect x="2" y="2" width="40" height="40" rx="12" fill="#e2543c"/>
+            <g fill="none" stroke="#fff6e8" stroke-width="2.4" stroke-linecap="round">
+              <path d="M15 21q3-4 0-8M22 20q3-4 0-8M29 21q3-4 0-8"/>
+              <path d="M11 24h22q-1 10-11 10t-11-10Z" fill="#fff6e8" stroke="none"/>
+            </g>
+            <circle cx="22" cy="24" r="2.2" fill="#f2c14e"/>
+          </svg>
+        </span>
+        <span class="brand-text"><strong>余味</strong><small>YUWEI · FRIDGE CHEF</small></span>
+      </a>
+
+      <nav class="nav-links" aria-label="主导航">
+        <a href="#pantry">选食材</a>
+        <a href="#recipes">推荐菜谱</a>
+        <a href="#shopping">采购清单<span class="nav-badge" id="navShopCount" hidden>0</span></a>
+      </nav>
+
+      <div class="nav-tools">
+        <span class="picked-pill" id="navPicked">已选 <b id="navPickedNum">0</b> 种</span>
+        <button class="btn btn-ghost btn-sm reset-btn" id="resetBtn" type="button">重置</button>
+        <button class="hamburger" id="hamburger" type="button" aria-label="展开菜单" aria-expanded="false" aria-controls="mobileMenu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+    <div class="mobile-menu" id="mobileMenu" hidden>
+      <nav class="mobile-links" aria-label="移动端导航">
+        <a href="#pantry">选食材</a>
+        <a href="#recipes">推荐菜谱</a>
+        <a href="#shopping">采购清单<span class="nav-badge" id="mobileShopCount" hidden>0</span></a>
+      </nav>
+      <p class="mobile-note">已选食材和采购清单会自动保存在本机浏览器。</p>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ============ 首屏 ============ -->
+    <section class="hero" id="top">
+      <div class="wrap hero-inner">
+        <div class="hero-copy">
+          <p class="kicker"><span></span>FRIDGE TO TABLE · 冰箱到餐桌</p>
+          <h1>冰箱里剩的，<br><span class="accent">刚好够一顿好的。</span></h1>
+          <p class="hero-desc">不用再对着冰箱发呆。点一点手头现有的食材，余味实时算出十二道家常菜的匹配度——缺什么、怎么做、要焖几分钟，都替你想好了。</p>
+          <div class="hero-actions">
+            <a href="#pantry" class="btn btn-primary btn-lg">开始选食材 →</a>
+            <button class="btn btn-ghost btn-lg" id="heroRandom" type="button">随便来一组</button>
+          </div>
+          <div class="hero-stats">
+            <div><b>12</b><span>道家常菜谱</span></div>
+            <div><b>36</b><span>种常见食材</span></div>
+            <div><b>6</b><span>种烹饪方式</span></div>
+          </div>
+        </div>
+
+        <div class="hero-art" aria-hidden="true">
+          <svg class="fridge-svg" viewBox="0 0 480 470">
+            <defs>
+              <linearGradient id="fridgeIn" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#f8fbf4"/><stop offset="1" stop-color="#e2efe0"/>
+              </linearGradient>
+              <linearGradient id="doorGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#fffdf8"/><stop offset="1" stop-color="#f3ecdd"/>
+              </linearGradient>
+            </defs>
+            <circle cx="240" cy="228" r="198" fill="#fde8d8"/>
+            <circle cx="404" cy="92" r="38" fill="#fdf1d3"/>
+            <circle cx="46" cy="286" r="24" fill="#e7f2ea"/>
+            <ellipse cx="238" cy="440" rx="176" ry="16" fill="#e3d3bd" opacity=".55"/>
+
+            <!-- 冰箱主体 -->
+            <rect x="88" y="30" width="252" height="392" rx="32" fill="#fffdf7" stroke="#e2d6bf" stroke-width="3"/>
+            <rect x="102" y="44" width="224" height="364" rx="22" fill="url(#fridgeIn)"/>
+            <rect x="102" y="44" width="224" height="56" rx="22" fill="#ffffff" opacity=".55"/>
+
+            <!-- 层架 -->
+            <rect x="102" y="140" width="224" height="8" rx="4" fill="#cfe0cc"/>
+            <rect x="102" y="238" width="224" height="8" rx="4" fill="#cfe0cc"/>
+            <rect x="102" y="330" width="224" height="8" rx="4" fill="#cfe0cc"/>
+
+            <!-- 上层 -->
+            <g font-size="30" text-anchor="middle">
+              <text x="136" y="128">🥛</text>
+              <text x="180" y="128">🧀</text>
+              <text x="224" y="128">🍅</text>
+              <text x="266" y="128">🥦</text>
+              <text x="302" y="128">🥕</text>
+            </g>
+            <!-- 中层 -->
+            <g font-size="30" text-anchor="middle">
+              <text x="136" y="228">🥬</text>
+              <text x="180" y="228">🥚</text>
+              <text x="224" y="228">🍄</text>
+              <text x="266" y="228">🫑</text>
+              <text x="302" y="228">🌿</text>
+            </g>
+            <!-- 下层 -->
+            <g font-size="28" text-anchor="middle">
+              <text x="134" y="318">🍚</text>
+              <text x="176" y="318">🥩</text>
+              <text x="218" y="318">🍤</text>
+              <text x="260" y="318">🍜</text>
+              <text x="300" y="318">🧄</text>
+            </g>
+            <!-- 抽屉 -->
+            <rect x="112" y="346" width="204" height="52" rx="12" fill="#e9f3e4" stroke="#d2e2cd" stroke-width="2"/>
+            <g font-size="26" text-anchor="middle">
+              <text x="160" y="381">🥔</text>
+              <text x="214" y="381">🥒</text>
+              <text x="268" y="381">🍆</text>
+            </g>
+
+            <!-- 打开的门 -->
+            <path d="M340 32 L452 64 L452 410 L340 418 Z" fill="url(#doorGrad)" stroke="#e2d6bf" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M356 56 L438 76 L438 392 L356 398 Z" fill="#eef5ea" stroke="#d8e4d4" stroke-width="2"/>
+            <path d="M356 148 L438 158 M356 250 L438 254 M356 340 L438 338" stroke="#cbdcc8" stroke-width="6" stroke-linecap="round"/>
+            <rect x="402" y="196" width="9" height="66" rx="4.5" fill="#d9ccb4"/>
+            <g font-size="24" text-anchor="middle">
+              <text x="382" y="144">🧈</text>
+              <text x="413" y="146">🥫</text>
+              <text x="380" y="246">🍶</text>
+              <text x="414" y="248">🥤</text>
+              <text x="382" y="334">🌽</text>
+              <text x="414" y="334">🥟</text>
+            </g>
+
+            <!-- 冒热气的碗 -->
+            <g class="bowl-float">
+              <ellipse cx="96" cy="424" rx="66" ry="10" fill="#3a2a18" opacity=".12"/>
+              <path d="M34 376 Q38 420 96 420 Q154 420 158 376 Z" fill="#e2543c"/>
+              <path d="M34 376 Q38 420 96 420 Q154 420 158 376 Z" fill="#c7432d" opacity=".28" transform="translate(0 2)"/>
+              <ellipse cx="96" cy="376" rx="62" ry="13" fill="#f06a50"/>
+              <ellipse cx="96" cy="376" rx="52" ry="9" fill="#f8d97a"/>
+              <path d="M60 374 q14 -6 26 0 M96 378 q16 -6 32 0" stroke="#f2b93b" stroke-width="4" fill="none" stroke-linecap="round"/>
+              <circle cx="78" cy="371" r="3" fill="#4f8f5f"/>
+              <circle cx="112" cy="376" r="3" fill="#4f8f5f"/>
+              <circle cx="126" cy="371" r="2.6" fill="#e2543c"/>
+              <g fill="none" stroke="#c9b8a2" stroke-width="5" stroke-linecap="round">
+                <path class="steam" d="M74 348 q-10 -12 0 -24 q10 -12 2 -26"/>
+                <path class="steam s2" d="M96 344 q-10 -14 0 -26 q10 -12 2 -28"/>
+                <path class="steam s3" d="M118 348 q-10 -12 0 -24 q10 -12 2 -26"/>
+              </g>
+            </g>
+
+            <!-- 点缀 -->
+            <g fill="#f2c14e">
+              <path d="M64 112 l4 10 10 4 -10 4 -4 10 -4 -10 -10 -4 10 -4Z"/>
+              <path d="M438 214 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3Z" opacity=".8"/>
+            </g>
+            <circle cx="434" cy="328" r="6" fill="#e2543c" opacity=".55"/>
+            <circle cx="52" cy="196" r="5" fill="#3f7d5a" opacity=".5"/>
+          </svg>
+          <div class="float-card fc-1">
+            <span class="fc-emoji">🍳</span>
+            <div><small>今晚匹配度</small><b>92%</b></div>
+          </div>
+          <div class="float-card fc-2"><span>🥘</span> 12 道家常菜等你翻牌</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 选食材 ============ -->
+    <section class="section pantry" id="pantry">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="eyebrow">01 · PANTRY</p>
+          <h2>先看看冰箱里有什么</h2>
+          <p class="sec-desc">点一下就有、再点一下取消。不用精确到克，有就选上。</p>
+        </div>
+
+        <div class="preset-row">
+          <span class="preset-label">一键试试</span>
+          <div class="preset-btns" id="presetBtns"></div>
+        </div>
+
+        <div class="cat-tabs" id="catTabs" role="tablist" aria-label="食材分类"></div>
+        <div class="ing-grid" id="ingGrid"></div>
+
+        <div class="picked-bar" id="pickedBar">
+          <div class="picked-head">
+            <span class="picked-title">我的冰箱 <b id="pickedCount">0</b> 种</span>
+            <button type="button" class="link-btn" id="clearPicked">清空已选</button>
+          </div>
+          <div class="picked-chips" id="pickedChips"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 推荐菜谱 ============ -->
+    <section class="section recipes" id="recipes">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="eyebrow">02 · RECIPES</p>
+          <h2>今晚可以做什么</h2>
+          <p class="sec-desc">匹配度跟着你选的食材实时重算，越靠前越不浪费。</p>
+        </div>
+
+        <div class="toolbar">
+          <div class="method-chips" id="methodChips" role="group" aria-label="按烹饪方式筛选">
+            <button type="button" class="method-chip on" data-method="all" aria-pressed="true">全部</button>
+            <button type="button" class="method-chip" data-method="炒" aria-pressed="false">炒</button>
+            <button type="button" class="method-chip" data-method="炖" aria-pressed="false">炖</button>
+            <button type="button" class="method-chip" data-method="蒸" aria-pressed="false">蒸</button>
+            <button type="button" class="method-chip" data-method="煮" aria-pressed="false">煮</button>
+            <button type="button" class="method-chip" data-method="拌" aria-pressed="false">拌</button>
+            <button type="button" class="method-chip" data-method="烤" aria-pressed="false">烤</button>
+          </div>
+          <div class="toolbar-right">
+            <label class="sort-wrap">
+              <span>排序</span>
+              <select id="sortSelect" aria-label="排序方式">
+                <option value="match">匹配度最高</option>
+                <option value="time">用时最短</option>
+                <option value="easy">难度最低</option>
+              </select>
+            </label>
+            <label class="switch">
+              <input type="checkbox" id="onlyReady">
+              <span class="switch-track" aria-hidden="true"></span>
+              <span class="switch-text">只看能做的</span>
+            </label>
+            <label class="switch">
+              <input type="checkbox" id="under20">
+              <span class="switch-track" aria-hidden="true"></span>
+              <span class="switch-text">20 分钟内</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="result-meta" id="resultMeta"></div>
+        <div class="recipe-grid" id="recipeGrid"></div>
+      </div>
+    </section>
+
+    <!-- ============ 采购清单 ============ -->
+    <section class="section shopping" id="shopping">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="eyebrow">03 · SHOPPING LIST</p>
+          <h2>缺的那几样，顺手记下</h2>
+          <p class="sec-desc">从菜谱详情里一键加入，去超市前打开手机照着买。</p>
+        </div>
+
+        <div class="shop-panel">
+          <aside class="shop-summary">
+            <div class="shop-bag" aria-hidden="true">
+              <svg viewBox="0 0 96 96" width="86" height="86">
+                <circle cx="48" cy="48" r="44" fill="#e7f2ea"/>
+                <path d="M28 40h40l-4 34H32l-4-34Z" fill="#3f7d5a"/>
+                <path d="M38 40v-6a10 10 0 0 1 20 0v6" fill="none" stroke="#2f6446" stroke-width="4" stroke-linecap="round"/>
+                <circle cx="40" cy="54" r="3" fill="#bfe0c8"/>
+                <circle cx="56" cy="54" r="3" fill="#bfe0c8"/>
+                <path d="M40 64q8 6 16 0" stroke="#bfe0c8" stroke-width="3" fill="none" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <h3 id="shopHeadline">清单还是空的</h3>
+            <p class="shop-sub" id="shopSub">还差 <b>0</b> 种食材 · 已买 <b>0</b> / 0</p>
+            <div class="shop-progress" role="progressbar" aria-label="采购进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="shopProgressBar">
+              <i id="shopProgress"></i>
+            </div>
+            <div class="shop-actions">
+              <button id="clearBought" class="btn btn-ghost btn-sm" type="button" disabled>清空已买</button>
+              <button id="clearAllShop" class="btn btn-ghost btn-sm danger" type="button" disabled>全部清空</button>
+            </div>
+          </aside>
+
+          <div class="shop-main">
+            <div class="shop-top">
+              <h3>采购清单</h3>
+              <span class="shop-count-tag" id="shopCountTag">0 项</span>
+            </div>
+            <ul class="shop-list" id="shopList"></ul>
+            <div class="shop-empty" id="shopEmpty">
+              <span class="shop-empty-emoji" aria-hidden="true">🧺</span>
+              <h4>采购清单还是空的</h4>
+              <p>打开任意一道菜谱，点「把缺少的加入采购清单」，缺的食材就会出现在这里。</p>
+              <button class="btn btn-ghost btn-sm" type="button" data-go-recipes>去挑几道菜 →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <div class="footer-brand">
+        <span class="brand-mark small" aria-hidden="true">
+          <svg viewBox="0 0 44 44" width="34" height="34">
+            <rect x="2" y="2" width="40" height="40" rx="12" fill="#3f7d5a"/>
+            <g fill="none" stroke="#fff6e8" stroke-width="2.4" stroke-linecap="round">
+              <path d="M15 21q3-4 0-8M22 20q3-4 0-8M29 21q3-4 0-8"/>
+              <path d="M11 24h22q-1 10-11 10t-11-10Z" fill="#fff6e8" stroke="none"/>
+            </g>
+            <circle cx="22" cy="24" r="2.2" fill="#f2c14e"/>
+          </svg>
+        </span>
+        <div><strong>余味 YUWEI</strong><p>把冰箱里的剩菜，做成好好的一顿饭。</p></div>
+      </div>
+      <div class="footer-links">
+        <a href="#top">回到顶部</a>
+        <a href="#pantry">选食材</a>
+        <a href="#recipes">推荐菜谱</a>
+        <a href="#shopping">采购清单</a>
+      </div>
+      <p class="footer-note">所有数据仅保存在本机浏览器，不上传服务器 · 菜谱为原创示例，仅供参考</p>
+    </div>
+  </footer>
+
+  <!-- ============ 菜谱详情抽屉 ============ -->
+  <div class="drawer-overlay" id="drawerOverlay" hidden></div>
+  <aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="detailTitle" aria-hidden="true">
+    <button class="drawer-close" id="drawerClose" type="button" aria-label="关闭菜谱详情">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <div class="detail-body" id="detailBody"></div>
+  </aside>
+
+  <!-- ============ 跟做模式 ============ -->
+  <div class="cook" id="cook" role="dialog" aria-modal="true" aria-label="跟做模式" hidden></div>
+
+  <!-- ============ 重置确认 ============ -->
+  <div class="modal" id="resetModal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="resetModalTitle">
+      <span class="modal-icon" aria-hidden="true">🧹</span>
+      <h3 id="resetModalTitle">重置所有数据？</h3>
+      <p>已选食材、采购清单和做菜记录都会被清空，回到最初的样子。</p>
+      <div class="modal-actions">
+        <button class="btn btn-ghost" id="resetCancel" type="button">先不重置</button>
+        <button class="btn btn-primary" id="resetConfirm" type="button">确认重置</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

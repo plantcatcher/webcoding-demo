@@ -55,6 +55,19 @@ export interface ChangelogEntry {
 
 export const CHANGELOG_EN: ChangelogEntry[] = [
   {
+    version: 'v3.15.0',
+    date: '2026-12-22',
+    title: '180 templates: food & kitchen collection goes live',
+    summary:
+      'Four food-focused templates covering private chefs at home, snack subscriptions, daily nutrition tracking and fridge leftovers: a private-chef booking landing page, a snack blind-box subscription store, a daily meal nutrition dashboard and a fridge-leftovers recipe assistant. Each carries real working logic — live package/guest/add-on pricing with a hand-built calendar, flavor sliders driving match scores with a free-fill box and cart, a macro donut chart with seven-day trends, and 36 ingredients matched against 12 recipes with a timed step-by-step cook mode — all state kept locally in the browser.',
+    changes: [
+      { type: 'New', text: 'Zaobian private chef at home: an ivory x pine-green x cinnabar editorial landing page with a pure-SVG banquet scene; four packages, a 12-dish SVG plated menu with six category tabs, a four-step process and chef cards; a booking estimator with package radio, guest stepper (+¥98 per person over the base), hand-built December/January calendar (past dates disabled), lunch/dinner sessions, five add-ons and dietary tags, a live breakdown of package/guest/add-on/call-out fee (waived at ¥888+) with phone validation, and a success ticket modal with order number and copy button, persisted as a draft in localStorage' },
+      { type: 'New', text: 'Kaboom Box snack blind-box subscription store: a sticker-style, thick-outline candy-colored shop; mini/standard/deluxe 6/10/14-slot boxes, one-off or monthly at 20% off; three flavor sliders (spice/sweet/weird) driving live match scores, 18 pure-SVG packaged snacks to fill by hand, three one-tap theme presets, a full-box modal (replace the earliest or upgrade) and lazy fill by match; a cart drawer with free shipping at ¥59 or ¥8 otherwise, a mock checkout modal and three subscription plans, persisted in localStorage' },
+      { type: 'New', text: 'Shike daily meal nutrition dashboard: a warm cream journal-style four-view dashboard (Today/Trends/Food Atlas/Goals) seeded with seven days of demo data; four KPIs with roll-up animation, an interactive SVG macro donut (hover/focus/pin) with dynamic advice, eight water cups; an add-food modal (meal picker, search, portion slider), seven-day trend bar charts with tooltips, a 50-food atlas across eight categories, cut/balanced/bulk goal presets with macro-ratio sliders summing to 100% and a reset confirmation — persisted in localStorage' },
+      { type: 'New', text: 'Yuwei fridge-leftovers recipe assistant: 36 ingredients in six categories with three one-tap presets (weekend clear-out, ten-minute after work, eggs and rice only), live weighted match rings for 12 home-style recipes sorted by match/time/difficulty, with stackable cooking-method, ready-only and under-20-minute filters; a detail drawer to add ingredients to the fridge or push missing required items to the shopping list; a step-by-step cook mode with per-step countdown timers (start/pause/resume/reset, chime and confetti) and arrow-key navigation; a shopping list with check-off progress, clear-bought/clear-all and a reset confirmation — all persisted in localStorage' },
+    ],
+  },
+  {
     version: 'v3.14.0',
     date: '2026-12-21',
     title: '176 templates: Lunar New Year collection goes live',

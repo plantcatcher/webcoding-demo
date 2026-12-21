@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>嘎嘣盒子 · 零食盲盒订阅店</title>
+  <meta name="description" content="嘎嘣盒子 KABOOM BOX：每月一盒全球零食盲盒，6 / 10 / 14 格自由装盒，辣度甜度猎奇度滑杆实时算匹配度，月订 8 折、满 ¥59 包邮。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&family=ZCOOL+KuaiLe&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+
+  <!-- 顶部公告跑马灯 -->
+  <div class="ticker" aria-label="店铺公告">
+    <div class="ticker-track">
+      <div class="ticker-group">
+        <span>🎉 新客首盒 <b>¥19</b> 起</span><i aria-hidden="true">✦</i>
+        <span>📦 每月 15 日统一发货</span><i aria-hidden="true">✦</i>
+        <span>⏸ 随时可暂停 / 跳过某月</span><i aria-hidden="true">✦</i>
+        <span>🚚 满 ¥59 包邮到家</span><i aria-hidden="true">✦</i>
+      </div>
+      <div class="ticker-group" aria-hidden="true">
+        <span>🎉 新客首盒 <b>¥19</b> 起</span><i>✦</i>
+        <span>📦 每月 15 日统一发货</span><i>✦</i>
+        <span>⏸ 随时可暂停 / 跳过某月</span><i>✦</i>
+        <span>🚚 满 ¥59 包邮到家</span><i>✦</i>
+      </div>
+    </div>
+  </div>
+
+  <!-- 吸顶导航 -->
+  <header class="site-header" id="siteHeader">
+    <div class="wrap header-inner">
+      <a href="#top" class="brand" aria-label="嘎嘣盒子首页">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 44 44" width="40" height="40">
+            <rect x="2" y="2" width="40" height="40" rx="12" fill="#ffc83d" stroke="#221f1a" stroke-width="2.5"/>
+            <path d="M11 19 L22 15 L33 19 L33 31 L22 35 L11 31 Z" fill="#fff7e6" stroke="#221f1a" stroke-width="2.2" stroke-linejoin="round"/>
+            <path d="M11 19 L22 23 L33 19 M22 23 V35" fill="none" stroke="#221f1a" stroke-width="2.2" stroke-linejoin="round"/>
+            <path d="M22 9 L19 15 H23 L20 21" fill="none" stroke="#ff5a36" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span class="brand-text"><strong>嘎嘣盒子</strong><small>KABOOM BOX</small></span>
+      </a>
+      <nav class="nav-links" aria-label="主导航">
+        <a href="#builder">装盒</a>
+        <a href="#snacks">本期零食</a>
+        <a href="#plans">订阅方案</a>
+        <a href="#reviews">食客评价</a>
+        <a href="#faq">常见问题</a>
+      </nav>
+      <div class="nav-tools">
+        <button type="button" class="cart-btn" id="cartToggle" aria-label="打开我的购物袋">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h16l-1.4 12H5.4L4 8Z"/><path d="M8.5 8V6.5a3.5 3.5 0 0 1 7 0V8"/></svg>
+          <span class="cart-label">我的盒子</span>
+          <span class="cart-count" id="cartCount">0</span>
+        </button>
+        <button type="button" class="hamburger" id="hamburger" aria-label="展开菜单" aria-expanded="false" aria-controls="mobileMenu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+    <div class="mobile-menu" id="mobileMenu" hidden>
+      <nav class="mobile-links" aria-label="移动端导航">
+        <a href="#builder">装盒 <span aria-hidden="true">→</span></a>
+        <a href="#snacks">本期零食 <span aria-hidden="true">→</span></a>
+        <a href="#plans">订阅方案 <span aria-hidden="true">→</span></a>
+        <a href="#reviews">食客评价 <span aria-hidden="true">→</span></a>
+        <a href="#faq">常见问题 <span aria-hidden="true">→</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- Hero 首屏 -->
+    <section class="hero">
+      <div class="wrap hero-inner">
+        <div class="hero-copy">
+          <span class="hero-badge"><span class="dot" aria-hidden="true">12</span>第 12 期盲盒发售中 · 主题「深夜加班自救」</span>
+          <h1>每月拆一盒，<br><span class="hl-yellow">快乐</span><span class="hl-red">嘎嘣脆</span>。</h1>
+          <p class="hero-desc">来自 9 个国家的 18 款小零食，6 / 10 / 14 格随你装。拖一拖口味滑杆，哪包最对你的胃口一眼就知道；每月 15 日准时敲门，拆开就是快乐本身。</p>
+          <div class="hero-actions">
+            <a href="#builder" class="btn btn-primary btn-lg">自己装一盒 →</a>
+            <a href="#snacks" class="btn btn-ghost btn-lg">看看本期清单</a>
+          </div>
+          <div class="hero-trust">
+            <span class="trust-chip"><i style="background:var(--mint)" aria-hidden="true"></i>全球直采 · 每月上新</span>
+            <span class="trust-chip"><i style="background:var(--yellow)" aria-hidden="true"></i>0 反式脂肪</span>
+            <span class="trust-chip"><i style="background:var(--red)" aria-hidden="true"></i>不满意重发</span>
+          </div>
+          <div class="hero-proof">
+            <span class="proof-faces" aria-hidden="true">
+              <span style="background:var(--yellow)">🐱</span>
+              <span style="background:var(--pink)">🐟</span>
+              <span style="background:var(--mint)">🌾</span>
+              <span style="background:var(--blue);color:#fff">🍅</span>
+            </span>
+            <span>12,800+ 位食客每月都在等箱子响</span>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <span class="sticker sticker-theme">本月主题<b>深夜加班自救</b></span>
+          <span class="sticker sticker-price">新客首盒<b>¥19 起</b></span>
+          <svg class="scene" viewBox="0 0 520 480" role="img" aria-label="打开的嘎嘣盒子，里面冒出几包零食，周围飘着薯片、糖果和坚果">
+            <circle cx="268" cy="262" r="196" fill="#ffe8b0"/>
+            <circle cx="268" cy="262" r="204" fill="none" stroke="#221f1a" stroke-width="2.5" stroke-dasharray="2 14" stroke-linecap="round" opacity=".45"/>
+            <ellipse cx="266" cy="446" rx="160" ry="16" fill="#221f1a" opacity=".14"/>
+
+            <!-- 盒后盖 -->
+            <path d="M164 216 L372 216 L350 162 L186 162 Z" fill="#f0b12a" stroke="#221f1a" stroke-width="5" stroke-linejoin="round"/>
+            <path d="M148 264 L388 264 L372 216 L164 216 Z" fill="#d9941a" stroke="#221f1a" stroke-width="5" stroke-linejoin="round"/>
+
+            <!-- 零食包 4：蓝色，藏在后面 -->
+            <g transform="translate(184 206) rotate(-16)">
+              <g class="fl fl-4">
+                <path d="M-33 60 L-33 -40 L-26 -54 L26 -54 L33 -40 L33 60 Q0 72 -33 60 Z" fill="#4f7cff" stroke="#221f1a" stroke-width="5" stroke-linejoin="round"/>
+                <path d="M-26 -54 L-30 -66 L30 -66 L26 -54 Z" fill="#4f7cff" stroke="#221f1a" stroke-width="5" stroke-linejoin="round"/>
+                <path d="M-22 -52 H22" stroke="#ffc83d" stroke-width="4" stroke-dasharray="4 6" stroke-linecap="round"/>
+                <circle cx="0" cy="-8" r="21" fill="#fff7e6" stroke="#221f1a" stroke-width="4"/>
+                <path d="M-12 2 Q-6 -12 0 -2 Q6 8 12 -6" fill="none" stroke="#4f7cff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M-18 42 H18" stroke="#fff" stroke-width="4.5" stroke-linecap="round" opacity=".7"/>
+              </g>
+            </g>
+
+            <!-- 零食包 1：番茄红 -->
+            <g transform="translate(226 192) rotate(-9)">
+              <g class="fl fl-1">
+                <path d="M-35 62 L-35 -44 L-27 -58 L27 -58 L35 -44 L35 62 Q0 75 -35 62 Z" fill="#ff5a36" stroke="#221f1a" stroke-width="5" stroke-linejoin="round"/>
+                <path d="M-27 -58 L-31 -70 L31 -70 L27 -58 Z" fill="#ff5a36" stroke="#221f1a" stroke-width="5" stroke-linejoin="round"/>
+                <path d="M-23 -56 H23" stroke="#ffc83d" stroke-width="4" stroke-dasharray="4 6" stroke-linecap="round"/>
+                <circle cx="0" cy="-8" r="22" fill="#ffc83d" stroke="#221f1a" stroke-width="4"/>
+                <path d="M0 -24 C11 -13 13 3 0 13 C-13 3 -11 -13 0 -24 Z" fill="#ff5a36" stroke="#221f1a" stroke-width="3.5"/>
+                <path d="M0 -8 C5 -3 5 4 0 8" fill="none" stroke="#221f1a" stroke-width="3" stroke-linecap="round"/>
+                <path d="M-20 44 H20" stroke="#fff" stroke-width="4.5" stroke-linecap="round" opacity=".75"/>
+              </g>
+            </g>
+
+            <!-- 零食包 2：葡萄紫，中间最高 -->
+            <g transform="translate(282 170) rotate(5)">
+              <g class="fl fl-2">
+                <path d="M-36 64 L-36 -44 L-28 -58 L28 -58 L36 -44 L36 64 Q0 77 -36 64 Z" fill="#8b5cf6" stroke="#221f1a" stroke-width="5" stroke-linejoin="round"/>
+                <path d="M-28 -58 L-32 -70 L32 -70 L28 -58 Z" fill="#8b5cf6" stroke="#221f1a" stroke-width="5" stroke-linejoin="round"/>
+                <path d="M-24 -56 H24" stroke="#ffc83d" stroke-width="4" stroke-dasharray="4 6" stroke-linecap="round"/>
+                <circle cx="0" cy="-8" r="22" fill="#fff7e6" stroke="#221f1a" stroke-width="4"/>
+                <path d="M4 -26 L-12 -4 H1 L-5 14 L14 -8 H2 Z" fill="#8b5cf6" stroke="#221f1a" stroke-width="3" stroke-linejoin="round"/>
+                <path d="M-20 46 H20" stroke="#fff" stroke-width="4.5" stroke-linecap="round" opacity=".75"/>
+              </g>
+            </g>
+
+            <!-- 零食包 3：薄荷绿 -->
+            <g transform="translate(340 200) rotate(13)">
+              <g class="fl fl-3">
+                <path d="M-33 60 L-33 -40 L-26 -54 L26 -54 L33 -40 L33 60 Q0 72 -33 60 Z" fill="#4cbfa6" stroke="#221f1a" stroke-width="5" stroke-linejoin="round"/>
+                <path d="M-26 -54 L-30 -66 L30 -66 L26 -54 Z" fill="#4cbfa6" stroke="#221f1a" stroke-width="5" stroke-linejoin="round"/>
+                <path d="M-22 -52 H22" stroke="#fff7e6" stroke-width="4" stroke-dasharray="4 6" stroke-linecap="round"/>
+                <circle cx="0" cy="-8" r="21" fill="#fff7e6" stroke="#221f1a" stroke-width="4"/>
+                <circle cx="-6" cy="-12" r="6" fill="#ff8fb1" stroke="#221f1a" stroke-width="3"/>
+                <circle cx="8" cy="-4" r="6" fill="#ffc83d" stroke="#221f1a" stroke-width="3"/>
+                <circle cx="-4" cy="2" r="5" fill="#4f7cff" stroke="#221f1a" stroke-width="3"/>
+                <path d="M-18 42 H18" stroke="#fff" stroke-width="4.5" stroke-linecap="round" opacity=".75"/>
+              </g>
+            </g>
+
+            <!-- 两侧打开的盒翼 -->
+            <path d="M140 264 L88 236 L98 206 L152 238 Z" fill="#ffd766" stroke="#221f1a" stroke-width="5" stroke-linejoin="round"/>
+            <path d="M382 264 L434 236 L424 206 L370 238 Z" fill="#f5b62c" stroke="#221f1a" stroke-width="5" stroke-linejoin="round"/>
+
+            <!-- 盒子正面 -->
+            <path d="M136 264 H386 L372 420 Q370 436 354 436 H170 Q154 436 152 420 Z" fill="#ffc83d" stroke="#221f1a" stroke-width="5" stroke-linejoin="round"/>
+            <path d="M153 288 H369" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-dasharray="1 13" opacity=".6"/>
+
+            <!-- 盒身标签 -->
+            <g transform="rotate(-3 264 352)">
+              <rect x="190" y="312" width="150" height="76" rx="16" fill="#fff7e6" stroke="#221f1a" stroke-width="5"/>
+              <text x="265" y="348" text-anchor="middle" font-family="'ZCOOL KuaiLe','Noto Sans SC',sans-serif" font-size="30" fill="#221f1a" letter-spacing="1">KABOOM</text>
+              <text x="265" y="370" text-anchor="middle" font-family="'Noto Sans SC',sans-serif" font-weight="900" font-size="10.5" fill="#ff5a36" letter-spacing="2.2">嘎嘣盒子 · 每月一盒</text>
+            </g>
+            <!-- 闪电贴纸 -->
+            <g transform="rotate(-8 172 380)">
+              <path d="M178 352 L154 386 H170 L162 414 L190 374 H173 L184 352 Z" fill="#ff5a36" stroke="#221f1a" stroke-width="4" stroke-linejoin="round"/>
+            </g>
+
+            <!-- 漂浮物：薯片 -->
+            <g transform="translate(76 118) rotate(-20)">
+              <g class="fl fl-2">
+                <ellipse rx="27" ry="17" fill="#ffd98a" stroke="#221f1a" stroke-width="4"/>
+                <path d="M-15 -2 Q0 -11 15 0" fill="none" stroke="#d99a2b" stroke-width="3" stroke-linecap="round"/>
+              </g>
+            </g>
+            <!-- 漂浮物：糖果 -->
+            <g transform="translate(456 112) rotate(18)">
+              <g class="fl fl-3">
+                <path d="M-34 0 L-18 -13 V13 Z" fill="#ff8fb1" stroke="#221f1a" stroke-width="4" stroke-linejoin="round"/>
+                <path d="M34 0 L18 -13 V13 Z" fill="#ff8fb1" stroke="#221f1a" stroke-width="4" stroke-linejoin="round"/>
+                <circle r="19" fill="#ff8fb1" stroke="#221f1a" stroke-width="4"/>
+                <path d="M-6 -9 Q2 -1 -6 9 M7 -9 Q-1 -1 7 9" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/>
+              </g>
+            </g>
+            <!-- 漂浮物：腰果 -->
+            <g transform="translate(74 330) rotate(12)">
+              <g class="fl fl-4">
+                <path d="M-22 0 Q-22 -20 0 -25 Q22 -20 22 0 Q22 19 0 24 Q-22 19 -22 0 Z" fill="#e0a45c" stroke="#221f1a" stroke-width="4"/>
+                <path d="M-6 -13 Q1 0 -6 13 M8 -15 Q1 0 8 15" fill="none" stroke="#8c5a3c" stroke-width="3" stroke-linecap="round"/>
+              </g>
+            </g>
+            <!-- 漂浮物：棒棒糖 -->
+            <g transform="translate(452 306) rotate(-10)">
+              <g class="fl fl-5">
+                <line x1="0" y1="16" x2="0" y2="54" stroke="#221f1a" stroke-width="5" stroke-linecap="round"/>
+                <circle cx="0" cy="-6" r="24" fill="#ffc83d" stroke="#221f1a" stroke-width="4"/>
+                <path d="M-10 -13 A15 15 0 0 1 12 -6 A8 8 0 0 1 -5 1" fill="none" stroke="#ff5a36" stroke-width="4" stroke-linecap="round"/>
+              </g>
+            </g>
+            <!-- 爆炸贴 WOW -->
+            <g transform="translate(84 196) rotate(-8)">
+              <g class="fl fl-6">
+                <path d="M0 -26 L7 -9 L25 -12 L15 4 L26 19 L8 17 L0 33 L-8 17 L-26 19 L-15 4 L-25 -12 L-7 -9 Z" fill="#4cbfa6" stroke="#221f1a" stroke-width="4" stroke-linejoin="round"/>
+                <text x="0" y="5" text-anchor="middle" font-family="'ZCOOL KuaiLe',sans-serif" font-size="13" fill="#fff">WOW!</text>
+              </g>
+            </g>
+
+            <!-- 星星点点 -->
+            <g transform="translate(380 96)"><g class="spark sp-1"><path d="M0 -11 L3 -3 L11 0 L3 3 L0 11 L-3 3 L-11 0 L-3 -3 Z" fill="#ffc83d" stroke="#221f1a" stroke-width="2.5" stroke-linejoin="round"/></g></g>
+            <g transform="translate(150 84)"><g class="spark sp-2"><path d="M0 -9 L2.5 -2.5 L9 0 L2.5 2.5 L0 9 L-2.5 2.5 L-9 0 L-2.5 -2.5 Z" fill="#ff5a36" stroke="#221f1a" stroke-width="2.5" stroke-linejoin="round"/></g></g>
+            <g transform="translate(470 214)"><g class="spark sp-3"><circle r="6" fill="#ff8fb1" stroke="#221f1a" stroke-width="2.5"/></g></g>
+            <g transform="translate(118 414)"><g class="spark sp-4"><circle r="5" fill="#4f7cff" stroke="#221f1a" stroke-width="2.5"/></g></g>
+            <g transform="translate(420 392)"><g class="spark sp-5"><path d="M0 -8 L2.2 -2.2 L8 0 L2.2 2.2 L0 8 L-2.2 2.2 L-8 0 L-2.2 -2.2 Z" fill="#8b5cf6" stroke="#221f1a" stroke-width="2.5" stroke-linejoin="round"/></g></g>
+            <g transform="translate(52 250)"><g class="spark sp-6"><circle r="5" fill="#ffc83d" stroke="#221f1a" stroke-width="2.5"/></g></g>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- 主题快捷装盒 -->
+    <section class="themes" id="themes" aria-label="主题快捷装盒">
+      <div class="wrap">
+        <div class="themes-panel">
+          <div class="themes-head">
+            <span class="kicker">一键抄作业</span>
+            <h2>不知道装什么？先挑个主题</h2>
+          </div>
+          <div class="theme-cards">
+            <button type="button" class="theme-card t-night" data-theme="night">
+              <span class="theme-emoji" aria-hidden="true">🌙</span>
+              <span class="theme-info"><b>深夜加班自救</b><small>重辣 + 咖啡因，撑到最后一班地铁</small></span>
+              <span class="theme-go">一键装这盒 →</span>
+            </button>
+            <button type="button" class="theme-card t-sofa" data-theme="sofa">
+              <span class="theme-emoji" aria-hidden="true">🍿</span>
+              <span class="theme-info"><b>追剧沙发伴侣</b><small>甜咸交替，一集接一集停不下来</small></span>
+              <span class="theme-go">一键装这盒 →</span>
+            </button>
+            <button type="button" class="theme-card t-office" data-theme="office">
+              <span class="theme-emoji" aria-hidden="true">💻</span>
+              <span class="theme-info"><b>办公室续命</b><small>不脏手、不吵人，回血刚刚好</small></span>
+              <span class="theme-go">一键装这盒 →</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 装盒器 -->
+    <section class="section builder" id="builder">
+      <div class="wrap">
+        <div class="sec-head">
+          <span class="kicker">BUILD YOUR BOX</span>
+          <h2>四步装出你的快乐盒子</h2>
+          <p>选规格、调口味、点零食——右边的盒子会实时算好匹配度、包邮进度和价格。</p>
+        </div>
+
+        <div class="builder-grid">
+          <div class="builder-left">
+
+            <div class="panel build-panel">
+              <div class="step">
+                <div class="step-head"><span class="step-no">01</span><h3>选盒子规格</h3><span class="step-hint">决定能装几格快乐</span></div>
+                <div class="spec-row" id="specRow" role="group" aria-label="盒子规格">
+                  <button type="button" class="spec-card" data-spec="mini" aria-pressed="false">
+                    <span class="spec-top"><span class="spec-name">迷你盒</span><span class="spec-tick" aria-hidden="true">✓</span></span>
+                    <span class="spec-slots"><b>6</b> 格</span>
+                    <span class="spec-price">参考价 ¥59</span>
+                    <span class="spec-unit">约 ¥9.8 / 格</span>
+                    <span class="spec-tag">尝鲜刚好</span>
+                  </button>
+                  <button type="button" class="spec-card" data-spec="standard" aria-pressed="true">
+                    <span class="spec-top"><span class="spec-name">标准盒</span><span class="spec-tick" aria-hidden="true">✓</span></span>
+                    <span class="spec-slots"><b>10</b> 格</span>
+                    <span class="spec-price">参考价 ¥89</span>
+                    <span class="spec-unit">约 ¥8.9 / 格</span>
+                    <span class="spec-tag">最多人选</span>
+                  </button>
+                  <button type="button" class="spec-card" data-spec="deluxe" aria-pressed="false">
+                    <span class="spec-top"><span class="spec-name">豪华盒</span><span class="spec-tick" aria-hidden="true">✓</span></span>
+                    <span class="spec-slots"><b>14</b> 格</span>
+                    <span class="spec-price">参考价 ¥129</span>
+                    <span class="spec-unit">约 ¥9.2 / 格</span>
+                    <span class="spec-tag">最过瘾</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="step">
+                <div class="step-head"><span class="step-no">02</span><h3>购买方式</h3><span class="step-hint">月订每盒直接 8 折</span></div>
+                <div class="mode-row" id="modeRow" role="group" aria-label="购买方式">
+                  <button type="button" class="seg-btn" data-mode="single" aria-pressed="true">单次购</button>
+                  <button type="button" class="seg-btn" data-mode="monthly" aria-pressed="false">月订 8 折 <span class="seg-save" id="modeSave">省 ¥0</span></button>
+                </div>
+              </div>
+
+              <div class="step">
+                <div class="step-head"><span class="step-no">03</span><h3>口味画像</h3><span class="step-hint">拖动后实时重算每款匹配度</span></div>
+                <div class="profile-row">
+                  <div class="profile-item p-spice">
+                    <div class="profile-top"><label for="spiceRange">辣度</label><span class="profile-val" id="spiceVal">微辣</span></div>
+                    <input type="range" id="spiceRange" min="0" max="100" step="1" value="40" aria-label="辣度偏好">
+                    <div class="profile-ends"><span>不辣</span><span>重辣</span></div>
+                  </div>
+                  <div class="profile-item p-sweet">
+                    <div class="profile-top"><label for="sweetRange">甜度</label><span class="profile-val" id="sweetVal">嗜甜</span></div>
+                    <input type="range" id="sweetRange" min="0" max="100" step="1" value="55" aria-label="甜度偏好">
+                    <div class="profile-ends"><span>拒糖</span><span>糖分上瘾</span></div>
+                  </div>
+                  <div class="profile-item p-weird">
+                    <div class="profile-top"><label for="weirdRange">猎奇度</label><span class="profile-val" id="weirdVal">小试牛刀</span></div>
+                    <input type="range" id="weirdRange" min="0" max="100" step="1" value="35" aria-label="猎奇度偏好">
+                    <div class="profile-ends"><span>保守派</span><span>猎奇先锋</span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="panel shelf-panel">
+              <div class="step-head shelf-title">
+                <span class="step-no">04</span><h3>挑零食装满它</h3>
+                <span class="shelf-count" id="shelfCount">18 / 18 款</span>
+              </div>
+              <div class="shelf-tools">
+                <div class="shelf-search">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+                  <input id="shelfSearch" type="search" placeholder="搜零食、口味或产地，如「辣」「抹茶」" autocomplete="off" aria-label="搜索零食">
+                </div>
+                <div class="sort-row" role="group" aria-label="排序方式">
+                  <span class="sort-label">排序</span>
+                  <button type="button" class="sort-btn active" data-sort="default" aria-pressed="true">综合</button>
+                  <button type="button" class="sort-btn" data-sort="match" aria-pressed="false">匹配度</button>
+                  <button type="button" class="sort-btn" data-sort="price" aria-pressed="false">价格</button>
+                </div>
+              </div>
+              <div class="cat-row" id="catRow" role="group" aria-label="零食分类"></div>
+              <div class="snack-grid" id="snackGrid"></div>
+              <div class="shelf-empty" id="shelfEmpty" hidden>
+                <div class="empty-emoji" aria-hidden="true">🔍</div>
+                <b>货架上没找到这款零食</b>
+                <p>换个关键词，或者清空筛选看看全部 18 款。</p>
+                <button type="button" class="btn btn-yellow btn-sm" id="clearFilters">清空筛选</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 右侧：我的盒子 -->
+          <aside class="panel box-panel" aria-label="我的盒子">
+            <div class="box-head">
+              <span class="step-no box-no" aria-hidden="true">盒</span>
+              <h3>我的盒子</h3>
+              <span class="box-theme" id="boxThemeChip" hidden></span>
+              <span class="box-progress" id="boxProgress">已装 0 / 10 格</span>
+            </div>
+            <div class="box-shell">
+              <div class="box-lid"><span>KABOOM BOX</span><span id="boxSpecLabel">标准盒 10 格</span></div>
+              <div class="box-slots" id="boxSlots"></div>
+            </div>
+            <div class="box-actions">
+              <button type="button" class="btn btn-mint btn-sm" id="lazyFill">⚡ 懒人一键装盒</button>
+              <button type="button" class="btn btn-ghost btn-sm" id="clearBox">清空</button>
+            </div>
+            <div class="breakdown">
+              <div class="fee-row"><span>零食单袋价合计</span><b id="feeSum">¥0</b></div>
+              <div class="fee-row discount off" id="feeDiscountRow"><span>月订 8 折（-20%）</span><b id="feeDiscount">未开启</b></div>
+              <div class="fee-row"><span>运费（满 ¥59 包邮）</span><b id="feeShip">—</b></div>
+              <div class="fee-row total"><span>合计</span><b class="fee-total" id="feeTotal">¥0</b></div>
+            </div>
+            <div class="ship-wrap" id="shipWrap">
+              <div class="ship-info"><span id="shipText">装入满 ¥59 即享包邮</span><span id="shipPct">0%</span></div>
+              <div class="ship-track"><div class="ship-fill" id="shipFill"></div></div>
+            </div>
+            <button type="button" class="btn btn-primary btn-lg btn-block" id="addToCart" disabled>加入购物袋</button>
+            <p class="box-tip" id="boxTip">先挑至少 1 款零食，再把它加入购物袋</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 本期人气榜 -->
+    <section class="section popular-sec" id="snacks">
+      <div class="wrap">
+        <div class="sec-head">
+          <span class="kicker">本月回购王</span>
+          <h2>第 12 期人气榜 · 回购率最高的 4 款</h2>
+          <p>「深夜加班自救」主题里被抢得最快的四包，没想法就先从这里下手。</p>
+        </div>
+        <div class="popular-grid" id="popularGrid"></div>
+      </div>
+    </section>
+
+    <!-- 订阅方案 -->
+    <section class="section plans-sec" id="plans">
+      <div class="wrap">
+        <div class="sec-head center">
+          <span class="kicker">SUBSCRIPTION</span>
+          <h2>懒得挑？直接订阅，每月自动续上快乐</h2>
+          <p>每月 15 日统一发货，随时能暂停、跳过或改口味，不满意当月重发。</p>
+        </div>
+        <div class="plans-grid" id="plansGrid">
+          <article class="plan-card">
+            <span class="plan-name">月度尝鲜</span>
+            <div class="plan-price"><b>¥89</b><span>/ 月</span></div>
+            <p class="plan-desc">先试一个月，合口味再续。</p>
+            <ul class="plan-feats">
+              <li>标准盒 10 格 × 1 盒 / 月</li>
+              <li>每月 15 日发货，随时暂停</li>
+              <li>口味滑杆随时改，下月生效</li>
+              <li>新客首盒可享 ¥19 尝鲜价</li>
+            </ul>
+            <button type="button" class="btn plan-btn" data-plan="monthly" aria-pressed="false">选这个方案</button>
+          </article>
+          <article class="plan-card featured">
+            <span class="plan-ribbon">最受欢迎</span>
+            <span class="plan-name">季度畅吃</span>
+            <div class="plan-price"><b>¥239</b><span>/ 季</span></div>
+            <p class="plan-desc">一次订三个月，比月订省 ¥28。</p>
+            <ul class="plan-feats">
+              <li>标准盒 10 格 × 3 个月</li>
+              <li>每季加赠限定贴纸一套</li>
+              <li>可跳过任意一个月</li>
+              <li>折算 ¥79.7 / 月</li>
+            </ul>
+            <button type="button" class="btn plan-btn" data-plan="quarter" aria-pressed="false">选这个方案</button>
+          </article>
+          <article class="plan-card">
+            <span class="plan-name">年度铁粉</span>
+            <div class="plan-price"><b>¥828</b><span>/ 年</span></div>
+            <p class="plan-desc">折合 ¥69 / 月，还送限定礼盒。</p>
+            <ul class="plan-feats">
+              <li>豪华盒 14 格 × 12 个月</li>
+              <li>首月加送年度限定礼盒</li>
+              <li>新品优先试吃投票权</li>
+              <li>随时可暂停，最长 3 个月</li>
+            </ul>
+            <button type="button" class="btn plan-btn" data-plan="yearly" aria-pressed="false">选这个方案</button>
+          </article>
+        </div>
+        <p class="plans-note">* 选方案后会在上方装盒器同步规格与月订 8 折；本页为演示，不会真实扣费。</p>
+      </div>
+    </section>
+
+    <!-- 食客评价 -->
+    <section class="section reviews-sec" id="reviews">
+      <div class="wrap">
+        <div class="sec-head center">
+          <span class="kicker">食客说</span>
+          <h2>12,800+ 个盒子被嘎嘣拆开</h2>
+          <p>真实食客的嘴替发言（均为虚构演示文案）。</p>
+        </div>
+        <div class="reviews-grid">
+          <article class="review-card r-yellow">
+            <div class="stars" aria-label="5 星评价">
+              <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5L2.5 9.5l6.6-.9z" fill="#ffc83d" stroke="#221f1a" stroke-width="2" stroke-linejoin="round"/></svg>
+              <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5L2.5 9.5l6.6-.9z" fill="#ffc83d" stroke="#221f1a" stroke-width="2" stroke-linejoin="round"/></svg>
+              <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5L2.5 9.5l6.6-.9z" fill="#ffc83d" stroke="#221f1a" stroke-width="2" stroke-linejoin="round"/></svg>
+              <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5L2.5 9.5l6.6-.9z" fill="#ffc83d" stroke="#221f1a" stroke-width="2" stroke-linejoin="round"/></svg>
+              <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5L2.5 9.5l6.6-.9z" fill="#ffc83d" stroke="#221f1a" stroke-width="2" stroke-linejoin="round"/></svg>
+            </div>
+            <p>“月订三个月，最大的烦恼是每次拆箱都要跟同事抢。上周那包芥末青豆，冲得我眼泪都出来了，但手根本停不下来。”</p>
+            <footer><span class="r-avatar" style="background:var(--pink)" aria-hidden="true">🐱</span><span class="r-who"><b>阿柚</b><small>上海 · 季度畅吃</small></span><span class="r-tag">回购 5 次</span></footer>
+          </article>
+          <article class="review-card r-mint">
+            <div class="stars" aria-label="5 星评价">
+              <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5L2.5 9.5l6.6-.9z" fill="#ffc83d" stroke="#221f1a" stroke-width="2" stroke-linejoin="round"/></svg>
+              <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5L2.5 9.5l6.6-.9z" fill="#ffc83d" stroke="#221f1a" stroke-width="2" stroke-linejoin="round"/></svg>
+              <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5L2.5 9.5l6.6-.9z" fill="#ffc83d" stroke="#221f1a" stroke-width="2" stroke-linejoin="round"/></svg>
+              <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5L2.5 9.5l6.6-.9z" fill="#ffc83d" stroke="#221f1a" stroke-width="2" stroke-linejoin="round"/></svg>
+              <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5L2.5 9.5l6.6-.9z" fill="#ffc83d" stroke="#221f1a" stroke-width="2" stroke-linejoin="round"/></svg>
+            </div>
+            <p>“把辣度拉到 80、甜度拉到 20，系统直接给我推了火山辣薯片和麻辣牛肉干，拆开一吃——确实是我本人。装盒器比我对象还懂我。”</p>
+            <footer><span class="r-avatar" style="background:var(--blue);color:#fff" aria-hidden="true">🐟</span><span class="r-who"><b>老猫不吃鱼</b><small>成都 · 月度尝鲜</small></span><span class="r-tag">辣度拉满</span></footer>
+          </article>
+          <article class="review-card r-pink">
+            <div class="stars" aria-label="5 星评价">
+              <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5L2.5 9.5l6.6-.9z" fill="#ffc83d" stroke="#221f1a" stroke-width="2" stroke-linejoin="round"/></svg>
+              <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5L2.5 9.5l6.6-.9z" fill="#ffc83d" stroke="#221f1a" stroke-width="2" stroke-linejoin="round"/></svg>
+              <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5L2.5 9.5l6.6-.9z" fill="#ffc83d" stroke="#221f1a" stroke-width="2" stroke-linejoin="round"/></svg>
+              <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5L2.5 9.5l6.6-.9z" fill="#ffc83d" stroke="#221f1a" stroke-width="2" stroke-linejoin="round"/></svg>
+              <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5L2.5 9.5l6.6-.9z" fill="#ffc83d" stroke="#221f1a" stroke-width="2" stroke-linejoin="round"/></svg>
+            </div>
+            <p>“年度铁粉报到。最惊喜的是每月主题都不同，上个月抽到海盐蛋黄鱼皮，本来以为是黑暗料理，结果成了全家抢着吃的硬通货。”</p>
+            <footer><span class="r-avatar" style="background:var(--mint)" aria-hidden="true">🌾</span><span class="r-who"><b>米粒儿</b><small>广州 · 年度铁粉</small></span><span class="r-tag">连续 12 期</span></footer>
+          </article>
+          <article class="review-card r-blue">
+            <div class="stars" aria-label="5 星评价">
+              <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5L2.5 9.5l6.6-.9z" fill="#ffc83d" stroke="#221f1a" stroke-width="2" stroke-linejoin="round"/></svg>
+              <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5L2.5 9.5l6.6-.9z" fill="#ffc83d" stroke="#221f1a" stroke-width="2" stroke-linejoin="round"/></svg>
+              <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5L2.5 9.5l6.6-.9z" fill="#ffc83d" stroke="#221f1a" stroke-width="2" stroke-linejoin="round"/></svg>
+              <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5L2.5 9.5l6.6-.9z" fill="#ffc83d" stroke="#221f1a" stroke-width="2" stroke-linejoin="round"/></svg>
+              <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5L2.5 9.5l6.6-.9z" fill="#ffc83d" stroke="#221f1a" stroke-width="2" stroke-linejoin="round"/></svg>
+            </div>
+            <p>“给自己装了一盒「办公室续命」，冻干咖啡粒 + 抹茶曲奇放抽屉里，下午三点准时续命。唯一缺点是被邻桌顺走了半盒。”</p>
+            <footer><span class="r-avatar" style="background:var(--yellow)" aria-hidden="true">🍅</span><span class="r-who"><b>番茄炒蛋不放糖</b><small>杭州 · 单次购</small></span><span class="r-tag">办公室团购 8 盒</span></footer>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section faq-sec" id="faq">
+      <div class="wrap faq-wrap">
+        <div class="sec-head center">
+          <span class="kicker">FAQ</span>
+          <h2>拆箱前，你可能想问</h2>
+        </div>
+        <div class="faq-list">
+          <div class="faq-item">
+            <button type="button" class="faq-q" aria-expanded="false">什么时候发货？<span class="faq-icon" aria-hidden="true">＋</span></button>
+            <div class="faq-a"><div><p>每月 15 日统一发货，顺丰 / 京东随机，通常 2–4 天送达。单次购也是每月 15 日随车发出：当月 10 日前下单可赶上本期，之后顺延到下月。</p></div></div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-q" aria-expanded="false">能跳过某个月吗？<span class="faq-icon" aria-hidden="true">＋</span></button>
+            <div class="faq-a"><div><p>可以。月订、季订、年订都支持在每月 5 日前「跳过本月」或「暂停订阅」，当期不扣费也不发货，随时可以恢复。操作入口就在发货提醒短信里，一步搞定。</p></div></div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-q" aria-expanded="false">过敏原信息怎么看？<span class="faq-icon" aria-hidden="true">＋</span></button>
+            <div class="faq-a"><div><p>每包零食背面都印有完整配料表与过敏原提示（含坚果、麸质、乳制品、甲壳类、大豆、芝麻等）。由于多款零食同仓分装，严重过敏的朋友请先联系客服，可以为你挑一盒避开特定过敏原的组合。</p></div></div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-q" aria-expanded="false">可以寄给朋友吗？<span class="faq-icon" aria-hidden="true">＋</span></button>
+            <div class="faq-a"><div><p>当然可以！结算时备注「寄给朋友」并填写对方的收货信息，我们会把价格明细从包裹里拿走，再附上一张你写的小卡片（不超过 50 字），让惊喜完整送达。</p></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 页脚 -->
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div class="footer-brand">
+        <a href="#top" class="brand light" aria-label="回到顶部">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 44 44" width="38" height="38">
+              <rect x="2" y="2" width="40" height="40" rx="12" fill="#ffc83d" stroke="#221f1a" stroke-width="2.5"/>
+              <path d="M11 19 L22 15 L33 19 L33 31 L22 35 L11 31 Z" fill="#fff7e6" stroke="#221f1a" stroke-width="2.2" stroke-linejoin="round"/>
+              <path d="M11 19 L22 23 L33 19 M22 23 V35" fill="none" stroke="#221f1a" stroke-width="2.2" stroke-linejoin="round"/>
+              <path d="M22 9 L19 15 H23 L20 21" fill="none" stroke="#ff5a36" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <span class="brand-text"><strong>嘎嘣盒子</strong><small>KABOOM BOX</small></span>
+        </a>
+        <p>每月一盒全球零食，拆开就是快乐。<br>第 12 期「深夜加班自救」正在发售中。</p>
+        <div class="footer-chips" aria-label="零食产地">
+          <span>🇨🇳 中国</span><span>🇯🇵 日本</span><span>🇰🇷 韩国</span><span>🇻🇳 越南</span><span>🇩🇪 德国</span><span>🇧🇪 比利时</span>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>逛一逛</h4>
+        <a href="#builder">自己装一盒</a>
+        <a href="#themes">主题快捷装盒</a>
+        <a href="#snacks">本月回购王</a>
+        <a href="#plans">订阅方案</a>
+      </div>
+      <div class="footer-col">
+        <h4>帮助</h4>
+        <a href="#faq">常见问题</a>
+        <a href="#reviews">食客评价</a>
+        <a href="#top">回到顶部</a>
+      </div>
+      <div class="footer-col">
+        <h4>联系我们</h4>
+        <p>客服时间 10:00–22:00</p>
+        <p>演示邮箱 hello@kaboom.demo</p>
+        <p>每月 15 日 · 全国发货</p>
+      </div>
+    </div>
+    <div class="wrap footer-bottom">
+      <span>© 2026 嘎嘣盒子 KABOOM BOX · 保留所有权利</span>
+      <span class="footer-demo">本页为演示模板，下单不会产生真实交易，所有品牌、价格与评价均为虚构。</span>
+    </div>
+  </footer>
+
+  <!-- 购物袋抽屉 -->
+  <div class="cart-overlay" id="cartOverlay" hidden></div>
+  <aside class="cart-drawer" id="cartDrawer" role="dialog" aria-modal="true" aria-label="我的购物袋" aria-hidden="true">
+    <div class="drawer-head">
+      <h3>我的购物袋 <span class="drawer-count" id="cartHeadCount"></span></h3>
+      <button type="button" class="icon-close" id="cartClose" aria-label="关闭购物袋">×</button>
+    </div>
+    <div class="drawer-body" id="cartBody"></div>
+    <div class="drawer-foot" id="drawerFoot" hidden>
+      <div class="foot-row"><span>商品小计</span><b id="cartSubtotal">¥0</b></div>
+      <div class="foot-row"><span>运费</span><b id="cartShip">¥8</b></div>
+      <p class="foot-hint" id="cartShipHint">再买 ¥59 即可包邮</p>
+      <div class="foot-row foot-total"><span>合计</span><b id="cartTotal">¥0</b></div>
+      <button type="button" class="btn btn-primary btn-block btn-lg" id="goCheckout">去结算 →</button>
+    </div>
+  </aside>
+
+  <!-- 盒子满啦弹窗 -->
+  <div class="modal-overlay" id="fullModal" hidden>
+    <div class="modal modal-full" role="dialog" aria-modal="true" aria-labelledby="fullTitle">
+      <button type="button" class="icon-close modal-x" id="fullCancel" aria-label="关闭">×</button>
+      <div class="modal-emoji" aria-hidden="true">📦</div>
+      <h3 id="fullTitle">盒子满啦！</h3>
+      <p id="fullDesc"></p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-yellow btn-block" id="fullReplace">替换最早装入的</button>
+        <button type="button" class="btn btn-mint btn-block" id="fullUpgrade">升级规格</button>
+        <button type="button" class="btn btn-ghost btn-block" id="fullDismiss">再想想</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 模拟结算弹窗 -->
+  <div class="modal-overlay" id="checkoutModal" hidden>
+    <div class="modal modal-checkout" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle">
+      <button type="button" class="icon-close modal-x" id="checkoutClose" aria-label="关闭结算">×</button>
+
+      <div id="checkoutView">
+        <h3 id="checkoutTitle">确认订单</h3>
+        <ul class="order-list" id="orderList"></ul>
+        <div class="order-total-row"><span>应付合计（含运费）</span><b id="orderTotal">¥0</b></div>
+        <form id="checkoutForm" novalidate>
+          <div class="form-grid">
+            <label class="field">
+              <span>收货人</span>
+              <input name="name" type="text" placeholder="怎么称呼你" autocomplete="name" maxlength="20">
+              <em class="field-err" data-err="name"></em>
+            </label>
+            <label class="field">
+              <span>手机号</span>
+              <input name="phone" type="tel" inputmode="numeric" placeholder="11 位手机号" autocomplete="tel" maxlength="11">
+              <em class="field-err" data-err="phone"></em>
+            </label>
+            <label class="field field-full">
+              <span>收货地址</span>
+              <input name="address" type="text" placeholder="省 / 市 / 区 / 街道门牌号" autocomplete="street-address" maxlength="60">
+              <em class="field-err" data-err="address"></em>
+            </label>
+            <label class="field field-full">
+              <span>备注（选填）</span>
+              <input name="note" type="text" placeholder="比如：寄给朋友 / 放前台 / 不要某口味" maxlength="50">
+            </label>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block btn-lg" id="submitOrder">确认下单 <span id="orderBtnTotal">¥0</span></button>
+          <p class="form-tip">演示模板：不会发起真实扣款或发货。</p>
+        </form>
+      </div>
+
+      <div id="successView" class="success-view" hidden>
+        <div class="success-badge" aria-hidden="true">
+          <svg viewBox="0 0 40 40" width="38" height="38"><path d="M9 21 L17 29 L31 12" fill="none" stroke="#221f1a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <h3>下单成功，坐等拆箱！</h3>
+        <p class="order-no">订单号 <b id="orderNo">KB20261222-0000</b></p>
+        <p class="success-desc"><b id="successName">朋友</b>，你的盒子会在每月 15 日统一发货，发货前会短信通知。应付金额 <b id="successTotal">¥0</b> 仅为演示，不会真实扣款～</p>
+        <button type="button" class="btn btn-primary btn-block btn-lg" id="successClose">继续逛逛</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
