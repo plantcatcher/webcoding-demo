@@ -1,0 +1,1009 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>灯火上元 · 2027 新春灯会</title>
+  <meta name="description" content="灯火上元 · 2027 新春灯会：正月初一至十五，运河文化公园。十八米生肖羊花灯、百米灯廊、水上灯组、非遗打铁花，猜灯谜、看节目单、在线购票。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;700;900&family=ZCOOL+XiaoWei&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- 共享 SVG 定义：灯笼、光晕等 -->
+  <svg class="svg-defs" width="0" height="0" aria-hidden="true" focusable="false">
+    <defs>
+      <radialGradient id="lantShade" cx="50%" cy="34%" r="72%">
+        <stop offset="0" stop-color="#fff" stop-opacity=".58"/>
+        <stop offset=".42" stop-color="#fff" stop-opacity=".1"/>
+        <stop offset="1" stop-color="#000" stop-opacity=".32"/>
+      </radialGradient>
+      <symbol id="lant" viewBox="0 0 80 136">
+        <path d="M40 2v11" stroke="#f2c14e" stroke-width="2.6" stroke-linecap="round"/>
+        <rect x="27" y="12" width="26" height="7" rx="3.5" fill="#f2c14e"/>
+        <ellipse cx="40" cy="51" rx="31" ry="34" fill="currentColor"/>
+        <ellipse cx="40" cy="51" rx="31" ry="34" fill="url(#lantShade)"/>
+        <path d="M21 26c-4 14-4 36 0 50M33 18c-3 20-3 46 0 66M47 18c3 20 3 46 0 66M59 26c4 14 4 36 0 50" stroke="#fff" stroke-opacity=".3" stroke-width="1.6" fill="none"/>
+        <rect x="27" y="81" width="26" height="7" rx="3.5" fill="#f2c14e"/>
+        <path d="M40 88v9" stroke="#f2c14e" stroke-width="2"/>
+        <path d="M34 97h12l-2 30h-8z" fill="#d92f25"/>
+        <path d="M36 103v19M40 103v21M44 103v19" stroke="#ffd98a" stroke-width="1.2" stroke-opacity=".72"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <!-- 吸顶导航 -->
+  <header class="nav" id="nav">
+    <div class="wrap nav-inner">
+      <a href="#top" class="brand" aria-label="灯火上元 2027 新春灯会 首页">
+        <span class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 48 48">
+            <rect x="2" y="2" width="44" height="44" rx="13" fill="#a82320"/>
+            <rect x="2" y="2" width="44" height="44" rx="13" fill="none" stroke="#f2c14e" stroke-width="2" stroke-opacity=".7"/>
+            <path d="M24 8v5" stroke="#f2c14e" stroke-width="2" stroke-linecap="round"/>
+            <rect x="18" y="12" width="12" height="4" rx="2" fill="#f2c14e"/>
+            <ellipse cx="24" cy="24" rx="12" ry="13" fill="#ff5a3c"/>
+            <ellipse cx="24" cy="24" rx="12" ry="13" fill="none" stroke="#ffd98a" stroke-width="1.4" stroke-opacity=".8"/>
+            <path d="M18 17c-1.6 5-1.6 10 0 15M24 14c-1 6-1 14 0 20M30 17c1.6 5 1.6 10 0 15" stroke="#ffd98a" stroke-width="1.2" stroke-opacity=".6" fill="none"/>
+            <rect x="18" y="36" width="12" height="3.4" rx="1.7" fill="#f2c14e"/>
+            <path d="M22 39.4h4l-.8 5h-2.4z" fill="#f2c14e"/>
+          </svg>
+        </span>
+        <span class="brand-text"><b>灯火上元</b><small>2027 新春灯会</small></span>
+      </a>
+      <nav class="nav-links" id="navLinks" aria-label="主导航">
+        <a href="#highlights">灯会亮点</a>
+        <a href="#riddles">猜灯谜</a>
+        <a href="#schedule">节目单</a>
+        <a href="#tickets">购票</a>
+      </nav>
+      <a href="#tickets" class="btn btn-primary btn-sm nav-cta">立即购票</a>
+      <button class="hamburger" id="hamburger" type="button" aria-label="展开菜单" aria-expanded="false" aria-controls="navLinks">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="hero">
+      <div class="hero-sky" aria-hidden="true">
+        <div class="stars" id="stars"></div>
+        <div class="moon"></div>
+        <svg class="hero-clouds" viewBox="0 0 1440 420" preserveAspectRatio="xMidYMid slice">
+          <g fill="#8894d8" opacity=".12">
+            <ellipse cx="230" cy="150" rx="170" ry="22"/>
+            <ellipse cx="330" cy="138" rx="110" ry="18"/>
+            <ellipse cx="1080" cy="210" rx="190" ry="24"/>
+            <ellipse cx="1180" cy="196" rx="120" ry="18"/>
+            <ellipse cx="760" cy="96" rx="140" ry="16"/>
+          </g>
+        </svg>
+        <div class="hero-haze"></div>
+        <!-- 远景楼阁、宝塔、拱桥剪影 -->
+        <svg class="skyline" viewBox="0 0 1440 420" preserveAspectRatio="xMidYMax slice">
+          <defs>
+            <linearGradient id="skyFar" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#1a2454"/><stop offset="1" stop-color="#0b1028"/>
+            </linearGradient>
+            <linearGradient id="skyMid" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#0d1430"/><stop offset="1" stop-color="#070a1a"/>
+            </linearGradient>
+            <radialGradient id="skyWarm" cx="50%" cy="50%" r="50%">
+              <stop offset="0" stop-color="#ff9a4d" stop-opacity=".5"/>
+              <stop offset="1" stop-color="#ff9a4d" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <!-- 远山 -->
+          <path fill="url(#skyFar)" opacity=".8" d="M0 320Q110 268 230 300T470 282T720 306T980 276T1220 300T1440 282V420H0Z"/>
+          <!-- 远处小塔 -->
+          <g fill="#141c44">
+            <rect x="420" y="258" width="30" height="70"/>
+            <path d="M404 262h62l-8-10h-46zM410 240h50l-7-9h-36zM415 222h40l-6-8h-28z"/>
+            <rect x="430" y="200" width="4" height="24"/>
+            <circle cx="432" cy="198" r="4" fill="#f2c14e" opacity=".7"/>
+          </g>
+          <!-- 左侧主塔（三层飞檐） -->
+          <g fill="url(#skyMid)">
+            <rect x="196" y="146" width="8" height="46"/>
+            <circle cx="200" cy="142" r="7" fill="#f2c14e" opacity=".85"/>
+            <path d="M150 200Q200 188 250 200L240 184Q200 174 160 184Z"/>
+            <rect x="170" y="200" width="60" height="36"/>
+            <path d="M132 244Q200 230 268 244L254 226Q200 214 146 226Z"/>
+            <rect x="156" y="244" width="88" height="42"/>
+            <path d="M116 294Q200 278 284 294L268 272Q200 258 132 272Z"/>
+            <rect x="148" y="294" width="104" height="120"/>
+          </g>
+          <g fill="#ffd98a">
+            <rect x="191" y="210" width="18" height="18" rx="3" opacity=".72"/>
+            <rect x="178" y="254" width="15" height="20" rx="3" opacity=".65"/>
+            <rect x="207" y="254" width="15" height="20" rx="3" opacity=".5"/>
+            <path d="M184 414v-46a16 16 0 0 1 32 0v46Z" fill="#ffb85c" opacity=".85"/>
+          </g>
+          <!-- 右侧楼阁群 -->
+          <g fill="url(#skyMid)">
+            <path d="M1040 300Q1110 288 1180 300L1166 282Q1110 270 1054 282Z"/>
+            <rect x="1066" y="300" width="88" height="120"/>
+            <path d="M1078 268Q1110 258 1142 268L1132 254Q1110 246 1088 254Z"/>
+            <rect x="1092" y="268" width="36" height="34"/>
+            <rect x="1110" y="224" width="5" height="30"/>
+            <circle cx="1112" cy="222" r="5" fill="#f2c14e" opacity=".8"/>
+            <path d="M1240 306Q1310 294 1380 306L1366 288Q1310 276 1254 288Z"/>
+            <rect x="1264" y="306" width="90" height="114"/>
+            <rect x="1304" y="252" width="6" height="40"/>
+            <circle cx="1307" cy="250" r="5" fill="#f2c14e" opacity=".7"/>
+          </g>
+          <g fill="#ffd98a">
+            <rect x="1084" y="316" width="16" height="22" rx="3" opacity=".66"/>
+            <rect x="1122" y="316" width="16" height="22" rx="3" opacity=".5"/>
+            <rect x="1282" y="326" width="16" height="22" rx="3" opacity=".62"/>
+            <rect x="1320" y="326" width="16" height="22" rx="3" opacity=".48"/>
+            <rect x="1096" y="360" width="28" height="60" rx="14" fill="#ffb85c" opacity=".8"/>
+          </g>
+          <!-- 拱桥 -->
+          <g>
+            <path d="M740 420V372Q900 292 1060 372V420H740Z" fill="#090d20"/>
+            <path d="M790 372Q900 310 1010 372" fill="none" stroke="#f2c14e" stroke-opacity=".32" stroke-width="4"/>
+            <path d="M740 372h320" stroke="#f2c14e" stroke-opacity=".22" stroke-width="3"/>
+            <g fill="#ffd98a" opacity=".7">
+              <circle cx="820" cy="368" r="3"/><circle cx="880" cy="352" r="3"/><circle cx="940" cy="352" r="3"/><circle cx="1000" cy="368" r="3"/>
+            </g>
+          </g>
+          <!-- 树影 -->
+          <g fill="#070b1b">
+            <circle cx="90" cy="404" r="46"/><circle cx="140" cy="392" r="34"/><circle cx="40" cy="420" r="36"/>
+            <circle cx="620" cy="410" r="38"/><circle cx="668" cy="398" r="30"/>
+            <circle cx="1200" cy="412" r="42"/><circle cx="1380" cy="404" r="44"/><circle cx="1420" cy="418" r="38"/>
+          </g>
+          <!-- 近景地面与水面 -->
+          <rect x="0" y="414" width="1440" height="6" fill="#050816"/>
+          <ellipse cx="900" cy="420" rx="260" ry="26" fill="url(#skyWarm)"/>
+        </svg>
+      </div>
+
+      <!-- 悬挂灯笼串 -->
+      <div class="lantern-string ls-left" aria-hidden="true">
+        <div class="lant-swing" style="--t:64px;--l:0px;--w:40px;--d:4.4s;--c:#e0392b">
+          <svg viewBox="0 0 80 136"><use href="#lant"/></svg>
+        </div>
+        <div class="lant-swing" style="--t:6px;--l:232px;--w:30px;--d:3.8s;--c:#f2c14e;--dl:-1.2s">
+          <svg viewBox="0 0 80 136"><use href="#lant"/></svg>
+        </div>
+      </div>
+      <div class="lantern-string ls-right" aria-hidden="true">
+        <div class="lant-swing" style="--t:76px;--l:56px;--w:64px;--d:4.1s;--c:#ffb14e;--dl:-.8s">
+          <svg viewBox="0 0 80 136"><use href="#lant"/></svg>
+        </div>
+        <div class="lant-swing" style="--t:146px;--l:0px;--w:80px;--d:3.6s;--c:#e0392b;--dl:-1.8s">
+          <svg viewBox="0 0 80 136"><use href="#lant"/></svg>
+        </div>
+        <div class="lant-swing" style="--t:214px;--l:96px;--w:54px;--d:4.8s;--c:#ff7a3d;--dl:-2.9s">
+          <svg viewBox="0 0 80 136"><use href="#lant"/></svg>
+        </div>
+      </div>
+      <!-- 孔明灯（JS 生成） -->
+      <div class="sky-lanterns" id="skyLanterns" aria-hidden="true"></div>
+
+      <div class="wrap hero-inner">
+        <div class="hero-copy">
+          <p class="hero-kicker reveal">2027 丁未羊年 <i></i> 正月初一至十五</p>
+          <h1 class="reveal">灯火上元，<br>一夜看尽<span class="gold-text">人间春色</span>。</h1>
+          <p class="hero-desc reveal">十五夜灯会、十八米生肖羊花灯、百米灯廊与水上灯组同场点亮。猜一盏灯谜、看一场打铁花，在运河边把年味过得再长一些。</p>
+          <div class="hero-actions reveal">
+            <a href="#tickets" class="btn btn-primary btn-lg">抢先购票 <span class="arr">→</span></a>
+            <a href="#riddles" class="btn btn-ghost btn-lg">猜灯谜赢花灯</a>
+          </div>
+          <div class="hero-pills reveal">
+            <span class="info-pill"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>2027.02.06 – 02.20</span>
+            <span class="info-pill"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg>每晚 17:30 – 22:30</span>
+            <span class="info-pill"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg>运河文化公园</span>
+          </div>
+          <div class="hero-countdown reveal" id="countdown" aria-label="距离开灯还有">
+            <span class="cd-label">距离开灯还有</span>
+            <div class="cd-units">
+              <span class="cd-unit"><b id="cdDays">--</b><i>天</i></span>
+              <span class="cd-sep">:</span>
+              <span class="cd-unit"><b id="cdHours">--</b><i>时</i></span>
+              <span class="cd-sep">:</span>
+              <span class="cd-unit"><b id="cdMins">--</b><i>分</i></span>
+              <span class="cd-sep">:</span>
+              <span class="cd-unit"><b id="cdSecs">--</b><i>秒</i></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-art reveal">
+          <div class="sheep-stage">
+            <div class="sheep-halo" aria-hidden="true"></div>
+            <div class="sheep-ring" aria-hidden="true"></div>
+            <!-- 丁未羊年巨型生肖花灯 -->
+            <svg class="sheep-svg" viewBox="0 0 520 560" role="img" aria-label="丁未羊年巨型生肖羊花灯">
+              <defs>
+                <radialGradient id="woolG" cx="42%" cy="30%" r="78%">
+                  <stop offset="0" stop-color="#fff4cf"/>
+                  <stop offset=".46" stop-color="#f8ce74"/>
+                  <stop offset="1" stop-color="#d98a2f"/>
+                </radialGradient>
+                <radialGradient id="faceG" cx="46%" cy="32%" r="74%">
+                  <stop offset="0" stop-color="#fff8e6"/>
+                  <stop offset=".6" stop-color="#ffe2a4"/>
+                  <stop offset="1" stop-color="#efae55"/>
+                </radialGradient>
+                <linearGradient id="hornG" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#ffe08a"/>
+                  <stop offset=".55" stop-color="#e9a83d"/>
+                  <stop offset="1" stop-color="#b56b1b"/>
+                </linearGradient>
+                <linearGradient id="cloudG" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#ffe3a0"/><stop offset="1" stop-color="#e09636"/>
+                </linearGradient>
+                <radialGradient id="baseGlow" cx="50%" cy="50%" r="50%">
+                  <stop offset="0" stop-color="#ffcf6b" stop-opacity=".6"/>
+                  <stop offset=".55" stop-color="#ff6a3d" stop-opacity=".2"/>
+                  <stop offset="1" stop-color="#ff6a3d" stop-opacity="0"/>
+                </radialGradient>
+                <filter id="softGlow" x="-40%" y="-40%" width="180%" height="180%">
+                  <feGaussianBlur stdDeviation="6" result="b"/>
+                  <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+                </filter>
+              </defs>
+
+              <!-- 地面光晕 -->
+              <ellipse cx="260" cy="506" rx="236" ry="48" fill="url(#baseGlow)"/>
+
+              <!-- 祥云底座 -->
+              <g>
+                <path d="M58 498c10-26 44-34 66-20 8-24 44-32 68-16 16-18 50-20 68-2 22-16 56-10 68 14 22-2 48 8 54 28-44 12-280 12-324-4Z" fill="url(#cloudG)" stroke="#ffd98a" stroke-width="3.5" stroke-opacity=".85"/>
+                <path d="M108 494c20-10 44-8 62 2M242 490c26-12 56-10 78 2M350 492c22-8 42-4 56 6" stroke="#b9721f" stroke-width="5" fill="none" stroke-linecap="round" opacity=".5"/>
+                <rect x="104" y="510" width="312" height="30" rx="15" fill="#8f1d1d"/>
+                <rect x="104" y="510" width="312" height="11" rx="5.5" fill="#e0392b" opacity=".92"/>
+                <text x="260" y="531" text-anchor="middle" font-size="14" letter-spacing="5" fill="#ffd98a" font-family="'Noto Serif SC','Songti SC',serif">丁未羊年 · 三羊开泰</text>
+              </g>
+
+              <!-- 四肢 -->
+              <g>
+                <rect x="184" y="386" width="36" height="84" rx="17" fill="#e09636"/>
+                <rect x="300" y="386" width="36" height="84" rx="17" fill="#e09636"/>
+                <rect x="220" y="400" width="34" height="80" rx="16" fill="#f0aa4a"/>
+                <rect x="266" y="400" width="34" height="80" rx="16" fill="#f0aa4a"/>
+                <rect x="182" y="452" width="40" height="22" rx="11" fill="#a82320"/>
+                <rect x="298" y="452" width="40" height="22" rx="11" fill="#a82320"/>
+                <rect x="218" y="462" width="38" height="22" rx="11" fill="#b52a24"/>
+                <rect x="264" y="462" width="38" height="22" rx="11" fill="#b52a24"/>
+              </g>
+
+              <!-- 蓬松羊毛身体 -->
+              <g filter="url(#softGlow)">
+                <circle cx="150" cy="300" r="62" fill="url(#woolG)"/>
+                <circle cx="370" cy="300" r="62" fill="url(#woolG)"/>
+                <circle cx="194" cy="246" r="68" fill="url(#woolG)"/>
+                <circle cx="326" cy="246" r="68" fill="url(#woolG)"/>
+                <circle cx="260" cy="234" r="74" fill="url(#woolG)"/>
+                <circle cx="164" cy="356" r="56" fill="url(#woolG)"/>
+                <circle cx="356" cy="356" r="56" fill="url(#woolG)"/>
+                <ellipse cx="260" cy="322" rx="160" ry="104" fill="url(#woolG)"/>
+                <circle cx="216" cy="396" r="52" fill="url(#woolG)"/>
+                <circle cx="304" cy="396" r="52" fill="url(#woolG)"/>
+              </g>
+              <!-- 羊毛卷纹 -->
+              <g fill="none" stroke="#bf7820" stroke-width="4" stroke-linecap="round" opacity=".4">
+                <path d="M126 300c8-14 26-14 32 0-10 4-14 12-8 20"/>
+                <path d="M362 292c10-12 26-8 30 6-10 4-12 12-6 18"/>
+                <path d="M168 366c8-12 24-12 30 0"/>
+                <path d="M332 372c8-12 24-12 30 0"/>
+                <path d="M204 240c10-12 26-10 32 2"/>
+                <path d="M288 232c10-12 26-10 32 4"/>
+                <path d="M222 416c8-10 22-10 28 0"/>
+                <path d="M280 422c8-10 22-10 28 0"/>
+              </g>
+              <g fill="#fff3c9" opacity=".82">
+                <circle cx="144" cy="276" r="4"/><circle cx="374" cy="330" r="4"/><circle cx="188" cy="326" r="3.5"/>
+                <circle cx="342" cy="256" r="3.5"/><circle cx="248" cy="388" r="4"/><circle cx="320" cy="398" r="3.5"/>
+                <circle cx="174" cy="398" r="3"/><circle cx="358" cy="384" r="3"/>
+              </g>
+
+              <!-- 胸前年字牌 -->
+              <g>
+                <circle cx="260" cy="352" r="44" fill="#a82320" stroke="#ffd98a" stroke-width="5"/>
+                <circle cx="260" cy="352" r="35" fill="none" stroke="#f2c14e" stroke-width="2" stroke-dasharray="4 5"/>
+                <text x="260" y="371" text-anchor="middle" font-size="46" fill="#ffe6a3" font-family="'Ma Shan Zheng','Noto Serif SC',serif">羊</text>
+              </g>
+
+              <!-- 头部 -->
+              <g class="sheep-head">
+                <!-- 羊角 -->
+                <path d="M196 176C156 146 104 160 100 204c-3 34 34 52 60 34 18-12 12-36-8-38-12-1-20 8-16 18" fill="none" stroke="url(#hornG)" stroke-width="18" stroke-linecap="round"/>
+                <path d="M324 176c40-30 92-16 96 28 3 34-34 52-60 34-18-12-12-36 8-38 12-1 20 8 16 18" fill="none" stroke="url(#hornG)" stroke-width="18" stroke-linecap="round"/>
+                <!-- 耳朵 -->
+                <g class="sheep-ear ear-l">
+                  <ellipse cx="150" cy="200" rx="36" ry="17" fill="#f6bb55" stroke="#ffd98a" stroke-width="3" transform="rotate(-18 150 200)"/>
+                  <ellipse cx="152" cy="201" rx="22" ry="8" fill="#ff9d7a" opacity=".65" transform="rotate(-18 152 201)"/>
+                </g>
+                <g class="sheep-ear ear-r">
+                  <ellipse cx="370" cy="200" rx="36" ry="17" fill="#f6bb55" stroke="#ffd98a" stroke-width="3" transform="rotate(18 370 200)"/>
+                  <ellipse cx="368" cy="201" rx="22" ry="8" fill="#ff9d7a" opacity=".65" transform="rotate(18 368 201)"/>
+                </g>
+                <!-- 头顶羊毛 -->
+                <circle cx="208" cy="136" r="34" fill="url(#woolG)"/>
+                <circle cx="260" cy="118" r="40" fill="url(#woolG)"/>
+                <circle cx="312" cy="136" r="34" fill="url(#woolG)"/>
+                <!-- 脸 -->
+                <ellipse cx="260" cy="198" rx="86" ry="78" fill="url(#faceG)" stroke="#ffd98a" stroke-width="4"/>
+                <!-- 额饰 -->
+                <path d="M260 134l12 15-12 15-12-15z" fill="#e0392b" stroke="#ffd98a" stroke-width="2.5"/>
+                <circle cx="260" cy="149" r="3.4" fill="#ffe6a3"/>
+                <!-- 眼睛 -->
+                <ellipse cx="228" cy="200" rx="10" ry="12" fill="#3b2314"/>
+                <ellipse cx="292" cy="200" rx="10" ry="12" fill="#3b2314"/>
+                <circle cx="231" cy="196" r="3.4" fill="#fff"/>
+                <circle cx="295" cy="196" r="3.4" fill="#fff"/>
+                <path d="M214 184q14-10 28 0" stroke="#7a4a20" stroke-width="4" fill="none" stroke-linecap="round" opacity=".5"/>
+                <path d="M278 184q14-10 28 0" stroke="#7a4a20" stroke-width="4" fill="none" stroke-linecap="round" opacity=".5"/>
+                <!-- 腮红 -->
+                <ellipse cx="202" cy="224" rx="16" ry="10" fill="#ff8664" opacity=".5"/>
+                <ellipse cx="318" cy="224" rx="16" ry="10" fill="#ff8664" opacity=".5"/>
+                <!-- 鼻子与嘴 -->
+                <path d="M248 218q12 10 24 0-2 12-12 14-10-2-12-14Z" fill="#c9503a"/>
+                <path d="M260 232v6m0 0q-10 12-22 4m22-4q10 12 22 4" stroke="#8a4326" stroke-width="4" fill="none" stroke-linecap="round"/>
+              </g>
+
+              <!-- 项圈与铃铛 -->
+              <g class="sheep-collar">
+                <path d="M196 258q64 34 128 0l-8 28q-56 28-112 0Z" fill="#c0261f" stroke="#ffd98a" stroke-width="3"/>
+                <circle cx="260" cy="290" r="15" fill="#f2c14e" stroke="#b9721f" stroke-width="3"/>
+                <path d="M253 288h14M260 295v6" stroke="#8a5418" stroke-width="3" stroke-linecap="round"/>
+              </g>
+
+              <!-- 闪光 -->
+              <g class="sheep-sparkles" fill="#ffe6a3">
+                <path d="M84 132l4 11 11 4-11 4-4 11-4-11-11-4 11-4z"/>
+                <path d="M432 110l3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/>
+                <circle cx="446" cy="230" r="4"/><circle cx="72" cy="252" r="3.5"/>
+                <circle cx="414" cy="470" r="3"/><circle cx="104" cy="442" r="3"/>
+              </g>
+            </svg>
+            <div class="sheep-caption"><b>三羊开泰</b><span>18 米生肖主题花灯</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="wrap hero-bottom">
+        <div class="hero-stats">
+          <div><b>15</b><span>夜灯会</span></div>
+          <div><b>60+</b><span>组主题花灯</span></div>
+          <div><b>3</b><span>大水上灯组</span></div>
+          <div><b>20+</b><span>场国风演出</span></div>
+        </div>
+        <a href="#highlights" class="scroll-cue" aria-label="向下浏览灯会亮点">向下逛逛 <span>↓</span></a>
+      </div>
+    </section>
+
+    <!-- ============ 灯会亮点 ============ -->
+    <section class="section highlights" id="highlights">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <p class="kicker">HIGHLIGHTS</p>
+          <h2>十五夜灯火，<span class="gold-text">步步皆景</span></h2>
+          <p>从南广场的生肖主灯到中心湖面的水上灯组，六大灯区一票通玩。建议预留 2.5 小时，从东门入园顺时针逛一圈。</p>
+        </div>
+        <div class="hl-filter reveal" id="hlFilter" role="tablist" aria-label="亮点筛选">
+          <button type="button" class="filter-btn is-active" data-filter="all" role="tab" aria-selected="true">全部灯区</button>
+          <button type="button" class="filter-btn" data-filter="every" role="tab" aria-selected="false">每晚必看</button>
+          <button type="button" class="filter-btn" data-filter="weekend" role="tab" aria-selected="false">周末限定</button>
+        </div>
+
+        <div class="hl-grid" id="hlGrid">
+          <!-- 1 生肖主灯 -->
+          <article class="hl-card reveal" data-filter="every">
+            <div class="hl-art" aria-hidden="true">
+              <svg viewBox="0 0 400 220" preserveAspectRatio="xMidYMid slice">
+                <defs>
+                  <radialGradient id="a1bg" cx="50%" cy="62%" r="78%"><stop offset="0" stop-color="#5f2434"/><stop offset=".58" stop-color="#251536"/><stop offset="1" stop-color="#0e1228"/></radialGradient>
+                  <radialGradient id="a1glow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ffd98a" stop-opacity=".85"/><stop offset=".5" stop-color="#ff8a3d" stop-opacity=".3"/><stop offset="1" stop-color="#ff8a3d" stop-opacity="0"/></radialGradient>
+                </defs>
+                <rect width="400" height="220" fill="url(#a1bg)"/>
+                <circle cx="200" cy="112" r="128" fill="url(#a1glow)"/>
+                <ellipse cx="200" cy="204" rx="160" ry="16" fill="#080b1d" opacity=".9"/>
+                <g fill="#ffe6a3"><circle cx="66" cy="58" r="2.5"/><circle cx="336" cy="48" r="2"/><circle cx="92" cy="118" r="2"/><circle cx="318" cy="128" r="2.5"/><circle cx="240" cy="32" r="2"/></g>
+                <!-- 迷你生肖羊花灯 -->
+                <g transform="translate(200 112) scale(.94)">
+                  <circle cx="-48" cy="14" r="24" fill="#f6c35d"/>
+                  <circle cx="-22" cy="-6" r="26" fill="#f8ce74"/>
+                  <circle cx="22" cy="-6" r="26" fill="#f8ce74"/>
+                  <circle cx="48" cy="14" r="24" fill="#f6c35d"/>
+                  <circle cx="0" cy="28" r="42" fill="#f8ce74"/>
+                  <circle cx="-28" cy="46" r="20" fill="#f3bb55"/>
+                  <circle cx="28" cy="46" r="20" fill="#f3bb55"/>
+                  <path d="M-30 -40C-54 -60-82 -48-78 -20c3 22 26 30 40 16 8-8 4-20-4-20" fill="none" stroke="#e9a83d" stroke-width="11" stroke-linecap="round"/>
+                  <path d="M30 -40C54 -60 82 -48 78 -20c-3 22-26 30-40 16-8-8-4-20 4-20" fill="none" stroke="#e9a83d" stroke-width="11" stroke-linecap="round"/>
+                  <ellipse cx="-36" cy="-44" rx="16" ry="8" fill="#f6bb55" transform="rotate(-20 -36 -44)"/>
+                  <ellipse cx="36" cy="-44" rx="16" ry="8" fill="#f6bb55" transform="rotate(20 36 -44)"/>
+                  <circle cx="-18" cy="-70" r="15" fill="#f8ce74"/><circle cx="0" cy="-76" r="17" fill="#f8ce74"/><circle cx="18" cy="-70" r="15" fill="#f8ce74"/>
+                  <ellipse cx="0" cy="-48" rx="38" ry="34" fill="#ffe9b8" stroke="#ffd98a" stroke-width="2.5"/>
+                  <ellipse cx="-15" cy="-50" rx="4.5" ry="5.5" fill="#3b2314"/><ellipse cx="15" cy="-50" rx="4.5" ry="5.5" fill="#3b2314"/>
+                  <circle cx="-13.5" cy="-52" r="1.6" fill="#fff"/><circle cx="16.5" cy="-52" r="1.6" fill="#fff"/>
+                  <path d="M-6 -38q6 5 12 0" stroke="#8a4326" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+                  <ellipse cx="-24" cy="-38" rx="7" ry="4.5" fill="#ff8664" opacity=".5"/><ellipse cx="24" cy="-38" rx="7" ry="4.5" fill="#ff8664" opacity=".5"/>
+                  <circle cx="0" cy="24" r="17" fill="#a82320" stroke="#ffd98a" stroke-width="3"/>
+                  <text x="0" y="32" text-anchor="middle" font-size="20" fill="#ffe6a3" font-family="'Ma Shan Zheng','Noto Serif SC',serif">羊</text>
+                  <rect x="-30" y="68" width="60" height="10" rx="5" fill="#a82320"/>
+                </g>
+              </svg>
+            </div>
+            <div class="hl-body">
+              <span class="hl-badge">每晚必看</span>
+              <h3>三羊开泰 · 生肖主灯</h3>
+              <p>18 米高的丁未羊年主灯坐镇南广场，羊角会随音乐缓缓摆动，整点上演 5 分钟灯光秀《春满运河》。</p>
+              <div class="hl-meta"><span>南广场</span><span>18:00 起每小时整点</span></div>
+            </div>
+          </article>
+
+          <!-- 2 百米灯廊 -->
+          <article class="hl-card reveal" data-filter="every">
+            <div class="hl-art" aria-hidden="true">
+              <svg viewBox="0 0 400 220" preserveAspectRatio="xMidYMid slice">
+                <defs>
+                  <linearGradient id="a2bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d2556"/><stop offset="1" stop-color="#080c1e"/></linearGradient>
+                  <radialGradient id="a2glow" cx="50%" cy="45%" r="58%"><stop offset="0" stop-color="#ffb85c" stop-opacity=".5"/><stop offset="1" stop-color="#ffb85c" stop-opacity="0"/></radialGradient>
+                </defs>
+                <rect width="400" height="220" fill="url(#a2bg)"/>
+                <rect width="400" height="220" fill="url(#a2glow)"/>
+                <g fill="none" stroke="#f2c14e" stroke-opacity=".4" stroke-width="3">
+                  <path d="M10 214V18Q10 8 20 8h360q10 0 10 10v196"/>
+                  <path d="M56 214V44q0-6 6-6h276q6 0 6 6v170"/>
+                  <path d="M94 214V64q0-5 5-5h202q5 0 5 5v150"/>
+                  <path d="M126 214V80q0-4 4-4h140q4 0 4 4v134"/>
+                </g>
+                <!-- 成串灯笼向纵深延伸 -->
+                <g>
+                  <!-- left row -->
+                  <g fill="#e0392b"><ellipse cx="38" cy="72" rx="23" ry="26"/></g>
+                  <g fill="#f2c14e"><rect x="26" y="44" width="24" height="6" rx="3"/><rect x="26" y="96" width="24" height="6" rx="3"/></g>
+                  <path d="M38 102v24" stroke="#f2c14e" stroke-width="3"/>
+                  <g fill="#ffb14e"><ellipse cx="82" cy="72" rx="19" ry="21"/></g>
+                  <g fill="#f2c14e"><rect x="72" y="49" width="20" height="5" rx="2.5"/><rect x="72" y="91" width="20" height="5" rx="2.5"/></g>
+                  <path d="M82 96v20" stroke="#f2c14e" stroke-width="2.6"/>
+                  <g fill="#e0392b"><ellipse cx="118" cy="76" rx="16" ry="18"/></g>
+                  <path d="M118 94v18" stroke="#f2c14e" stroke-width="2.4"/>
+                  <g fill="#ffb14e"><ellipse cx="148" cy="80" rx="13" ry="15"/></g>
+                  <path d="M148 95v16" stroke="#f2c14e" stroke-width="2.2"/>
+                  <g fill="#e0392b"><ellipse cx="172" cy="84" rx="11" ry="12"/></g>
+                  <path d="M172 96v14" stroke="#f2c14e" stroke-width="2"/>
+                  <!-- right row -->
+                  <g fill="#e0392b"><ellipse cx="362" cy="72" rx="23" ry="26"/></g>
+                  <g fill="#f2c14e"><rect x="350" y="44" width="24" height="6" rx="3"/><rect x="350" y="96" width="24" height="6" rx="3"/></g>
+                  <path d="M362 102v24" stroke="#f2c14e" stroke-width="3"/>
+                  <g fill="#ffb14e"><ellipse cx="318" cy="72" rx="19" ry="21"/></g>
+                  <g fill="#f2c14e"><rect x="308" y="49" width="20" height="5" rx="2.5"/><rect x="308" y="91" width="20" height="5" rx="2.5"/></g>
+                  <path d="M318 96v20" stroke="#f2c14e" stroke-width="2.6"/>
+                  <g fill="#e0392b"><ellipse cx="282" cy="76" rx="16" ry="18"/></g>
+                  <path d="M282 94v18" stroke="#f2c14e" stroke-width="2.4"/>
+                  <g fill="#ffb14e"><ellipse cx="252" cy="80" rx="13" ry="15"/></g>
+                  <path d="M252 95v16" stroke="#f2c14e" stroke-width="2.2"/>
+                  <g fill="#e0392b"><ellipse cx="228" cy="84" rx="11" ry="12"/></g>
+                  <path d="M228 96v14" stroke="#f2c14e" stroke-width="2"/>
+                </g>
+                <!-- 地面反光 -->
+                <g stroke="#ffb85c" stroke-opacity=".28" stroke-width="3" stroke-linecap="round">
+                  <path d="M58 206h56M120 210h44M252 210h44M292 206h56"/>
+                </g>
+              </svg>
+            </div>
+            <div class="hl-body">
+              <span class="hl-badge">每晚必看</span>
+              <h3>百米灯廊 · 千盏宫灯</h3>
+              <p>沿运河西岸铺开 120 米灯廊，红、金、橘三色宫灯层层递进，廊下藏着一百条灯谜，走一路猜一路。</p>
+              <div class="hl-meta"><span>运河西岸</span><span>全程步行约 12 分钟</span></div>
+            </div>
+          </article>
+
+          <!-- 3 水上灯组 -->
+          <article class="hl-card reveal" data-filter="every">
+            <div class="hl-art" aria-hidden="true">
+              <svg viewBox="0 0 400 220" preserveAspectRatio="xMidYMid slice">
+                <defs>
+                  <linearGradient id="a3bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#13274c"/><stop offset=".62" stop-color="#0e1b3a"/><stop offset="1" stop-color="#081327"/></linearGradient>
+                  <radialGradient id="a3glow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ff9a4d" stop-opacity=".75"/><stop offset="1" stop-color="#ff9a4d" stop-opacity="0"/></radialGradient>
+                  <linearGradient id="fishG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd06b"/><stop offset=".55" stop-color="#ff7a3d"/><stop offset="1" stop-color="#d92f25"/></linearGradient>
+                </defs>
+                <rect width="400" height="220" fill="url(#a3bg)"/>
+                <g fill="#fff" opacity=".5"><circle cx="52" cy="38" r="1.8"/><circle cx="120" cy="24" r="1.4"/><circle cx="310" cy="34" r="1.8"/><circle cx="356" cy="76" r="1.5"/><circle cx="246" cy="22" r="1.3"/></g>
+                <circle cx="338" cy="44" r="20" fill="#fff3cf" opacity=".85"/>
+                <circle cx="338" cy="44" r="34" fill="#fff3cf" opacity=".12"/>
+                <path d="M0 150q30-8 60 0t60 0 60 0 60 0 60 0 60 0 40 0V220H0Z" fill="#071126"/>
+                <ellipse cx="200" cy="162" rx="158" ry="26" fill="url(#a3glow)" opacity=".65"/>
+                <!-- 大鱼灯 -->
+                <g transform="translate(190 104) rotate(-4)">
+                  <path d="M58 0C82-24 102-34 120-36c-14 20-16 48-2 72-18-2-40-14-60-36Z" fill="#ff8a3d"/>
+                  <path d="M-74 0C-44-40 30-40 64 0 30 44-44 44-74 0Z" fill="url(#fishG)" stroke="#ffe6a3" stroke-width="2.5"/>
+                  <path d="M-10 -34c10-12 30-18 48-16-10 6-16 14-18 24Z" fill="#ffd06b" opacity=".85"/>
+                  <path d="M-8 34c10 12 30 16 46 14-10-6-16-12-18-22Z" fill="#ff8a3d" opacity=".85"/>
+                  <path d="M-26 -22q10 22 0 44M2 -26q14 26 0 52M28 -22q10 22 0 44" fill="none" stroke="#fff0c2" stroke-opacity=".55" stroke-width="3" stroke-linecap="round"/>
+                  <circle cx="-46" cy="-8" r="7" fill="#fff8e8"/><circle cx="-48" cy="-8" r="3.6" fill="#2a1a17"/>
+                  <path d="M-62 8q8 5 14 2" stroke="#8a2a1c" stroke-width="3" fill="none" stroke-linecap="round"/>
+                </g>
+                <!-- 小鱼灯 -->
+                <g transform="translate(96 120) rotate(10) scale(.55)">
+                  <path d="M58 0C82-24 102-34 120-36c-14 20-16 48-2 72-18-2-40-14-60-36Z" fill="#59c8b8"/>
+                  <path d="M-74 0C-44-40 30-40 64 0 30 44-44 44-74 0Z" fill="#ffd06b" stroke="#fff3c9" stroke-width="3"/>
+                  <circle cx="-46" cy="-8" r="8" fill="#fff8e8"/><circle cx="-48" cy="-8" r="4" fill="#2a1a17"/>
+                </g>
+                <!-- 荷花灯 -->
+                <g transform="translate(300 162)">
+                  <ellipse cx="0" cy="0" rx="22" ry="7" fill="#ff86a0" opacity=".85"/>
+                  <path d="M-18 0C-18-12-8-20 0-22 8-20 18-12 18 0-10 6-10 6-18 0Z" fill="#ffb7c6"/>
+                  <path d="M-8 0c0-10 2-16 8-22 6 6 8 12 8 22Z" fill="#ff6f8e"/>
+                  <circle cx="0" cy="-4" r="4" fill="#ffe08a"/>
+                </g>
+                <g fill="#ffb85c" opacity=".38">
+                  <ellipse cx="190" cy="176" rx="80" ry="5"/><ellipse cx="330" cy="182" rx="34" ry="3.5"/>
+                </g>
+                <g fill="none" stroke="#7fd4c8" stroke-opacity=".3" stroke-width="2" stroke-linecap="round">
+                  <path d="M30 186q18-5 36 0t36 0M290 196q18-5 36 0t36 0"/>
+                </g>
+              </svg>
+            </div>
+            <div class="hl-body">
+              <span class="hl-badge">每晚必看</span>
+              <h3>水上灯组 · 鱼跃运河</h3>
+              <p>中心湖面漂浮着 26 组鱼灯与荷花灯，每晚 19:30、20:30 两场水面光影秀，灯影随水波荡漾。</p>
+              <div class="hl-meta"><span>中心湖面</span><span>19:30 / 20:30 光影秀</span></div>
+            </div>
+          </article>
+
+          <!-- 4 非遗打铁花 -->
+          <article class="hl-card reveal" data-filter="weekend">
+            <div class="hl-art" aria-hidden="true">
+              <svg viewBox="0 0 400 220" preserveAspectRatio="xMidYMid slice">
+                <defs>
+                  <radialGradient id="a4bg" cx="50%" cy="70%" r="80%"><stop offset="0" stop-color="#3a1630"/><stop offset=".6" stop-color="#1a1233"/><stop offset="1" stop-color="#090d20"/></radialGradient>
+                  <radialGradient id="a4glow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ffe08a" stop-opacity=".8"/><stop offset=".5" stop-color="#ff8a3d" stop-opacity=".28"/><stop offset="1" stop-color="#ff8a3d" stop-opacity="0"/></radialGradient>
+                </defs>
+                <rect width="400" height="220" fill="url(#a4bg)"/>
+                <circle cx="200" cy="112" r="112" fill="url(#a4glow)"/>
+                <!-- 铁花扇形 -->
+                <g stroke-linecap="round">
+                  <path d="M200 160L104 66M200 160L142 40M200 160L186 28M200 160L232 30M200 160L278 48M200 160L318 82M200 160L300 132M200 160L86 118" stroke="#ffb14e" stroke-width="2.2" stroke-opacity=".85"/>
+                  <path d="M200 160L124 92M200 160L164 60M200 160L208 54M200 160L256 66M200 160L292 104M200 160L110 136" stroke="#ffe08a" stroke-width="2" stroke-opacity=".9"/>
+                </g>
+                <g fill="#ffe6a3">
+                  <circle cx="104" cy="66" r="4"/><circle cx="142" cy="40" r="3.2"/><circle cx="186" cy="28" r="4.4"/><circle cx="232" cy="30" r="3.4"/><circle cx="278" cy="48" r="4"/><circle cx="318" cy="82" r="3.2"/><circle cx="300" cy="132" r="2.6"/><circle cx="86" cy="118" r="2.8"/>
+                  <circle cx="168" cy="34" r="2"/><circle cx="210" cy="70" r="2"/><circle cx="152" cy="104" r="2.2"/><circle cx="250" cy="96" r="2"/><circle cx="262" cy="38" r="2.2"/><circle cx="122" cy="78" r="1.8"/><circle cx="292" cy="66" r="2"/>
+                </g>
+                <g stroke="#ffd06b" stroke-width="2.4" stroke-linecap="round" opacity=".8">
+                  <path d="M126 80l-10 8M164 52l-6 11M218 42l2 12M262 44l8 9M306 100l10 6M102 132l-11 3"/>
+                </g>
+                <!-- 桥面与打花人 -->
+                <path d="M0 190Q100 152 200 176Q300 200 400 172V220H0Z" fill="#070b1a"/>
+                <g fill="#050814">
+                  <circle cx="200" cy="158" r="8"/>
+                  <path d="M188 190c0-15 5-25 12-25s12 10 12 25Z"/>
+                  <path d="M200 160l28-24" stroke="#050814" stroke-width="6" stroke-linecap="round"/>
+                  <path d="M226 138l10-4" stroke="#050814" stroke-width="5" stroke-linecap="round"/>
+                </g>
+                <path d="M40 206h320" stroke="#f2c14e" stroke-opacity=".22" stroke-width="2"/>
+              </svg>
+            </div>
+            <div class="hl-body">
+              <span class="hl-badge badge-weekend">周末限定</span>
+              <h3>非遗打铁花 · 火树银花</h3>
+              <p>1600℃ 铁水挥洒成漫天星雨，火壶、风火轮轮番上阵。仅在初一、周末及元宵夜 20:00 加演。</p>
+              <div class="hl-meta"><span>湖心拱桥</span><span>20:00（约 15 分钟）</span></div>
+            </div>
+          </article>
+
+          <!-- 5 国风市集 -->
+          <article class="hl-card reveal" data-filter="every">
+            <div class="hl-art" aria-hidden="true">
+              <svg viewBox="0 0 400 220" preserveAspectRatio="xMidYMid slice">
+                <defs>
+                  <linearGradient id="a5bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#231433"/><stop offset=".65" stop-color="#3a1b2a"/><stop offset="1" stop-color="#160d22"/></linearGradient>
+                </defs>
+                <rect width="400" height="220" fill="url(#a5bg)"/>
+                <!-- 灯串 -->
+                <path d="M0 40Q100 66 200 40T400 40" fill="none" stroke="#f2c14e" stroke-opacity=".45" stroke-width="2"/>
+                <g fill="#ffe08a">
+                  <circle cx="40" cy="50" r="4"/><circle cx="86" cy="56" r="3.4"/><circle cx="132" cy="54" r="4"/><circle cx="200" cy="40" r="4"/><circle cx="268" cy="54" r="4"/><circle cx="314" cy="56" r="3.4"/><circle cx="360" cy="50" r="4"/>
+                </g>
+                <g fill="none" stroke="#ffb85c" stroke-opacity=".28" stroke-width="2" stroke-linecap="round">
+                  <path d="M76 104c-8-10 8-16 0-26M70 100c8-8-4-16 4-24M318 104c-8-10 8-16 0-26"/>
+                </g>
+                <!-- 三间摊位 -->
+                <g>
+                  <rect x="26" y="112" width="108" height="76" rx="4" fill="#2a1526"/>
+                  <rect x="38" y="128" width="84" height="38" rx="4" fill="#ffb85c" opacity=".32"/>
+                  <path d="M18 112L36 78h88l18 34Z" fill="#c0261f"/>
+                  <path d="M50 78L42 112M72 78L68 112M94 78L94 112M116 78L120 112" stroke="#ffd98a" stroke-width="3" opacity=".7"/>
+                  <rect x="42" y="176" width="76" height="12" rx="3" fill="#8f1d1d"/>
+                  <circle cx="60" cy="158" r="9" fill="#f2c14e"/><circle cx="88" cy="158" r="9" fill="#ff7a3d"/><circle cx="112" cy="158" r="7" fill="#ffd98a"/>
+                  <rect x="64" y="58" width="32" height="18" rx="4" fill="#a82320" stroke="#f2c14e" stroke-width="2"/>
+                </g>
+                <g>
+                  <rect x="146" y="104" width="108" height="84" rx="4" fill="#2a1526"/>
+                  <rect x="158" y="122" width="84" height="42" rx="4" fill="#ffb85c" opacity=".36"/>
+                  <path d="M138 104L156 68h88l18 36Z" fill="#e58a2b"/>
+                  <path d="M170 68L162 104M192 68L188 104M214 68L214 104M236 68L240 104" stroke="#fff0c2" stroke-width="3" opacity=".55"/>
+                  <rect x="162" y="176" width="76" height="12" rx="3" fill="#7a3a16"/>
+                  <circle cx="180" cy="152" r="9" fill="#ffd98a"/><circle cx="208" cy="152" r="9" fill="#ff7a3d"/><circle cx="232" cy="152" r="8" fill="#c0261f"/>
+                  <path d="M176 78h48" stroke="#ffd98a" stroke-width="3"/>
+                  <circle cx="200" cy="58" r="12" fill="#ffe08a" opacity=".9"/>
+                </g>
+                <g>
+                  <rect x="266" y="112" width="108" height="76" rx="4" fill="#2a1526"/>
+                  <rect x="278" y="128" width="84" height="38" rx="4" fill="#ffb85c" opacity=".3"/>
+                  <path d="M258 112L276 78h88l18 34Z" fill="#c0261f"/>
+                  <path d="M290 78L282 112M312 78L308 112M334 78L334 112M356 78L360 112" stroke="#ffd98a" stroke-width="3" opacity=".7"/>
+                  <rect x="282" y="176" width="76" height="12" rx="3" fill="#8f1d1d"/>
+                  <circle cx="300" cy="158" r="9" fill="#f2c14e"/><circle cx="328" cy="158" r="9" fill="#ff7a3d"/><circle cx="352" cy="158" r="7" fill="#ffd98a"/>
+                </g>
+                <!-- 人影 -->
+                <g fill="#0a0714">
+                  <circle cx="136" cy="178" r="9"/><path d="M124 220c0-20 5-34 12-34s12 14 12 34Z"/>
+                  <circle cx="252" cy="176" r="9"/><path d="M240 220c0-20 5-34 12-34s12 14 12 34Z"/>
+                  <circle cx="384" cy="182" r="8"/><path d="M374 220c0-18 4-30 10-30s10 12 10 30Z"/>
+                </g>
+              </svg>
+            </div>
+            <div class="hl-body">
+              <span class="hl-badge">每晚必看</span>
+              <h3>国风市集 · 三十家老字号</h3>
+              <p>糖画、剪纸、绒花、打年糕、热黄酒……三十家年味摊位沿街排开，凭门票可换一张 10 元市集代金券。</p>
+              <div class="hl-meta"><span>东门长街</span><span>17:30 – 22:00</span></div>
+            </div>
+          </article>
+
+          <!-- 6 游船夜游 -->
+          <article class="hl-card reveal" data-filter="weekend">
+            <div class="hl-art" aria-hidden="true">
+              <svg viewBox="0 0 400 220" preserveAspectRatio="xMidYMid slice">
+                <defs>
+                  <linearGradient id="a6bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0c1430"/><stop offset=".55" stop-color="#182350"/><stop offset="1" stop-color="#0a1430"/></linearGradient>
+                  <radialGradient id="a6glow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ffcf6b" stop-opacity=".8"/><stop offset="1" stop-color="#ffcf6b" stop-opacity="0"/></radialGradient>
+                </defs>
+                <rect width="400" height="220" fill="url(#a6bg)"/>
+                <circle cx="332" cy="48" r="18" fill="#fff3cf" opacity=".9"/>
+                <circle cx="332" cy="48" r="32" fill="#fff3cf" opacity=".12"/>
+                <g fill="#fff" opacity=".55"><circle cx="60" cy="34" r="1.6"/><circle cx="126" cy="58" r="1.3"/><circle cx="220" cy="28" r="1.6"/><circle cx="280" cy="66" r="1.3"/><circle cx="372" cy="100" r="1.4"/></g>
+                <!-- 远桥 -->
+                <path d="M0 118Q90 84 200 112T400 104V134H0Z" fill="#0a1029"/>
+                <path d="M30 116Q120 86 200 112" fill="none" stroke="#f2c14e" stroke-opacity=".3" stroke-width="3"/>
+                <g fill="#ffd98a" opacity=".7"><circle cx="70" cy="106" r="2.4"/><circle cx="130" cy="100" r="2.4"/><circle cx="190" cy="108" r="2.4"/><circle cx="270" cy="108" r="2.4"/><circle cx="330" cy="104" r="2.4"/></g>
+                <!-- 水面 -->
+                <rect x="0" y="128" width="400" height="92" fill="#08132e"/>
+                <g stroke="#5fc9b8" stroke-opacity=".22" stroke-width="2" stroke-linecap="round" fill="none">
+                  <path d="M20 176q20-6 40 0t40 0M250 190q20-6 40 0t40 0M70 200q20-6 40 0t40 0M290 164q16-4 32 0t32 0"/>
+                </g>
+                <!-- 摇橹船 -->
+                <g>
+                  <ellipse cx="196" cy="152" rx="120" ry="34" fill="url(#a6glow)" opacity=".4"/>
+                  <path d="M104 162Q196 188 292 156L276 174Q196 194 122 178Z" fill="#060a18"/>
+                  <path d="M104 162Q196 182 292 156" fill="none" stroke="#f2c14e" stroke-opacity=".5" stroke-width="2.5"/>
+                  <path d="M150 158Q196 102 242 158Z" fill="#a82320"/>
+                  <path d="M150 158Q196 102 242 158" fill="none" stroke="#ffd98a" stroke-width="3"/>
+                  <path d="M160 144Q196 106 232 144" fill="none" stroke="#ffd98a" stroke-opacity=".5" stroke-width="2"/>
+                  <path d="M196 104V90" stroke="#f2c14e" stroke-width="3"/>
+                  <circle cx="196" cy="86" r="6" fill="#ff5a3c"/>
+                  <circle cx="118" cy="156" r="9" fill="#ffd06b"/>
+                  <circle cx="118" cy="156" r="18" fill="#ffd06b" opacity=".22"/>
+                  <path d="M286 152l30-22" stroke="#c9963a" stroke-width="4" stroke-linecap="round"/>
+                  <!-- 倒影 -->
+                  <g fill="#ffb85c" opacity=".32">
+                    <ellipse cx="118" cy="186" rx="8" ry="3"/><ellipse cx="118" cy="196" rx="14" ry="3"/><ellipse cx="118" cy="206" rx="10" ry="2.4"/>
+                    <ellipse cx="196" cy="188" rx="30" ry="4"/><ellipse cx="196" cy="198" rx="46" ry="3"/>
+                  </g>
+                </g>
+                <!-- 垂柳 -->
+                <g fill="none" stroke="#1e3a3a" stroke-width="3" stroke-linecap="round">
+                  <path d="M0 30Q60 14 118 26"/>
+                  <path d="M22 22q-10 40 4 78M58 20q-8 44 0 82M92 22q-4 40 6 72M116 26q0 30 8 56"/>
+                </g>
+                <g fill="#2a4d40">
+                  <ellipse cx="26" cy="66" rx="4" ry="9" transform="rotate(18 26 66)"/><ellipse cx="62" cy="72" rx="4" ry="9" transform="rotate(14 62 72)"/>
+                  <ellipse cx="96" cy="66" rx="4" ry="9" transform="rotate(12 96 66)"/><ellipse cx="124" cy="62" rx="3.4" ry="8" transform="rotate(10 124 62)"/>
+                </g>
+              </svg>
+            </div>
+            <div class="hl-body">
+              <span class="hl-badge badge-weekend">周末限定</span>
+              <h3>游船夜游 · 摇橹灯河</h3>
+              <p>乘一叶摇橹船，从水面仰望两岸灯组。周五至周日及元宵夜运营，每船限坐 6 人，现场东门码头购票。</p>
+              <div class="hl-meta"><span>东门码头</span><span>¥45 / 人 · 约 20 分钟</span></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 猜灯谜 ============ -->
+    <section class="section riddles" id="riddles">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <p class="kicker">LANTERN RIDDLES</p>
+          <h2>灯下猜谜，<span class="gold-text">赢一盏小灯笼</span></h2>
+          <p>六盏花灯，藏着六道灯谜。点一盏灯开始作答，答对即亮；六盏全亮，可凭本页截图到游客中心领取手作小灯笼一盏（每日限量 200 份）。</p>
+        </div>
+
+        <div class="riddle-board reveal">
+          <div class="riddle-top">
+            <div class="riddle-stats" aria-live="polite">
+              <span class="rs-item">已解 <b id="rSolved">0</b> / 6</span>
+              <span class="rs-item">首答全中 <b id="rPerfect">0</b> 盏</span>
+              <span class="rs-item">灯谜积分 <b id="rScore">0</b></span>
+            </div>
+            <button class="btn-reset" id="rReset" type="button">重新挑战</button>
+          </div>
+          <div class="riddle-lanterns" id="riddleLanterns"></div>
+          <div class="riddle-done" id="rDone" hidden>
+            <span class="rd-seal" aria-hidden="true">满</span>
+            <div>
+              <b>六灯全亮，好彩头！</b>
+              <p>截图本页到游客中心服务台，即可领取手作小灯笼一盏（每日限量 200 份，先到先得）。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 灯谜弹窗 -->
+      <div class="modal" id="riddleModal" aria-hidden="true">
+        <div class="modal-backdrop" data-close="riddle"></div>
+        <div class="riddle-card" role="dialog" aria-modal="true" aria-labelledby="rqKind">
+          <button class="modal-x" type="button" data-close="riddle" aria-label="关闭谜题">×</button>
+          <div class="rq-head">
+            <span class="rq-no" id="rqNo">第 1 盏</span>
+            <span class="rq-kind" id="rqKind">打一字</span>
+          </div>
+          <p class="rq-text" id="rqText"></p>
+          <div class="rq-options" id="rqOptions"></div>
+          <div class="rq-feedback" id="rqFeedback" role="status"></div>
+          <div class="rq-explain" id="rqExplain" hidden></div>
+          <div class="rq-actions">
+            <button class="btn btn-ghost btn-sm" id="rqHint" type="button">求个提示</button>
+            <button class="btn btn-gold btn-sm" id="rqNext" type="button" hidden>下一盏 →</button>
+          </div>
+          <div class="rq-confetti" id="rqConfetti" aria-hidden="true"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 节目单 ============ -->
+    <section class="section schedule" id="schedule">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <p class="kicker">SCHEDULE</p>
+          <h2>每晚都有好戏，<span class="gold-text">场场不重样</span></h2>
+          <p>四大节点夜各有主题：开灯夜、迎财神、祈愿夜与元宵夜。演出免费观看，凭当日门票入园即可，建议提前 15 分钟到场占位。</p>
+        </div>
+        <div class="sched-tabs reveal" id="schedTabs" role="tablist" aria-label="节目单日期"></div>
+        <ol class="sched-list" id="schedList"></ol>
+      </div>
+    </section>
+
+    <!-- ============ 购票 ============ -->
+    <section class="section tickets" id="tickets">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <p class="kicker">TICKETS</p>
+          <h2>选好日子，<span class="gold-text">来运河边看灯</span></h2>
+          <p>线上购票免排队，凭电子票二维码于东门、南门核销入园。1.2 米以下儿童在成人陪同下免票；优待票入园时请出示有效证件原件。</p>
+        </div>
+        <div class="ticket-layout">
+          <div class="ticket-types reveal" id="ticketTypes" role="radiogroup" aria-label="票种选择">
+            <button class="ticket-card is-selected" type="button" role="radio" aria-checked="true" data-id="adult">
+              <span class="tc-flag">全期通用</span>
+              <span class="tc-name">平日成人票</span>
+              <span class="tc-price"><i>¥</i>68<small>/ 人</small></span>
+              <p>2 月 6 日 – 19 日任意一天入园，当日 17:30 起可入场。</p>
+              <ul><li>含全部灯区与当晚演出</li><li>含 10 元市集代金券</li></ul>
+              <span class="tc-check" aria-hidden="true">✓ 已选</span>
+            </button>
+            <button class="ticket-card" type="button" role="radio" aria-checked="false" data-id="concession">
+              <span class="tc-flag tc-flag-jade">每日可购</span>
+              <span class="tc-name">优待票</span>
+              <span class="tc-price"><i>¥</i>38<small>/ 人</small></span>
+              <p>1.2–1.5 米儿童、65 岁以上长者、全日制学生凭有效证件使用。</p>
+              <ul><li>全期通用（含元宵夜）</li><li>入园须核验证件原件</li></ul>
+              <span class="tc-check" aria-hidden="true">✓ 已选</span>
+            </button>
+            <button class="ticket-card" type="button" role="radio" aria-checked="false" data-id="family">
+              <span class="tc-flag tc-flag-gold">家庭首选</span>
+              <span class="tc-name">亲子套票</span>
+              <span class="tc-price"><i>¥</i>98<small>/ 套</small></span>
+              <p>1 名成人 + 1 名 1.2–1.5 米儿童，一大一小同行更划算。</p>
+              <ul><li>全期通用（含元宵夜）</li><li>赠儿童手提小灯笼 1 只</li></ul>
+              <span class="tc-check" aria-hidden="true">✓ 已选</span>
+            </button>
+            <button class="ticket-card" type="button" role="radio" aria-checked="false" data-id="lantern">
+              <span class="tc-flag tc-flag-red">仅限 2 月 20 日</span>
+              <span class="tc-name">元宵夜场票</span>
+              <span class="tc-price"><i>¥</i>128<small>/ 人</small></span>
+              <p>仅限正月十五（2 月 20 日）元宵夜使用，含河灯祈福 1 盏。</p>
+              <ul><li>可参与 21:00 河灯祈福</li><li>限量 5000 张，售完即止</li></ul>
+              <span class="tc-check" aria-hidden="true">✓ 已选</span>
+            </button>
+          </div>
+
+          <aside class="order-card reveal">
+            <h3>订单确认</h3>
+            <label class="field" for="ticketDate">
+              <span>入园日期</span>
+              <select id="ticketDate"></select>
+            </label>
+            <p class="order-note" id="dateNote"></p>
+            <div class="qty-row">
+              <span>购买数量</span>
+              <div class="stepper">
+                <button type="button" id="qtyMinus" aria-label="减少数量">−</button>
+                <b id="qtyVal" aria-live="polite">1</b>
+                <button type="button" id="qtyPlus" aria-label="增加数量">+</button>
+              </div>
+            </div>
+            <div class="order-summary">
+              <div><span>票种</span><b id="sumType">平日成人票</b></div>
+              <div><span>日期</span><b id="sumDate">—</b></div>
+              <div><span>单价</span><b id="sumUnit">¥68</b></div>
+              <div><span>数量</span><b id="sumQty">× 1</b></div>
+            </div>
+            <p class="order-notice" id="ticketNotice" hidden></p>
+            <div class="order-total"><span>合计</span><b id="sumTotal">¥68</b></div>
+            <button class="btn btn-primary btn-block" id="buyBtn" type="button">确认购票</button>
+            <p class="order-fine">购票即同意《入园须知》· 虚构品牌演示，不产生真实交易</p>
+          </aside>
+        </div>
+      </div>
+
+      <!-- 电子票弹窗 -->
+      <div class="modal" id="ticketModal" aria-hidden="true">
+        <div class="modal-backdrop" data-close="ticket"></div>
+        <div class="eticket" role="dialog" aria-modal="true" aria-labelledby="etTitle">
+          <button class="modal-x et-x" type="button" data-close="ticket" aria-label="关闭电子票">×</button>
+          <div class="et-head">
+            <span class="et-logo" aria-hidden="true">
+              <svg viewBox="0 0 40 40"><rect x="2" y="2" width="36" height="36" rx="10" fill="#a82320"/><rect x="2" y="2" width="36" height="36" rx="10" fill="none" stroke="#f2c14e" stroke-width="2"/><ellipse cx="20" cy="20" rx="10" ry="11" fill="#ff5a3c"/><rect x="15" y="31" width="10" height="3" rx="1.5" fill="#f2c14e"/></svg>
+            </span>
+            <div><b id="etTitle">灯火上元 · 2027 新春灯会</b><span>电子门票 · E-TICKET</span></div>
+          </div>
+          <div class="et-body">
+            <div class="et-info">
+              <p class="et-no">票号 <b id="etNo">—</b></p>
+              <div class="et-row"><span>入园日期</span><b id="etDate">—</b></div>
+              <div class="et-row"><span>票种</span><b id="etType">—</b></div>
+              <div class="et-row"><span>数量</span><b id="etQty">—</b></div>
+              <div class="et-row et-row-total"><span>实付金额</span><b id="etTotal">—</b></div>
+              <p class="et-tip">入园时间 17:30 – 21:00 · 运河文化公园东门 / 南门核销<br>元宵夜场凭票于 21:00 在中心湖畔领取河灯一盏</p>
+            </div>
+            <div class="et-qr">
+              <svg id="etQr" viewBox="0 0 170 170" role="img" aria-label="电子票二维码示意图"></svg>
+              <small>入园时出示此码</small>
+            </div>
+          </div>
+          <div class="et-perf" aria-hidden="true"></div>
+          <div class="et-foot">二维码为演示效果 · 虚构品牌演示，不产生真实交易</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 游园贴士 & FAQ ============ -->
+    <section class="section visit" id="faq">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <p class="kicker">BEFORE YOU GO</p>
+          <h2>游园贴士，<span class="gold-text">来前看一眼</span></h2>
+          <p>灯会每晚 17:30 亮灯，21:30 停止入园，22:30 熄灯闭园。夜间气温较低，记得多穿一件。</p>
+        </div>
+        <div class="tips-grid">
+          <article class="tip-card reveal">
+            <span class="tip-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 16V8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8"/><circle cx="7.5" cy="16.5" r="2.5"/><circle cx="16.5" cy="16.5" r="2.5"/><path d="M10 16.5h4M4 11h16"/></svg></span>
+            <h3>怎么来</h3>
+            <p>地铁 2 号线「运河广场站」B 口出，向东步行约 5 分钟到东门；自驾可停 P1–P3 停车场（共 800 个车位，18:00 后易满）。</p>
+          </article>
+          <article class="tip-card reveal">
+            <span class="tip-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg></span>
+            <h3>最佳时间</h3>
+            <p>17:30 开灯瞬间最出片，建议提前 20 分钟入园；19:30 后中心湖面光影秀与打铁花人气最高，请提前到桥边占位。</p>
+          </article>
+          <article class="tip-card reveal">
+            <span class="tip-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg></span>
+            <h3>游园须知</h3>
+            <p>园内请勿触碰、攀爬灯组；宠物须牵绳并佩戴嘴套；无人机、滑板车与明火灯笼请勿带入。东门服务中心提供热水与急救包。</p>
+          </article>
+          <article class="tip-card reveal">
+            <span class="tip-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4"/><circle cx="12" cy="12" r="4"/></svg></span>
+            <h3>暖心服务</h3>
+            <p>东门、南门服务台可免费借用轮椅、婴儿车与充电宝（押金 100 元）；走散儿童请就近联系佩戴工牌的工作人员。</p>
+          </article>
+        </div>
+
+        <div class="faq-wrap">
+          <h3 class="faq-title reveal">常见问题</h3>
+          <div class="faq-list">
+            <div class="faq-item reveal">
+              <button class="faq-q" type="button" aria-expanded="false">
+                <span>下雨或大风天灯会还开吗？</span><i class="faq-ico" aria-hidden="true"></i>
+              </button>
+              <div class="faq-a"><div><p>小雨照常开放，灯组均有防水处理。打铁花、无人机孔明灯秀与游船遇 5 级以上大风或中雨将顺延或取消，当日 15:00 前在「灯火上元」公众号公告，已购当日票可全额退票。</p></div></div>
+            </div>
+            <div class="faq-item reveal">
+              <button class="faq-q" type="button" aria-expanded="false">
+                <span>门票可以现场买吗？元宵夜场有什么不同？</span><i class="faq-ico" aria-hidden="true"></i>
+              </button>
+              <div class="faq-a"><div><p>东门、南门售票处每日 17:00–21:00 开放现场购票。元宵夜（2 月 20 日）成人票仅售「元宵夜场票」¥128，含河灯一盏，限量 5000 张，建议提前线上购买；亲子套票与优待票当日仍可使用。</p></div></div>
+            </div>
+            <div class="faq-item reveal">
+              <button class="faq-q" type="button" aria-expanded="false">
+                <span>优待票入园需要带什么证件？</span><i class="faq-ico" aria-hidden="true"></i>
+              </button>
+              <div class="faq-a"><div><p>1.2–1.5 米儿童按身高核验；65 岁以上长者凭身份证或老年证；全日制学生凭本人学生证；现役军人、消防救援人员与残障人士凭有效证件。证件需为原件或官方电子证照，截图无效。</p></div></div>
+            </div>
+            <div class="faq-item reveal">
+              <button class="faq-q" type="button" aria-expanded="false">
+                <span>可以带宠物入园吗？</span><i class="faq-ico" aria-hidden="true"></i>
+              </button>
+              <div class="faq-a"><div><p>可以。请使用不超过 1.5 米的牵引绳并佩戴嘴套，避开中心湖面、打铁花观赏区与市集餐饮摊位等拥挤区域，并自行清理宠物粪便。导盲犬等工作犬不受此限。</p></div></div>
+            </div>
+            <div class="faq-item reveal">
+              <button class="faq-q" type="button" aria-expanded="false">
+                <span>猜灯谜怎么参加？奖品怎么领？</span><i class="faq-ico" aria-hidden="true"></i>
+              </button>
+              <div class="faq-a"><div><p>直接在本页「猜灯谜」区挑战，六盏灯全部点亮后保留完成页面截图，到东门游客中心服务台出示即可领取手作小灯笼一盏（每日 17:30 起发放，限量 200 份）。灯廊现场也悬挂有纸质灯谜，猜中可到市集任意摊位核对兑奖。</p></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ 页脚 ============ -->
+  <footer class="footer">
+    <div class="wrap footer-main">
+      <div class="footer-brand">
+        <a href="#top" class="brand" aria-label="回到顶部">
+          <span class="brand-logo" aria-hidden="true">
+            <svg viewBox="0 0 48 48">
+              <rect x="2" y="2" width="44" height="44" rx="13" fill="#a82320"/>
+              <rect x="2" y="2" width="44" height="44" rx="13" fill="none" stroke="#f2c14e" stroke-width="2" stroke-opacity=".7"/>
+              <path d="M24 8v5" stroke="#f2c14e" stroke-width="2" stroke-linecap="round"/>
+              <rect x="18" y="12" width="12" height="4" rx="2" fill="#f2c14e"/>
+              <ellipse cx="24" cy="24" rx="12" ry="13" fill="#ff5a3c"/>
+              <rect x="18" y="36" width="12" height="3.4" rx="1.7" fill="#f2c14e"/>
+              <path d="M22 39.4h4l-.8 5h-2.4z" fill="#f2c14e"/>
+            </svg>
+          </span>
+          <span class="brand-text"><b>灯火上元</b><small>2027 新春灯会</small></span>
+        </a>
+        <p>一盏灯，照见一年好光景。2027 丁未羊年正月初一至十五，运河文化公园，我们提灯等你。</p>
+        <div class="footer-tags"><span>15 夜灯会</span><span>60+ 组花灯</span><span>3 大水上灯组</span></div>
+      </div>
+      <div class="footer-cols">
+        <div>
+          <h4>灯会信息</h4>
+          <p>时间：2027.02.06 – 02.20<br>每晚 17:30 – 22:30（21:30 停止入园）</p>
+          <p>地点：运河文化公园<br>东门 / 南门均可入园</p>
+        </div>
+        <div>
+          <h4>快速导航</h4>
+          <ul>
+            <li><a href="#highlights">灯会亮点</a></li>
+            <li><a href="#riddles">猜灯谜</a></li>
+            <li><a href="#schedule">演出节目单</a></li>
+            <li><a href="#tickets">在线购票</a></li>
+            <li><a href="#faq">游园贴士</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>联系我们</h4>
+          <p>游客服务：0571-8888 2027<br>服务时间：每日 09:00 – 21:00</p>
+          <p>团体购票 / 无障碍协助<br>请于入园前一日 17:00 前联系</p>
+        </div>
+      </div>
+    </div>
+    <div class="wrap footer-base">
+      <span>© 2027 灯火上元文化 · 虚构品牌演示</span>
+      <span>温馨提示：夜间气温较低，请注意保暖；文明观灯，请勿触碰灯组。</span>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>

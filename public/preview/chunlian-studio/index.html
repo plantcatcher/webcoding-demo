@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>春联工坊 · 2027 手写春联生成器｜挑一副好联，贴一扇红门</title>
+  <meta name="description" content="春联工坊：2027 丁未羊年在线春联生成器。32 副原创春联按主题挑选，支持自定义上下联与横批、楷书行书隶书三种书体、朱红洒金等三种纸样、宅门实景实时预览，一键复制、收藏收藏夹并导出 1200×1600 PNG 作品。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@600;700;900&family=ZCOOL+XiaoWei&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-mode="door" data-font="xing" data-paper="gold" data-ink="gold" data-fu="on" data-fu-invert="no" data-sign="on">
+
+<header class="topbar" id="top">
+  <div class="topbar-in">
+    <a class="brand" href="#top" aria-label="春联工坊首页">
+      <span class="seal" aria-hidden="true">春</span>
+      <span class="brand-text">
+        <strong>春联工坊</strong>
+        <small>CHUNLIAN STUDIO · 2027 丁未羊年</small>
+      </span>
+    </a>
+    <div class="today" id="todayLine">
+      <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M12 2.5c1.2 2.6 3.4 4.1 3.4 6.9A3.4 3.4 0 0 1 12 12.8a3.4 3.4 0 0 1-3.4-3.4c0-1.3.6-2.4 1.4-3.4.2 1 .8 1.6 1.4 2 .1-1.9.4-3.7.6-5.5Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M12 2v-.8M10.4 21.5h3.2M11.2 12.8v8.7M12.8 12.8v8.7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      <span id="todayText">2027 丁未羊年 · 除夕 2 月 5 日 · 距除夕还有 <strong id="daysLeft">—</strong> 天</span>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="workspace" aria-label="春联创作工作台">
+
+    <!-- 左：预览舞台 -->
+    <div class="stage-col">
+      <div class="stage-card reveal" style="--d:0ms">
+        <div class="stage-head">
+          <div class="stage-title">
+            <span class="eyebrow">LIVE PREVIEW</span>
+            <h1>贴门预览</h1>
+          </div>
+          <div class="mode-switch" role="group" aria-label="预览背景模式">
+            <button type="button" class="mode-btn is-active" data-mode="door" aria-pressed="true">宅门实景</button>
+            <button type="button" class="mode-btn" data-mode="plain" aria-pressed="false">素底作品</button>
+          </div>
+        </div>
+
+        <div class="stage-canvas" id="stageCanvas">
+          <!-- 宅门实景 -->
+          <div class="artboard art-door" aria-hidden="true">
+            <div class="door-wall"></div>
+            <svg class="plum-branch" viewBox="0 0 210 170" aria-hidden="true">
+              <path d="M-6 34C34 44 62 40 96 22c18-10 34-16 56-16M40 42c8 18 14 34 18 56M76 30c10 12 20 20 34 26" fill="none" stroke="#3f2418" stroke-width="4.5" stroke-linecap="round" opacity=".82"/>
+              <path d="M126 14c12 2 22 6 30 14" fill="none" stroke="#3f2418" stroke-width="2.6" stroke-linecap="round" opacity=".75"/>
+              <g opacity=".92">
+                <g transform="translate(104 24)">
+                  <circle cx="0" cy="-8" r="6" fill="#e2665a"/><circle cx="7.6" cy="-2.5" r="6" fill="#e2665a"/><circle cx="4.7" cy="6.5" r="6" fill="#e2665a"/><circle cx="-4.7" cy="6.5" r="6" fill="#e2665a"/><circle cx="-7.6" cy="-2.5" r="6" fill="#e2665a"/><circle cx="0" cy="0" r="3" fill="#f6d98b"/>
+                </g>
+                <g transform="translate(146 20)">
+                  <circle cx="0" cy="-6" r="4.6" fill="#f08b7b"/><circle cx="5.7" cy="-1.9" r="4.6" fill="#f08b7b"/><circle cx="3.5" cy="4.9" r="4.6" fill="#f08b7b"/><circle cx="-3.5" cy="4.9" r="4.6" fill="#f08b7b"/><circle cx="-5.7" cy="-1.9" r="4.6" fill="#f08b7b"/><circle cx="0" cy="0" r="2.3" fill="#f6d98b"/>
+                </g>
+                <g transform="translate(62 62)">
+                  <circle cx="0" cy="-6" r="4.4" fill="#e2665a"/><circle cx="5.7" cy="-1.9" r="4.4" fill="#e2665a"/><circle cx="3.5" cy="4.9" r="4.4" fill="#e2665a"/><circle cx="-3.5" cy="4.9" r="4.4" fill="#e2665a"/><circle cx="-5.7" cy="-1.9" r="4.4" fill="#e2665a"/><circle cx="0" cy="0" r="2.2" fill="#f6d98b"/>
+                </g>
+                <circle cx="86" cy="48" r="4" fill="#f08b7b"/><circle cx="30" cy="30" r="3.6" fill="#f08b7b"/>
+              </g>
+            </svg>
+
+            <div class="lantern lantern-l" aria-hidden="true">
+              <span class="lantern-string"></span>
+              <span class="lantern-cap"></span>
+              <span class="lantern-body"><i>新</i></span>
+              <span class="lantern-cap bottom"></span>
+              <span class="lantern-tassel"></span>
+            </div>
+            <div class="lantern lantern-r" aria-hidden="true">
+              <span class="lantern-string"></span>
+              <span class="lantern-cap"></span>
+              <span class="lantern-body"><i>春</i></span>
+              <span class="lantern-cap bottom"></span>
+              <span class="lantern-tassel"></span>
+            </div>
+
+            <div class="door-frame">
+              <div class="door-leaf door-leaf-l">
+                <span class="door-inset inset-a"></span>
+                <span class="door-inset inset-b"></span>
+                <span class="knocker"></span>
+              </div>
+              <div class="door-leaf door-leaf-r">
+                <span class="door-inset inset-a"></span>
+                <span class="door-inset inset-b"></span>
+                <span class="knocker"></span>
+              </div>
+              <span class="door-lintel"></span>
+            </div>
+            <div class="door-floor"></div>
+            <div class="door-glow"></div>
+
+            <div class="paper banner-paper paper-door">
+              <div class="paper-text horizontal js-cross">四季长安</div>
+            </div>
+            <div class="paper couplet-paper couplet-right paper-door">
+              <div class="paper-text vertical js-up">天增岁月人增寿</div>
+            </div>
+            <div class="paper couplet-paper couplet-left paper-door">
+              <div class="paper-text vertical js-down">春满乾坤福满门</div>
+            </div>
+            <div class="fu-diamond paper paper-door">
+              <span class="paper-text fu-char js-fu">福</span>
+            </div>
+            <div class="door-signature js-sign">丁未年 · 新春</div>
+          </div>
+
+          <!-- 素底作品 -->
+          <div class="artboard art-plain is-hidden" aria-hidden="true">
+            <div class="plain-bg"></div>
+            <div class="plain-frame">
+              <span class="corner corner-tl"></span>
+              <span class="corner corner-tr"></span>
+              <span class="corner corner-bl"></span>
+              <span class="corner corner-br"></span>
+            </div>
+            <div class="plain-kicker">丁未羊年 · 新春大吉</div>
+            <div class="paper banner-paper plain-banner paper-plain">
+              <div class="paper-text horizontal js-cross">四季长安</div>
+            </div>
+            <div class="paper couplet-paper couplet-right plain-couplet paper-plain">
+              <div class="paper-text vertical js-up">天增岁月人增寿</div>
+            </div>
+            <div class="paper couplet-paper couplet-left plain-couplet paper-plain">
+              <div class="paper-text vertical js-down">春满乾坤福满门</div>
+            </div>
+            <div class="fu-diamond plain-fu paper paper-plain">
+              <span class="paper-text fu-char js-fu">福</span>
+            </div>
+            <div class="plain-signature js-sign">
+              <span class="plain-sign-text">丁未年 · 新春</span>
+              <span class="plain-seal">春</span>
+            </div>
+            <div class="plain-footer">春 联 工 坊 · 2027</div>
+          </div>
+        </div>
+
+        <div class="stage-foot">
+          <span class="stage-tip"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 10.5V17M12 7.2v.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>面对大门：上联在右 · 下联在左</span>
+          <span class="stage-meta" id="stageMeta">七言 · 行书 · 朱红洒金</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 右：控制面板 -->
+    <div class="panel-col">
+
+      <section class="panel-card reveal" style="--d:60ms" aria-labelledby="h-pick">
+        <div class="card-head">
+          <div class="card-title">
+            <span class="step">01</span>
+            <div>
+              <h2 id="h-pick">挑一副好联</h2>
+              <p>按主题挑现成的，也可以点「换一副」试试手气。</p>
+            </div>
+          </div>
+          <button type="button" class="btn btn-ghost btn-shuffle" id="shuffleBtn">
+            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M4 7h3.2c1.5 0 2.6.6 3.5 1.9l4.6 6.2c.9 1.3 2 1.9 3.5 1.9H20M4 17h3.2c1.5 0 2.6-.6 3.5-1.9l.9-1.2M14 9.1l.9-1.2C15.8 6.6 16.9 6 18.4 6H20M17.5 3.5 20 6l-2.5 2.5M17.5 14.5 20 17l-2.5 2.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            换一副
+          </button>
+        </div>
+        <div class="theme-tabs" id="themeTabs" role="tablist" aria-label="春联主题"></div>
+        <div class="couplet-list" id="coupletList" role="listbox" aria-label="春联列表"></div>
+        <div class="list-foot"><span id="listCount">共 32 副</span><span>上联末字仄声 · 下联末字平声</span></div>
+      </section>
+
+      <section class="panel-card reveal" style="--d:120ms" aria-labelledby="h-custom">
+        <div class="card-head">
+          <div class="card-title">
+            <span class="step">02</span>
+            <div>
+              <h2 id="h-custom">自己改一改</h2>
+              <p>上联、下联各 5–11 字，横批 4 字，改完点「应用到预览」。</p>
+            </div>
+          </div>
+        </div>
+        <div class="custom-grid" id="customGrid">
+          <div class="field" id="fieldUp">
+            <div class="field-top"><label for="inUp">上联</label><span class="count" id="countUp">0 / 5–11 字</span></div>
+            <input id="inUp" type="text" autocomplete="off" spellcheck="false" placeholder="例：天增岁月人增寿">
+            <p class="field-err" id="errUp" aria-live="polite"></p>
+          </div>
+          <div class="field" id="fieldDown">
+            <div class="field-top"><label for="inDown">下联</label><span class="count" id="countDown">0 / 5–11 字</span></div>
+            <input id="inDown" type="text" autocomplete="off" spellcheck="false" placeholder="例：春满乾坤福满门">
+            <p class="field-err" id="errDown" aria-live="polite"></p>
+          </div>
+          <div class="field field-cross" id="fieldCross">
+            <div class="field-top"><label for="inCross">横批</label><span class="count" id="countCross">0 / 4 字</span></div>
+            <input id="inCross" type="text" autocomplete="off" spellcheck="false" placeholder="例：四季长安">
+            <p class="field-err" id="errCross" aria-live="polite"></p>
+          </div>
+        </div>
+        <div class="custom-actions">
+          <button type="button" class="btn btn-primary" id="applyCustomBtn">应用到预览</button>
+          <button type="button" class="btn btn-ghost" id="resetCustomBtn">恢复原文</button>
+          <span class="custom-state" id="customState">当前：名联库</span>
+        </div>
+      </section>
+
+      <section class="panel-card reveal" style="--d:180ms" aria-labelledby="h-style">
+        <div class="card-head">
+          <div class="card-title">
+            <span class="step">03</span>
+            <div>
+              <h2 id="h-style">书体与纸样</h2>
+              <p>换一种笔意、换一张红纸，预览会立刻跟着变。</p>
+            </div>
+          </div>
+        </div>
+        <div class="opt-row">
+          <span class="opt-label">书体</span>
+          <div class="opt-group opt-fonts" id="fontGroup" role="radiogroup" aria-label="书体"></div>
+        </div>
+        <div class="opt-row">
+          <span class="opt-label">纸样</span>
+          <div class="opt-group opt-papers" id="paperGroup" role="radiogroup" aria-label="纸样"></div>
+        </div>
+        <div class="opt-row">
+          <span class="opt-label">字色</span>
+          <div class="opt-group opt-inks" id="inkGroup" role="radiogroup" aria-label="字色"></div>
+        </div>
+        <div class="opt-divider"></div>
+        <div class="opt-row opt-row-inline">
+          <span class="opt-label">福字</span>
+          <div class="inline-controls">
+            <label class="switch"><input type="checkbox" id="fuToggle" checked><span class="track"></span><span class="switch-text">显示福字</span></label>
+            <div class="mini-pills" id="fuCharGroup" role="radiogroup" aria-label="福字内容"></div>
+            <label class="switch"><input type="checkbox" id="fuInvert"><span class="track"></span><span class="switch-text">倒贴</span></label>
+          </div>
+        </div>
+        <div class="opt-row opt-row-inline">
+          <span class="opt-label">落款</span>
+          <div class="inline-controls">
+            <label class="switch"><input type="checkbox" id="signToggle" checked><span class="track"></span><span class="switch-text">题「丁未年 · 新春」小字</span></label>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel-card reveal" style="--d:240ms" aria-labelledby="h-take">
+        <div class="card-head">
+          <div class="card-title">
+            <span class="step">04</span>
+            <div>
+              <h2 id="h-take">带走这副联</h2>
+              <p>导出为 1200×1600 竖版 PNG，可直接打印或发朋友圈。</p>
+            </div>
+          </div>
+        </div>
+        <div class="export-actions">
+          <button type="button" class="btn btn-primary btn-lg" id="exportBtn">
+            <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M12 3.5v11M8 10.8l4 3.9 4-3.9M4.5 16.5v2.2c0 1 .7 1.8 1.7 1.8h11.6c1 0 1.7-.8 1.7-1.8v-2.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span id="exportLabel">导出 PNG</span>
+          </button>
+          <button type="button" class="btn btn-ghost" id="copyBtn">
+            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M15.5 8.5v-2a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+            复制春联文本
+          </button>
+          <button type="button" class="btn btn-ghost btn-fav" id="favBtn" aria-pressed="false">
+            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path class="heart-path" d="M12 20.2s-7.6-4.5-7.6-10.1A4.3 4.3 0 0 1 12 7.4a4.3 4.3 0 0 1 7.6 2.7c0 5.6-7.6 10.1-7.6 10.1Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+            <span id="favLabel">收藏</span>
+          </button>
+        </div>
+        <div class="fav-head">
+          <h3>我的收藏</h3>
+          <span id="favCount">0 副</span>
+        </div>
+        <div class="fav-list" id="favList"></div>
+      </section>
+    </div>
+  </section>
+
+  <section class="tips" aria-labelledby="h-tips">
+    <div class="tips-head">
+      <span class="eyebrow">贴联小课堂</span>
+      <h2 id="h-tips">贴春联的四件小事</h2>
+      <p>一副好联，贴对了才更有年味。</p>
+    </div>
+    <div class="tips-grid">
+      <article class="tip-card reveal" style="--d:80ms">
+        <span class="tip-num">01</span>
+        <h3>上联在右，下联在左</h3>
+        <p>面对大门时，右手边贴上联、左手边贴下联，横批居中。本站的宅门预览就是按传统贴法排的。</p>
+      </article>
+      <article class="tip-card reveal" style="--d:140ms">
+        <span class="tip-num">02</span>
+        <h3>仄起平收，读来顺口</h3>
+        <p>上联末字多为三四声（仄声），下联末字多为一二声（平声）。我们收录的每一副都按这个规矩校验过。</p>
+      </article>
+      <article class="tip-card reveal" style="--d:200ms">
+        <span class="tip-num">03</span>
+        <h3>福字倒贴，福气来到</h3>
+        <p>民俗里把「福」字倒贴在水缸、柜门上，取「福到」的谐音讨个彩头；大门上的福字大多正贴，端庄大气。</p>
+      </article>
+      <article class="tip-card reveal" style="--d:260ms">
+        <span class="tip-num">04</span>
+        <h3>除夕上午，贴联迎春</h3>
+        <p>不少地方习惯在除夕上午撕去旧联、贴上新春联，寓意辞旧迎新。红纸金字，新一年便有了好开头。</p>
+      </article>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="footer-in">
+    <span class="footer-brand"><span class="seal seal-sm" aria-hidden="true">春</span>春联工坊 · CHUNLIAN STUDIO</span>
+    <span>2027 丁未羊年 · 愿你所求皆如愿，所行化坦途</span>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="app.js"></script>
+</body>
+</html>

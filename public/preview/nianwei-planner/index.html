@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>年事簿 · 春节筹备仪表盘</title>
+  <meta name="description" content="年事簿：把过年的琐事理成一桩桩喜事——除夕倒计时、筹备清单、年货预算、红包账本，一页打理春节前前后后的所有年事。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700;800&family=Noto+Serif+SC:wght@600;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar" id="sidebar">
+    <svg class="side-deco" viewBox="0 0 200 200" aria-hidden="true">
+      <g transform="translate(100 100)" fill="none" stroke="#e8b95c" stroke-width="1.6">
+        <circle r="26"/><circle r="62"/><circle r="78" stroke-dasharray="4 7"/>
+        <g>
+          <path d="M0 -78c12 18 12 34 0 50-12-16-12-32 0-50Z" transform="rotate(0)"/>
+          <path d="M0 -78c12 18 12 34 0 50-12-16-12-32 0-50Z" transform="rotate(45)"/>
+          <path d="M0 -78c12 18 12 34 0 50-12-16-12-32 0-50Z" transform="rotate(90)"/>
+          <path d="M0 -78c12 18 12 34 0 50-12-16-12-32 0-50Z" transform="rotate(135)"/>
+          <path d="M0 -78c12 18 12 34 0 50-12-16-12-32 0-50Z" transform="rotate(180)"/>
+          <path d="M0 -78c12 18 12 34 0 50-12-16-12-32 0-50Z" transform="rotate(225)"/>
+          <path d="M0 -78c12 18 12 34 0 50-12-16-12-32 0-50Z" transform="rotate(270)"/>
+          <path d="M0 -78c12 18 12 34 0 50-12-16-12-32 0-50Z" transform="rotate(315)"/>
+        </g>
+      </g>
+    </svg>
+
+    <div class="brand">
+      <span class="brand-seal" aria-hidden="true">年</span>
+      <div class="brand-text"><strong>年事簿</strong><small>NIANSHI · 春节筹备台</small></div>
+    </div>
+
+    <nav class="side-nav" aria-label="主导航">
+      <span class="nav-caption">筹备台</span>
+      <button type="button" class="nav-item active" data-view="overview" aria-current="page">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg>
+        <span>总览</span>
+      </button>
+      <button type="button" class="nav-item" data-view="checklist">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2.5"/><path d="M9 4.5h6v3H9z"/><path d="M8.5 11.5l1.6 1.6 2.8-3.2M8.5 16.8h7"/></svg>
+        <span>筹备清单</span>
+      </button>
+      <button type="button" class="nav-item" data-view="budget">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M9 8.5l3 3.6 3-3.6M12 12.1v4.4M9.3 12.9h5.4M9.3 15h5.4"/></svg>
+        <span>年货预算</span>
+      </button>
+      <button type="button" class="nav-item" data-view="ledger">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5.5" y="3.5" width="13" height="17" rx="2.5"/><path d="M5.5 8.2c2.3 1.9 4.3 2.8 6.5 2.8s4.2-.9 6.5-2.8"/><circle cx="12" cy="11.4" r="1.5"/></svg>
+        <span>红包账本</span>
+      </button>
+    </nav>
+
+    <div class="side-foot">
+      <div class="year-card">
+        <div class="year-top"><span class="year-badge">2027</span><span>丁未羊年 · 喜气洋洋</span></div>
+        <p class="year-label">距除夕还有</p>
+        <div class="mini-count">
+          <div><b id="sideDays">46</b><span>天</span></div>
+          <div><b id="sideHours">08</b><span>时</span></div>
+          <div><b id="sideMins">12</b><span>分</span></div>
+        </div>
+      </div>
+      <p class="side-note">数据仅保存在本机浏览器 · 不上传</p>
+    </div>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <div class="topbar-title">
+        <p class="crumb">年事簿 / <span id="crumbView">总览</span></p>
+        <h1 id="pageTitle">总览</h1>
+      </div>
+      <div class="topbar-right">
+        <span class="today-chip" id="todayText">—</span>
+        <button type="button" class="reset-btn" id="resetBtn">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12a7 7 0 1 0 2.2-5.1M5 4.5V8h3.6"/></svg>
+          <span>重置演示数据</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="content">
+      <!-- ==================== 总览 ==================== -->
+      <section class="view active" id="view-overview">
+        <div class="hero-row">
+          <div class="hero-copy">
+            <p class="kicker">GOOD DAY · 把年过好</p>
+            <h2>腊月里，把年事一件件安顿好。</h2>
+            <p class="hero-sub" id="heroSub">距离除夕还有 <b>46</b> 天，年货、清单和红包都替你记在这本簿子里。</p>
+          </div>
+          <div class="hero-art" aria-hidden="true">
+            <svg viewBox="0 0 140 86">
+              <path d="M6 76C38 62 62 46 82 30c8-6 16-10 28-14" fill="none" stroke="#6b4534" stroke-width="3" stroke-linecap="round"/>
+              <path d="M56 52c10 0 22 4 34 12M88 28c2-10 8-16 14-20" fill="none" stroke="#6b4534" stroke-width="2.2" stroke-linecap="round"/>
+              <g fill="#d8423a">
+                <g transform="translate(56 50)"><circle r="4.6"/><circle cx="-6" cy="2" r="3.6"/><circle cx="6" cy="2" r="3.6"/><circle cx="0" cy="-6" r="3.6"/><circle cx="4.5" cy="-4.5" r="3"/></g>
+                <g transform="translate(92 30)"><circle r="4.6"/><circle cx="-6" cy="2" r="3.6"/><circle cx="6" cy="2" r="3.6"/><circle cx="0" cy="-6" r="3.6"/><circle cx="-4.5" cy="-4.5" r="3"/></g>
+                <g transform="translate(114 18)"><circle r="4"/><circle cx="-5" cy="2" r="3.2"/><circle cx="5" cy="2" r="3.2"/><circle cx="0" cy="-5" r="3.2"/></g>
+                <g transform="translate(96 62)"><circle r="3.8"/><circle cx="-5" cy="1.6" r="3"/><circle cx="5" cy="1.6" r="3"/><circle cx="0" cy="-5" r="3"/></g>
+                <g transform="translate(36 65)"><circle r="3.8"/><circle cx="-5" cy="1.6" r="3"/><circle cx="5" cy="1.6" r="3"/><circle cx="0" cy="-5" r="3"/></g>
+              </g>
+              <g fill="#e8b95c">
+                <circle cx="56" cy="50" r="1.7"/><circle cx="92" cy="30" r="1.7"/><circle cx="114" cy="18" r="1.5"/><circle cx="96" cy="62" r="1.4"/><circle cx="36" cy="65" r="1.4"/>
+              </g>
+            </svg>
+          </div>
+        </div>
+
+        <div class="kpi-grid">
+          <article class="kpi card kpi-featured">
+            <div class="kpi-top"><span>距除夕</span><span class="kpi-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5v2M9.5 4.5h5M7 9c0-2.2 2.2-3.5 5-3.5s5 1.3 5 3.5c0 4-1.6 7.5-5 7.5s-5-3.5-5-7.5ZM9.5 16.5h5M12 16.5V20M10 20h4"/></svg></span></div>
+            <div class="kpi-value"><b id="kpiDays">0</b><i>天</i></div>
+            <p class="kpi-sub" id="kpiCountdownSub">— 时 — 分</p>
+            <div class="kpi-foot"><span>2027 年 2 月 5 日 · 腊月廿九</span><span class="kpi-tag">丁未羊年</span></div>
+          </article>
+
+          <article class="kpi card">
+            <div class="kpi-top"><span>年货预算</span><span class="kpi-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M9 8.5l3 3.6 3-3.6M12 12.1v4.4M9.3 12.9h5.4M9.3 15h5.4"/></svg></span></div>
+            <div class="kpi-value"><i class="cur">¥</i><b id="kpiSpent">0</b></div>
+            <p class="kpi-sub">占预算 <b id="kpiBudgetPct">0%</b> · 预算 <span id="kpiBudgetTotal">¥5,000</span></p>
+            <div class="bar kpi-bar"><i id="kpiBudgetBar"></i></div>
+          </article>
+
+          <article class="kpi card has-ring">
+            <div class="kpi-top"><span>筹备进度</span><span class="kpi-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M8.2 12.3l2.5 2.5 5.1-5.4"/></svg></span></div>
+            <div class="kpi-value"><b id="kpiTaskDone">0</b><i id="kpiTaskTotal">/ 18 项</i></div>
+            <p class="kpi-sub"><span class="hide-sm">完成 <b id="kpiTaskPct">0%</b> · </span>待办 <span id="kpiTaskLeft">0 项</span></p>
+            <div class="kpi-ring">
+              <svg viewBox="0 0 64 64" aria-hidden="true">
+                <circle cx="32" cy="32" r="26" fill="none" stroke="#f0e4cf" stroke-width="6"/>
+                <circle id="kpiTaskRing" cx="32" cy="32" r="26" fill="none" stroke="#c4261e" stroke-width="6" stroke-linecap="round" transform="rotate(-90 32 32)"/>
+              </svg>
+              <span id="kpiRingLabel">0%</span>
+            </div>
+          </article>
+
+          <article class="kpi card">
+            <div class="kpi-top"><span>红包净收支</span><span class="kpi-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5.5" y="3.5" width="13" height="17" rx="2.5"/><path d="M5.5 8.2c2.3 1.9 4.3 2.8 6.5 2.8s4.2-.9 6.5-2.8"/><circle cx="12" cy="11.4" r="1.5"/></svg></span></div>
+            <div class="kpi-value"><b id="kpiNet" class="pos">+¥0</b></div>
+            <p class="kpi-sub" id="kpiLedgerCount">收到 0 笔 · 送出 0 笔</p>
+            <div class="kpi-foot">
+              <span class="pay-tag in"><i></i>收到 <b id="kpiIn">¥0</b></span>
+              <span class="pay-tag out"><i></i>送出 <b id="kpiOut">¥0</b></span>
+            </div>
+          </article>
+        </div>
+
+        <div class="dash-grid charts-row">
+          <article class="card chart-card">
+            <div class="card-head">
+              <div><p class="kicker">BUDGET BREAKDOWN</p><h3>年货预算构成</h3></div>
+              <span class="chip" id="donutChip">已花 ¥0 / 预算 ¥5,000</span>
+            </div>
+            <div class="donut-body" data-donut="overview"></div>
+          </article>
+          <article class="card chart-card">
+            <div class="card-head">
+              <div><p class="kicker">RED PACKET FLOW</p><h3>红包收支</h3></div>
+              <div class="chart-legend" data-legend="ledger"></div>
+            </div>
+            <div class="bars-body" data-ledger-chart="overview"></div>
+          </article>
+        </div>
+
+        <div class="dash-grid lower-row">
+          <article class="card">
+            <div class="card-head">
+              <div><p class="kicker">UP NEXT</p><h3>接下来要做</h3></div>
+              <button type="button" class="link-btn" data-goto="checklist">查看全部清单 →</button>
+            </div>
+            <ul class="mini-list" id="nextTasks"></ul>
+          </article>
+          <article class="card">
+            <div class="card-head">
+              <div><p class="kicker">RECENT</p><h3>最近红包往来</h3></div>
+              <button type="button" class="link-btn" data-goto="ledger">打开账本 →</button>
+            </div>
+            <ul class="mini-list" id="recentLedger"></ul>
+          </article>
+        </div>
+      </section>
+
+      <!-- ==================== 筹备清单 ==================== -->
+      <section class="view" id="view-checklist">
+        <div class="view-head">
+          <div>
+            <p class="kicker">PREPARATION LIST</p>
+            <h2>筹备清单</h2>
+            <p class="view-sub">从扫尘到拜年，一共 5 个阶段。做完一项勾一项，进度会自动记下来。</p>
+          </div>
+          <div class="check-summary card">
+            <div class="cs-text"><span>总进度</span><b id="checkSummaryText">0 / 0 项</b></div>
+            <div class="bar"><i id="checkSummaryBar"></i></div>
+          </div>
+        </div>
+
+        <form class="add-form card" id="taskForm" autocomplete="off" novalidate>
+          <div class="form-title"><h3>加一件年事</h3><span>想到什么就记下来，到日子一起勾掉</span></div>
+          <div class="form-row">
+            <label class="field field-grow"><span>任务名称</span><input id="taskName" type="text" maxlength="40" placeholder="例如：给外婆买一盆年宵花"></label>
+            <label class="field field-stage"><span>阶段</span><select id="taskStage"></select></label>
+            <label class="field field-date"><span>截止日期（可选）</span><input id="taskDate" type="date"></label>
+            <button type="submit" class="btn-primary">＋ 添加任务</button>
+          </div>
+          <p class="form-error" id="taskError" role="alert" hidden></p>
+        </form>
+
+        <div class="stage-groups" id="checklistGroups"></div>
+      </section>
+
+      <!-- ==================== 年货预算 ==================== -->
+      <section class="view" id="view-budget">
+        <div class="view-head">
+          <div>
+            <p class="kicker">NEW YEAR BUDGET</p>
+            <h2>年货预算</h2>
+            <p class="view-sub">先定预算，再一笔一笔记账，钱花到哪儿了一目了然。</p>
+          </div>
+          <div class="budget-alert" id="budgetAlert" role="status" hidden></div>
+        </div>
+
+        <div class="stat-grid stat-grid-3">
+          <article class="stat-card card">
+            <div class="stat-top"><span>总预算</span><span class="stat-ico gold"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.5h16v11H4zM4 7.5l2.5-3h11l2.5 3M16 13h2"/></svg></span></div>
+            <div class="money-input-wrap"><i>¥</i><input id="budgetTotalInput" class="money-input" type="number" min="0" step="100" inputmode="decimal" aria-label="总预算"></div>
+            <p class="stat-sub" id="budgetTotalSub">6 个分类预算合计 ¥5,000</p>
+          </article>
+          <article class="stat-card card">
+            <div class="stat-top"><span>已支出</span><span class="stat-ico red"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v12H4zM4 10h16M8 14h4"/></svg></span></div>
+            <div class="stat-value"><i>¥</i><b id="bSpent">0</b></div>
+            <p class="stat-sub" id="bSpentSub">共 0 笔 · 占预算 0%</p>
+            <div class="bar"><i id="bSpentBar"></i></div>
+          </article>
+          <article class="stat-card card" id="bRemainCard">
+            <div class="stat-top"><span id="bRemainLabel">剩余预算</span><span class="stat-ico green"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M8.5 12.2l2.4 2.4 4.6-5"/></svg></span></div>
+            <div class="stat-value"><i>¥</i><b id="bRemain">0</b></div>
+            <p class="stat-sub" id="bRemainSub">预算充足，慢慢挑</p>
+          </article>
+        </div>
+
+        <div class="budget-grid">
+          <article class="card">
+            <div class="card-head">
+              <div><p class="kicker">CATEGORY BUDGETS</p><h3>分类预算</h3></div>
+              <span class="chip">预算金额可直接修改</span>
+            </div>
+            <div class="cat-grid" id="catGrid"></div>
+          </article>
+          <article class="card form-card">
+            <div class="card-head"><div><p class="kicker">QUICK ADD</p><h3>记一笔支出</h3></div></div>
+            <form id="expenseForm" class="stack-form" autocomplete="off" novalidate>
+              <label class="field"><span>分类</span><select id="expenseCat"></select></label>
+              <label class="field"><span>品项名称</span><input id="expenseName" type="text" maxlength="30" placeholder="例如：坚果糖果礼盒"></label>
+              <label class="field"><span>金额（元）</span><input id="expenseAmount" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0.00"></label>
+              <p class="form-error" id="expenseError" role="alert" hidden></p>
+              <button type="submit" class="btn-primary btn-block">＋ 记一笔</button>
+            </form>
+            <p class="form-hint">花出去的每一笔，都会自动归到对应分类里。</p>
+          </article>
+        </div>
+
+        <div class="budget-lower">
+          <article class="card chart-card">
+            <div class="card-head">
+              <div><p class="kicker">SPENDING MIX</p><h3>支出构成</h3></div>
+              <span class="chip" id="donutChip2">—</span>
+            </div>
+            <div class="donut-body donut-body-sm" data-donut="budget"></div>
+          </article>
+          <article class="card">
+            <div class="card-head">
+              <div><p class="kicker">EXPENSE LOG</p><h3>支出流水</h3></div>
+              <span class="chip" id="expenseCountChip">共 0 笔</span>
+            </div>
+            <div class="filter-pills" id="expenseFilters"></div>
+            <ul class="expense-list" id="expenseList"></ul>
+          </article>
+        </div>
+      </section>
+
+      <!-- ==================== 红包账本 ==================== -->
+      <section class="view" id="view-ledger">
+        <div class="view-head">
+          <div>
+            <p class="kicker">RED PACKET LEDGER</p>
+            <h2>红包账本</h2>
+            <p class="view-sub">收了多少、送了多少、给了谁，一笔笔记清楚，人情往来心里有数。</p>
+          </div>
+        </div>
+
+        <div class="stat-grid stat-grid-3">
+          <article class="stat-card card">
+            <div class="stat-top"><span>今年收到</span><span class="stat-ico green"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></span></div>
+            <div class="stat-value"><i>¥</i><b id="lIn">0</b></div>
+            <p class="stat-sub" id="lInSub">共 0 笔 · 收下的是心意</p>
+          </article>
+          <article class="stat-card card">
+            <div class="stat-top"><span>今年送出</span><span class="stat-ico red"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></span></div>
+            <div class="stat-value"><i>¥</i><b id="lOut">0</b></div>
+            <p class="stat-sub" id="lOutSub">共 0 笔 · 送出去的是祝福</p>
+          </article>
+          <article class="stat-card card" id="lNetCard">
+            <div class="stat-top"><span id="lNetLabel">净收支</span><span class="stat-ico gold"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16l5-5 4 3 7-8M15 6h5v5"/></svg></span></div>
+            <div class="stat-value"><b id="lNet">¥0</b></div>
+            <p class="stat-sub" id="lNetSub">收支持平，礼尚往来刚刚好</p>
+          </article>
+        </div>
+
+        <div class="ledger-grid">
+          <div class="ledger-main">
+            <article class="card chart-card">
+              <div class="card-head">
+                <div><p class="kicker">BY PERSON</p><h3>往来对象</h3></div>
+                <div class="chart-legend" data-legend="ledger"></div>
+              </div>
+              <div class="bars-body" data-ledger-chart="ledger"></div>
+            </article>
+            <article class="card">
+              <div class="card-head">
+                <div><p class="kicker">RECORDS</p><h3>往来明细</h3></div>
+                <span class="chip" id="ledgerCountChip">共 0 笔</span>
+              </div>
+              <ul class="ledger-list" id="ledgerList"></ul>
+            </article>
+          </div>
+          <article class="card form-card ledger-form-card">
+            <div class="card-head"><div><p class="kicker">ADD RECORD</p><h3>记一笔红包</h3></div></div>
+            <form id="ledgerForm" class="stack-form" autocomplete="off" novalidate>
+              <div class="field">
+                <span>类型</span>
+                <div class="seg-toggle" id="ledgerTypeToggle" role="group" aria-label="红包类型">
+                  <button type="button" data-ledger-type="in" class="active">收到</button>
+                  <button type="button" data-ledger-type="out">送出</button>
+                </div>
+              </div>
+              <label class="field"><span>对象称呼</span><input id="ledgerName" type="text" maxlength="16" placeholder="例如：舅舅、侄子"></label>
+              <label class="field"><span>金额（元）</span><input id="ledgerAmount" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0.00"></label>
+              <label class="field"><span>备注（可选）</span><input id="ledgerNote" type="text" maxlength="24" placeholder="例如：压岁钱、孝敬长辈"></label>
+              <p class="form-error" id="ledgerError" role="alert" hidden></p>
+              <button type="submit" class="btn-primary btn-block">＋ 记入账本</button>
+            </form>
+            <p class="form-hint">红包不论大小，记下的是心意。</p>
+          </article>
+        </div>
+      </section>
+
+      <footer class="page-foot">年事簿 · 春节筹备仪表盘 · 所有数据仅保存在你的浏览器本地</footer>
+    </main>
+  </div>
+</div>
+
+<div class="modal-mask" id="resetModal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="resetTitle">
+    <span class="modal-ico" aria-hidden="true">↺</span>
+    <h3 id="resetTitle">重置演示数据？</h3>
+    <p>筹备清单、年货预算与红包账本都会恢复到初始示例，当前记录将无法找回。</p>
+    <div class="modal-actions">
+      <button type="button" class="btn-ghost" id="resetCancel">先不重置</button>
+      <button type="button" class="btn-primary" id="resetConfirm">确认重置</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="app.js"></script>
+</body>
+</html>

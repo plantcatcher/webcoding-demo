@@ -55,6 +55,19 @@ export interface ChangelogEntry {
 
 export const CHANGELOG_EN: ChangelogEntry[] = [
   {
+    version: 'v3.14.0',
+    date: '2026-12-21',
+    title: '176 templates: Lunar New Year collection goes live',
+    summary:
+      'Four New Year and Spring Festival templates covering festive shopping, a lantern fair, couplet making and holiday prep: a Spring Festival goods store, a 2027 lantern fair landing page, a handwritten couplet generator and a Spring Festival planner dashboard. Each carries real working logic — stackable filters with a discount cart, a zodiac lantern night scene with riddle solving and ticket checkout, live door-preview couplets with PNG export, and a countdown with budget, checklist and red-envelope ledger persisted locally.',
+    changes: [
+      { type: 'New', text: 'Fengnian Market Spring Festival store: 12 pure-SVG festive products, category filter x gift-box-only x live search x five sorts; a detail drawer with spec state machine and sold-out states; three gift bundles with one-tap add and automatic combo discounts; a cart merging identical specs with a ¥299-minus-¥40 rule, free-shipping progress and a mock checkout modal, persisted in localStorage' },
+      { type: 'New', text: 'Lanterns of Shangyuan 2027 lantern fair: a deep-indigo night sky with a giant Year-of-the-Goat lantern centerpiece, swaying lantern strings and sky lanterns, a live lighting countdown; highlight filtering; six interactive lantern riddles (hints, explanations, persisted progress and an all-lit finale); a four-night show schedule; ticket tiers x date x quantity pricing with an e-ticket modal' },
+      { type: 'New', text: 'Chunlian Studio couplet generator: 32 original couplets across six themes with random shuffle; custom lines with length validation; three calligraphy styles, three paper patterns and gold/ink lettering; live porch and plain-artboard previews (upper line on the right); copy text, a localStorage favorites list and pure-Canvas 1200x1600 PNG export' },
+      { type: 'New', text: 'Nianshi Book Spring Festival planner: live New Year\'s Eve countdown and four KPIs; a checklist grouped by lunar-calendar stage with add/remove/check; category budgets with expense entry, overspend warnings and an interactive SVG donut chart; a red-envelope ledger with comparison chart — all persisted in localStorage with a reset option' },
+    ],
+  },
+  {
     version: 'v3.13.0',
     date: '2026-12-16',
     title: '172 templates: a real-time rainy Japanese alley in Three.js',
