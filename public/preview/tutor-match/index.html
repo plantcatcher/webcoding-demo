@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>师友 SHIYOU · 一对一家教匹配平台</title>
+  <meta name="description" content="师友 SHIYOU：一对一家教在线匹配平台。按科目、年级与预算筛选认证名师，先免费试一节课再决定是否长期跟随，试课可预约本周任意时段。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700;800&family=Noto+Serif+SC:wght@600;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <div class="progress" id="progress" aria-hidden="true"><span id="progressBar"></span></div>
+
+  <!-- 公告条 -->
+  <div class="announce">
+    <div class="wrap announce-inner">
+      <span class="announce-main">
+        <span><b>秋季学期档期开放中</b></span><i aria-hidden="true">◆</i>
+        <span>首节试课免费</span><i aria-hidden="true">◆</i>
+        <span>不满意可换师</span>
+      </span>
+      <span class="announce-right">学管顾问 08:00–22:00</span>
+    </div>
+  </div>
+
+  <!-- 导航 -->
+  <header class="nav" id="nav">
+    <div class="wrap nav-inner">
+      <a href="#top" class="brand" aria-label="师友首页">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 48 48" width="44" height="44">
+            <rect x="2" y="2" width="44" height="44" rx="14" fill="#0f6b5c"/>
+            <path d="M14 30c0-8 5-13 10-13s10 5 10 13" fill="none" stroke="#fdf8f3" stroke-width="3.4" stroke-linecap="round"/>
+            <path d="M10 30h28" stroke="#fdf8f3" stroke-width="3.4" stroke-linecap="round"/>
+            <circle cx="24" cy="20" r="3" fill="#f4c07a"/>
+            <path d="M24 17V9M21 11l3-3 3 3" stroke="#f4c07a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            <path d="M15 34.5h18" stroke="#a8d8cb" stroke-width="2.4" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="brand-text"><strong>师友</strong><small>SHIYOU · 一对一家教</small></span>
+      </a>
+      <nav class="nav-links" aria-label="主导航">
+        <a href="#teachers">名师团队</a>
+        <a href="#process">服务流程</a>
+        <a href="#reviews">家长评价</a>
+        <a href="#faq">常见问题</a>
+      </nav>
+      <div class="nav-tools">
+        <a href="#consult" class="btn btn-ghost btn-nav">免费咨询</a>
+        <a href="#teachers" class="btn btn-primary btn-nav">预约试课</a>
+        <button class="hamburger" id="hamburger" aria-label="展开菜单" aria-expanded="false" aria-controls="mobileMenu"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+    <div class="mobile-menu" id="mobileMenu" hidden>
+      <nav class="mobile-links" aria-label="移动端导航">
+        <a href="#teachers">名师团队</a>
+        <a href="#process">服务流程</a>
+        <a href="#reviews">家长评价</a>
+        <a href="#faq">常见问题</a>
+        <a href="#consult" class="mobile-cta">免费咨询 →</a>
+        <a href="#teachers" class="mobile-cta">预约试课 →</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero" id="top">
+      <div class="wrap hero-inner">
+        <div class="hero-copy">
+          <p class="kicker"><span></span>一对一家教 · 先试后学</p>
+          <h1>找到那个<br>真正<em>懂孩子</em>的老师。</h1>
+          <p class="hero-desc">师友把每一位家教老师的学历、课时与家长评价摆在明处。按科目、年级和预算筛选，先免费试一节课——合适再续，不合适换人，全程有学管顾问跟进。</p>
+          <div class="hero-actions">
+            <a href="#teachers" class="btn btn-primary btn-lg">浏览名师 →</a>
+            <a href="#consult" class="btn btn-outline btn-lg">免费咨询</a>
+          </div>
+          <ul class="hero-stats" aria-label="师友平台数据">
+            <li><strong>2,800<span>+</span></strong><small>认证在册老师</small></li>
+            <li><strong>4.9</strong><small>家长平均评分</small></li>
+            <li><strong>96<span>%</span></strong><small>续课家长占比</small></li>
+          </ul>
+        </div>
+
+        <div class="hero-art" aria-hidden="true">
+          <div class="art-glow"></div>
+          <svg class="hero-scene" viewBox="0 0 560 520" role="img" aria-label="师生隔桌一对一辅导场景插画">
+            <defs>
+              <radialGradient id="tGlow" cx="50%" cy="36%" r="62%">
+                <stop offset="0" stop-color="#f3e2c8"/><stop offset="1" stop-color="#f1e6d2" stop-opacity="0"/>
+              </radialGradient>
+              <linearGradient id="tBoard" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#2f5d50"/><stop offset="1" stop-color="#1e4239"/>
+              </linearGradient>
+              <linearGradient id="tDesk" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#a8764a"/><stop offset="1" stop-color="#7d5230"/>
+              </linearGradient>
+              <linearGradient id="tLamp" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#f2c879"/><stop offset="1" stop-color="#d99a4e"/>
+              </linearGradient>
+              <filter id="tShadow" x="-30%" y="-30%" width="160%" height="160%">
+                <feDropShadow dx="0" dy="8" stdDeviation="9" flood-color="#4a3520" flood-opacity=".2"/>
+              </filter>
+            </defs>
+
+            <rect x="20" y="10" width="520" height="500" rx="36" fill="#f6ecdc"/>
+            <rect x="20" y="10" width="520" height="500" rx="36" fill="url(#tGlow)"/>
+            <circle cx="140" cy="110" r="86" fill="#f6d9a8" opacity=".55"/>
+
+            <!-- 黑板 -->
+            <g filter="url(#tShadow)">
+              <rect x="52" y="56" width="240" height="170" rx="12" fill="#8a5f34"/>
+              <rect x="62" y="66" width="220" height="150" rx="8" fill="url(#tBoard)"/>
+              <path d="M78 96h120M78 116h90M78 136h140" stroke="#e8e2d2" stroke-width="3" stroke-linecap="round" opacity=".28"/>
+              <text x="86" y="106" font-size="26" fill="#f4ecd8" font-family="serif" font-style="italic">x² + 5x + 6 = 0</text>
+              <text x="86" y="140" font-size="20" fill="#f4c07a" font-family="serif">x =</text>
+              <path d="M128 134h56" stroke="#f4c07a" stroke-width="3" stroke-linecap="round"/>
+              <path d="M152 126l10 8-10 8" fill="none" stroke="#f4c07a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M86 168c30-14 54 10 80-4" stroke="#a8d8cb" stroke-width="3" fill="none" stroke-linecap="round"/>
+              <circle cx="236" cy="86" r="16" fill="none" stroke="#f4c07a" stroke-width="3"/>
+              <text x="236" y="92" text-anchor="middle" font-size="16" fill="#f4c07a" font-family="serif">π</text>
+            </g>
+            <!-- 黑板槽粉笔 -->
+            <rect x="70" y="224" width="224" height="10" rx="5" fill="#6e4a26"/>
+            <rect x="120" y="221" width="26" height="5" rx="2.5" fill="#f4ecd8"/>
+            <rect x="196" y="221" width="18" height="5" rx="2.5" fill="#f4c07a"/>
+
+            <!-- 书架小装饰 -->
+            <g>
+              <rect x="330" y="70" width="150" height="10" rx="5" fill="#b08b5e"/>
+              <rect x="342" y="34" width="18" height="36" rx="3" fill="#0f6b5c"/>
+              <rect x="366" y="28" width="18" height="42" rx="3" fill="#c96f4a"/>
+              <rect x="390" y="40" width="18" height="30" rx="3" fill="#b98a45"/>
+              <rect x="414" y="30" width="18" height="40" rx="3" fill="#3d6452"/>
+              <rect x="438" y="38" width="18" height="32" rx="3" fill="#8a4a3a"/>
+              <rect x="462" y="44" width="14" height="26" rx="3" fill="#0f6b5c"/>
+            </g>
+
+            <!-- 台灯 -->
+            <g filter="url(#tShadow)">
+              <path d="M448 330l-14 84h52l-14-84Z" fill="url(#tLamp)"/>
+              <ellipse cx="446" cy="330" rx="34" ry="10" fill="#c98a4a"/>
+              <rect x="443" y="244" width="7" height="84" rx="3.5" fill="#7d6a52" transform="rotate(14 446 286)"/>
+              <path d="M428 244l40-14 8 20-40 14Z" fill="#e8b96a"/>
+              <ellipse cx="452" cy="250" rx="10" ry="4" fill="#fff0cd"/>
+            </g>
+            <ellipse cx="446" cy="352" rx="46" ry="10" fill="#e9c98c" opacity=".5"/>
+
+            <!-- 地毯 -->
+            <ellipse cx="280" cy="452" rx="240" ry="52" fill="#e0d2b8" opacity=".7"/>
+            <ellipse cx="280" cy="452" rx="200" ry="40" fill="none" stroke="#cbb894" stroke-width="3" stroke-dasharray="10 8"/>
+
+            <!-- 书桌 -->
+            <g filter="url(#tShadow)">
+              <rect x="96" y="330" width="330" height="22" rx="10" fill="url(#tDesk)"/>
+              <rect x="112" y="352" width="16" height="92" rx="6" fill="#6e4526"/>
+              <rect x="394" y="352" width="16" height="92" rx="6" fill="#6e4526"/>
+              <rect x="140" y="356" width="240" height="60" rx="8" fill="#8a5a34"/>
+              <circle cx="260" cy="386" r="4" fill="#5f3a21"/>
+            </g>
+
+            <!-- 老师侧（左） -->
+            <g>
+              <path d="M196 268c-8 0-14 8-14 18v22c0 26 12 42 34 48l10 4v-18l-8-3c-14-5-22-18-22-38v-8c0-8 4-13 10-13h24c8 0 10 6 10 14v4c0 24-12 38-30 44l-6 3v18l10-4c20-8 34-26 34-52v-6c0-22-12-34-34-34Z" fill="#0a4f44"/>
+              <path d="M196 268c-8 0-14 8-14 18v22c0 26 12 42 34 48l10 4v-18l-8-3c-14-5-22-18-22-38v-8c0-8 4-13 10-13h24c8 0 10 6 10 14v4c0 24-12 38-30 44l-6 3v18l10-4c20-8 34-26 34-52v-6c0-22-12-34-34-34Z" fill="none" stroke="#0a4f44" stroke-width="2"/>
+              <!-- 头 -->
+              <circle cx="232" cy="238" r="24" fill="#f4d3b6"/>
+              <path d="M208 236c0-16 10-26 24-26s24 10 24 26c-6-10-14-14-24-14s-18 4-24 14Z" fill="#3b2a20"/>
+              <path d="M208 234c-2 12 2 20 8 24 4-8 4-16 2-24Z" fill="#3b2a20"/>
+              <path d="M256 234c2 12-2 20-8 24-4-8-4-16-2-24Z" fill="#3b2a20"/>
+              <circle cx="224" cy="240" r="2.6" fill="#26221d"/>
+              <circle cx="240" cy="240" r="2.6" fill="#26221d"/>
+              <path d="M226 250c3 3 7 3 10 0" stroke="#b06a4a" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+              <!-- 手臂指向黑板 -->
+              <path d="M262 292c14-6 26-16 34-30" stroke="#0a4f44" stroke-width="14" stroke-linecap="round" fill="none"/>
+              <circle cx="298" cy="260" r="7" fill="#f4d3b6"/>
+            </g>
+
+            <!-- 学生侧（右） -->
+            <g>
+              <path d="M404 276c-8 0-14 8-14 18v20c0 26 12 42 34 48l10 4v-18l-8-3c-14-5-22-18-22-38v-6c0-8 4-13 10-13h16c8 0 10 6 10 14v4c0 22-10 34-26 40l-6 3v18l10-4c18-8 30-24 30-46v-6c0-20-10-32-30-32Z" fill="#c96f4a"/>
+              <circle cx="382" cy="246" r="23" fill="#f0c9a0"/>
+              <path d="M359 244c0-14 10-24 23-24s23 10 23 24c-5-9-13-13-23-13s-18 4-23 13Z" fill="#2f2a26"/>
+              <path d="M362 246c-2 10 2 18 8 22 4-7 4-14 2-22Z" fill="#2f2a26"/>
+              <path d="M402 246c2 10-2 18-8 22-4-7-4-14-2-22Z" fill="#2f2a26"/>
+              <circle cx="375" cy="248" r="2.5" fill="#26221d"/>
+              <circle cx="390" cy="248" r="2.5" fill="#26221d"/>
+              <path d="M377 257c3 3 7 3 10 0" stroke="#b06a4a" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+              <!-- 举手 -->
+              <path d="M356 292c-12-8-18-20-18-34" stroke="#c96f4a" stroke-width="13" stroke-linecap="round" fill="none"/>
+              <circle cx="337" cy="256" r="7" fill="#f0c9a0"/>
+            </g>
+
+            <!-- 桌面物品：书本/笔记本/铅笔 -->
+            <g filter="url(#tShadow)">
+              <rect x="300" y="312" width="86" height="18" rx="6" fill="#0f6b5c" transform="rotate(-4 343 321)"/>
+              <rect x="308" y="306" width="70" height="16" rx="6" fill="#e8e2d2" transform="rotate(-4 343 314)"/>
+              <path d="M322 310l18-6M330 312l18-6" stroke="#857c6e" stroke-width="2" stroke-linecap="round" transform="rotate(-4 343 314)"/>
+              <rect x="352" y="318" width="64" height="14" rx="5" fill="#fdf8f3" transform="rotate(3 384 325)"/>
+              <path d="M362 322l20-4M362 326l28-2" stroke="#b9b0a0" stroke-width="2" stroke-linecap="round" transform="rotate(3 384 325)"/>
+              <path d="M420 316l34-8" stroke="#b98a45" stroke-width="5" stroke-linecap="round"/>
+              <path d="M452 304l6 2-6 2Z" fill="#26221d" transform="rotate(12 455 307)"/>
+            </g>
+
+            <!-- 绿植 -->
+            <g>
+              <path d="M508 396c-2-30 10-52 26-60-2 22 2 40-6 56-4 8-14 8-20 4Z" fill="#4f8a5e"/>
+              <path d="M516 396c4-24 18-38 34-40-4 18-6 32-14 44-6 8-16 4-20-4Z" fill="#3d7050"/>
+              <path d="M512 398c0-18 8-30 20-34 0 14-2 26-10 36-6 6-12 2-10-2Z" fill="#5f9a6e"/>
+              <path d="M498 402h44l-6 34h-32Z" fill="#c96f4a"/>
+              <rect x="494" y="398" width="52" height="10" rx="5" fill="#b25f3e"/>
+            </g>
+
+            <!-- 气泡对话 -->
+            <g class="float-b">
+              <rect x="316" y="140" width="86" height="34" rx="12" fill="#fffdf8" stroke="#e0d2b8" stroke-width="2"/>
+              <path d="M330 172l-4 12 14-10Z" fill="#fffdf8" stroke="#e0d2b8" stroke-width="2"/>
+              <text x="359" y="162" text-anchor="middle" font-size="14" fill="#0f6b5c" font-weight="700">今天也要加油！</text>
+            </g>
+          </svg>
+
+          <!-- 漂浮卡片 -->
+          <div class="float-card card-book">
+            <span class="fc-tag">本周可约</span>
+            <strong>林老师 · 数学</strong>
+            <span class="fc-sub">周四 19:30 · 还剩 2 个时段</span>
+          </div>
+          <div class="float-card card-score">
+            <span class="fc-stars">★★★★★</span>
+            <strong>4.9</strong>
+            <span class="fc-sub">12,400+ 课时好评</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 名师筛选 -->
+    <section class="section teachers" id="teachers">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="kicker"><span></span>名师团队</p>
+            <h2 class="section-title">按条件筛，<em>每位老师都看得见。</em></h2>
+          </div>
+          <p class="section-note">所有老师均通过学历核验、背景调查与试讲评估。价格为每课时（60 分钟）费用，正式课可按包价优惠。</p>
+        </div>
+
+        <!-- 科目 tab -->
+        <div class="subject-tabs" id="subjectTabs" role="tablist" aria-label="按科目筛选"></div>
+
+        <!-- 工具栏 -->
+        <div class="toolbar card">
+          <div class="toolbar-row">
+            <label class="select-field">
+              <span>年级</span>
+              <select id="gradeSelect" aria-label="按年级筛选">
+                <option value="all">全部年级</option>
+                <option value="小学">小学</option>
+                <option value="初中">初中</option>
+                <option value="高中">高中</option>
+                <option value="成人">成人提升</option>
+              </select>
+            </label>
+            <label class="select-field">
+              <span>价格区间</span>
+              <select id="priceSelect" aria-label="按价格筛选">
+                <option value="all">全部价位</option>
+                <option value="p1">¥100 以内</option>
+                <option value="p2">¥100 – ¥150</option>
+                <option value="p3">¥150 以上</option>
+              </select>
+            </label>
+            <label class="select-field">
+              <span>排序</span>
+              <select id="sortSelect" aria-label="排序方式">
+                <option value="default">综合推荐</option>
+                <option value="rating">评分最高</option>
+                <option value="priceAsc">价格从低到高</option>
+                <option value="priceDesc">价格从高到低</option>
+              </select>
+            </label>
+            <button type="button" class="btn btn-outline btn-reset" id="resetFilters">重置筛选</button>
+          </div>
+          <div class="filter-chips" id="filterChips" aria-label="当前筛选条件"></div>
+          <p class="result-count" id="resultCount" aria-live="polite"></p>
+        </div>
+
+        <!-- 教师网格 -->
+        <div class="teacher-grid" id="teacherGrid"></div>
+
+        <!-- 空态 -->
+        <div class="empty-state" id="emptyState" hidden>
+          <svg viewBox="0 0 200 160" width="180" height="144" aria-hidden="true">
+            <circle cx="100" cy="70" r="46" fill="#e0f0ec"/>
+            <circle cx="84" cy="62" r="6" fill="#857c6e"/>
+            <circle cx="116" cy="62" r="6" fill="#857c6e"/>
+            <path d="M78 92c6 10 14 14 22 14s16-4 22-14" fill="none" stroke="#857c6e" stroke-width="5" stroke-linecap="round"/>
+            <path d="M52 128h96" stroke="#d9cbb8" stroke-width="6" stroke-linecap="round"/>
+            <rect x="66" y="112" width="20" height="14" rx="3" fill="#f9e8df"/>
+            <rect x="114" y="112" width="20" height="14" rx="3" fill="#f9e8df"/>
+            <path d="M150 30l4 10 10 4-10 4-4 10-4-10-10-4 10-4Z" fill="#b98a45"/>
+          </svg>
+          <h3>没有符合条件的老师</h3>
+          <p>试试放宽年级或价格条件，或者换个科目看看。</p>
+          <button type="button" class="btn btn-primary" id="emptyReset">换个条件试试</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 平台数据条 -->
+    <section class="stats-strip">
+      <div class="wrap stats-grid">
+        <div class="stat reveal"><strong>2,800<span>+</span></strong><small>认证在册老师</small></div>
+        <div class="stat reveal"><strong>186,000<span>+</span></strong><small>累计授课课时</small></div>
+        <div class="stat reveal"><strong>4.9<span>/5</span></strong><small>家长平均评分</small></div>
+        <div class="stat reveal"><strong>96<span>%</span></strong><small>续课家长占比</small></div>
+      </div>
+    </section>
+
+    <!-- 服务流程 -->
+    <section class="section process" id="process">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="kicker"><span></span>服务流程</p>
+            <h2 class="section-title">四步找到合适的老师，<em>不满意随时换。</em></h2>
+          </div>
+          <p class="section-note">从咨询到上课，全程有学管顾问对接。首节试课免费，正式跟课前不收任何费用。</p>
+        </div>
+        <ol class="process-list">
+          <li class="step reveal">
+            <span class="step-no">01</span>
+            <span class="step-icon" aria-hidden="true">
+              <svg viewBox="0 0 48 48" width="40" height="40" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="17" r="8"/><path d="M8 40c2-9 8-13 16-13s14 4 16 13"/><path d="M34 6l2 4 4 2-4 2-2 4-2-4-4-2 4-2Z"/></svg>
+            </span>
+            <h3>免费咨询</h3>
+            <p>留下孩子年级、薄弱科目与预算，学管顾问在 30 分钟内为你推荐 2–3 位匹配老师。</p>
+            <span class="step-meta">约 10 分钟</span>
+          </li>
+          <li class="step reveal">
+            <span class="step-no">02</span>
+            <span class="step-icon" aria-hidden="true">
+              <svg viewBox="0 0 48 48" width="40" height="40" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="14" width="32" height="26" rx="5"/><path d="M8 20h32"/><path d="M18 10v8M30 10v8"/><circle cx="24" cy="30" r="4"/></svg>
+            </span>
+            <h3>预约试课</h3>
+            <p>在老师主页选择本周任意可约时段，线上或上门试一节课，感受教学风格再决定。</p>
+            <span class="step-meta">首节免费</span>
+          </li>
+          <li class="step reveal">
+            <span class="step-no">03</span>
+            <span class="step-icon" aria-hidden="true">
+              <svg viewBox="0 0 48 48" width="40" height="40" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 38V18l10-6 10 6v20"/><path d="M20 38V26h8v12"/><path d="M6 38h36"/><path d="M30 12l6-3v10"/></svg>
+            </span>
+            <h3>定制方案</h3>
+            <p>试课后老师与顾问一起定学习计划：每周课时、阶段目标与阶段测评节点。</p>
+            <span class="step-meta">约 1 次面谈</span>
+          </li>
+          <li class="step reveal">
+            <span class="step-no">04</span>
+            <span class="step-icon" aria-hidden="true">
+              <svg viewBox="0 0 48 48" width="40" height="40" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m12 25 8 8 16-18"/><path d="M10 39h28"/><path d="M36 12c2-2 5-2 6 0s-1 5-3 6-5 0-5 0"/></svg>
+            </span>
+            <h3>跟踪成长</h3>
+            <p>每节课后收到学习小结，月度学习报告同步家长。效果不满意，平台免费换师一次。</p>
+            <span class="step-meta">全程跟进</span>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 家长评价 -->
+    <section class="section reviews" id="reviews">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="kicker"><span></span>家长评价</p>
+            <h2 class="section-title">孩子进步了，<em>家长最有发言权。</em></h2>
+          </div>
+        </div>
+        <div class="review-grid">
+          <figure class="review-card reveal">
+            <div class="review-stars" aria-label="五星好评"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+            <blockquote>“儿子初二物理一直卡在力学，试了三位老师都不合适。沈老师第一次课就用生活里的例子讲受力分析，现在月考物理从 72 提到 91。”</blockquote>
+            <figcaption><span class="avatar av-a" aria-hidden="true"><svg viewBox="0 0 40 40" width="40" height="40"><circle cx="20" cy="20" r="20" fill="#e0f0ec"/><circle cx="20" cy="16" r="7" fill="#0f6b5c"/><path d="M7 37c2-8 7-11 13-11s11 3 13 11" fill="#c96f4a"/></svg></span><div><strong>王女士</strong><small>杭州 · 初二物理 · 跟课 5 个月</small></div></figcaption>
+          </figure>
+          <figure class="review-card reveal">
+            <div class="review-stars" aria-label="五星好评"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+            <blockquote>“女儿英语口语很抵触，顾老师每次课都从她喜欢的动漫切入。三个月下来敢开口跟外教说完整句子了，变化是实实在在的。”</blockquote>
+            <figcaption><span class="avatar av-b" aria-hidden="true"><svg viewBox="0 0 40 40" width="40" height="40"><circle cx="20" cy="20" r="20" fill="#f9e8df"/><circle cx="20" cy="16" r="7" fill="#c96f4a"/><path d="M7 37c2-8 7-11 13-11s11 3 13 11" fill="#b98a45"/></svg></span><div><strong>陈先生</strong><small>上海 · 初一英语 · 跟课 3 个月</small></div></figcaption>
+          </figure>
+          <figure class="review-card reveal">
+            <div class="review-stars" aria-label="五星好评"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+            <blockquote>“高三冲刺找的方老师，作文从 45 分稳定在 52 分以上。顾问还帮我们调整过课时安排，配合期末复习节奏，省心很多。”</blockquote>
+            <figcaption><span class="avatar av-c" aria-hidden="true"><svg viewBox="0 0 40 40" width="40" height="40"><circle cx="20" cy="20" r="20" fill="#f3e7d1"/><circle cx="20" cy="16" r="7" fill="#b98a45"/><path d="M7 37c2-8 7-11 13-11s11 3 13 11" fill="#0f6b5c"/></svg></span><div><strong>刘女士</strong><small>北京 · 高三语文 · 跟课 8 个月</small></div></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 免费咨询 -->
+    <section class="section consult" id="consult">
+      <div class="wrap consult-inner">
+        <div class="consult-copy">
+          <p class="kicker"><span></span>免费咨询</p>
+          <h2 class="section-title">不知道选谁？<em>让顾问帮你匹配。</em></h2>
+          <p class="consult-desc">留下孩子的年级、需要补的科目和每周可用时间，学管顾问会在 30 分钟内（工作时间内）为你推荐最合适的 2–3 位老师，并附上她们的真实评价摘要。</p>
+          <ul class="consult-points">
+            <li>不收取任何费用，也不强制预约</li>
+            <li>可指定线上或上门授课方式</li>
+            <li>对推荐不满意可再次调整</li>
+          </ul>
+        </div>
+        <form class="consult-form card" id="consultForm" novalidate>
+          <label class="text-field">
+            <span>孩子年级</span>
+            <select id="consultGrade" required>
+              <option value="">请选择</option>
+              <option>小学</option>
+              <option>初中</option>
+              <option>高中</option>
+              <option>成人提升</option>
+            </select>
+            <em class="field-error" id="consultGradeError" role="alert" hidden></em>
+          </label>
+          <label class="text-field">
+            <span>需要辅导的科目</span>
+            <select id="consultSubject" required>
+              <option value="">请选择</option>
+              <option>数学</option>
+              <option>英语</option>
+              <option>物理</option>
+              <option>语文</option>
+              <option>编程</option>
+              <option>多科综合</option>
+            </select>
+            <em class="field-error" id="consultSubjectError" role="alert" hidden></em>
+          </label>
+          <div class="contact-grid">
+            <label class="text-field">
+              <span>家长称呼</span>
+              <input type="text" id="consultName" placeholder="如：林女士" autocomplete="name" maxlength="20">
+              <em class="field-error" id="consultNameError" role="alert" hidden></em>
+            </label>
+            <label class="text-field">
+              <span>手机号码</span>
+              <input type="tel" id="consultPhone" placeholder="用于顾问联系你" inputmode="numeric" autocomplete="tel" maxlength="11">
+              <em class="field-error" id="consultPhoneError" role="alert" hidden></em>
+            </label>
+          </div>
+          <label class="text-field">
+            <span>想法 <small>选填，如薄弱环节、期望老师特质</small></span>
+            <textarea id="consultNote" rows="3" maxlength="200" placeholder="例：孩子数学计算快但应用题总丢分，希望老师耐心、会举例子。"></textarea>
+          </label>
+          <button type="submit" class="btn btn-primary btn-block btn-lg">提交咨询</button>
+          <p class="consult-note">提交即表示同意学管顾问通过电话或微信与你联系；本页为演示模板，不会产生真实订单。</p>
+        </form>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section faq" id="faq">
+      <div class="wrap faq-inner">
+        <div class="faq-intro">
+          <p class="kicker"><span></span>常见问题</p>
+          <h2 class="section-title">预约前，<em>你可能想问。</em></h2>
+          <p class="section-note">还有别的疑问？可以在下方留下联系方式，或拨打 400-820-6688。</p>
+        </div>
+        <div class="faq-list" id="faqList">
+          <div class="faq-item">
+            <button type="button" class="faq-q" aria-expanded="false" aria-controls="faqA1" id="faqQ1"><span>试课真的免费吗？流程是怎样的？</span><i aria-hidden="true"></i></button>
+            <div class="faq-a" id="faqA1" role="region" aria-labelledby="faqQ1"><p>是的，首节试课（60 分钟）完全免费。你在老师主页点「预约试课」，选择本周任意可约时段并留下联系方式，顾问会在 30 分钟内与你确认上课方式（线上或上门）。试课结束后你可以决定是否继续跟这位老师，若不合适，平台免费为你换一位。</p></div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-q" aria-expanded="false" aria-controls="faqA2" id="faqQ2"><span>老师都是怎么审核的？</span><i aria-hidden="true"></i></button>
+            <div class="faq-a" id="faqA2" role="region" aria-labelledby="faqQ2"><p>每位老师都需要通过学历与教师资格核验、无犯罪记录背景调查、学科能力测试和至少一节试讲评估，四项全部通过才会在平台上架。上架后家长每节课都可以评分，连续低分的老师会被暂停接单并复审。</p></div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-q" aria-expanded="false" aria-controls="faqA3" id="faqQ3"><span>课时费包含哪些服务？可以退费吗？</span><i aria-hidden="true"></i></button>
+            <div class="faq-a" id="faqA3" role="region" aria-labelledby="faqQ3"><p>课时费包含老师授课、课前备课、课后练习与学习小结，以及顾问的全程跟进服务。购买课时包后 7 天内未上任何一节课可全额退费；已上课的课时按单价退还未使用部分，具体规则在下单页有明示。</p></div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-q" aria-expanded="false" aria-controls="faqA4" id="faqQ4"><span>线上课和上门课有什么区别？</span><i aria-hidden="true"></i></button>
+            <div class="faq-a" id="faqA4" role="region" aria-labelledby="faqQ4"><p>线上课通过平台视频教室进行，老师可共享屏幕批注讲义，适合大多数科目；上门课由老师携带教具到家授课，适合需要实物演示的物理实验、编程动手项目或低龄孩子。上门课会收取交通费，单次约 ¥20–40，下单前明示。</p></div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-q" aria-expanded="false" aria-controls="faqA5" id="faqQ5"><span>中途想换老师或调整课时怎么办？</span><i aria-hidden="true"></i></button>
+            <div class="faq-a" id="faqA5" role="region" aria-labelledby="faqQ5"><p>正式跟课前免费换师一次，跟课中如对教学效果不满意可申请换师，剩余课时可转到新老师名下，不收转课费。调整每周课时只需提前 24 小时告知顾问，课时包有效期内可自由调整排期。</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 页脚 -->
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <div class="footer-brand">
+        <a href="#top" class="brand light" aria-label="回到顶部">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 48 48" width="42" height="42"><rect x="2" y="2" width="44" height="44" rx="14" fill="#fdf8f3"/><path d="M14 30c0-8 5-13 10-13s10 5 10 13" fill="none" stroke="#0f6b5c" stroke-width="3.4" stroke-linecap="round"/><path d="M10 30h28" stroke="#0f6b5c" stroke-width="3.4" stroke-linecap="round"/><circle cx="24" cy="20" r="3" fill="#c96f4a"/><path d="M24 17V9M21 11l3-3 3 3" stroke="#b98a45" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+          </span>
+          <span class="brand-text"><strong>师友</strong><small>SHIYOU · 一对一家教</small></span>
+        </a>
+        <p>师友是一个连接认证家教老师与家庭的在线平台。我们相信，好老师不该靠运气——把选择权交还给家长。</p>
+        <div class="footer-contact">
+          <span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg>400-820-6688</span>
+          <span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>顾问在线 08:00–22:00</span>
+          <span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16v12H4z"/><path d="m4 7 8 6 8-6"/></svg>hello@shiyou.example</span>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>平台</h4>
+        <a href="#teachers">名师团队</a>
+        <a href="#process">服务流程</a>
+        <a href="#consult">免费咨询</a>
+        <a href="#reviews">家长评价</a>
+      </div>
+      <div class="footer-col">
+        <h4>支持</h4>
+        <a href="#faq">常见问题</a>
+        <a href="#faq">退费规则</a>
+        <a href="#faq">换师政策</a>
+        <a href="#faq">成为家教老师</a>
+      </div>
+      <div class="footer-col">
+        <h4>服务城市</h4>
+        <p>上海 · 北京 · 杭州 · 广州<br>深圳 · 成都 · 南京 · 武汉<br>线上课覆盖全国</p>
+      </div>
+    </div>
+    <div class="wrap footer-bottom">
+      <span>© 2026 师友 SHIYOU · 一对一家教匹配</span>
+      <span>本页为演示模板，预约与咨询不会产生真实订单。</span>
+    </div>
+  </footer>
+
+  <!-- 预约试课模态框 -->
+  <div class="modal" id="bookModal" hidden>
+    <div class="modal-mask" data-close></div>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="bookModalTitle">
+      <button type="button" class="modal-x" id="bookModalClose" data-close aria-label="关闭预约弹窗">×</button>
+
+      <!-- 预约表单视图 -->
+      <div class="book-view" id="bookView">
+        <p class="kicker"><span></span>预约试课<span></span></p>
+        <h3 id="bookModalTitle">给孩子约一节免费试课</h3>
+
+        <div class="book-teacher" id="bookTeacher"></div>
+
+        <div class="book-section">
+          <p class="book-label">选择日期 <small>本周可约，今天及以后</small></p>
+          <div class="week-cal" id="weekCal" role="group" aria-label="本周可选日期"></div>
+          <p class="field-error" id="dateError" role="alert" hidden></p>
+        </div>
+
+        <div class="book-section">
+          <p class="book-label">选择时段 <small>每节课 60 分钟</small></p>
+          <div class="slot-row" id="slotRow" role="radiogroup" aria-label="选择上课时段"></div>
+          <p class="field-error" id="slotError" role="alert" hidden></p>
+        </div>
+
+        <div class="book-section">
+          <p class="book-label">联系方式</p>
+          <div class="contact-grid">
+            <label class="text-field">
+              <span>家长称呼</span>
+              <input type="text" id="bookName" placeholder="如：林女士" autocomplete="name" maxlength="20">
+              <em class="field-error" id="bookNameError" role="alert" hidden></em>
+            </label>
+            <label class="text-field">
+              <span>手机号码</span>
+              <input type="tel" id="bookPhone" placeholder="用于老师课前联系" inputmode="numeric" autocomplete="tel" maxlength="11">
+              <em class="field-error" id="bookPhoneError" role="alert" hidden></em>
+            </label>
+          </div>
+        </div>
+
+        <div class="book-actions">
+          <button type="button" class="btn btn-outline" data-close>再想想</button>
+          <button type="button" class="btn btn-primary" id="bookSubmit">提交预约</button>
+        </div>
+        <p class="book-note">试课免费；提交后顾问会在 30 分钟内确认上课方式与详细地址（如需上门）。</p>
+      </div>
+
+      <!-- 成功视图 -->
+      <div class="book-view success-view" id="successView" hidden>
+        <div class="modal-check" aria-hidden="true">
+          <svg viewBox="0 0 64 64" width="64" height="64"><circle cx="32" cy="32" r="30" fill="#e0f0ec"/><circle cx="32" cy="32" r="22" fill="#0f6b5c"/><path d="m21 32.5 7.5 7.5L43 25" fill="none" stroke="#fdf8f3" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <p class="kicker center"><span></span>预约成功<span></span></p>
+        <h3>试课已为你安排上</h3>
+        <p class="modal-desc">学管顾问会在 30 分钟内致电确认上课方式，以下是本次预约信息。</p>
+        <div class="book-receipt">
+          <p class="receipt-no">预约编号 <strong id="receiptNo">SF-20261230-0000</strong></p>
+          <dl id="receiptList"></dl>
+        </div>
+        <div class="book-actions">
+          <button type="button" class="btn btn-outline" id="copyReceipt">复制预约信息</button>
+          <button type="button" class="btn btn-primary" data-close>好的，知道了</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>码小芽 · 少儿编程学院</title>
+  <meta name="description" content="面向 6–15 岁孩子的少儿编程学院：Scratch 图形化、Python 文本、算法竞赛三级课程，试听课在线预约，家长同学作品画廊，明亮温暖的编程启蒙课堂。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <!-- 顶部导航 -->
+  <header class="nav" id="nav">
+    <div class="wrap nav-inner">
+      <a href="#top" class="brand" aria-label="码小芽首页">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 48 48" width="42" height="42">
+            <rect x="2" y="2" width="44" height="44" rx="14" fill="#ff7a3d"/>
+            <path d="M24 12c3.3 0 6 2.7 6 6v4l3 2.4c1.2.9 1.9 2.2 1.9 3.6v1.5c0 2.6-2.1 4.7-4.7 4.7h-12c-2.6 0-4.7-2.1-4.7-4.7v-1.5c0-1.4.7-2.7 1.9-3.6l3-2.4v-4c0-3.3 2.7-6 6-6Z" fill="#fffaf0"/>
+            <rect x="20" y="34" width="8" height="3.6" rx="1.8" fill="#fffaf0"/>
+            <circle cx="19" cy="19" r="2.1" fill="#4aa8e0"/>
+            <circle cx="29" cy="19" r="2.1" fill="#4aa8e0"/>
+            <path d="M20 25c1.3 1.2 6.7 1.2 8 0" stroke="#ff7a3d" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+            <path d="M34 10l1.6 3.4 3.4 1.6-3.4 1.6-1.6 3.4-1.6-3.4-3.4-1.6 3.4-1.6Z" fill="#ffc93c"/>
+          </svg>
+        </span>
+        <span class="brand-text"><strong>码小芽</strong><small>KIDS CODE ACADEMY · 少儿编程</small></span>
+      </a>
+      <nav class="nav-links" aria-label="主导航">
+        <a href="#courses">课程体系</a>
+        <a href="#teachers">师资团队</a>
+        <a href="#gallery">学员作品</a>
+        <a href="#faq">常见问题</a>
+      </nav>
+      <div class="nav-tools">
+        <a href="#booking" class="btn btn-primary btn-nav">预约试听</a>
+        <button class="hamburger" id="hamburger" aria-label="展开菜单" aria-expanded="false" aria-controls="mobileMenu"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+    <div class="mobile-menu" id="mobileMenu" hidden>
+      <nav class="mobile-links" aria-label="移动端导航">
+        <a href="#courses">课程体系</a>
+        <a href="#teachers">师资团队</a>
+        <a href="#gallery">学员作品</a>
+        <a href="#faq">常见问题</a>
+        <a href="#booking" class="mobile-cta">预约试听 →</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero" id="top">
+      <div class="wrap hero-inner">
+        <div class="hero-copy">
+          <p class="kicker"><span></span>少儿编程 · 6–15 岁专注陪伴</p>
+          <h1>让孩子<br>在<span class="accent">好奇心</span>里，长出未来。</h1>
+          <p class="hero-desc">从第一次拖动积木模块，到写出自己的第一个 Python 程序，再到站上竞赛领奖台——码小芽用三段式课程，把编程变成孩子快乐的游戏。每周末实操课，每节课都有作品交付。</p>
+          <div class="hero-actions">
+            <a href="#booking" class="btn btn-primary btn-lg">免费预约试听</a>
+            <a href="#courses" class="btn btn-outline btn-lg">看看课程</a>
+          </div>
+          <ul class="hero-stats" aria-label="学院数据">
+            <li><strong>3,600<span>+</span></strong><small>在读学员</small></li>
+            <li><strong>98<span>%</span></strong><small>家长满意度</small></li>
+            <li><strong>42</strong><small>位金牌编程导师</small></li>
+          </ul>
+        </div>
+
+        <div class="hero-art" aria-hidden="true">
+          <div class="art-glow"></div>
+          <svg class="hero-scene" viewBox="0 0 560 520" role="img" aria-label="明亮教室里孩子们围坐编程课的场景插画">
+            <defs>
+              <linearGradient id="kBg" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#fff3df"/><stop offset="1" stop-color="#ffe4c8"/>
+              </linearGradient>
+              <linearGradient id="kDesk" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#ffb37c"/><stop offset="1" stop-color="#f07f3f"/>
+              </linearGradient>
+              <radialGradient id="kSun" cx="50%" cy="50%" r="50%">
+                <stop offset="0" stop-color="#fff8dc"/><stop offset="1" stop-color="#fff8dc" stop-opacity="0"/>
+              </radialGradient>
+              <filter id="kShadow" x="-30%" y="-30%" width="160%" height="160%">
+                <feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#b15a1a" flood-opacity=".18"/>
+              </filter>
+            </defs>
+
+            <rect x="16" y="14" width="528" height="492" rx="36" fill="url(#kBg)"/>
+            <circle cx="120" cy="100" r="80" fill="url(#kSun)"/>
+            <!-- 窗户 -->
+            <g>
+              <rect x="400" y="52" width="118" height="118" rx="14" fill="#bfe8fb" stroke="#fffaf0" stroke-width="6"/>
+              <path d="M459 52v118M400 111h118" stroke="#fffaf0" stroke-width="5"/>
+              <circle cx="430" cy="80" r="16" fill="#fff3c4"/>
+              <path d="M404 148c12-18 30-24 46-14s20 24 34 14 22-8 34 4" fill="none" stroke="#7fc98a" stroke-width="4" stroke-linecap="round"/>
+            </g>
+            <!-- 地球仪 -->
+            <circle cx="76" cy="300" r="34" fill="#4aa8e0"/>
+            <path d="M56 292c8-8 24-8 32 0M60 312c10 6 20 6 30 0" stroke="#fffaf0" stroke-width="3" fill="none" opacity=".7"/>
+            <rect x="70" y="330" width="12" height="18" rx="4" fill="#b98a45"/>
+
+            <!-- 教师角色 -->
+            <g class="teacher">
+              <ellipse cx="292" cy="330" rx="34" ry="8" fill="#d8a06a" opacity=".3"/>
+              <path d="M264 330c0-46 14-66 28-66s28 20 28 66Z" fill="#4aa8e0"/>
+              <circle cx="292" cy="242" r="22" fill="#ffd9b8"/>
+              <path d="M270 240c-2-14 8-22 22-22s24 8 22 22c-4-8-10-10-22-10s-18 2-22 10Z" fill="#3b2a20"/>
+              <path d="M270 238c0-10 10-16 22-16s22 6 22 16" fill="none" stroke="#3b2a20" stroke-width="6" stroke-linecap="round"/>
+              <circle cx="284" cy="244" r="2" fill="#2b211a"/>
+              <circle cx="300" cy="244" r="2" fill="#2b211a"/>
+              <path d="M285 252c4 3 8 3 12 0" stroke="#a35c44" stroke-width="2" fill="none" stroke-linecap="round"/>
+              <path d="M310 292c6-8 14-10 20-8-4 6-8 10-14 10" fill="#ff7a3d"/>
+            </g>
+
+            <!-- 课桌 -->
+            <g filter="url(#kShadow)">
+              <rect x="80" y="356" width="400" height="26" rx="13" fill="url(#kDesk)"/>
+              <rect x="112" y="382" width="22" height="86" rx="8" fill="#d8895a"/>
+              <rect x="426" y="382" width="22" height="86" rx="8" fill="#d8895a"/>
+              <!-- 笔记本电脑 -->
+              <g>
+                <rect x="150" y="316" width="66" height="42" rx="6" fill="#fffaf0" stroke="#2b2620" stroke-width="3"/>
+                <rect x="156" y="322" width="54" height="30" rx="3" fill="#bfe8fb"/>
+                <rect x="176" y="358" width="26" height="6" rx="2" fill="#2b2620"/>
+                <path d="M168 332l10 6-10 6" stroke="#ff7a3d" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+              </g>
+              <!-- Scratch 积木块 -->
+              <g>
+                <rect x="250" y="330" width="34" height="26" rx="6" fill="#4aa8e0"/>
+                <path d="M262 324v6M272 324v6" stroke="#4aa8e0" stroke-width="5" stroke-linecap="round"/>
+                <path d="M258 340h18" stroke="#fffaf0" stroke-width="3" stroke-linecap="round"/>
+                <rect x="292" y="338" width="34" height="26" rx="6" fill="#ffc93c"/>
+                <path d="M300 332v6M310 332v6" stroke="#ffc93c" stroke-width="5" stroke-linecap="round"/>
+                <path d="M300 348h24" stroke="#fffaf0" stroke-width="3" stroke-linecap="round"/>
+                <rect x="338" y="332" width="34" height="26" rx="6" fill="#43a047"/>
+                <path d="M346 326v6M356 326v6" stroke="#43a047" stroke-width="5" stroke-linecap="round"/>
+                <path d="M346 344h22" stroke="#fffaf0" stroke-width="3" stroke-linecap="round"/>
+              </g>
+              <!-- 机器人玩具 -->
+              <g>
+                <rect x="398" y="322" width="46" height="38" rx="10" fill="#fffaf0" stroke="#2b2620" stroke-width="3"/>
+                <circle cx="414" cy="338" r="4" fill="#4aa8e0"/>
+                <circle cx="430" cy="338" r="4" fill="#ffc93c"/>
+                <path d="M412 350h24" stroke="#2b2620" stroke-width="3" stroke-linecap="round"/>
+                <path d="M421 322v-10" stroke="#2b2620" stroke-width="3" stroke-linecap="round"/>
+                <circle cx="421" cy="308" r="4" fill="#ff7a3d"/>
+                <rect x="412" y="362" width="18" height="8" rx="3" fill="#4aa8e0"/>
+              </g>
+            </g>
+
+            <!-- 悬浮代码符号 -->
+            <g class="float-a">
+              <text x="70" y="120" font-size="26" fill="#4aa8e0" font-family="monospace" font-weight="700">&lt;/&gt;</text>
+              <text x="500" y="140" font-size="22" fill="#ff7a3d" font-family="monospace" font-weight="700">{ }</text>
+              <text x="490" y="300" font-size="20" fill="#ffc93c" font-family="monospace" font-weight="700">01</text>
+            </g>
+            <g class="float-b">
+              <circle cx="60" cy="430" r="14" fill="#43a047" opacity=".85"/>
+              <path d="M52 432l6 6 12-12" stroke="#fffaf0" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="520" cy="440" r="12" fill="#4aa8e0" opacity=".8"/>
+              <text x="516" y="445" text-anchor="middle" font-size="12" fill="#fffaf0" font-weight="700">Py</text>
+            </g>
+          </svg>
+
+          <div class="float-card card-class">
+            <span class="fc-tag">正在上课</span>
+            <strong>Scratch 图形化编程 · 进阶班</strong>
+            <span class="fc-sub">今天的项目：小猫接金币游戏</span>
+          </div>
+          <div class="float-card card-works">
+            <span class="fc-stars">★★★ ★★★</span>
+            <strong>学员作品上墙 1,200+</strong>
+            <span class="fc-sub">每周五展示课，全班可见</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 课程体系 -->
+    <section class="section courses" id="courses">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="kicker"><span></span>课程体系</p>
+            <h2 class="section-title">三段式成长，<em>一步一个脚印。</em></h2>
+          </div>
+          <p class="section-note">从图形化积木到文本代码再到竞赛思维，每一段都匹配孩子的认知节奏。所有课程均为 12 课时一阶，配套家长反馈日报与作品档案。</p>
+        </div>
+        <div class="course-tabs" id="courseTabs" role="tablist" aria-label="课程级别切换"></div>
+        <div class="course-panel" id="coursePanel"></div>
+      </div>
+    </section>
+
+    <!-- 师资团队 -->
+    <section class="section teachers" id="teachers">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="kicker"><span></span>师资团队</p>
+            <h2 class="section-title">42 位金牌导师，<em>让孩子愿意开口。</em></h2>
+          </div>
+          <p class="section-note">每位导师都通过教育学背景 + 编程实战双重筛选，专门服务 6–15 岁年龄段。平均教龄 6 年，持证率 100%。</p>
+        </div>
+        <div class="teacher-grid" id="teacherGrid"></div>
+      </div>
+    </section>
+
+    <!-- 教学环境 -->
+    <section class="section classroom" id="classroom">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="kicker"><span></span>教学环境</p>
+            <h2 class="section-title">明亮、有趣、<em>像游戏一样的教室。</em></h2>
+          </div>
+          <p class="section-note">双层挑高教室配合全息互动屏，座位按 6 人小组设计。每节课都有助教巡场，1 对 6 的师生比保证每个孩子都被看见。</p>
+        </div>
+        <div class="classroom-scene">
+          <svg viewBox="0 0 960 480" role="img" aria-label="明亮编程教室场景插画">
+            <defs>
+              <linearGradient id="cWall" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#fff8ec"/><stop offset="1" stop-color="#ffe9d4"/>
+              </linearGradient>
+              <linearGradient id="cFloor" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#f2d8b8"/><stop offset="1" stop-color="#e8c49a"/>
+              </linearGradient>
+              <linearGradient id="cScreen" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#4aa8e0"/><stop offset="1" stop-color="#2f8bc4"/>
+              </linearGradient>
+            </defs>
+            <rect width="960" height="300" fill="url(#cWall)"/>
+            <rect y="300" width="960" height="180" fill="url(#cFloor)"/>
+            <!-- 挂钟 -->
+            <circle cx="480" cy="80" r="34" fill="#fffaf0" stroke="#2b2620" stroke-width="4"/>
+            <path d="M480 80V56M480 80l18 10" stroke="#ff7a3d" stroke-width="4" stroke-linecap="round"/>
+            <!-- 全息屏 -->
+            <g>
+              <rect x="330" y="120" width="300" height="180" rx="14" fill="url(#cScreen)"/>
+              <rect x="342" y="132" width="276" height="156" rx="8" fill="#0d3b5c"/>
+              <rect x="354" y="144" width="80" height="10" rx="5" fill="#4aa8e0"/>
+              <rect x="354" y="162" width="140" height="8" rx="4" fill="#7fc7e8" opacity=".7"/>
+              <rect x="354" y="176" width="110" height="8" rx="4" fill="#7fc7e8" opacity=".5"/>
+              <!-- Scratch 角色 -->
+              <g transform="translate(430 200)">
+                <rect x="0" y="0" width="60" height="40" rx="10" fill="#ff7a3d"/>
+                <circle cx="18" cy="14" r="4" fill="#fffaf0"/>
+                <circle cx="42" cy="14" r="4" fill="#fffaf0"/>
+                <path d="M20 26c4 4 16 4 20 0" stroke="#fffaf0" stroke-width="3" fill="none" stroke-linecap="round"/>
+                <rect x="14" y="-12" width="8" height="14" rx="4" fill="#ffc93c"/>
+                <rect x="38" y="-12" width="8" height="14" rx="4" fill="#ffc93c"/>
+              </g>
+              <!-- 积木块 -->
+              <g transform="translate(510 250)">
+                <rect x="0" y="0" width="36" height="28" rx="6" fill="#43a047"/>
+                <rect x="44" y="0" width="36" height="28" rx="6" fill="#ffc93c"/>
+                <rect x="88" y="0" width="36" height="28" rx="6" fill="#ff7a3d"/>
+              </g>
+            </g>
+            <!-- 书架 -->
+            <g transform="translate(60 140)">
+              <rect x="0" y="0" width="140" height="160" rx="10" fill="#fffaf0" stroke="#e5dccb" stroke-width="3"/>
+              <rect x="12" y="14" width="20" height="52" rx="3" fill="#4aa8e0"/>
+              <rect x="36" y="14" width="20" height="52" rx="3" fill="#ff7a3d"/>
+              <rect x="60" y="14" width="20" height="52" rx="3" fill="#43a047"/>
+              <rect x="84" y="14" width="20" height="52" rx="3" fill="#ffc93c"/>
+              <rect x="108" y="14" width="20" height="52" rx="3" fill="#4aa8e0"/>
+              <rect x="12" y="80" width="20" height="52" rx="3" fill="#ffc93c"/>
+              <rect x="36" y="80" width="20" height="52" rx="3" fill="#4aa8e0"/>
+              <rect x="60" y="80" width="20" height="52" rx="3" fill="#ff7a3d"/>
+              <rect x="84" y="80" width="20" height="52" rx="3" fill="#43a047"/>
+            </g>
+            <!-- 奖杯墙 -->
+            <g transform="translate(760 140)">
+              <rect x="0" y="0" width="140" height="160" rx="10" fill="#fffaf0" stroke="#e5dccb" stroke-width="3"/>
+              <circle cx="35" cy="50" r="18" fill="#ffc93c"/>
+              <path d="M28 44h14v8c0 4-3 7-7 7s-7-3-7-7Z" fill="#e0a92e"/>
+              <circle cx="70" cy="50" r="18" fill="#4aa8e0"/>
+              <path d="M63 44h14v8c0 4-3 7-7 7s-7-3-7-7Z" fill="#2f8bc4"/>
+              <circle cx="105" cy="50" r="18" fill="#ff7a3d"/>
+              <path d="M98 44h14v8c0 4-3 7-7 7s-7-3-7-7Z" fill="#e05f1f"/>
+              <rect x="20" y="100" width="100" height="6" rx="3" fill="#e5dccb"/>
+              <rect x="30" y="80" width="20" height="20" rx="4" fill="#43a047"/>
+              <rect x="55" y="80" width="20" height="20" rx="4" fill="#ffc93c"/>
+              <rect x="80" y="80" width="20" height="20" rx="4" fill="#4aa8e0"/>
+            </g>
+            <!-- 学生桌椅 -->
+            <g transform="translate(200 320)">
+              <ellipse cx="0" cy="0" rx="40" ry="10" fill="#d8895a"/>
+              <rect x="-30" y="-10" width="60" height="20" rx="6" fill="#ffb37c"/>
+              <rect x="-25" y="10" width="6" height="30" rx="3" fill="#d8895a"/>
+              <rect x="19" y="10" width="6" height="30" rx="3" fill="#d8895a"/>
+            </g>
+            <g transform="translate(380 320)">
+              <ellipse cx="0" cy="0" rx="40" ry="10" fill="#d8895a"/>
+              <rect x="-30" y="-10" width="60" height="20" rx="6" fill="#ffb37c"/>
+              <rect x="-25" y="10" width="6" height="30" rx="3" fill="#d8895a"/>
+              <rect x="19" y="10" width="6" height="30" rx="3" fill="#d8895a"/>
+            </g>
+            <g transform="translate(560 320)">
+              <ellipse cx="0" cy="0" rx="40" ry="10" fill="#d8895a"/>
+              <rect x="-30" y="-10" width="60" height="20" rx="6" fill="#ffb37c"/>
+              <rect x="-25" y="10" width="6" height="30" rx="3" fill="#d8895a"/>
+              <rect x="19" y="10" width="6" height="30" rx="3" fill="#d8895a"/>
+            </g>
+            <g transform="translate(740 320)">
+              <ellipse cx="0" cy="0" rx="40" ry="10" fill="#d8895a"/>
+              <rect x="-30" y="-10" width="60" height="20" rx="6" fill="#ffb37c"/>
+              <rect x="-25" y="10" width="6" height="30" rx="3" fill="#d8895a"/>
+              <rect x="19" y="10" width="6" height="30" rx="3" fill="#d8895a"/>
+            </g>
+          </svg>
+          <div class="classroom-cards">
+            <div class="classroom-card reveal">
+              <span class="cc-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></span>
+              <strong>全息互动屏</strong>
+              <span>每节课实时投影代码与作品，孩子们看得见摸得着。</span>
+            </div>
+            <div class="classroom-card reveal">
+              <span class="cc-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="3"/><path d="M3 19c0-3 3-5 6-5s6 2 6 5"/><circle cx="17" cy="9" r="2.5"/><path d="M15 19c0-2.5 2-4 4-4s4 1.5 4 4"/></svg></span>
+              <strong>1 对 6 小班</strong>
+              <span>助教全程巡场，确保每个孩子都能跟上节奏、得到指导。</span>
+            </div>
+            <div class="classroom-card reveal">
+              <span class="cc-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v4M12 18v4M2 12h4M18 12h4M5 5l2.5 2.5M16.5 16.5 19 19M19 5l-2.5 2.5M7.5 16.5 5 19"/><circle cx="12" cy="12" r="3"/></svg></span>
+              <strong>作品陈列墙</strong>
+              <span>每周优秀作品上墙展示，孩子们的创意被看见、被鼓励。</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 学员作品画廊 -->
+    <section class="section gallery" id="gallery">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="kicker"><span></span>学员作品</p>
+            <h2 class="section-title">他们写的代码，<em>真的在动。</em></h2>
+          </div>
+          <p class="section-note">以下作品均为真实学员在课程中完成的项目，按年龄段分组展示。每个作品都有可运行的演示链接与家长评价。</p>
+        </div>
+        <div class="gallery-grid" id="galleryGrid"></div>
+      </div>
+    </section>
+
+    <!-- 试听课预约 -->
+    <section class="section booking" id="booking">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="kicker"><span></span>免费试听课</p>
+            <h2 class="section-title">选一个周末，<em>带孩子来感受一下。</em></h2>
+          </div>
+          <p class="section-note">试听课完全免费，不收任何费用。孩子可以亲自上手完成一个小项目，家长也能旁听了解教学方式。每个班级试听名额有限，建议提前预约。</p>
+        </div>
+
+        <div class="booking-grid">
+          <!-- 表单 -->
+          <form class="booking-form card" id="bookingForm" novalidate>
+            <!-- ① 课程选择 -->
+            <fieldset class="field-group">
+              <legend><span class="fg-no">01</span>选择试听课程</legend>
+              <div class="course-choose" id="courseChoose" role="radiogroup" aria-label="选择试听课程"></div>
+            </fieldset>
+
+            <!-- ② 孩子信息 -->
+            <fieldset class="field-group">
+              <legend><span class="fg-no">02</span>孩子信息</legend>
+              <div class="child-grid">
+                <label class="text-field">
+                  <span>孩子年龄</span>
+                  <input type="number" id="childAge" name="age" min="6" max="15" placeholder="6–15 岁" inputmode="numeric">
+                  <em class="field-error" id="ageError" role="alert" hidden></em>
+                </label>
+                <label class="text-field">
+                  <span>孩子称呼</span>
+                  <input type="text" id="childName" name="childName" placeholder="如：小明" maxlength="20">
+                  <em class="field-error" id="childNameError" role="alert" hidden></em>
+                </label>
+              </div>
+              <label class="text-field full">
+                <span>编程基础（选填）</span>
+                <textarea id="childExp" name="exp" rows="2" placeholder="例：从未接触过编程 / 学过 Scratch 一年 / 会 Python 基础语法" maxlength="160"></textarea>
+              </label>
+            </fieldset>
+
+            <!-- ③ 预约日期 -->
+            <fieldset class="field-group">
+              <legend><span class="fg-no">03</span>选择试听日期</legend>
+              <div class="calendar" id="calendar">
+                <div class="cal-head">
+                  <button type="button" class="cal-nav" id="calPrev" aria-label="上一个月">‹</button>
+                  <strong class="cal-title" id="calTitle" aria-live="polite">2026 年 12 月</strong>
+                  <button type="button" class="cal-nav" id="calNext" aria-label="下一个月">›</button>
+                </div>
+                <div class="cal-week" aria-hidden="true"><span>日</span><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span></div>
+                <div class="cal-grid" id="calGrid" role="grid" aria-label="可选试听日期"></div>
+              </div>
+              <p class="cal-selected" id="calSelected">尚未选择日期</p>
+              <p class="field-error" id="dateError" role="alert" hidden></p>
+            </fieldset>
+
+            <!-- ④ 试听时段 -->
+            <fieldset class="field-group">
+              <legend><span class="fg-no">04</span>选择试听时段</legend>
+              <div class="chip-row" id="sessionRow" role="radiogroup" aria-label="选择试听时段"></div>
+            </fieldset>
+
+            <!-- ⑤ 家长信息 -->
+            <fieldset class="field-group">
+              <legend><span class="fg-no">05</span>家长信息</legend>
+              <div class="contact-grid">
+                <label class="text-field">
+                  <span>家长称呼</span>
+                  <input type="text" id="parentName" name="parent" placeholder="如：王女士" autocomplete="name" maxlength="20">
+                  <em class="field-error" id="parentNameError" role="alert" hidden></em>
+                </label>
+                <label class="text-field">
+                  <span>手机号码</span>
+                  <input type="tel" id="parentPhone" name="phone" placeholder="用于接收试听通知" inputmode="numeric" autocomplete="tel" maxlength="11">
+                  <em class="field-error" id="phoneError" role="alert" hidden></em>
+                </label>
+              </div>
+              <label class="text-field full">
+                <span>备注（选填）</span>
+                <textarea id="bookingNote" name="note" rows="2" placeholder="例：孩子对恐龙感兴趣，希望老师多讲解相关案例" maxlength="160"></textarea>
+              </label>
+            </fieldset>
+          </form>
+
+          <!-- 预约信息摘要 -->
+          <aside class="summary card" aria-label="预约信息摘要">
+            <div class="summary-head">
+              <p class="kicker"><span></span>预约摘要</p>
+              <h3 id="summaryCourseName">Scratch 图形化编程</h3>
+              <p class="summary-sub" id="summarySub">6–8 岁 · 入门班 · 90 分钟</p>
+            </div>
+            <dl class="summary-lines">
+              <div class="sum-line"><dt>试听课程</dt><dd id="sumCourse">Scratch 图形化编程</dd></div>
+              <div class="sum-line"><dt>孩子信息</dt><dd id="sumChild">待填写</dd></div>
+              <div class="sum-line"><dt>试听日期</dt><dd id="sumDate">未选择</dd></div>
+              <div class="sum-line"><dt>试听时段</dt><dd id="sumSession">周六上午 09:30</dd></div>
+              <div class="sum-line"><dt>试听费用</dt><dd class="free">免费</dd></div>
+            </dl>
+            <div class="summary-tip-box">
+              <strong>试听课包含：</strong>
+              <ul>
+                <li>孩子独立完成一个小项目</li>
+                <li>家长旁听了解教学方式</li>
+                <li>导师一对一评估学习建议</li>
+                <li>赠送课程资料包与体验券</li>
+              </ul>
+            </div>
+            <button type="button" class="btn btn-primary btn-block btn-lg" id="submitBtn">提交试听预约</button>
+            <p class="summary-note">提交即表示同意我们在试听前一天通过电话或短信与您确认。本页为演示模板，不会产生真实预约。</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 常见问题 -->
+    <section class="section faq" id="faq">
+      <div class="wrap faq-inner">
+        <div class="faq-intro">
+          <p class="kicker"><span></span>常见问题</p>
+          <h2 class="section-title">报名前，<em>家长们常问。</em></h2>
+          <p class="section-note">还有其他疑问？预约试听后可直接联系课程顾问，或拨打 400-820-1314。</p>
+        </div>
+        <div class="faq-list" id="faqList">
+          <div class="faq-item reveal">
+            <button type="button" class="faq-q" aria-expanded="false" aria-controls="faqA1" id="faqQ1"><span>孩子完全没有编程基础，可以报名吗？</span><i aria-hidden="true"></i></button>
+            <div class="faq-a" id="faqA1" role="region" aria-labelledby="faqQ1"><p>完全可以。我们的入门课程就是为零基础孩子设计的，Scratch 图形化编程通过拖拽积木块的方式，让孩子在玩中理解编程逻辑。第一节课导师会先做兴趣引导，确保孩子感到轻松有趣。</p></div>
+          </div>
+          <div class="faq-item reveal">
+            <button type="button" class="faq-q" aria-expanded="false" aria-controls="faqA2" id="faqQ2"><span>课程是线上还是线下？可以选吗？</span><i aria-hidden="true"></i></button>
+            <div class="faq-a" id="faqA2" role="region" aria-labelledby="faqQ2"><p>我们目前主要提供线下小班课，在上海、北京、深圳、杭州、成都五个城市设有校区。每个班级 6 人，1 位导师 + 1 位助教。部分热门课程也提供直播班，家长可在报名时选择。</p></div>
+          </div>
+          <div class="faq-item reveal">
+            <button type="button" class="faq-q" aria-expanded="false" aria-controls="faqA3" id="faqQ3"><span>学完一阶段可以跳级吗？</span><i aria-hidden="true"></i></button>
+            <div class="faq-a" id="faqA3" role="region" aria-labelledby="faqQ3"><p>可以。每阶课程结束后，导师会对孩子进行综合评估，包括项目完成度、逻辑思维、代码规范等维度。表现优秀的孩子可以申请跳级或直接进入竞赛班，家长会收到详细的评估报告。</p></div>
+          </div>
+          <div class="faq-item reveal">
+            <button type="button" class="faq-q" aria-expanded="false" aria-controls="faqA4" id="faqQ4"><span>学费包含哪些内容？有没有隐藏费用？</span><i aria-hidden="true"></i></button>
+            <div class="faq-a" id="faqA4" role="region" aria-labelledby="faqQ4"><p>学费包含全部课时、教材资料、平台账号、作品展示与家长反馈日报。竞赛班另含报名费与集训营费用，会在报名时明确告知。我们承诺无任何隐藏收费。</p></div>
+          </div>
+          <div class="faq-item reveal">
+            <button type="button" class="faq-q" aria-expanded="false" aria-controls="faqA5" id="faqQ5"><span>孩子上课时家长可以旁听吗？</span><i aria-hidden="true"></i></button>
+            <div class="faq-a" id="faqA5" role="region" aria-labelledby="faqQ5"><p>前两节课家长可以在教室外的观察区旁听，了解教学节奏与孩子状态。之后建议家长在家等待，我们会在每节课后发送详细的课堂反馈，包括孩子的作品截图、学习亮点与改进建议。</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 页脚 -->
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <div class="footer-brand">
+        <a href="#top" class="brand light" aria-label="回到顶部">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 48 48" width="40" height="40"><rect x="2" y="2" width="44" height="44" rx="14" fill="#fffaf0"/><path d="M24 12c3.3 0 6 2.7 6 6v4l3 2.4c1.2.9 1.9 2.2 1.9 3.6v1.5c0 2.6-2.1 4.7-4.7 4.7h-12c-2.6 0-4.7-2.1-4.7-4.7v-1.5c0-1.4.7-2.7 1.9-3.6l3-2.4v-4c0-3.3 2.7-6 6-6Z" fill="#ff7a3d"/><circle cx="19" cy="19" r="2.1" fill="#4aa8e0"/><circle cx="29" cy="19" r="2.1" fill="#4aa8e0"/><path d="M20 25c1.3 1.2 6.7 1.2 8 0" stroke="#fffaf0" stroke-width="1.8" stroke-linecap="round" fill="none"/></svg>
+          </span>
+          <span class="brand-text"><strong>码小芽</strong><small>KIDS CODE ACADEMY</small></span>
+        </a>
+        <p>码小芽是专注 6–15 岁孩子的少儿编程教育品牌。我们相信，每个孩子都值得拥有创造未来的能力。</p>
+        <div class="footer-contact">
+          <span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg>400-820-1314</span>
+          <span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>周一至周五 09:00–21:00</span>
+          <span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16v12H4z"/><path d="m4 7 8 6 8-6"/></svg>hello@kidscode.example</span>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>课程</h4>
+        <a href="#courses">Scratch 图形化编程</a>
+        <a href="#courses">Python 文本编程</a>
+        <a href="#courses">算法竞赛班</a>
+        <a href="#booking">免费试听课</a>
+      </div>
+      <div class="footer-col">
+        <h4>学院</h4>
+        <a href="#teachers">师资团队</a>
+        <a href="#gallery">学员作品</a>
+        <a href="#classroom">教学环境</a>
+        <a href="#faq">常见问题</a>
+      </div>
+      <div class="footer-col">
+        <h4>校区</h4>
+        <p>上海 · 静安<br>北京 · 海淀<br>深圳 · 南山<br>杭州 · 西湖<br>成都 · 武侯</p>
+      </div>
+    </div>
+    <div class="wrap footer-bottom">
+      <span>© 2026 码小芽 KIDS CODE ACADEMY</span>
+      <span>本页为演示模板，提交预约不会产生真实订单。</span>
+    </div>
+  </footer>
+
+  <!-- 预约成功模态框 -->
+  <div class="modal" id="successModal" hidden>
+    <div class="modal-mask" data-close></div>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button type="button" class="modal-x" id="modalClose" data-close aria-label="关闭预约成功弹窗">×</button>
+      <div class="modal-check" aria-hidden="true">
+        <svg viewBox="0 0 64 64" width="64" height="64"><circle cx="32" cy="32" r="30" fill="#e6f4e6"/><circle cx="32" cy="32" r="22" fill="#43a047"/><path d="m21 32.5 7.5 7.5L43 25" fill="none" stroke="#fffaf0" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <p class="kicker center"><span></span>预约已提交<span></span></p>
+      <h3 id="modalTitle">试听课已为孩子留好位置</h3>
+      <p class="modal-desc">课程顾问会在 24 小时内通过电话与您确认试听安排，以下是本次预约摘要。</p>
+      <div class="modal-receipt">
+        <p class="receipt-no">预约编号 <strong id="receiptNo">MX-20261230-0000</strong></p>
+        <dl id="receiptList"></dl>
+        <div class="receipt-total"><span>试听费用</span><strong>免费</strong></div>
+        <p class="receipt-tip">请准时到达校区，孩子可提前 15 分钟入场适应环境。试听课结束后将获得课程顾问的一对一学习建议。</p>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-outline" id="copyReceipt">复制预约信息</button>
+        <button type="button" class="btn btn-primary" data-close>好的，知道了</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

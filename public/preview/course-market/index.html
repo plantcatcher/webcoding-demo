@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>知屿学苑 · 在线课程商城</title>
+  <meta name="description" content="知屿学苑在线课程商城：设计、编程、语言与职场四大类精品课，支持分类筛选、关键词搜索、销量/价格排序、课程详情、购物车满减与模拟结算。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;800&family=Noto+Serif+SC:wght@600;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <!-- 公告条 -->
+  <div class="announce">
+    <div class="wrap announce-inner">
+      <span class="announce-main">
+        <span><b>冬季课程季</b></span><i aria-hidden="true">◆</i>
+        <span>新客首单立减 ¥30</span><i aria-hidden="true">◆</i>
+        <span>7 天无理由退款</span>
+      </span>
+      <span class="announce-right">学习顾问 09:00–21:00</span>
+    </div>
+  </div>
+
+  <!-- 吸顶导航 -->
+  <header class="nav" id="nav">
+    <div class="wrap nav-inner">
+      <a href="#top" class="brand" aria-label="知屿学苑首页">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 48 48" width="42" height="42">
+            <rect x="3" y="3" width="42" height="42" rx="14" fill="#3d4a8f"/>
+            <path d="M14 31c7-4 13-4 20 0v7H14v-7Z" fill="#f7ecd4" opacity=".95"/>
+            <path d="M24 10v13" stroke="#f7ecd4" stroke-width="3" stroke-linecap="round"/>
+            <path d="M17 17c-4 1-6 4-6 8 3-1 5-1 6-3M31 17c4 1 6 4 6 8-3-1-5-1-6-3" stroke="#c98a2d" stroke-width="3" fill="none" stroke-linecap="round"/>
+            <circle cx="24" cy="9" r="3" fill="#c98a2d"/>
+          </svg>
+        </span>
+        <span class="brand-text"><strong>知屿学苑</strong><small>ZHIYU ACADEMY · 在线课程</small></span>
+      </a>
+      <nav class="nav-links" aria-label="主导航">
+        <a href="#courses">课程市场</a>
+        <a href="#mentors">名师讲堂</a>
+        <a href="#stats">学习数据</a>
+        <a href="#faq">常见问题</a>
+      </nav>
+      <div class="nav-tools">
+        <button type="button" class="cart-btn" id="cartBtn" aria-label="打开购物车">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2L5 8Z"/><path d="M8.5 8V6.5a3.5 3.5 0 0 1 7 0V8"/></svg>
+          <span class="cart-badge" id="cartBadge" hidden>0</span>
+        </button>
+        <a href="#courses" class="btn btn-primary btn-nav">开始学习</a>
+        <button class="hamburger" id="hamburger" aria-label="展开菜单" aria-expanded="false" aria-controls="mobileMenu"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+    <div class="mobile-menu" id="mobileMenu" hidden>
+      <nav class="mobile-links" aria-label="移动端导航">
+        <a href="#courses">课程市场</a>
+        <a href="#mentors">名师讲堂</a>
+        <a href="#stats">学习数据</a>
+        <a href="#faq">常见问题</a>
+        <a href="#courses" class="mobile-cta">开始学习 →</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero" id="top">
+      <div class="wrap hero-inner">
+        <div class="hero-copy">
+          <p class="kicker"><span></span>在线课程商城 · 设计 / 编程 / 语言 / 职场</p>
+          <h1>把碎片时间，<br>学成<span class="accent">可展示</span>的能力。</h1>
+          <p class="hero-desc">知屿学苑收录 12 门经过打磨的精品课程：每门课都有清晰章节、真实项目与讲师答疑。先看封面和大纲，再决定是否加入购物车——像逛一家安静的书店，而不是被算法推着走。</p>
+          <div class="hero-actions">
+            <a href="#courses" class="btn btn-primary btn-lg">浏览课程</a>
+            <a href="#mentors" class="btn btn-outline btn-lg">认识名师</a>
+          </div>
+          <ul class="hero-stats" aria-label="知屿学苑平台数据">
+            <li><strong>12</strong><small>门精品课程</small></li>
+            <li><strong>4.8</strong><small>学员平均评分</small></li>
+            <li><strong>36,000<span>+</span></strong><small>累计学习人次</small></li>
+          </ul>
+        </div>
+
+        <div class="hero-art" aria-hidden="true">
+          <div class="art-glow"></div>
+          <svg class="hero-scene" viewBox="0 0 560 520" role="img" aria-label="书桌上的笔记本电脑、课程卡片与学习场景插画">
+            <defs>
+              <linearGradient id="heroBg" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#eceefb"/><stop offset="1" stop-color="#f7ecd4"/>
+              </linearGradient>
+              <linearGradient id="heroDesk" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#e2cda6"/><stop offset="1" stop-color="#caa878"/>
+              </linearGradient>
+              <linearGradient id="heroScreen" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#3d4a8f"/><stop offset="1" stop-color="#2c3768"/>
+              </linearGradient>
+              <radialGradient id="heroSun" cx="50%" cy="50%" r="50%">
+                <stop offset="0" stop-color="#f9d58a"/><stop offset="1" stop-color="#f9d58a" stop-opacity="0"/>
+              </radialGradient>
+              <filter id="heroShadow" x="-30%" y="-30%" width="160%" height="160%">
+                <feDropShadow dx="0" dy="12" stdDeviation="12" flood-color="#3d4a8f" flood-opacity=".16"/>
+              </filter>
+            </defs>
+
+            <rect x="20" y="12" width="520" height="496" rx="34" fill="url(#heroBg)"/>
+            <circle cx="438" cy="112" r="104" fill="url(#heroSun)"/>
+            <circle cx="438" cy="112" r="58" fill="#f7d98f" opacity=".85"/>
+            <!-- 墙面书架 -->
+            <g>
+              <rect x="58" y="70" width="120" height="8" rx="4" fill="#b98a45"/>
+              <rect x="66" y="34" width="18" height="36" rx="4" fill="#3d4a8f"/>
+              <rect x="88" y="42" width="16" height="28" rx="4" fill="#c98a2d"/>
+              <rect x="110" y="30" width="20" height="40" rx="4" fill="#3e7c4f"/>
+              <rect x="134" y="46" width="14" height="24" rx="4" fill="#8a8278"/>
+              <rect x="154" y="38" width="18" height="32" rx="4" fill="#eceefb" stroke="#3d4a8f" stroke-width="2"/>
+            </g>
+            <!-- 挂钟 -->
+            <g>
+              <circle cx="232" cy="92" r="28" fill="#fffdf8" stroke="#3d4a8f" stroke-width="4"/>
+              <path d="M232 92V74M232 92l12 7" stroke="#23201c" stroke-width="4" stroke-linecap="round"/>
+              <circle cx="232" cy="92" r="4" fill="#c98a2d"/>
+            </g>
+
+            <!-- 桌面 -->
+            <ellipse cx="280" cy="452" rx="238" ry="52" fill="#b98a45" opacity=".28"/>
+            <path d="M48 392h464c0 52-52 82-112 82H160c-60 0-112-30-112-82Z" fill="url(#heroDesk)"/>
+            <path d="M70 392h420" stroke="#fff7e8" stroke-width="5" stroke-linecap="round" opacity=".65"/>
+
+            <!-- 笔记本电脑 -->
+            <g filter="url(#heroShadow)">
+              <rect x="136" y="196" width="288" height="188" rx="20" fill="#23201c"/>
+              <rect x="148" y="208" width="264" height="164" rx="13" fill="url(#heroScreen)"/>
+              <rect x="164" y="224" width="92" height="12" rx="6" fill="#f7ecd4" opacity=".85"/>
+              <rect x="164" y="248" width="150" height="9" rx="4.5" fill="#b9c2ec" opacity=".75"/>
+              <rect x="164" y="266" width="120" height="9" rx="4.5" fill="#b9c2ec" opacity=".55"/>
+              <rect x="164" y="292" width="196" height="58" rx="12" fill="#fffdf8" opacity=".12"/>
+              <path d="M188 322c22-18 40-18 58 0s38 18 56 0 34-14 48-4" fill="none" stroke="#f7ecd4" stroke-width="5" stroke-linecap="round"/>
+              <circle cx="356" cy="312" r="12" fill="#c98a2d"/>
+              <path d="M352 312h8M356 308v8" stroke="#fffdf8" stroke-width="3" stroke-linecap="round"/>
+              <path d="M146 384h268l18 18H128l18-18Z" fill="#3a342c"/>
+              <rect x="238" y="386" width="84" height="8" rx="4" fill="#8a8278"/>
+            </g>
+
+            <!-- 左侧课程卡片堆 -->
+            <g filter="url(#heroShadow)">
+              <rect x="48" y="286" width="120" height="86" rx="16" fill="#fffdf8"/>
+              <rect x="62" y="302" width="58" height="10" rx="5" fill="#3d4a8f"/>
+              <rect x="62" y="320" width="92" height="7" rx="3.5" fill="#d8d3c8"/>
+              <rect x="62" y="334" width="70" height="7" rx="3.5" fill="#d8d3c8"/>
+              <circle cx="142" cy="352" r="13" fill="#f7ecd4" stroke="#c98a2d" stroke-width="3"/>
+              <path d="M136 352l4 4 8-8" stroke="#c98a2d" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+              <rect x="66" y="270" width="104" height="72" rx="15" fill="#eceefb" stroke="#3d4a8f" stroke-width="2"/>
+              <rect x="78" y="284" width="52" height="9" rx="4.5" fill="#3d4a8f"/>
+              <rect x="78" y="300" width="78" height="6" rx="3" fill="#aeb7dd"/>
+              <rect x="78" y="312" width="60" height="6" rx="3" fill="#aeb7dd"/>
+              <circle cx="156" cy="326" r="10" fill="#c98a2d"/>
+            </g>
+
+            <!-- 右侧笔记本/咖啡 -->
+            <g filter="url(#heroShadow)">
+              <rect x="392" y="318" width="112" height="70" rx="14" fill="#fffdf8"/>
+              <rect x="406" y="332" width="70" height="8" rx="4" fill="#3e7c4f"/>
+              <rect x="406" y="348" width="84" height="6" rx="3" fill="#cfc8ba"/>
+              <rect x="406" y="360" width="64" height="6" rx="3" fill="#cfc8ba"/>
+              <path d="M486 330h12v22a8 8 0 0 1-8 8h-4a8 8 0 0 1-8-8v-22Z" fill="#3d4a8f"/>
+              <path d="M498 334c7 2 7 13 0 15" stroke="#3d4a8f" stroke-width="4" fill="none" stroke-linecap="round"/>
+              <path d="M414 372c6 4 10 4 16 0" stroke="#c98a2d" stroke-width="3" fill="none" stroke-linecap="round"/>
+            </g>
+
+            <!-- 植物与漂浮元素 -->
+            <g class="float-a">
+              <path d="M78 420c-16-30 8-54 34-60 6 22-6 42-34 60Z" fill="#3e7c4f"/>
+              <path d="M96 424c-8-24 10-42 30-44 0 18-10 34-30 44Z" fill="#5c9a6d"/>
+              <path d="M70 436h48l-8 34H78l-8-34Z" fill="#c98a2d"/>
+            </g>
+            <g class="float-b">
+              <circle cx="486" cy="238" r="26" fill="#eceefb" stroke="#3d4a8f" stroke-width="3"/>
+              <path d="M486 224v28M472 238h28" stroke="#3d4a8f" stroke-width="4" stroke-linecap="round"/>
+              <circle cx="486" cy="238" r="7" fill="#c98a2d"/>
+            </g>
+            <g class="float-a">
+              <rect x="238" y="128" width="78" height="46" rx="14" fill="#fffdf8" stroke="#d8d3c8" stroke-width="2"/>
+              <rect x="252" y="142" width="34" height="8" rx="4" fill="#c98a2d"/>
+              <rect x="252" y="156" width="50" height="6" rx="3" fill="#cfc8ba"/>
+              <path d="M304 154l10 10 18-20" stroke="#3e7c4f" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+            </g>
+          </svg>
+
+          <div class="float-card card-progress">
+            <span class="fc-tag">本周学习</span>
+            <strong>UI 设计系统实战营</strong>
+            <span class="fc-sub">已完成 68% · 还差 4 节</span>
+          </div>
+          <div class="float-card card-rating">
+            <span class="fc-stars">★★★★★</span>
+            <strong>4.8</strong>
+            <span class="fc-sub">12 门课程 · 36,000+ 人次</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 课程市场 -->
+    <section class="section courses" id="courses">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="kicker"><span></span>课程市场</p>
+            <h2 class="section-title" id="coursesTitle">挑一门课，<em>把下一步走实。</em></h2>
+          </div>
+          <p class="section-note">所有课程均可先看封面、简介与章节大纲；加入购物车后可在右上角随时调整数量，满 ¥199 还可减 ¥20。</p>
+        </div>
+
+        <div class="course-toolbar card">
+          <div class="course-tabs" id="courseTabs" role="tablist" aria-label="课程分类"></div>
+          <div class="toolbar-controls">
+            <label class="search-box">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+              <input type="search" id="courseSearch" placeholder="搜索课程、讲师或标签" aria-label="搜索课程">
+            </label>
+            <label class="sort-box">
+              <span>排序</span>
+              <select id="courseSort" aria-label="课程排序方式">
+                <option value="hot">最热销量</option>
+                <option value="new">最新上架</option>
+                <option value="price-asc">价格从低到高</option>
+                <option value="price-desc">价格从高到低</option>
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <p class="result-count" id="resultCount" aria-live="polite"></p>
+        <div class="course-grid" id="courseGrid"></div>
+        <div class="empty-state" id="emptyState" hidden>
+          <svg viewBox="0 0 80 80" width="72" height="72" aria-hidden="true"><circle cx="40" cy="40" r="34" fill="#eceefb"/><circle cx="40" cy="40" r="24" fill="none" stroke="#3d4a8f" stroke-width="3"/><path d="M28 40h24M40 28v24" stroke="#c98a2d" stroke-width="4" stroke-linecap="round"/></svg>
+          <h3>没有找到匹配的课程</h3>
+          <p>换个关键词，或清除筛选条件再看看。</p>
+          <button type="button" class="btn btn-outline" id="resetFilters">清除筛选</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 名师讲堂 -->
+    <section class="section mentors" id="mentors">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="kicker"><span></span>名师讲堂</p>
+            <h2 class="section-title">课程背后，<em>是能把事讲清楚的人。</em></h2>
+          </div>
+          <p class="section-note">每位讲师都需提交课程大纲、试讲样片与学员反馈，才会出现在商城首页。</p>
+        </div>
+        <div class="mentor-grid">
+          <article class="mentor-card reveal">
+            <span class="mentor-avatar" aria-hidden="true"><svg viewBox="0 0 80 80"><rect width="80" height="80" fill="#eceefb"/><circle cx="40" cy="34" r="16" fill="#f2d3b8"/><path d="M24 30c2-12 9-18 16-18s14 6 16 18c-5-5-10-7-16-7s-11 2-16 7Z" fill="#3a2f28"/><circle cx="34" cy="36" r="1.8" fill="#2b211a"/><circle cx="46" cy="36" r="1.8" fill="#2b211a"/><path d="M35 44c3 2 7 2 10 0" stroke="#a35c44" stroke-width="1.8" fill="none" stroke-linecap="round"/><path d="M16 80c2-15 10-23 24-23s22 8 24 23Z" fill="#3d4a8f"/><path d="M31 56h18l-3 24h-12Z" fill="#fffdf8"/></svg></span>
+            <div><h3>林一舟</h3><p>UI 设计系统 · Figma</p></div>
+            <span class="mentor-tag">3 门课</span>
+          </article>
+          <article class="mentor-card reveal">
+            <span class="mentor-avatar" aria-hidden="true"><svg viewBox="0 0 80 80"><rect width="80" height="80" fill="#f7ecd4"/><circle cx="40" cy="34" r="16" fill="#e8c39a"/><path d="M24 32c0-12 7-19 16-19s16 7 16 19c-4-5-8-7-16-7s-12 2-16 7Z" fill="#23201c"/><rect x="27" y="28" width="26" height="5" rx="2.5" fill="#eceefb"/><circle cx="34" cy="37" r="1.8" fill="#2b211a"/><circle cx="46" cy="37" r="1.8" fill="#2b211a"/><path d="M35 45c3 2 7 2 10 0" stroke="#a35c44" stroke-width="1.8" fill="none" stroke-linecap="round"/><path d="M16 80c2-15 10-23 24-23s22 8 24 23Z" fill="#3e7c4f"/><path d="M31 56h18l-3 24h-12Z" fill="#fffdf8"/></svg></span>
+            <div><h3>陈屿</h3><p>JavaScript / Node.js</p></div>
+            <span class="mentor-tag">4 门课</span>
+          </article>
+          <article class="mentor-card reveal">
+            <span class="mentor-avatar" aria-hidden="true"><svg viewBox="0 0 80 80"><rect width="80" height="80" fill="#e7efe9"/><circle cx="40" cy="34" r="16" fill="#f4d8bd"/><path d="M25 29c4-10 12-14 15-14s11 4 15 14c-5-4-10-5-15-5s-10 1-15 5Z" fill="#6b4a2f"/><circle cx="34" cy="37" r="1.8" fill="#2b211a"/><circle cx="46" cy="37" r="1.8" fill="#2b211a"/><path d="M35 45c3 2 7 2 10 0" stroke="#a35c44" stroke-width="1.8" fill="none" stroke-linecap="round"/><path d="M16 80c2-15 10-23 24-23s22 8 24 23Z" fill="#c98a2d"/><path d="M31 56h18l-3 24h-12Z" fill="#fffdf8"/></svg></span>
+            <div><h3>王芊</h3><p>商务英语 · 口语表达</p></div>
+            <span class="mentor-tag">3 门课</span>
+          </article>
+          <article class="mentor-card reveal">
+            <span class="mentor-avatar" aria-hidden="true"><svg viewBox="0 0 80 80"><rect width="80" height="80" fill="#f3e2dc"/><circle cx="40" cy="34" r="16" fill="#f0c9a8"/><path d="M25 30c3-11 9-16 15-16s12 5 15 16c-4-5-9-7-15-7s-11 2-15 7Z" fill="#4a3428"/><circle cx="34" cy="37" r="1.8" fill="#2b211a"/><circle cx="46" cy="37" r="1.8" fill="#2b211a"/><path d="M35 45c3 2 7 2 10 0" stroke="#a35c44" stroke-width="1.8" fill="none" stroke-linecap="round"/><path d="M16 80c2-15 10-23 24-23s22 8 24 23Z" fill="#23201c"/><path d="M31 56h18l-3 24h-12Z" fill="#fffdf8"/></svg></span>
+            <div><h3>韩叙</h3><p>产品方法 · 职场复盘</p></div>
+            <span class="mentor-tag">2 门课</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 平台数据 -->
+    <section class="stats-band" id="stats">
+      <div class="wrap stats-grid">
+        <div class="stat-card reveal"><strong>87%</strong><span>完课学员的项目作品集获得过内推或面试机会</span></div>
+        <div class="stat-card reveal"><strong>18min</strong><span>平均单节课时长，适合通勤与午休碎片学习</span></div>
+        <div class="stat-card reveal"><strong>4.8 / 5</strong><span>基于 12,400+ 条课程评价与售后工单统计</span></div>
+        <div class="stat-card reveal"><strong>¥199</strong><span>满 ¥199 减 ¥20，组合购买更划算</span></div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section faq" id="faq">
+      <div class="wrap faq-inner">
+        <div class="faq-intro">
+          <p class="kicker"><span></span>常见问题</p>
+          <h2 class="section-title">下单前，<em>你可能想问。</em></h2>
+          <p class="section-note">本页为演示模板，结算不会产生真实支付；如需了解课程授权与退款细则，可查看下方问答。</p>
+        </div>
+        <div class="faq-list" id="faqList">
+          <div class="faq-item">
+            <button type="button" class="faq-q" aria-expanded="false" aria-controls="faqA1" id="faqQ1"><span>课程购买后多久可以开始学习？</span><i aria-hidden="true"></i></button>
+            <div class="faq-a" id="faqA1" role="region" aria-labelledby="faqQ1"><p>模拟商城中，结算成功后课程会立即出现在“我的课程”入口；真实环境下通常在支付成功后 1 分钟内同步授权，最迟不超过 10 分钟。</p></div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-q" aria-expanded="false" aria-controls="faqA2" id="faqQ2"><span>一门课可以给多人观看吗？</span><i aria-hidden="true"></i></button>
+            <div class="faq-a" id="faqA2" role="region" aria-labelledby="faqQ2"><p>每笔订单默认授权 2 个学习账号，适合个人与小组复盘；企业采购可在结算备注中说明人数，客服会协助扩容。</p></div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-q" aria-expanded="false" aria-controls="faqA3" id="faqQ3"><span>满 ¥199 减 ¥20 如何生效？</span><i aria-hidden="true"></i></button>
+            <div class="faq-a" id="faqA3" role="region" aria-labelledby="faqQ3"><p>购物车商品小计达到 ¥199（未扣减优惠）时自动减 ¥20；若小计不足，页面会提示“再购 ¥X 可减 ¥20”。优惠只计算一次，不与其他满减叠加。</p></div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-q" aria-expanded="false" aria-controls="faqA4" id="faqQ4"><span>课程不适合我可以退款吗？</span><i aria-hidden="true"></i></button>
+            <div class="faq-a" id="faqA4" role="region" aria-labelledby="faqQ4"><p>开课前 7 天可无理由退款；开课后若已观看超过 30% 内容，按剩余课时比例退还。演示结算不会真实扣款，也不会生成退款记录。</p></div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-q" aria-expanded="false" aria-controls="faqA5" id="faqQ5"><span>能下载课程视频或源码吗？</span><i aria-hidden="true"></i></button>
+            <div class="faq-a" id="faqA5" role="region" aria-labelledby="faqQ5"><p>视频课程支持倍速、字幕与笔记，但不提供下载；编程课的练习模板与参考代码会在课后资料中开放，具体以课程详情页说明为准。</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 页脚 -->
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <div class="footer-brand">
+        <a href="#top" class="brand light" aria-label="回到顶部">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 48 48" width="40" height="40"><rect x="3" y="3" width="42" height="42" rx="14" fill="#f7ecd4"/><path d="M14 31c7-4 13-4 20 0v7H14v-7Z" fill="#3d4a8f"/><path d="M24 10v13" stroke="#3d4a8f" stroke-width="3" stroke-linecap="round"/><path d="M17 17c-4 1-6 4-6 8 3-1 5-1 6-3M31 17c4 1 6 4 6 8-3-1-5-1-6-3" stroke="#c98a2d" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="24" cy="9" r="3" fill="#c98a2d"/></svg>
+          </span>
+          <span class="brand-text"><strong>知屿学苑</strong><small>ZHIYU ACADEMY · 在线课程</small></span>
+        </a>
+        <p>我们相信好课程不该靠焦虑贩卖，而该像一座安静的学苑：先看清大纲，再决定是否入座。知屿学苑持续上新设计、编程、语言与职场方向的精品内容。</p>
+        <div class="footer-contact">
+          <span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg>400-620-0918</span>
+          <span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>客服 09:00–21:00</span>
+          <span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16v12H4z"/><path d="m4 7 8 6 8-6"/></svg>hello@zhiyu.example</span>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>逛商城</h4>
+        <a href="#courses">全部课程</a>
+        <a href="#courses" data-footer-cat="design">设计课程</a>
+        <a href="#courses" data-footer-cat="programming">编程课程</a>
+        <a href="#courses" data-footer-cat="language">语言课程</a>
+        <a href="#courses" data-footer-cat="career">职场课程</a>
+      </div>
+      <div class="footer-col">
+        <h4>了解我们</h4>
+        <a href="#mentors">名师讲堂</a>
+        <a href="#stats">学习数据</a>
+        <a href="#faq">常见问题</a>
+        <a href="#courses">讲师入驻</a>
+      </div>
+      <div class="footer-col">
+        <h4>服务承诺</h4>
+        <p>7 天无理由退款<br>2 个学习账号授权<br>课后资料持续更新<br>每月不定期直播答疑</p>
+      </div>
+    </div>
+    <div class="wrap footer-bottom">
+      <span>© 2026 知屿学苑 ZHIYU ACADEMY</span>
+      <span>本页为演示模板，模拟结算不会产生真实订单。</span>
+    </div>
+  </footer>
+
+  <!-- 课程详情弹窗 -->
+  <div class="modal course-modal" id="courseModal" hidden>
+    <div class="modal-mask" data-close-course></div>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="courseModalTitle">
+      <button type="button" class="modal-x" id="courseModalClose" data-close-course aria-label="关闭课程详情">×</button>
+      <div id="courseModalBody"></div>
+    </div>
+  </div>
+
+  <!-- 购物车抽屉 -->
+  <div class="drawer-mask" id="cartMask" hidden></div>
+  <aside class="cart-drawer" id="cartDrawer" role="dialog" aria-modal="true" aria-labelledby="cartTitle" aria-hidden="true">
+    <div class="drawer-head">
+      <div>
+        <p class="drawer-kicker">知屿学苑</p>
+        <h2 id="cartTitle">购物车</h2>
+      </div>
+      <button type="button" class="modal-x" id="cartClose" aria-label="关闭购物车">×</button>
+    </div>
+    <p class="drawer-count" id="drawerCount">0 门课程</p>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-foot">
+      <div class="cart-summary">
+        <div class="sum-line"><span>商品小计</span><strong id="cartSubtotal">¥0</strong></div>
+        <div class="sum-line discount" id="discountLine"><span id="discountLabel">满 ¥199 减 ¥20</span><strong id="cartDiscount">-¥0</strong></div>
+        <div class="sum-line total"><span>应付合计</span><strong id="cartTotal">¥0</strong></div>
+      </div>
+      <p class="cart-tip" id="cartTip">再购 ¥199 可减 ¥20</p>
+      <button type="button" class="btn btn-primary btn-block btn-lg" id="checkoutBtn">去结算</button>
+      <button type="button" class="btn btn-ghost btn-block" id="continueBtn">继续逛课</button>
+    </div>
+  </aside>
+
+  <!-- 模拟结算弹窗 -->
+  <div class="modal checkout-modal" id="checkoutModal" hidden>
+    <div class="modal-mask" data-close-checkout></div>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle">
+      <button type="button" class="modal-x" id="checkoutClose" data-close-checkout aria-label="关闭结算弹窗">×</button>
+      <div id="checkoutBody">
+        <p class="kicker"><span></span>模拟结算</p>
+        <h3 id="checkoutTitle">确认课程订单</h3>
+        <p class="modal-desc">这是一个演示商城：填写信息后会生成模拟订单号并清空购物车，不会产生真实扣款。</p>
+        <form id="checkoutForm" novalidate>
+          <div class="checkout-summary" id="checkoutSummary"></div>
+          <div class="checkout-grid">
+            <label class="text-field">
+              <span>姓名</span>
+              <input type="text" id="buyerName" name="name" placeholder="如：林小满" autocomplete="name" maxlength="20">
+              <em class="field-error" id="nameError" role="alert" hidden></em>
+            </label>
+            <label class="text-field">
+              <span>手机号</span>
+              <input type="tel" id="buyerPhone" name="phone" placeholder="用于接收课程开通通知" inputmode="numeric" autocomplete="tel" maxlength="11">
+              <em class="field-error" id="phoneError" role="alert" hidden></em>
+            </label>
+            <label class="text-field full">
+              <span>邮箱 <small>选填，用于发送电子收据</small></span>
+              <input type="email" id="buyerEmail" name="email" placeholder="name@example.com" autocomplete="email" maxlength="60">
+              <em class="field-error" id="emailError" role="alert" hidden></em>
+            </label>
+            <label class="text-field full">
+              <span>备注 <small>选填，如企业采购人数、开票需求</small></span>
+              <textarea id="orderNote" name="note" rows="3" placeholder="例：需要 3 个学习账号；公司抬头待提供。" maxlength="160"></textarea>
+            </label>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block btn-lg" id="placeOrderBtn">提交订单</button>
+          <p class="checkout-note">提交即表示你已阅读演示说明；本页不会保存支付信息，也不会产生真实订单。</p>
+        </form>
+        <div class="order-success" id="orderSuccess" hidden>
+          <div class="success-check" aria-hidden="true">
+            <svg viewBox="0 0 64 64" width="64" height="64"><circle cx="32" cy="32" r="30" fill="#e7efe7"/><circle cx="32" cy="32" r="22" fill="#3e7c4f"/><path d="m21 32.5 7.5 7.5L43 25" fill="none" stroke="#fffdf8" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <p class="kicker center"><span></span>订单已生成</p>
+          <h3 id="successTitle">学习权益已开通</h3>
+          <p class="modal-desc">模拟结算成功，购物车已清空。请保存订单号，演示环境不会发送真实通知。</p>
+          <div class="receipt-card">
+            <p class="receipt-no">订单编号 <strong id="orderNo">KM-00000000-0000</strong></p>
+            <dl id="orderSummary"></dl>
+            <div class="receipt-total"><span>实付金额</span><strong id="orderTotal">¥0</strong></div>
+          </div>
+          <div class="modal-actions">
+            <button type="button" class="btn btn-outline" id="copyOrderBtn">复制订单信息</button>
+            <button type="button" class="btn btn-primary" id="finishOrderBtn">继续逛课</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

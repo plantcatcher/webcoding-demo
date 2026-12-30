@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>学舟 · 学习仪表盘</title>
+  <meta name="description" content="学舟 LearnHub：桌面优先的在线学习学员仪表盘——今日课程时间轴、番茄钟、任务清单、周课程表、打卡热力图与学习统计，全部数据本地持久化。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;700;900&family=Noto+Sans+SC:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <div class="app">
+
+    <!-- ============ 侧边栏 ============ -->
+    <aside class="sidebar" id="sidebar">
+      <div class="side-top">
+        <a class="brand" href="#" id="brandHome" aria-label="学舟首页">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 48 48" width="42" height="42">
+              <rect x="2" y="2" width="44" height="44" rx="14" fill="#1f7a5c"/>
+              <path d="M14 30c0-8 4-14 10-17 6 3 10 9 10 17" fill="none" stroke="#e3f2ec" stroke-width="3" stroke-linecap="round"/>
+              <path d="M24 13v17" stroke="#e3f2ec" stroke-width="3" stroke-linecap="round"/>
+              <path d="M18 22c2-3 8-3 12 0" fill="none" stroke="#f2c14e" stroke-width="2.6" stroke-linecap="round"/>
+              <path d="M10 34h28" stroke="#e3f2ec" stroke-width="3" stroke-linecap="round"/>
+              <circle cx="24" cy="9" r="3" fill="#f2c14e"/>
+            </svg>
+          </span>
+          <span class="brand-text"><strong>学舟</strong><small>LEARNHUB · 学习中枢</small></span>
+        </a>
+        <button class="side-collapse" id="sideCollapse" aria-label="收起或展开侧边栏" aria-expanded="true" aria-controls="sidebar">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="collapse-arrow" d="M15 5l-7 7 7 7"/></svg>
+        </button>
+      </div>
+
+      <nav class="side-nav" id="sideNav" aria-label="主导航">
+        <p class="nav-group">学习</p>
+        <button class="nav-item active" data-view="today" aria-current="page">
+          <span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></span>
+          <span class="nav-label">今日<small>时间轴 · 番茄钟 · 任务</small></span>
+        </button>
+        <button class="nav-item" data-view="courses">
+          <span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5Z"/><path d="M4 20.5V5.5"/><path d="M9 7.5h7M9 11h5"/></svg></span>
+          <span class="nav-label">课程<small>周课表 · 我的课程</small></span>
+        </button>
+        <button class="nav-item" data-view="stats">
+          <span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg></span>
+          <span class="nav-label">统计<small>打卡 · 时长 · 证书</small></span>
+        </button>
+        <p class="nav-group">账户</p>
+        <button class="nav-item" data-view="profile">
+          <span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></span>
+          <span class="nav-label">我的<small>资料 · 偏好设置</small></span>
+        </button>
+      </nav>
+
+      <div class="side-foot">
+        <div class="side-streak" title="连续学习">
+          <span class="flame" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M12 2c1 4-4 5.5-4 10a4.5 4.5 0 0 0 9 .5C17.5 9 13 7.5 13 4c-2 1-3 3-2.6 5.5C8.6 8 7 10 7 12.5A5 5 0 0 0 12 18a5 5 0 0 0 5-5.5C17 8 14 6 12 2Z"/></svg></span>
+          <span class="side-streak-text"><b id="sideStreak">0</b><small>天连续打卡</small></span>
+        </div>
+        <button class="side-user" data-view="profile" aria-label="打开个人中心">
+          <span class="side-avatar" id="sideAvatar" aria-hidden="true"></span>
+          <span class="side-user-text"><strong id="sideUserName">—</strong><small id="sideUserLevel">—</small></span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- ============ 主区 ============ -->
+    <div class="main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <h1 class="view-title" id="viewTitle">今日</h1>
+          <p class="view-date" id="viewDate"></p>
+        </div>
+        <div class="topbar-right">
+          <span class="topbar-chip" id="topbarStreak" title="连续学习天数"></span>
+          <button class="topbar-avatar" data-view="profile" aria-label="个人中心"><span id="topAvatar" aria-hidden="true"></span></button>
+        </div>
+      </header>
+
+      <main class="views" id="views">
+
+        <!-- ===== 今日 ===== -->
+        <section class="view is-active" data-view-panel="today" aria-labelledby="viewTitle">
+          <div class="today-grid">
+            <div class="today-main">
+              <div class="greet-card card">
+                <div>
+                  <p class="greet-kicker" id="greetKicker">早上好</p>
+                  <h2 class="greet-name" id="greetName">林晓舟</h2>
+                  <p class="greet-sub" id="greetSub"></p>
+                </div>
+                <div class="greet-badge">
+                  <span class="greet-badge-num" id="greetDone">0/4</span>
+                  <span class="greet-badge-label">今日课时</span>
+                </div>
+              </div>
+
+              <div class="card panel">
+                <div class="panel-head">
+                  <h3>今日课程</h3>
+                  <span class="panel-tag" id="todayLessonCount"></span>
+                </div>
+                <ol class="timeline" id="timeline"></ol>
+              </div>
+
+              <div class="card panel">
+                <div class="panel-head">
+                  <h3>今日任务</h3>
+                  <span class="panel-tag" id="taskProgressText">0 / 0</span>
+                </div>
+                <div class="task-progress"><div class="task-progress-bar" id="taskProgressBar"></div></div>
+                <ul class="task-list" id="taskList"></ul>
+                <form class="task-add" id="taskAddForm">
+                  <input type="text" id="taskInput" placeholder="添加一条学习任务，回车确认" maxlength="60" aria-label="新任务内容">
+                  <button type="submit" class="btn btn-primary btn-sm">添加</button>
+                </form>
+              </div>
+            </div>
+
+            <div class="today-side">
+              <div class="card panel pomodoro">
+                <div class="panel-head">
+                  <h3>番茄钟</h3>
+                  <div class="pomo-modes" role="tablist" aria-label="番茄钟模式">
+                    <button class="pomo-mode active" data-mode="focus" role="tab" aria-selected="true">专注 25′</button>
+                    <button class="pomo-mode" data-mode="break" role="tab" aria-selected="false">休息 5′</button>
+                  </div>
+                </div>
+                <div class="pomo-ring-wrap">
+                  <svg class="pomo-ring" viewBox="0 0 140 140" width="168" height="168" aria-hidden="true">
+                    <circle class="pomo-track" cx="70" cy="70" r="58"/>
+                    <circle class="pomo-bar" id="pomoBar" cx="70" cy="70" r="58"/>
+                  </svg>
+                  <div class="pomo-center">
+                    <strong id="pomoTime">25:00</strong>
+                    <small id="pomoState">准备开始</small>
+                  </div>
+                </div>
+                <div class="pomo-actions">
+                  <button class="btn btn-primary btn-block" id="pomoToggle">开始专注</button>
+                  <button class="btn btn-ghost btn-block" id="pomoReset">重置</button>
+                </div>
+                <p class="pomo-meta">今日已完成 <b id="pomoSessions">0</b> 个番茄 · 累计专注 <b id="pomoMinutes">0</b> 分钟</p>
+              </div>
+
+              <div class="card panel mini-goal">
+                <div class="panel-head"><h3>本周目标</h3></div>
+                <div class="goal-ring-wrap">
+                  <svg viewBox="0 0 96 96" width="104" height="104" aria-hidden="true">
+                    <circle class="goal-track" cx="48" cy="48" r="40"/>
+                    <circle class="goal-bar" id="goalBar" cx="48" cy="48" r="40"/>
+                  </svg>
+                  <div class="goal-center"><strong id="goalPct">0%</strong><small>本周进度</small></div>
+                </div>
+                <p class="goal-text" id="goalText">完成 12 课时中的 0 课时</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===== 课程 ===== -->
+        <section class="view" data-view-panel="courses" aria-labelledby="viewTitle" hidden>
+          <div class="card panel">
+            <div class="panel-head">
+              <h3>本周课程表</h3>
+              <div class="week-nav">
+                <button class="week-arrow" id="weekPrev" aria-label="上一周">‹</button>
+                <span class="week-label" id="weekLabel"></span>
+                <button class="week-arrow" id="weekNext" aria-label="下一周">›</button>
+              </div>
+            </div>
+            <div class="week-scroll">
+              <div class="week-grid" id="weekGrid"></div>
+            </div>
+            <div class="lesson-detail" id="lessonDetail" hidden></div>
+          </div>
+
+          <div class="panel-head my-courses-head">
+            <h3>我的课程</h3>
+            <span class="panel-tag">共 6 门在学</span>
+          </div>
+          <div class="course-grid" id="courseGrid"></div>
+        </section>
+
+        <!-- ===== 统计 ===== -->
+        <section class="view" data-view-panel="stats" aria-labelledby="viewTitle" hidden>
+          <div class="stat-cards" id="statCards"></div>
+
+          <div class="card panel">
+            <div class="panel-head">
+              <h3>学习打卡热力图</h3>
+              <span class="panel-tag">近 15 周 · 每格一天</span>
+            </div>
+            <div class="heatmap-wrap">
+              <div class="heatmap" id="heatmap" role="img" aria-label="近 15 周每日学习打卡热力图"></div>
+              <div class="heatmap-legend"><span>少</span><i class="lv lv0"></i><i class="lv lv1"></i><i class="lv lv2"></i><i class="lv lv3"></i><i class="lv lv4"></i><span>多</span></div>
+            </div>
+            <p class="heatmap-note" id="heatmapNote"></p>
+          </div>
+
+          <div class="card panel">
+            <div class="panel-head">
+              <h3>本周学习时长</h3>
+              <span class="panel-tag">单位：分钟</span>
+            </div>
+            <div class="bar-chart" id="barChart">
+              <div class="bar-tip" id="barTip" hidden></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===== 我的 ===== -->
+        <section class="view" data-view-panel="profile" aria-labelledby="viewTitle" hidden>
+          <div class="profile-grid">
+            <div class="card panel profile-card">
+              <div class="profile-banner" aria-hidden="true"></div>
+              <div class="profile-body">
+                <span class="profile-avatar" id="profileAvatar" aria-hidden="true"></span>
+                <h3 class="profile-name" id="profileName">林晓舟</h3>
+                <p class="profile-level" id="profileLevel"></p>
+                <p class="profile-bio" id="profileBio"></p>
+                <dl class="profile-stats">
+                  <div><dt>学习天数</dt><dd id="pfDays">0</dd></div>
+                  <div><dt>完成课时</dt><dd id="pfLessons">0</dd></div>
+                  <div><dt>获得证书</dt><dd id="pfCerts">0</dd></div>
+                </dl>
+                <button class="btn btn-outline btn-block" id="editProfileBtn">编辑资料</button>
+              </div>
+            </div>
+
+            <div class="card panel">
+              <div class="panel-head"><h3>偏好设置</h3><span class="panel-tag">自动保存</span></div>
+              <div class="pref-list" id="prefList"></div>
+            </div>
+
+            <div class="card panel">
+              <div class="panel-head"><h3>本周打卡概览</h3></div>
+              <div class="mini-bars" id="miniBars" aria-hidden="true"></div>
+              <p class="pref-note">打卡数据由「统计」页热力图同步生成，此处仅做摘要展示。</p>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
