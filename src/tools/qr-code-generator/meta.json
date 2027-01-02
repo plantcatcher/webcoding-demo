@@ -1,0 +1,29 @@
+{
+  "status": "published",
+  "category": { "id": "image", "zh": "图片处理", "en": "Images" },
+  "zh": {
+    "name": "二维码生成器",
+    "title": "在线生成文本、网址、WiFi 和联系人二维码，下载 PNG 或 SVG",
+    "description": "输入文本、网址、WiFi 信息或联系人名片，实时预览二维码。可调整颜色、尺寸和纠错等级，添加本地 Logo，下载 PNG 或 SVG 文件。",
+    "keywords": ["二维码制作", "WiFi 分享", "vCard", "QR Code", "带 Logo 二维码"],
+    "steps": ["选择内容类型并填写信息。网址请带上 https:// 或 http://，WiFi 名称和密码需与路由器设置一致。", "选择深色前景和浅色背景，设置边长和纠错等级。添加 Logo 后会自动切换到 H 级。", "用手机扫描预览，核对内容。屏幕分享可下载 PNG，放大印刷可下载 SVG。请保留四周空白。"],
+    "faq": [
+      { "question": "二维码会过期吗？", "answer": "生成的是静态二维码，内容直接存入码中。网址失效或 WiFi 密码改变后，需要用新信息重新生成。" },
+      { "question": "WiFi 密码安全吗？", "answer": "工具在浏览器内编码，不上传输入或 Logo。二维码本身包含可读取的密码，请只分享给可信的人，并在共用设备上清空内容。" },
+      { "question": "加 Logo 后无法识别怎么办？", "answer": "Logo 会遮住部分图案。请尝试移除 Logo、缩短文字、提高颜色对比度或增大印刷尺寸。SVG 中的 Logo 是嵌入的 PNG。" }
+    ]
+  },
+  "en": {
+    "name": "QR Code Generator",
+    "title": "Create QR codes for text, URLs, WiFi and vCards with PNG and SVG downloads",
+    "description": "Turn text, a link, WiFi credentials or a contact card into a QR code with a live preview. Adjust colors, size and error correction, add a local logo and download PNG or SVG.",
+    "keywords": ["QR maker", "WiFi sharing", "vCard", "QR code with logo"],
+    "steps": ["Choose a content type. Include https:// or http:// for a URL, or enter the exact network name and password for WiFi.", "Pick a dark foreground, a light background, a size and an error correction level. Adding a logo selects level H automatically.", "Scan the preview with a phone and check the result. Download PNG for screens or SVG for print. Keep the blank border intact."],
+    "faq": [
+      { "question": "Does the code expire?", "answer": "The code stores the content directly and has no expiry date. Generate a new code if the destination URL or network password changes." },
+      { "question": "Who can see my WiFi password?", "answer": "The generator processes your input and logo in your browser without uploading them. Anyone with a copy of the code can read the password. Share it only with people you trust and clear the fields on shared devices." },
+      { "question": "What if the code with a logo will not scan?", "answer": "A logo covers part of the pattern. Try removing it, shortening your text, increasing contrast or printing the code larger. The SVG embeds the logo as a PNG image." }
+    ]
+  },
+  "related": ["image-resizer", "image-converter", "image-compressor"]
+}

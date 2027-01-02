@@ -1,0 +1,28 @@
+{
+  "status": "published",
+  "category": {"id":"text", "zh":"文本处理", "en":"Text"},
+  "zh": {
+    "name": "在线文本去重",
+    "title": "在线文本逐行去重，保留原顺序并复制结果",
+    "description": "清理重复的关键词、标签或列表项。按行比较，保留首次出现的顺序，可忽略大小写、空行或去除首尾空格。",
+    "keywords": ["删除重复行", "名单去重", "去空行"],
+    "steps": ["把列表粘贴到左侧或上方的输入框，每行一项。", "选择比较规则，点击「开始去重」。", "检查保留的内容，点击「复制结果」。"],
+    "faq": [
+      {"question":"大小写不同时保留哪一行？", "answer":"默认区分大小写。勾选忽略大小写后，Apple 和 apple 仅保留先出现的写法。"},
+      {"question":"会改变空格吗？", "answer":"仅在勾选去除首尾空格时清理两端的空白，行内空格不变。取消忽略空行后，相同的空行仅保留第一次。"}
+    ]
+  },
+  "en": {
+    "name": "Remove duplicate lines",
+    "title": "Remove duplicate lines online without changing the order",
+    "description": "Clean up keyword lists, tags and repeated entries. Keep the first occurrence of each line, with optional case matching, whitespace trimming and blank line removal.",
+    "keywords": ["deduplicate", "unique lines", "remove empty lines"],
+    "steps": ["Paste one entry per line in the original list.", "Select comparison options and click Remove duplicates.", "Review the remaining lines and copy the result."],
+    "faq": [
+      {"question":"Which spelling is kept?", "answer":"Matching is case-sensitive by default. With Ignore case enabled, Apple and apple match and the first spelling wins."},
+      {"question":"Are spaces preserved?", "answer":"Only the trim option removes leading and trailing whitespace. Internal spaces stay intact. If you keep blank lines, identical blanks appear once."}
+    ]
+  },
+  "templates": ["focus-timer", "ink-blog"],
+  "related": ["word-counter"]
+}

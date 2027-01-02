@@ -1,4 +1,7 @@
 {
+  "title_en": "Student Study Dashboard",
+  "description_en": "Organize a weekly class schedule, focus with a Pomodoro timer and review a 15-week activity heatmap.",
+  "tags_en": ["Education", "Dashboard", "Timer"],
   "title": "学舟 · 在线学习学员仪表盘",
   "slug": "learn-hub",
   "description": "浅色学术风的桌面优先学习中枢：可折叠侧栏四视图（今日时间轴+番茄钟+任务清单、本周课程表+课程卡、15周打卡热力图+SVG柱状图、个人资料+偏好开关），localStorage 全量持久化，纯手绘 SVG 图表。",

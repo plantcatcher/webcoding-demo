@@ -1,0 +1,73 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ToolCard from '../components/ToolCard.astro';
+import TemplateCard from '../components/TemplateCard.astro';
+import { tools } from '../data/tools';
+import { getTemplatesByKind } from '../data/templates';
+import { getLocaleFromUrl, getCopy, urlFor } from '../i18n';
+
+const locale = getLocaleFromUrl(Astro.url);
+const en = locale === 'en';
+const copy = getCopy(locale);
+const categories = new Map(tools.map(t => [t.category.id, t.category[locale]]));
+const empty = !tools.length;
+const templates = empty ? getTemplatesByKind('web').filter(t => t.category === 'component') : [];
+const title = en ? 'Free online tools' : '免费在线工具';
+const description = empty
+  ? (en ? 'Explore free web component templates for calculators, generators and other interactive pages. Preview and download their source code.' : '搜索计算器、生成器等交互式网页组件模板，在线预览并免费下载源码。')
+  : (en ? 'Find a free browser tool by task or category. Each tool includes step-by-step instructions and answers to common questions.' : '按用途或分类查找免费工具，在浏览器里直接使用。每个工具都附有操作步骤和常见问题解答。');
+const search = empty ? (en ? 'Search component templates' : '搜索组件模板') : (en ? 'Search tools by name or task' : '搜索工具名称或用途');
+---
+<BaseLayout title={title} description={description}>
+  <section class="mx-auto max-w-6xl px-4 py-10 sm:px-6">
+    <nav class="mb-5 flex gap-3 text-sm text-ink-soft" aria-label={copy.categoryPage.breadcrumb}>
+      <a class="hover:text-brand" href={urlFor('/', locale)}>{copy.nav.home}</a> / {copy.nav.tools}
+    </nav>
+    <h1 class="text-3xl font-bold tracking-tight sm:text-4xl">{title}</h1>
+    {empty && <h2 class="mt-8 text-xl font-bold">{en ? 'Web component templates' : '网页组件模板'}</h2>}
+    <p class="mt-3 max-w-3xl leading-7 text-ink-soft">
+      {empty && (en ? 'No standalone tools are published yet. ' : '目前暂无独立工具。')}{description}
+    </p>
+    <div id="tool-filters" hidden class="mt-6 flex max-w-3xl flex-col gap-3 sm:flex-row">
+      <input type="search" aria-label={search} placeholder={search} class="min-w-0 flex-1 rounded-lg border border-slate-300 bg-white px-4 py-3 focus:outline-brand" />
+      {!empty && <select aria-label={en ? 'Category' : '工具分类'} class="rounded-lg border border-slate-300 bg-white px-4 py-3 focus:outline-brand">
+        <option value="">{en ? 'All categories' : '全部分类'}</option>
+        {[...categories].map(([id, label]) => <option value={id}>{label}</option>)}
+      </select>}
+    </div>
+    <div id="tool-results" class="mt-7 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      {tools.map(tool => <ToolCard tool={tool} />)}
+      {templates.map(template => <TemplateCard template={template} />)}
+    </div>
+    <p id="tool-empty" role="status" hidden class="text-ink-soft">
+      {en ? 'No matches.' : '没有匹配的结果。'}
+      <button class="cursor-pointer text-brand underline">{en ? 'Clear filters' : '清除筛选'}</button>
+    </p>
+  </section>
+</BaseLayout>
+<script>
+  const filters = document.querySelector<HTMLElement>('#tool-filters')!;
+  const input = filters.querySelector('input')!;
+  const select = filters.querySelector('select');
+  const cards = document.querySelectorAll<HTMLElement>('#tool-results > article');
+  const message = document.querySelector<HTMLElement>('#tool-empty')!;
+  function filter() {
+    const term = input.value.trim().toLowerCase();
+    let count = 0;
+    cards.forEach(card => {
+      card.hidden = !!(select?.value && select.value !== card.dataset.category) || !card.dataset.search?.includes(term);
+      if (!card.hidden) count++;
+    });
+    message.hidden = count > 0;
+  }
+  filters.hidden = false;
+  input.addEventListener('input', filter);
+  select?.addEventListener('change', filter);
+  message.querySelector('button')!.addEventListener('click', () => {
+    input.value = '';
+    if (select) select.value = '';
+    filter();
+    input.focus();
+  });
+  filter();
+</script>

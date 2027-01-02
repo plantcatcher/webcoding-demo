@@ -1,4 +1,7 @@
 {
+  "title_en": "Real Estate Investment Dashboard",
+  "description_en": "Compare housing price trends across cities with interactive SVG charts and adjustable time ranges.",
+  "tags_en": ["Real Estate", "Dashboard", "Finance"],
   "title": "谷衡 · 城市房产投资情报台",
   "slug": "metroval-invest",
   "description": "深色金融终端风房产投资分析 Dashboard：多城房价走势 SVG 折线（十字线联动读数 + 图例开关 + 时间范围切换重绘动画）、可排序城市对比表、投资回报测算器（环形资金结构 + 现金流可视化）、片区热度条形生长动画与 KPI 滚动数字。适合房产研究、投资分析、数据情报类仪表盘场景。",

@@ -1,0 +1,9 @@
+---
+import ToolDetailView from '../../../views/ToolDetailView.astro';
+import { tools } from '../../../data/tools';
+
+export function getStaticPaths() {
+  return tools.map(tool => ({ params: { slug: tool.slug }, props: { tool } }));
+}
+---
+<ToolDetailView tool={Astro.props.tool} />

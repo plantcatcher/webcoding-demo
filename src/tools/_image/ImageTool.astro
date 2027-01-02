@@ -1,0 +1,80 @@
+---
+interface Props { locale: 'zh' | 'en'; action: 'convert' | 'resize' }
+const resize = Astro.props.action === 'resize';
+const en = Astro.props.locale === 'en';
+const result = resize ? (en ? 'Resized' : '调整后') : (en ? 'Converted' : '转换后');
+---
+<div id="img-tool" data-action={Astro.props.action} lang={en ? 'en' : 'zh'} class="space-y-4 text-sm">
+  <input id="img-file" type="file" hidden accept="image/jpeg,image/png,image/webp" aria-label={en ? 'Choose image' : '选择图片'} />
+  <div class="grid sm:auto-cols-fr sm:grid-flow-col gap-3">
+    <button id="img-drop" type="button" class="min-w-0 rounded-lg border-2 border-dashed border-indigo-300 bg-brand-soft text-brand hover:border-brand">
+      <span id="img-empty" class="flex min-h-48 flex-col items-center justify-center gap-2 p-4">
+        <svg width="48" height="40" viewBox="0 0 48 40" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="7" width="34" height="29" rx="4"/><circle cx="13" cy="16" r="3"/><path d="m4 31 9-8 5 4 8-10 10 13M41 2v10m-5-5h10"/>
+        </svg>
+        <strong class="text-base">{en ? 'Choose an image or drop it here' : '选择图片或拖放到这里'}</strong>
+        <span class="text-ink-soft">JPEG / PNG / WebP</span>
+      </span>
+      <img id="img-original" hidden alt={en ? 'Original' : '原图'} />
+      <span id="img-replace" hidden class="block py-2 font-semibold">{en ? 'Replace image' : '更换图片'}</span>
+    </button>
+    <figure id="img-result" hidden class="min-w-0 overflow-hidden rounded-lg border-2 border-slate-200">
+      <img id="img-preview" alt={result} />
+      <figcaption class="py-2 text-center font-semibold">{result}</figcaption>
+    </figure>
+  </div>
+  <div class="flex flex-wrap items-center justify-between gap-x-4 text-ink-soft">
+    <span>{en ? 'Local only. One input up to 20 MiB. Input and output up to 16 MP and 8,192 px per side. Still output only.' : '仅在本地处理。原文件限 20 MiB。原图和输出均限 1600 万像素，每边最多 8192 像素。仅输出静态图片。'}</span>
+    <button type="button" hidden id="img-clear" class="min-h-11 text-brand underline">{en ? 'Clear image' : '清除图片'}</button>
+  </div>
+  <p id="img-info" hidden class="font-medium tabular-nums"></p>
+  {resize && (
+    <div class="grid grid-cols-2 items-end gap-x-3 sm:grid-cols-[1fr_1fr_auto]">
+      <label class="grid min-w-0 gap-1 font-medium">{en ? 'Width (px)' : '宽度 (px)'}
+        <input id="img-width" type="number" inputmode="numeric" min="1" max="8192" required disabled class="h-11 w-full rounded-lg border border-slate-300 px-3 text-base" />
+      </label>
+      <label class="grid min-w-0 gap-1 font-medium">{en ? 'Height (px)' : '高度 (px)'}
+        <input id="img-height" type="number" inputmode="numeric" min="1" max="8192" required disabled class="h-11 w-full rounded-lg border border-slate-300 px-3 text-base" />
+      </label>
+      <label class="col-span-2 flex min-h-11 items-center gap-2 sm:col-span-1">
+        <input id="img-lock" type="checkbox" checked disabled class="size-5 accent-brand" />
+        {en ? 'Lock aspect ratio' : '锁定原图比例'}
+      </label>
+    </div>
+  )}
+  <div class="grid items-end gap-4 sm:grid-cols-[1fr_auto]">
+    <label class="grid gap-1 font-medium">{en ? 'Output format' : '输出格式'}
+      <select id="img-format" class="h-11 rounded-lg border border-slate-300 bg-white px-3 text-base" aria-describedby="img-note">
+        <option value="image/png">PNG</option><option value="image/jpeg">JPEG</option><option value="image/webp">WebP</option>
+      </select>
+    </label>
+    <button type="button" id="img-run" disabled class="min-h-11 rounded-lg bg-brand px-6 font-semibold text-white hover:brightness-95">
+      {resize ? (en ? 'Resize image' : '调整尺寸') : (en ? 'Convert image' : '转换格式')}
+    </button>
+  </div>
+  <p id="img-note" class="text-ink-soft">{en ? 'JPEG fills transparent areas with white. Choose PNG or WebP to keep transparency.' : 'JPEG 会以白色填充透明区域。需要保留透明背景时请选择 PNG 或 WebP。'}</p>
+  <div aria-live="polite" class="flex flex-wrap items-center justify-between gap-3">
+    <p id="img-status" role="status" class="font-semibold tabular-nums"></p>
+    <a id="img-download" hidden class="rounded-lg bg-brand px-6 py-3 text-center font-semibold text-white hover:brightness-95 max-sm:w-full">{en ? 'Download image' : '下载图片'}</a>
+  </div>
+  <p id="img-error" role="alert" class="font-medium text-red-700"></p>
+</div>
+
+<style>
+  #img-tool [hidden] { display: none; }
+  #img-tool img {
+    width: 100%; height: clamp(9rem, 32vw, 20rem); object-fit: contain;
+    background: repeating-conic-gradient(#f1f5f9 0 25%, white 0 50%) 0 0 / 16px 16px;
+  }
+  #img-tool button:enabled, #img-tool select, #img-tool input[type=checkbox] { cursor: pointer; }
+  #img-tool :disabled { opacity: .55; cursor: default; }
+  #img-tool :focus-visible { outline: 3px solid var(--color-brand); outline-offset: 3px; }
+  #img-drop.drag { border-color: var(--color-brand); border-style: solid; }
+  #img-error:empty { margin: 0; }
+</style>
+
+<script>
+  import { setupImageTool } from './image';
+  const root = document.querySelector<HTMLElement>('#img-tool');
+  if (root) setupImageTool(root);
+</script>

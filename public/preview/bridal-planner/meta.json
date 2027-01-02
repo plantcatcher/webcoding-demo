@@ -1,4 +1,7 @@
 {
+  "title_en": "Wedding Checklist and Budget Planner",
+  "description_en": "Plan a wedding with a countdown, budget breakdown, guest list and RSVP tracker.",
+  "tags_en": ["Wedding", "Budget", "Checklist"],
   "title": "礼成 · 备婚清单一站式工具",
   "slug": "bridal-planner",
   "description": "玫瑰亚麻调的中式备婚一站式工具页：婚期倒计时 SVG 进度环（可改婚期并持久化）+ 飘落花瓣纯 CSS 动效，倒计时 12 个月到婚礼当天六阶段备婚清单（勾选划线动画、可增删改、每阶段进度环 + 总进度条），八科目婚礼预算分配器（预算 vs 已花双输入、SVG 环形占比图、超支红色斜纹警报、未分配余额提示），宾客名单工具（男方/女方/共同三方标签、RSVP 三态速切、10 人一桌自动算桌数、状态筛选），一键复制备婚小结、示例婚礼一键载入、备婚避坑 FAQ 手风琴。全部 localStorage 持久化。适合婚庆工作室、婚礼博主、情侣工具类站点。",

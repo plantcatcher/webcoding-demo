@@ -2,7 +2,7 @@
   "title": "Atlas Trivia · Interactive World-Map Geography Quiz",
   "title_en": "Atlas Trivia · Interactive World-Map Geography Quiz",
   "slug": "atlas-trivia",
-  "description": "A geography quiz game played on a real interactive world map (Leaflet + free OpenStreetMap-based Esri tiles — no API key). Players click their guesses for countries, capitals, landmarks and natural features; scoring is distance-based with a 15-second round timer, streak bonuses, animated reveal lines and a confetti results screen. Three difficulty modes, 30+ verified questions, personal best in localStorage. Requires an internet connection for map tiles; ships with a graceful offline fallback.",
+  "description": "在互动世界地图上挑战地理知识，点击地图猜国家和首都的位置。模板使用 Leaflet 加载地图，适合制作课堂问答和地理练习。",
   "description_en": "A geography quiz game played on a real interactive world map (Leaflet + free OpenStreetMap-based Esri tiles — no API key). Players click their guesses for countries, capitals, landmarks and natural features; scoring is distance-based with a 15-second round timer, streak bonuses, animated reveal lines and a confetti results screen. Three difficulty modes, 30+ verified questions, personal best in localStorage. Requires an internet connection for map tiles; ships with a graceful offline fallback.",
   "category": "component",
   "tags": [

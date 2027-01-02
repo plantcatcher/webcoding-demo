@@ -1,0 +1,61 @@
+{
+  "status": "published",
+  "category": {
+    "id": "developer",
+    "zh": "开发者工具",
+    "en": "Developer"
+  },
+  "zh": {
+    "name": "时间戳转换器",
+    "title": "Unix 时间戳与日期在线互转，支持秒和毫秒",
+    "description": "在 Unix 时间戳与日期时间之间双向转换，支持秒、毫秒、UTC 和本地时区。可获取当前时间并复制结果。",
+    "keywords": [
+      "Unix 时间戳",
+      "毫秒时间戳",
+      "UTC 时间"
+    ],
+    "steps": [
+      "选择转换方向、时间戳单位和日期时区。",
+      "输入时间戳或日期，例如 2024-02-29 12:30:00.123。只输入日期默认为午夜。",
+      "点击转换并复制结果，或点击当前时间直接获取一组对应值。"
+    ],
+    "faq": [
+      {
+        "question": "支持哪些输入范围？",
+        "answer": "年份为 0000 至 9999。秒数最多三位小数，毫秒数须为整数。负值表示 1970 年 1 月 1 日 UTC 零点之前的时间。"
+      },
+      {
+        "question": "本地时间遇到夏令时怎么办？",
+        "answer": "本地时区取自浏览器。跳过的时间会被拒绝，重复出现的时间按较早的一次转换。如需区分两次，请用 UTC。"
+      }
+    ]
+  },
+  "en": {
+    "name": "Timestamp Converter",
+    "title": "Convert Unix timestamps to dates and back in seconds or milliseconds",
+    "description": "Convert between Unix timestamps and UTC or local dates in your browser. Choose seconds or milliseconds, get the current time and copy the result.",
+    "keywords": [
+      "Unix time",
+      "epoch converter",
+      "UTC"
+    ],
+    "steps": [
+      "Choose a direction, timestamp unit and time zone.",
+      "Enter a timestamp or a date such as 2024-02-29 12:30:00.123. A date alone means midnight.",
+      "Select Convert and copy the result, or use Current time to fill both fields."
+    ],
+    "faq": [
+      {
+        "question": "Which values are supported?",
+        "answer": "Use years 0000 through 9999, seconds with up to three decimal places or whole milliseconds. Negative timestamps represent times before midnight UTC on January 1, 1970."
+      },
+      {
+        "question": "How does daylight saving time affect local dates?",
+        "answer": "Local time uses your browser’s time zone. Skipped times are rejected. A repeated time resolves to its earlier occurrence. Use UTC to distinguish the two instants."
+      }
+    ]
+  },
+  "related": [
+    "json-formatter"
+  ]
+}

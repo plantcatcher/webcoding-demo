@@ -1,7 +1,7 @@
 {
   "title": "Quake Monitor — Global Seismic Operations",
   "slug": "quake-monitor",
-  "description": "A live global earthquake monitoring dashboard wired to the real USGS GeoJSON feed: dark control-room styling, a Leaflet epicenter map with magnitude-scaled pulse markers, count-up KPIs, magnitude-distribution SVG histogram with cross-highlighting, triage filters (magnitude slider, time-window chips, region search) and a sortable event feed that flies the map to any quake. Falls back to an embedded snapshot dataset when offline. Requires internet for live data.",
+  "description": "深色全球地震监测看板，读取 USGS 地震数据，在 Leaflet 地图上用大小不同的脉冲标记显示震级，适合学习地理数据可视化。",
   "category": "dashboard",
   "tags": [
     "dashboard",

@@ -1,4 +1,7 @@
 {
+  "title_en": "Long-Term Apartment Rentals",
+  "description_en": "Showcase apartments with an interactive CSS building illustration and a multi-step rental inquiry form.",
+  "tags_en": ["Real Estate", "Rentals", "Landing Page"],
   "title": "橙舍 · 青年长租公寓品牌官网",
   "slug": "renthub-apartments",
   "description": "明亮暖橙系的青年长租公寓品牌单页：首屏纯 CSS 公寓楼插画（16 扇随机亮灯的窗户、可点击敲窗彩蛋、漂浮标签、骑过的单车），四种房型各配一幅纯 SVG 房间剖面小场景（hover 亮灯、拉窗帘、咖啡冒热气、猫咪探头），四步找房向导（城市/通勤/预算滑块/合租整租，生成推荐卡），公区设施图标墙、社区活动横向滚动 + 租客评价无缝 marquee、可点击的入住流程步骤条、合租/整租联动的预约看房表单、FAQ 手风琴。适合长租公寓、租房平台、青年社区品牌官网。",

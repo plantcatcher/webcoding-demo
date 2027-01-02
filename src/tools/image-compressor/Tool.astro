@@ -1,0 +1,228 @@
+---
+interface Props { locale: 'zh' | 'en' }
+const en = Astro.props.locale === 'en';
+---
+<div id="ic" lang={en ? 'en' : 'zh'} class="space-y-4 text-sm">
+  <input id="ic-file" type="file" hidden accept="image/jpeg,image/png,image/webp" aria-label={en ? 'Choose image' : '选择图片'} />
+  <div class="grid auto-cols-fr grid-flow-col gap-3">
+    <button id="ic-drop" type="button" class="min-w-0 rounded-lg border-2 border-dashed border-indigo-300 bg-brand-soft text-brand hover:border-brand">
+      <span id="ic-empty" class="flex min-h-48 flex-col items-center justify-center gap-2 p-4">
+        <svg width="48" height="40" viewBox="0 0 48 40" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="7" width="34" height="29" rx="4"/><circle cx="13" cy="16" r="3"/><path d="m4 31 9-8 5 4 8-10 10 13M41 2v10m-5-5h10"/>
+        </svg>
+        <strong class="text-base">{en ? 'Choose an image or drop it here' : '选择图片或拖放到这里'}</strong>
+        <span class="text-ink-soft">JPEG / PNG / WebP</span>
+      </span>
+      <img id="ic-original" hidden alt={en ? 'Original' : '原图'} />
+      <span id="ic-replace" hidden class="block py-2 font-semibold">{en ? 'Replace image' : '更换图片'}</span>
+    </button>
+    <figure id="ic-result" hidden class="min-w-0 overflow-hidden rounded-lg border-2 border-slate-200">
+      <img id="ic-preview" alt={en ? 'Compressed preview' : '压缩预览'} />
+      <figcaption class="py-2 text-center font-semibold">{en ? 'Compressed' : '压缩后'}</figcaption>
+    </figure>
+  </div>
+  <div class="flex flex-wrap items-center justify-between gap-x-4 text-ink-soft">
+    <span>{en ? 'Local only. One image up to 20 MiB, 16 MP and 8,192 px per side. Still output only.' : '仅在本地处理。单张限 20 MiB、1600 万像素，每边最多 8192 像素。仅输出静态图片。'}</span>
+    <button type="button" hidden id="ic-clear" class="min-h-11 text-brand underline">{en ? 'Clear image' : '清除图片'}</button>
+  </div>
+  <p id="ic-info" hidden class="font-medium tabular-nums"></p>
+  <div class="grid items-end gap-4 sm:grid-cols-[8rem_1fr_auto]">
+    <label class="grid gap-1 font-medium">{en ? 'Output format' : '输出格式'}
+      <select id="ic-format" class="h-11 rounded-lg border border-slate-300 bg-white px-3 text-base" aria-describedby="ic-note">
+        <option value="image/jpeg">JPEG</option><option value="image/webp">WebP</option>
+      </select>
+    </label>
+    <div class="grid gap-1">
+      <label for="ic-quality" class="flex justify-between font-medium">{en ? 'Quality' : '画质'}<output id="ic-value" class="tabular-nums text-brand">80%</output></label>
+      <input id="ic-quality" type="range" min="1" max="100" value="80" class="h-11 w-full accent-brand" />
+    </div>
+    <button type="button" id="ic-compress" disabled class="min-h-11 rounded-lg bg-brand px-6 font-semibold text-white hover:brightness-95">{en ? 'Compress image' : '压缩图片'}</button>
+  </div>
+  <p id="ic-note" class="text-ink-soft">{en ? 'JPEG fills transparent areas with white. Choose WebP to keep transparency.' : 'JPEG 会以白色填充透明区域。需要保留透明背景时请选择 WebP。'}</p>
+  <div aria-live="polite" class="flex flex-wrap items-center justify-between gap-3">
+    <p id="ic-status" role="status" class="font-semibold tabular-nums"></p>
+    <a id="ic-download" hidden class="rounded-lg bg-brand px-6 py-3 text-center font-semibold text-white hover:brightness-95 max-sm:w-full">{en ? 'Download image' : '下载图片'}</a>
+  </div>
+  <p id="ic-error" role="alert" class="font-medium text-red-700"></p>
+</div>
+
+<style>
+  #ic [hidden] { display: none; }
+  #ic img {
+    width: 100%; height: clamp(9rem, 32vw, 20rem); object-fit: contain;
+    background: repeating-conic-gradient(#f1f5f9 0 25%, white 0 50%) 0 0 / 16px 16px;
+  }
+  #ic button:enabled, #ic select, #ic input { cursor: pointer; }
+  #ic :disabled { opacity: .55; cursor: default; }
+  #ic :focus-visible { outline: 3px solid var(--color-brand); outline-offset: 3px; }
+  #ic-drop.drag { border-color: var(--color-brand); border-style: solid; }
+  #ic-error:empty { margin: 0; }
+</style>
+
+<script>
+  import { trackTool } from '../../lib/tool-events';
+
+  const root = document.querySelector<HTMLElement>('#ic')!;
+  const text = (zh: string, en: string) => root.lang === 'en' ? en : zh;
+  const get = <T extends HTMLElement = HTMLElement>(id: string) => root.querySelector<T>(`#ic-${id}`)!;
+  const file = get<HTMLInputElement>('file');
+  const drop = get<HTMLButtonElement>('drop');
+  const clear = get<HTMLButtonElement>('clear');
+  const format = get<HTMLSelectElement>('format');
+  const quality = get<HTMLInputElement>('quality');
+  const compress = get<HTMLButtonElement>('compress');
+  const original = get<HTMLImageElement>('original');
+  const preview = get<HTMLImageElement>('preview');
+  const download = get<HTMLAnchorElement>('download');
+  const status = get('status');
+  const error = get('error');
+  const info = get('info');
+  let source: File | undefined;
+  let busy = false;
+
+  function lock(value: boolean) {
+    busy = value;
+    for (const control of [file, drop, clear, format, quality]) control.disabled = value;
+    compress.disabled = value || !source;
+  }
+
+  function release(img: HTMLImageElement) {
+    if (img.src) URL.revokeObjectURL(img.src);
+    img.removeAttribute('src');
+  }
+
+  function invalidate() {
+    release(preview);
+    download.removeAttribute('href');
+    download.hidden = get('result').hidden = true;
+    status.textContent = error.textContent = '';
+  }
+
+  function reset() {
+    invalidate();
+    release(original);
+    source = undefined;
+    original.hidden = clear.hidden = info.hidden = get('replace').hidden = true;
+    get('empty').hidden = false;
+    compress.disabled = true;
+  }
+
+  function size(bytes: number) {
+    if (bytes < 1024) return `${bytes} B`;
+    return bytes < 1048576 ? `${(bytes / 1024).toFixed(2)} KiB` : `${(bytes / 1048576).toFixed(2)} MiB`;
+  }
+
+  async function load(files: FileList) {
+    if (busy) return;
+    reset();
+    if (files.length !== 1) {
+      error.textContent = text('请一次选择一张图片。', 'Choose one image at a time.');
+      return;
+    }
+    const image = files[0];
+    if (image.size > 20 * 1024 ** 2) {
+      error.textContent = text('文件过大，请选择不超过 20 MiB 的图片。', 'Choose a file no larger than 20 MiB.');
+      return;
+    }
+    lock(true);
+    status.textContent = text('正在读取图片…', 'Reading image…');
+    try {
+      const bytes = new Uint8Array(await image.slice(0, 12).arrayBuffer());
+      const header = String.fromCharCode(...bytes);
+      const mime = header.startsWith('\xff\xd8\xff') ? 'image/jpeg'
+        : header.startsWith('\x89PNG\r\n\x1a\n') ? 'image/png'
+        : header.startsWith('RIFF') && header.slice(8) === 'WEBP' ? 'image/webp' : '';
+      if (!mime) {
+        error.textContent = text('无法识别文件，请选择有效的 JPEG、PNG 或 WebP 图片。', 'Choose a valid JPEG, PNG or WebP image.');
+        return;
+      }
+      original.src = URL.createObjectURL(image.slice(0, image.size, mime));
+      await original.decode();
+      const { naturalWidth: w, naturalHeight: h } = original;
+      if (Math.max(w, h) > 8192 || w * h > 16000000) {
+        error.textContent = text('请先缩小图片至 1600 万像素以内，每边不超过 8192 像素。', 'Resize to 16 MP or less with each side at most 8,192 px.');
+        return;
+      }
+      source = image;
+      info.textContent = `${text('原图', 'Original')} ${size(image.size)} · ${w} × ${h} px`;
+      original.hidden = clear.hidden = info.hidden = get('replace').hidden = false;
+      get('empty').hidden = true;
+    } catch {
+      error.textContent = text('图片损坏或浏览器无法读取，请换一张图片。', 'This image is damaged or unreadable. Choose another image.');
+    } finally {
+      if (!source) release(original);
+      status.textContent = '';
+      lock(false);
+    }
+  }
+
+  drop.addEventListener('click', () => file.click());
+  file.addEventListener('change', () => {
+    if (file.files?.length) void load(file.files);
+    file.value = '';
+  });
+  drop.addEventListener('dragover', e => { e.preventDefault(); drop.classList.add('drag'); });
+  drop.addEventListener('dragleave', () => drop.classList.remove('drag'));
+  drop.addEventListener('drop', e => {
+    e.preventDefault();
+    drop.classList.remove('drag');
+    if (e.dataTransfer) void load(e.dataTransfer.files);
+  });
+  clear.addEventListener('click', () => { reset(); drop.focus(); });
+  format.addEventListener('change', invalidate);
+  quality.addEventListener('input', () => {
+    get('value').textContent = `${quality.value}%`;
+    invalidate();
+  });
+
+  compress.addEventListener('click', async () => {
+    if (busy || !source) return;
+    invalidate();
+    lock(true);
+    status.textContent = text('正在压缩…', 'Compressing…');
+    const canvas = document.createElement('canvas');
+    const jpeg = format.value === 'image/jpeg';
+    try {
+      canvas.width = original.naturalWidth;
+      canvas.height = original.naturalHeight;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) throw new Error();
+      if (jpeg) {
+        ctx.fillStyle = '#fff';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+      }
+      ctx.drawImage(original, 0, 0);
+      const blob = await new Promise<Blob | null>(resolve => canvas.toBlob(resolve, format.value, quality.valueAsNumber / 100));
+      if (!blob?.size) throw new Error();
+      if (blob.type !== format.value) {
+        status.textContent = '';
+        error.textContent = text('浏览器不支持此输出格式，请更换格式。', 'Your browser cannot encode this format. Try the other format.');
+        return;
+      }
+      canvas.width = canvas.height = 0;
+      preview.src = URL.createObjectURL(blob);
+      await preview.decode();
+      const delta = source.size - blob.size;
+      const percent = Math.abs(delta / source.size * 100);
+      const change = percent < 0.05 ? `${Math.abs(delta)} B` : `${percent.toFixed(1)}%`;
+      const summary = delta > 0 ? text(`节省 ${change}`, `${change} smaller`)
+        : delta < 0 ? text(`增大 ${change}，可尝试降低画质`, `${change} larger. Try lower quality.`)
+        : text('大小不变', 'Same size');
+      status.textContent = `${size(source.size)} → ${size(blob.size)} · ${summary}`;
+      download.href = preview.src;
+      download.download = `compressed.${jpeg ? 'jpg' : 'webp'}`;
+      get('result').hidden = download.hidden = false;
+    } catch {
+      invalidate();
+      error.textContent = text('压缩失败，请缩小原图或换用其他格式重试。', 'Compression failed. Try a smaller image or another output format.');
+      return;
+    } finally {
+      canvas.width = canvas.height = 0;
+      lock(false);
+    }
+    trackTool('tool_use', 'compress');
+  });
+  download.addEventListener('click', () => {
+    if (!download.hidden && download.href) trackTool('tool_export', 'download');
+  });
+</script>

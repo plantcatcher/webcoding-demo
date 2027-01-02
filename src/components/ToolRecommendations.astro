@@ -1,0 +1,47 @@
+---
+import ToolCard from './ToolCard.astro';
+import TemplateCard from './TemplateCard.astro';
+import type { Tool } from '../data/tools';
+import type { Template } from '../data/templates';
+import { getLocaleFromUrl } from '../i18n';
+interface Props {
+  source: 'template' | 'tool';
+  slug: string;
+  tools: Tool[];
+  templates?: Template[];
+}
+const { source, slug, tools, templates = [] } = Astro.props;
+const locale = getLocaleFromUrl(Astro.url);
+const en = locale === 'en';
+---
+<div data-tool-recommendations data-source={source} data-slug={slug} data-locale={locale}>
+  {tools.length > 0 && <section class="mt-12">
+    <h2 class="mb-5 text-xl font-bold">{en ? 'Related tools' : '相关在线工具'}</h2>
+    <div data-target="tool" class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      {tools.map(tool => <ToolCard tool={tool} />)}
+    </div>
+  </section>}
+  {templates.length > 0 && <section class="mt-12">
+    <h2 class="mb-5 text-xl font-bold">{en ? 'Related website templates' : '相关网页模板'}</h2>
+    <div data-target="template" class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      {templates.map(template => <TemplateCard template={template} />)}
+    </div>
+  </section>}
+</div>
+<script>
+  import { pushToolEvent } from '../lib/tool-events';
+  document.querySelectorAll<HTMLElement>('[data-tool-recommendations]').forEach(root => {
+    const { source, slug, locale } = root.dataset;
+    root.querySelectorAll<HTMLElement>('[data-target]').forEach(grid => {
+      grid.querySelectorAll<HTMLAnchorElement>('article > a').forEach((link, i) => {
+        link.addEventListener('click', () => {
+          const target = link.pathname.split('/').filter(Boolean).at(-1);
+          pushToolEvent({ event: 'tool_recommendation_click', locale,
+            tool_slug: source === 'tool' ? slug : target,
+            source_type: source, source_slug: slug, target_type: grid.dataset.target,
+            target_slug: target, position: i + 1 });
+        });
+      });
+    });
+  });
+</script>

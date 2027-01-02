@@ -1,0 +1,42 @@
+{
+  "status": "published",
+  "category": {
+    "id": "developer",
+    "zh": "开发者工具",
+    "en": "Developer"
+  },
+  "zh": {
+    "name": "URL 编解码",
+    "title": "在线 URL 编码与解码工具",
+    "description": "对单个参数值或完整 URL 进行 UTF-8 百分号编码和解码，处理中文、空格与特殊字符。",
+    "steps": [
+      "选择 URL 组件或完整 URL，输入内容或加载示例。",
+      "点击编码或解码，检查分隔符并复制结果。"
+    ],
+    "faq": [
+      {
+        "question": "为什么解码后仍有 %2F 或加号？",
+        "answer": "完整 URL 模式使用 decodeURI，保留 %2F 等转义分隔符。组件模式会还原为 /。两种模式都保留字面加号，空格编码为 %20。"
+      }
+    ]
+  },
+  "en": {
+    "name": "URL encoder and decoder",
+    "title": "Encode or decode URL components and full URLs online",
+    "description": "Apply UTF-8 percent encoding to a query value or a full URL. Decode escaped text and copy the result in your browser.",
+    "steps": [
+      "Choose a URL component or a full URL and enter text or load the example.",
+      "Select Encode or Decode, check the delimiters and copy the result."
+    ],
+    "faq": [
+      {
+        "question": "Why do I still see %2F or a plus sign after decoding?",
+        "answer": "Full URL mode uses decodeURI and preserves escaped delimiters such as %2F. Component mode decodes it to /. Both modes keep literal plus signs and encode spaces as %20."
+      }
+    ]
+  },
+  "related": [
+    "base64-codec",
+    "json-formatter"
+  ]
+}

@@ -1,0 +1,103 @@
+---
+interface Props { locale: 'zh' | 'en' }
+const en = Astro.props.locale === 'en';
+---
+<div id="base64-codec" class="space-y-3" data-en={String(en)}>
+  <label>{en ? 'Input' : '输入内容'}
+    <textarea id="b64-input" rows="4" autocomplete="off" spellcheck="false" aria-describedby="b64-status" placeholder={en ? 'Paste text or Base64 here' : '粘贴文本或 Base64'}></textarea>
+  </label>
+  <div class="flex flex-wrap gap-2">
+    <button id="b64-encode" type="button" class="bg-brand text-white">{en ? 'Encode' : '编码'}</button>
+    <button id="b64-decode" type="button">{en ? 'Decode' : '解码'}</button>
+    <button id="b64-example" type="button">{en ? 'Example' : '示例'}</button>
+    <button id="b64-clear" type="button">{en ? 'Clear' : '清空'}</button>
+  </div>
+  <div class="rounded-lg bg-slate-50 p-4">
+    <label>{en ? 'Result' : '结果'}
+      <textarea id="b64-output" rows="4" readonly spellcheck="false"></textarea>
+    </label>
+    <div class="mt-2 flex flex-wrap items-center gap-2">
+      <button type="button" class="bg-white" id="b64-copy" disabled>{en ? 'Copy result' : '复制结果'}</button>
+      <p id="b64-status" role="status" class="text-sm text-ink-soft"></p>
+    </div>
+  </div>
+</div>
+<style>
+  @reference "../../styles/global.css";
+  label { @apply block min-w-0 text-sm font-semibold; }
+  textarea { @apply mt-2 block w-full min-w-0 rounded-lg border border-slate-300 bg-white px-3 py-2 text-base font-normal focus:border-brand; min-height: 44px; }
+  textarea { @apply resize-y font-mono; overflow-wrap: anywhere; }
+  button { @apply rounded-lg border border-slate-300 px-4 py-2 text-sm font-medium disabled:opacity-50 enabled:hover:brightness-95; min-height: 44px; }
+  [role=status][data-error=true] { @apply text-red-700; }
+</style>
+<script>
+  import { trackTool } from '../../lib/tool-events';
+  const root = document.querySelector<HTMLElement>('#base64-codec')!;
+  const en = root.dataset.en === 'true';
+  const input = root.querySelector<HTMLTextAreaElement>('#b64-input')!;
+  const output = root.querySelector<HTMLTextAreaElement>('#b64-output')!;
+  const copy = root.querySelector<HTMLButtonElement>('#b64-copy')!;
+  const status = root.querySelector<HTMLElement>('#b64-status')!;
+  function encode(text: string) {
+    const bytes = new TextEncoder().encode(text);
+    let binary = '';
+    for (let i = 0; i < bytes.length; i += 8192) {
+      binary += String.fromCharCode(...bytes.subarray(i, i + 8192));
+    }
+    return btoa(binary);
+  }
+  function decode(text: string) {
+    const binary = atob(text);
+    if (!binary) throw new Error('Empty Base64');
+    const bytes = Uint8Array.from(binary, char => char.charCodeAt(0));
+    return new TextDecoder('utf-8', { fatal: true, ignoreBOM: true }).decode(bytes);
+  }
+
+  function notify(text: string, error = false) {
+    status.textContent = text;
+    status.dataset.error = String(error);
+  }
+  function reset() {
+    output.value = '';
+    copy.disabled = true;
+    notify('');
+  }
+  input.addEventListener('input', reset);
+  root.querySelector('#b64-clear')!.addEventListener('click', () => {
+    reset();
+    input.value = '';
+    input.focus();
+  });
+  root.querySelector('#b64-example')!.addEventListener('click', () => {
+    reset();
+    input.value = 'Hello, 世界！';
+    input.focus();
+  });
+  function convert(action: 'encode' | 'decode') {
+    reset();
+    const text = input.value;
+    if (!text) return notify(en ? 'Enter text first.' : '请先输入内容。', true);
+    try {
+      output.value = action === 'encode' ? encode(text) : decode(text);
+    } catch {
+      return notify(action === 'encode'
+        ? (en ? 'Cannot encode this text.' : '无法编码此文本。')
+        : (en ? 'Enter valid Base64 containing UTF-8 text.' : '请输入表示 UTF-8 文本的有效 Base64。'), true);
+    }
+    copy.disabled = false;
+    notify(en ? 'Converted' : '转换成功');
+    trackTool('tool_use', action);
+  }
+  root.querySelector('#b64-encode')!.addEventListener('click', () => convert('encode'));
+  root.querySelector('#b64-decode')!.addEventListener('click', () => convert('decode'));
+  copy.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(output.value);
+    } catch {
+      output.select();
+      return notify(en ? 'Copy failed. Copy the selection manually.' : '复制失败，请手动复制选中内容。', true);
+    }
+    notify(en ? 'Copied' : '已复制');
+    trackTool('tool_export', 'copy');
+  });
+</script>

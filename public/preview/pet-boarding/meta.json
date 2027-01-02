@@ -1,4 +1,7 @@
 {
+  "title_en": "Pet Hotel Booking",
+  "description_en": "Compare six illustrated room options, choose a date range and check the estimated boarding cost.",
+  "tags_en": ["Pets", "Booking", "Calendar"],
   "title": "尾巴旅馆 · 宠物寄养预约",
   "slug": "pet-boarding",
   "description": "深墨绿 + 奶油金宠物短住酒店落地页：6 套纯 SVG 房间插画房卡可选、手写日历（入住/离店区间高亮、满房禁用、区间内含满房拦截）、6 项按天计费加购服务、右侧实时报价明细随房型/晚数/加购联动、宠物信息表单（猫狗专属房型校验）、提交后生成预约票据弹窗。FAQ 手风琴与滚动 reveal。",

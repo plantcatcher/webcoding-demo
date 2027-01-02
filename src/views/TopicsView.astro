@@ -1,0 +1,77 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import TemplateGrid from '../components/TemplateGrid.astro';
+import { topics, type Topic } from '../data/topics';
+import type { Template } from '../data/templates';
+import { getLocaleFromUrl, urlFor, getCopy } from '../i18n';
+import { SITE_URL } from '../consts';
+
+type Collection = Topic & { templates: Template[] };
+interface Props { collection?: Collection; collections?: Collection[] }
+const { collection, collections } = Astro.props;
+const locale = getLocaleFromUrl(Astro.url);
+const en = locale === 'en';
+const nav = getCopy(locale).nav;
+const link = (slug: string) => urlFor(`/topics/${slug}/`, locale);
+const indexTitle = en ? 'Website and PowerPoint templates by topic' : '网页与 PPT 模板专题';
+const title = collection ? (en ? `Free ${collection.en.name}` : `免费${collection.zh.name}`) : indexTitle;
+const description = collection?.[locale].intro ?? (en
+  ? 'Browse free templates by project, from product launches and wedding invitations to business reports. Preview each design before downloading.'
+  : '按项目选模板，从产品官网、婚礼请柬到商务汇报，先对比设计，再在线预览、免费下载。');
+const isSlides = collection?.templates[0].kind === 'slides';
+const jsonLd = {
+  '@context': 'https://schema.org', '@type': 'CollectionPage', name: title, description,
+  mainEntity: {
+    '@type': 'ItemList',
+    itemListElement: (collection?.templates ?? collections ?? []).map((item, i) => ({
+      '@type': 'ListItem', position: i + 1,
+      url: new URL(collection ? urlFor(`/templates/${item.slug}/`, locale) : link(item.slug), SITE_URL).href,
+    })),
+  },
+};
+---
+<BaseLayout title={title} description={description} ogImage={collection?.templates[0].coverUrl} jsonLd={jsonLd}>
+  <section class="mx-auto max-w-6xl px-4 py-10 sm:px-6">
+    <nav class="mb-5 flex gap-3 text-sm text-ink-soft" aria-label={getCopy(locale).categoryPage.breadcrumb}>
+      <a class="hover:text-brand" href={urlFor('/', locale)}>{nav.home}</a> /
+      {collection ? <a class="hover:text-brand" href={urlFor('/topics/', locale)}>{nav.topics}</a> : nav.topics}
+    </nav>
+    <h1 class="max-w-4xl text-3xl font-bold tracking-tight sm:text-4xl">{title}</h1>
+    <p class="mt-3 max-w-3xl leading-7 text-ink-soft">{description}</p>
+    {collections && (
+      <div class="mt-9 grid gap-x-10 gap-y-10 md:grid-cols-2">
+        {collections.map(topic => (
+          <a class="group block focus-visible:outline-offset-4" href={link(topic.slug)}>
+            <div class="grid grid-cols-3 gap-1 overflow-hidden rounded-lg bg-slate-200">
+              {topic.templates.slice(0, 3).map(t => (
+                <img class="aspect-[8/7] w-full object-cover object-top" loading="lazy" src={t.coverUrl} alt="" />
+              ))}
+            </div>
+            <div class="mt-3 flex items-baseline justify-between gap-3">
+              <h2 class="text-lg font-semibold leading-snug group-hover:text-brand">{topic[locale].name}</h2>
+              <span class="shrink-0 text-sm text-ink-soft">{topic.items.length}{en ? ' templates' : ' 套'}</span>
+            </div>
+          </a>
+        ))}
+      </div>
+    )}
+    {collection && (
+      <div class="mt-7">
+        <aside class="mb-8 max-w-4xl border-l-2 border-brand pl-4 text-sm leading-6">
+          <strong>{en ? 'How to choose: ' : '挑选建议：'}</strong>{collection[locale].tip}
+        </aside>
+        <TemplateGrid templates={collection.templates} />
+        <h2 class="mt-10 text-xl font-semibold">{en ? 'Using these templates' : '如何使用'}</h2>
+        <p class="mt-2 max-w-3xl leading-7 text-ink-soft">{isSlides
+          ? (en ? 'Open a deck, preview the slides and download the editable PPTX. Check fonts in PowerPoint or WPS before presenting.' : '点击封面进入详情，翻页预览后下载可编辑的 PPTX。用 PowerPoint 或 WPS 打开，演示前检查字体和换行。')
+          : (en ? 'Open a design to try the preview. Download and extract the ZIP, then open index.html in your browser to review the sample content before editing.' : '点击封面进入详情页，在线试用后下载源码 ZIP。解压后用浏览器打开 index.html，确认效果再替换示例内容。')}</p>
+        <h2 class="mt-8 text-xl font-semibold">{en ? 'Related topics' : '相关专题'}</h2>
+        <div class="mt-3 flex flex-wrap gap-x-6 gap-y-3 text-brand">
+          {topics.filter(t => collection.related.includes(t.slug)).map(t => (
+            <a class="hover:underline" href={link(t.slug)}>{t[locale].name}</a>
+          ))}
+        </div>
+      </div>
+    )}
+  </section>
+</BaseLayout>

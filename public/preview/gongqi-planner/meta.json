@@ -1,4 +1,7 @@
 {
+  "title_en": "Renovation Project Scheduler",
+  "description_en": "Map renovation stages on a Gantt chart and organize material purchases and inspection checklists.",
+  "tags_en": ["Renovation", "Gantt", "Dashboard"],
   "title": "工期通 GONGQITONG · 装修施工工期规划台",
   "slug": "gongqi-planner",
   "description": "面向装修业主与工长的施工工期规划仪表盘：暖白 + 深墨 + 琥珀的工程蓝图美学，纯 HTML/CSS/JS 手绘工期甘特图（周刻度 + 月份分组 + 周末底纹 + 今日竖线 + 关键路径砖红描边），开工日期/房屋面积/施工队类型三参数实时重排，8 大施工阶段（拆改/水电/防水闭水/泥木/油漆/安装/软装/开荒保洁）依赖咬合、安装与油漆交叠 2 天，hover 工期条出注意事项 tooltip、点击展开子任务细分；主材采购节点表按甘特反推最迟下单日（橱柜定制 30 天/木门 25 天需复尺），未订/已订/已到货三态循环并存 localStorage、7 天内到货自动亮「催单」徽章；8 阶段验收清单带 SVG 进度环与「已验收」徽章；6 条真实工期 FAQ 手风琴。适合装修平台工具页、工长接单展示页、家装 SaaS 排期模块演示。",

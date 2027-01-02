@@ -1,4 +1,7 @@
 {
+  "title_en": "Chinese New Year Gift Shop",
+  "description_en": "Search 12 illustrated products, filter gift boxes and try the shopping bag in this festive storefront.",
+  "tags_en": ["Chinese New Year", "Ecommerce", "Gifts"],
   "title": "丰年集 · 新春年货精选店",
   "slug": "nianhuo-store",
   "description": "中国红 + 鎏金 + 暖米白的新春年货电商单页：12 件年货全部纯 SVG 插画，分类筛选 × 只看礼盒 × 实时搜索 × 五种排序叠加，商品详情抽屉内规格状态机与缺货态、三套礼盒一键加购并自动识别组合优惠、购物袋抽屉合并同规格并计算满 ¥299 减 ¥40 与包邮进度、模拟下单弹窗，购物袋 localStorage 持久化。",

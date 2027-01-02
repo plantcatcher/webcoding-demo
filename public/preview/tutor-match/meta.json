@@ -1,4 +1,7 @@
 {
+  "title_en": "Private Tutor Finder",
+  "description_en": "Filter tutors by subject, review profiles and schedule a one-on-one trial lesson.",
+  "tags_en": ["Education", "Booking", "Tutoring"],
   "title": "师友 SHIYOU · 一对一家教匹配平台",
   "slug": "tutor-match",
   "description": "一对一家教在线匹配平台落地页：暖纸底 + 深青绿 + 陶土橙的教育品牌风，含纯 SVG 师生辅导场景插画、科目 tab 与年级/价位/排序三级真实筛选的名师卡片网格、本周自绘日历试课预约弹窗（草稿保存 + 成功编号）、服务流程、平台数据、家长评价与 FAQ。",

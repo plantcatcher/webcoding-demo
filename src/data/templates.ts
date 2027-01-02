@@ -76,15 +76,41 @@ export function getTemplate(slug: string): Template | undefined {
   return getAllTemplates().find((t) => t.slug === slug);
 }
 
-export function getRelated(template: Template, limit = 3): Template[] {
-  return getAllTemplates()
-    .filter(
-      (t) =>
-        t.slug !== template.slug &&
-        t.kind === template.kind &&
-        (t.category === template.category || t.tags.some((tag) => template.tags.includes(tag))),
-    )
-    .slice(0, limit);
+// Preserve topic signals (SaaS, 定价, etc.) while discounting ubiquitous tags like PPT.
+function tagKey(tag: string) {
+  return tag.toLowerCase().replace(/\s+/g, '');
+}
+
+// Stable, source-specific tie breaker: equal matches should not all promote the newest item.
+function tieBreak(source: string, target: string) {
+  let hash = 2166136261;
+  for (const char of `${source}:${target}`) hash = Math.imul(hash ^ char.charCodeAt(0), 16777619);
+  return hash >>> 0;
+}
+
+export function getRelated(template: Template, limit = 6): Template[] {
+  const pool = getAllTemplates().filter((t) => t.kind === template.kind);
+  const frequency = new Map<string, number>();
+  const candidates = pool.map((item) => {
+    const tags = new Set(item.tags.map(tagKey));
+    for (const tag of tags) frequency.set(tag, (frequency.get(tag) ?? 0) + 1);
+    return { item, tags };
+  });
+  const sourceTags = new Set(template.tags.map(tagKey));
+  return candidates
+    .filter(({ item }) => item.slug !== template.slug)
+    .map(({ item, tags }) => {
+      let score = item.category === template.category ? 4 : 0;
+      if (template.style && template.style === item.style) score += 3;
+      for (const tag of tags) {
+        if (sourceTags.has(tag)) score += Math.log2(pool.length / frequency.get(tag)!);
+      }
+      return { item, score, tie: tieBreak(template.slug, item.slug) };
+    })
+    .filter(({ score }) => score > 0)
+    .sort((a, b) => b.score - a.score || a.tie - b.tie)
+    .slice(0, limit)
+    .map(({ item }) => item);
 }
 
 export function getTemplatesByKind(kind: Template['kind']): Template[] {

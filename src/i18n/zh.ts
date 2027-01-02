@@ -1,6 +1,8 @@
 // 中文文案（默认语言）。en.ts 必须保持完全相同的结构。
 export default {
   nav: {
+    tools: '在线工具',
+    topics: '专题',
     home: '首页',
     templates: '模板',
     categories: '分类',
@@ -104,6 +106,7 @@ export default {
     tech: '技术栈',
     free: '免费',
     titleSuffix: '免费网页模板',
+    slidesTitleSuffix: '免费可编辑 PPT 模板下载',
     breadcrumb: '面包屑',
     slidesUnit: '页',
     views: '次浏览',
@@ -175,4 +178,4 @@ export default {
     missingPath: '访问的地址',
   },
   empty: '暂无该分类的模板，先看看别的吧',
-} as const;
+};

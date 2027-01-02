@@ -1,0 +1,135 @@
+---
+interface Props { locale: 'zh' | 'en' }
+const en = Astro.props.locale === 'en';
+---
+<div id="timestamp-converter" class="space-y-5" data-en={String(en)}>
+  <div class="grid gap-3 sm:grid-cols-3">
+    <label>{en ? 'Direction' : '转换方向'}
+      <select id="ts-direction">
+        <option value="to_date">{en ? 'Timestamp to date' : '时间戳转日期'}</option>
+        <option value="to_timestamp">{en ? 'Date to timestamp' : '日期转时间戳'}</option>
+      </select>
+    </label>
+    <label>{en ? 'Timestamp unit' : '时间戳单位'}
+      <select id="ts-unit">
+        <option value="s">{en ? 'Seconds (s)' : '秒（s）'}</option>
+        <option value="ms">{en ? 'Milliseconds (ms)' : '毫秒（ms）'}</option>
+      </select>
+    </label>
+    <label>{en ? 'Time zone' : '日期时区'}
+      <select id="ts-zone">
+        <option value="utc">UTC</option>
+        <option value="local">{en ? 'Local' : '本地'}</option>
+      </select>
+    </label>
+  </div>
+  <form class="space-y-3">
+    <label for="ts-input" id="ts-label">{en ? 'Unix timestamp' : 'Unix 时间戳'}</label>
+    <input id="ts-input" type="text" autocomplete="off" spellcheck="false" aria-describedby="ts-status" />
+    <div class="flex flex-wrap gap-2">
+      <button id="ts-convert" type="submit" class="bg-brand text-white">{en ? 'Convert' : '转换'}</button>
+      <button id="ts-now" type="button">{en ? 'Current time' : '当前时间'}</button>
+      <button id="ts-example" type="button">{en ? 'Example' : '示例'}</button>
+      <button id="ts-clear" type="button">{en ? 'Clear' : '清空'}</button>
+    </div>
+  </form>
+  <div class="rounded-lg bg-slate-50 p-4">
+    <label id="ts-result-label" for="ts-output"></label>
+    <div class="flex flex-wrap items-center gap-2">
+      <input class="flex-1 basis-64" id="ts-output" readonly />
+      <button class="mt-2 bg-white" id="ts-copy" disabled>{en ? 'Copy result' : '复制结果'}</button>
+    </div>
+    <p id="ts-status" role="status" class="mt-2 text-sm text-ink-soft"></p>
+  </div>
+</div>
+<style>
+  @reference "../../styles/global.css";
+  label { @apply block min-w-0 text-sm font-semibold; overflow-wrap: anywhere; }
+  input, select { @apply mt-2 block w-full min-w-0 rounded-lg border border-slate-300 bg-white px-3 py-2 text-base font-normal focus:border-brand; min-height: 44px; }
+  input { @apply font-mono; }
+  button { @apply rounded-lg border border-slate-300 px-4 py-2 text-sm font-medium disabled:opacity-50 enabled:hover:brightness-95; min-height: 44px; }
+  [role=status][data-error=true] { @apply text-red-700; }
+</style>
+<script>
+  import { trackTool } from '../../lib/tool-events';
+  import { dateText, parseDate, parseStamp, stampText } from './convert';
+  const root = document.querySelector<HTMLElement>('#timestamp-converter')!;
+  const en = root.dataset.en === 'true';
+  const direction = root.querySelector<HTMLSelectElement>('#ts-direction')!;
+  const unit = root.querySelector<HTMLSelectElement>('#ts-unit')!;
+  const zone = root.querySelector<HTMLSelectElement>('#ts-zone')!;
+  const input = root.querySelector<HTMLInputElement>('#ts-input')!;
+  const output = root.querySelector<HTMLInputElement>('#ts-output')!;
+  const copy = root.querySelector<HTMLButtonElement>('#ts-copy')!;
+  const status = root.querySelector<HTMLElement>('#ts-status')!;
+  const toDate = () => direction.value === 'to_date';
+  const seconds = () => unit.value === 's';
+  const utc = () => zone.value === 'utc';
+  const localZone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+  if (localZone) zone.options[1].textContent += ` (${localZone})`;
+  function notify(text: string, error = false) {
+    status.textContent = text;
+    status.dataset.error = String(error);
+  }
+  function reset() {
+    copy.disabled = true;
+    output.value = '';
+    notify('');
+  }
+  function configure() {
+    reset();
+    const stamp = `Unix ${en ? 'timestamp' : '时间戳'} (${unit.value})`;
+    const date = `${en ? 'Date and time' : '日期时间'} (${utc() ? 'UTC' : localZone || zone.options[1].text})`;
+    root.querySelector('#ts-label')!.textContent = toDate() ? stamp : date;
+    root.querySelector('#ts-result-label')!.textContent = toDate() ? date : stamp;
+    input.placeholder = toDate() ? (seconds() ? '1709164800' : '1709164800000') : 'YYYY-MM-DD HH:mm:ss.SSS';
+  }
+  configure();
+  direction.addEventListener('change', () => {
+    input.value = output.value;
+    configure();
+  });
+  unit.addEventListener('change', configure);
+  zone.addEventListener('change', configure);
+  input.addEventListener('input', reset);
+  root.querySelector('#ts-clear')!.addEventListener('click', () => {
+    reset();
+    input.value = '';
+    input.focus();
+  });
+  root.querySelector('#ts-example')!.addEventListener('click', () => {
+    reset();
+    input.value = toDate() ? input.placeholder : '2024-02-29 00:00:00.123';
+    input.focus();
+  });
+  function display(date: Date, action: string) {
+    const text = dateText(date, utc());
+    if (!text) return notify(en ? 'Supported years are 0000–9999.' : '仅支持 0000 至 9999 年。', true);
+    const stamp = stampText(date, seconds());
+    if (action === 'now') input.value = toDate() ? stamp : text;
+    output.value = toDate() ? text : stamp;
+    copy.disabled = false;
+    notify(en ? 'Converted' : '转换成功');
+    trackTool('tool_use', action);
+  }
+  root.querySelector('#ts-now')!.addEventListener('click', () => display(new Date(), 'now'));
+  root.querySelector('form')!.addEventListener('submit', event => {
+    event.preventDefault();
+    reset();
+    if (!input.value.trim()) return notify(en ? 'Enter a value first.' : '请先输入要转换的值。', true);
+    const date = toDate() ? parseStamp(input.value, seconds()) : parseDate(input.value, utc());
+    if (date) return display(date, direction.value);
+    if (!toDate()) return notify(en ? 'Enter a valid date and time in the selected zone. Use YYYY-MM-DD HH:mm:ss.SSS.' : '请输入所选时区内有效的日期时间，格式为 YYYY-MM-DD HH:mm:ss.SSS。', true);
+    notify(seconds() ? (en ? 'Enter valid seconds with up to 3 decimal places.' : '请输入有效秒数，最多三位小数。') : (en ? 'Enter a valid whole number of milliseconds.' : '请输入有效的整数毫秒数。'), true);
+  });
+  copy.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(output.value);
+    } catch {
+      output.select();
+      return notify(en ? 'Copy failed. Copy the selection manually.' : '复制失败，请手动复制选中内容。', true);
+    }
+    notify(en ? 'Copied' : '已复制');
+    trackTool('tool_export', 'copy');
+  });
+</script>

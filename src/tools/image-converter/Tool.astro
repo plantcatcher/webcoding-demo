@@ -1,0 +1,5 @@
+---
+import ImageTool from '../_image/ImageTool.astro';
+interface Props { locale: 'zh' | 'en' }
+---
+<ImageTool locale={Astro.props.locale} action="convert" />

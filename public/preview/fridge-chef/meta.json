@@ -1,4 +1,7 @@
 {
+  "title_en": "Leftover Ingredient Recipe Finder",
+  "description_en": "Match ingredients to 12 recipes, add missing items to a shopping list and follow timed cooking steps.",
+  "tags_en": ["Recipes", "Food", "Timer"],
   "title": "余味 · 冰箱剩菜菜谱助手",
   "slug": "fridge-chef",
   "description": "选出手头现有的 36 种食材，实时算出 12 道家常菜的匹配度与缺口，带计时器的分步跟做模式，缺的食材一键进采购清单，全部状态保存在浏览器本地。",

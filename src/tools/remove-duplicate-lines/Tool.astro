@@ -1,0 +1,84 @@
+---
+const en = Astro.props.locale === 'en';
+---
+<div id="unique-lines" class="space-y-4">
+  <div class="flex flex-wrap gap-x-6 gap-y-3 text-sm">
+    <label><input type="checkbox" id="trim-lines" /> {en ? 'Trim surrounding spaces' : '去除首尾空格'}</label>
+    <label><input type="checkbox" id="ignore-case" /> {en ? 'Ignore case' : '忽略大小写'}</label>
+    <label><input type="checkbox" id="skip-empty" checked /> {en ? 'Skip blank lines' : '忽略空行'}</label>
+  </div>
+  <div class="grid gap-5 md:grid-cols-2">
+    <label class="font-semibold">{en ? 'Original list' : '原始列表'}
+      <textarea id="original-lines" spellcheck="false" rows="9" placeholder={en ? 'Paste one item per line' : '粘贴内容，每行一项'}></textarea>
+    </label>
+    <label class="font-semibold">{en ? 'Unique lines' : '去重结果'}
+      <textarea id="unique-result" readonly rows="9" spellcheck="false" class="bg-slate-50"></textarea>
+    </label>
+  </div>
+  <div class="flex flex-wrap items-center gap-3 text-sm font-medium">
+    <button id="dedupe" class="bg-brand text-white">{en ? 'Remove duplicates' : '开始去重'}</button>
+    <button id="copy-lines" class="border border-slate-300" disabled>{en ? 'Copy result' : '复制结果'}</button>
+    <button id="clear-lines" class="text-ink-soft">{en ? 'Clear' : '清空'}</button>
+  </div>
+  <p role="status" class="text-sm text-ink-soft"></p>
+</div>
+<style>
+  textarea { display: block; margin-top: .5rem; width: 100%; padding: .8rem; border: 1px solid #cbd5e1; border-radius: .5rem; font-weight: 400; resize: vertical; }
+  input { accent-color: var(--color-brand); }
+  button { padding: .65rem 1rem; border-radius: .5rem; cursor: pointer; }
+  button:disabled { opacity: .5; cursor: not-allowed; }
+</style>
+<script>
+  import { trackTool } from '../../lib/tool-events';
+  const root = document.querySelector<HTMLElement>('#unique-lines')!;
+  const en = root.closest('[data-locale]')?.getAttribute('data-locale') === 'en';
+  const source = root.querySelector<HTMLTextAreaElement>('#original-lines')!;
+  const output = root.querySelector<HTMLTextAreaElement>('#unique-result')!;
+  const copy = root.querySelector<HTMLButtonElement>('#copy-lines')!;
+  const message = root.querySelector<HTMLElement>('[role=status]')!;
+  function reset() {
+    output.value = '';
+    copy.disabled = true;
+    message.textContent = '';
+  }
+  root.addEventListener('input', reset);
+  root.querySelector('#clear-lines')!.addEventListener('click', () => {
+    source.value = '';
+    reset();
+    source.focus();
+  });
+  root.querySelector('#dedupe')!.addEventListener('click', () => {
+    reset();
+    const checked = (id: string) => root.querySelector<HTMLInputElement>(id)!.checked;
+    const trim = checked('#trim-lines');
+    const fold = checked('#ignore-case');
+    const skip = checked('#skip-empty');
+    const unique = new Map<string, string>();
+    let duplicates = 0;
+    for (const line of source.value.split('\n')) {
+      if (skip && !line.trim()) continue;
+      const value = trim ? line.trim() : line;
+      const key = fold ? value.toLowerCase() : value;
+      if (unique.has(key)) duplicates++;
+      else unique.set(key, value);
+    }
+    if (!source.value.trim()) {
+      message.textContent = en ? 'Enter at least one non-blank line.' : '请先输入至少一行非空内容。';
+      return;
+    }
+    output.value = Array.from(unique.values()).join('\n');
+    copy.disabled = false;
+    message.textContent = en ? `Lines kept: ${unique.size}. Duplicates removed: ${duplicates}.` : `保留 ${unique.size} 行，移除 ${duplicates} 行重复内容。`;
+    trackTool('tool_use', 'deduplicate');
+  });
+  copy.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(output.value);
+      message.textContent = en ? 'Copied.' : '已复制。';
+      trackTool('tool_export', 'copy');
+    } catch {
+      output.select();
+      message.textContent = en ? 'Copy the selected text manually.' : '请手动复制已选中的文本。';
+    }
+  });
+</script>

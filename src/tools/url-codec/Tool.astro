@@ -1,0 +1,101 @@
+---
+interface Props { locale: 'zh' | 'en' }
+const en = Astro.props.locale === 'en';
+---
+<div id="url-codec" class="space-y-3" data-en={String(en)}>
+  <label>{en ? 'Mode' : '转换模式'}
+    <select id="url-mode">
+      <option value="component">{en ? 'URL component' : 'URL 组件'}</option>
+      <option value="full">{en ? 'Full URL' : '完整 URL'}</option>
+    </select>
+  </label>
+  <p class="text-sm text-ink-soft">{en ? 'Use component mode for a single value. Full URL mode preserves delimiters like /, ? and &.' : '单个参数值用组件模式。完整 URL 模式保留 /、?、& 等分隔符。'}</p>
+  <label>{en ? 'Input' : '输入内容'}
+    <textarea id="url-input" rows="4" autocomplete="off" spellcheck="false" aria-describedby="url-status" placeholder={en ? 'Paste text or a percent-encoded string here' : '粘贴文本或百分号编码内容'}></textarea>
+  </label>
+  <div class="flex flex-wrap gap-2">
+    <button id="url-encode" type="button" class="bg-brand text-white">{en ? 'Encode' : '编码'}</button>
+    <button id="url-decode" type="button">{en ? 'Decode' : '解码'}</button>
+    <button id="url-example" type="button">{en ? 'Example' : '示例'}</button>
+    <button id="url-clear" type="button">{en ? 'Clear' : '清空'}</button>
+  </div>
+  <div class="rounded-lg bg-slate-50 p-4">
+    <label>{en ? 'Result' : '结果'}
+      <textarea id="url-output" rows="4" readonly spellcheck="false"></textarea>
+    </label>
+    <div class="mt-2 flex flex-wrap items-center gap-2">
+      <button type="button" class="bg-white" id="url-copy" disabled>{en ? 'Copy result' : '复制结果'}</button>
+      <p id="url-status" role="status" class="text-sm text-ink-soft"></p>
+    </div>
+  </div>
+</div>
+<style>
+  @reference "../../styles/global.css";
+  label { @apply block min-w-0 text-sm font-semibold; }
+  textarea, select { @apply mt-2 block w-full min-w-0 rounded-lg border border-slate-300 bg-white px-3 py-2 text-base font-normal focus:border-brand; min-height: 44px; }
+  textarea { @apply resize-y font-mono; overflow-wrap: anywhere; }
+  button { @apply rounded-lg border border-slate-300 px-4 py-2 text-sm font-medium disabled:opacity-50 enabled:hover:brightness-95; min-height: 44px; }
+  [role=status][data-error=true] { @apply text-red-700; }
+</style>
+<script>
+  import { trackTool } from '../../lib/tool-events';
+  const root = document.querySelector<HTMLElement>('#url-codec')!;
+  const en = root.dataset.en === 'true';
+  const input = root.querySelector<HTMLTextAreaElement>('#url-input')!;
+  const output = root.querySelector<HTMLTextAreaElement>('#url-output')!;
+  const copy = root.querySelector<HTMLButtonElement>('#url-copy')!;
+  const status = root.querySelector<HTMLElement>('#url-status')!;
+  const mode = root.querySelector<HTMLSelectElement>('#url-mode')!;
+  mode.addEventListener('change', reset);
+
+  function notify(text: string, error = false) {
+    status.textContent = text;
+    status.dataset.error = String(error);
+  }
+  function reset() {
+    output.value = '';
+    copy.disabled = true;
+    notify('');
+  }
+  input.addEventListener('input', reset);
+  root.querySelector('#url-clear')!.addEventListener('click', () => {
+    reset();
+    input.value = '';
+    input.focus();
+  });
+  root.querySelector('#url-example')!.addEventListener('click', () => {
+    reset();
+    input.value = mode.value === 'full' ? 'https://example.com/搜索?q=ice cream&lang=zh' : '咖啡 & tea + 50%';
+    input.focus();
+  });
+  function convert(action: 'encode' | 'decode') {
+    reset();
+    const text = input.value;
+    if (!text) return notify(en ? 'Enter text first.' : '请先输入内容。', true);
+    try {
+      const full = mode.value === 'full';
+      const encode = full ? encodeURI : encodeURIComponent;
+      const decode = full ? decodeURI : decodeURIComponent;
+      output.value = action === 'encode' ? encode(text) : decode(text);
+    } catch {
+      return notify(action === 'encode'
+        ? (en ? 'Cannot encode this text.' : '无法编码此文本。')
+        : (en ? 'Check percent escapes and UTF-8 encoding.' : '请检查百分号转义和 UTF-8 编码。'), true);
+    }
+    copy.disabled = false;
+    notify(en ? 'Converted' : '转换成功');
+    trackTool('tool_use', action);
+  }
+  root.querySelector('#url-encode')!.addEventListener('click', () => convert('encode'));
+  root.querySelector('#url-decode')!.addEventListener('click', () => convert('decode'));
+  copy.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(output.value);
+    } catch {
+      output.select();
+      return notify(en ? 'Copy failed. Copy the selection manually.' : '复制失败，请手动复制选中内容。', true);
+    }
+    notify(en ? 'Copied' : '已复制');
+    trackTool('tool_export', 'copy');
+  });
+</script>

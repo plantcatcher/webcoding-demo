@@ -1,4 +1,7 @@
 {
+  "title_en": "Chinese New Year Planning Dashboard",
+  "description_en": "Count down to New Year’s Eve, organize a preparation checklist and track purchases and red envelopes.",
+  "tags_en": ["Chinese New Year", "Budget", "Dashboard"],
   "title": "年事簿 · 春节筹备仪表盘",
   "slug": "nianwei-planner",
   "description": "把过年的琐事理成一桩桩喜事：除夕实时倒计时、按腊月阶段分组的筹备清单、带分类预算与超支预警的年货记账，以及收送明细齐全的红包账本，全部可操作并保存在浏览器本地。",

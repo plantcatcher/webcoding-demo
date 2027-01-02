@@ -1,0 +1,28 @@
+{
+  "status": "published",
+  "category": { "id": "image", "zh": "图片处理", "en": "Images" },
+  "zh": {
+    "name": "图片压缩",
+    "title": "在线压缩 JPG、PNG 和 WebP 图片，调整画质并对比大小",
+    "description": "在浏览器本地将图片压缩为 JPEG 或 WebP。保留原始像素尺寸，预览画质并比较文件大小后下载。",
+    "keywords": ["照片瘦身", "图片压缩器", "JPG", "PNG 转 WebP"],
+    "steps": ["拖入或选择一张 JPEG、PNG 或 WebP 图片。", "选择输出格式，从 80% 画质开始，点击“压缩图片”。", "对比预览和文件大小。需要更小的文件时，降低画质再压缩，满意后下载。"],
+    "faq": [
+      { "question": "图片会上传吗？", "answer": "图片仅在当前浏览器中处理。工具不会上传图片或记录文件名。清除图片后，请重新选择文件才能继续。" },
+      { "question": "为什么压缩后反而更大？", "answer": "原图可能已经过优化。画质值不代表压缩比例，可以调低画质或换一种格式。每次压缩都从原图开始。" },
+      { "question": "能保留透明背景和动画吗？", "answer": "WebP 可保留透明背景，JPEG 会用白色填充透明区域。输出为静态图片，动画只导出首帧。浏览器不支持 WebP 编码时请选 JPEG。" }
+    ]
+  },
+  "en": {
+    "name": "Image compressor",
+    "title": "Compress JPG, PNG and WebP images online and compare file sizes",
+    "description": "Compress an image to JPEG or WebP in your browser. Keep the original pixel dimensions, preview the quality and compare file sizes before downloading.",
+    "keywords": ["reduce photo size", "JPG compressor", "PNG to WebP"],
+    "steps": ["Drop or choose one JPEG, PNG or WebP image.", "Choose an output format, start at 80% quality and select Compress image.", "Compare the previews and file sizes. For a smaller file, lower the quality and compress again. Download the version you prefer."],
+    "faq": [
+      { "question": "Does my image get uploaded?", "answer": "Processing stays in this browser. The tool never uploads the image or logs its filename. After clearing the image, select it again to continue." },
+      { "question": "Why is the result larger?", "answer": "The original may already be optimized. Quality is not a target reduction percentage. Try a lower setting or another format. Each attempt starts from the original." },
+      { "question": "Can I keep transparency and animation?", "answer": "WebP preserves transparency. JPEG fills transparent areas with white. Output is a still image using the first frame of an animation. Choose JPEG if your browser cannot encode WebP." }
+    ]
+  }
+}

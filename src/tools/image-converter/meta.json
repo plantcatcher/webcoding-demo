@@ -1,0 +1,70 @@
+{
+  "status": "published",
+  "category": {
+    "id": "image",
+    "zh": "图片处理",
+    "en": "Images"
+  },
+  "zh": {
+    "name": "图片格式转换",
+    "title": "在线转换 PNG、JPG 和 WebP 图片格式，保留原图尺寸",
+    "description": "在浏览器本地将 PNG、JPEG 和 WebP 图片互转。对比转换前后的透明背景与文件大小，确认后下载原尺寸图片。",
+    "keywords": [
+      "PNG 转 JPG",
+      "WebP 转 PNG",
+      "JPG 转 WebP"
+    ],
+    "steps": [
+      "选择或拖入一张图片，查看原图格式和像素尺寸。",
+      "选择输出格式，点击“转换格式”。",
+      "检查预览和文件大小，点击“下载图片”。"
+    ],
+    "faq": [
+      {
+        "question": "透明图片适合转成哪种格式？",
+        "answer": "PNG 和 WebP 都能保留透明区域。转成 JPEG 时，透明区域会填充为白色。"
+      },
+      {
+        "question": "为什么转成 PNG 后文件变大了？",
+        "answer": "PNG 使用无损压缩，照片可能比 JPEG 或 WebP 占用更多空间。转换无法恢复原图已损失的细节。"
+      },
+      {
+        "question": "图片会上传吗？",
+        "answer": "图片仅在当前浏览器中处理。输出为静态图片。如果浏览器无法编码 WebP，请选择 PNG 或 JPEG。"
+      }
+    ]
+  },
+  "en": {
+    "name": "Image converter",
+    "title": "Convert PNG, JPG and WebP images online at their original size",
+    "description": "Convert between PNG, JPEG and WebP in your browser. Compare transparency and file sizes before downloading a still image at its original pixel dimensions.",
+    "keywords": [
+      "PNG to JPG",
+      "WebP to PNG",
+      "JPG to WebP"
+    ],
+    "steps": [
+      "Choose or drop an image to see its format and dimensions.",
+      "Pick an output format and select Convert image.",
+      "Check the preview and file size, then select Download image."
+    ],
+    "faq": [
+      {
+        "question": "Which formats keep transparency?",
+        "answer": "PNG and WebP preserve transparent areas. JPEG fills them with white."
+      },
+      {
+        "question": "Why is my PNG larger?",
+        "answer": "PNG uses lossless compression. Photos can take more space as PNG than as JPEG or WebP. Conversion cannot restore detail already lost."
+      },
+      {
+        "question": "Is my image uploaded?",
+        "answer": "Processing stays in your browser. The result is a still image. If your browser cannot encode WebP, choose PNG or JPEG."
+      }
+    ]
+  },
+  "related": [
+    "image-resizer",
+    "image-compressor"
+  ]
+}

@@ -1,4 +1,7 @@
 {
+  "title_en": "Visa Guide for Chinese Passport Holders",
+  "description_en": "Explore visa-free and visa-on-arrival destination examples on an interactive world map. This is a design demo, not travel advice.",
+  "tags_en": ["Travel", "Map", "Visa"],
   "title": "免签地平线 · 中国护照免签落地签指南",
   "slug": "visa-horizon",
   "description": "护照边检美学的中文签证指南落地页：墨蓝+纸米+印章红配色，手绘虚线风 SVG 世界地图（脉冲目的地 pin 可点击联动筛选）+ 漂浮入境章装饰 + 滚动统计数字，22 个真实感免签/落地签/电子签目的地卡片库（纯 SVG 海滩/城市/沙漠/雪山/市集/海岛六类插画）三维筛选+停留时长滑杆，点开详情弹窗触发「盖章入护照」收集玩法（localStorage 持久化、圆形入境章 SVG 砸落动画），政策速递无缝跑马灯、FAQ 手风琴。适合旅行攻略站 / 签证服务营销页。",

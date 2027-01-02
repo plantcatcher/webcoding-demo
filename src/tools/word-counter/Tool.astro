@@ -1,0 +1,51 @@
+---
+const en = Astro.props.locale === 'en';
+const labels = en ? ['Characters', 'Without spaces', 'Han characters', 'English words', 'Non-empty lines'] : ['总字符', '不含空白', '汉字', '英文单词', '非空行'];
+---
+<div id="count-text">
+  <label for="count-input" class="font-medium">{en ? 'Text to count' : '需要统计的文本'}</label>
+  <textarea id="count-input" rows="9" spellcheck="false" class="mt-2 w-full rounded-lg border border-slate-300 p-3" placeholder={en ? 'Paste text or type here' : '粘贴文章或在这里输入'}></textarea>
+  <div class="my-4 flex flex-wrap gap-3 text-sm">
+    <button id="count-run" class="cursor-pointer rounded-lg bg-brand px-5 py-3 font-medium text-white">{en ? 'Count text' : '统计字数'}</button>
+    <button id="count-clear" class="cursor-pointer px-4 text-ink-soft">{en ? 'Clear' : '清空'}</button>
+  </div>
+  <div role="status" aria-atomic="true">
+    <p class="text-sm text-ink-soft"></p>
+    <dl hidden class="divide-y divide-slate-200 border-t border-slate-200">
+      {labels.map(label => <div class="flex justify-between py-2"><dt>{label}</dt><dd class="font-semibold tabular-nums"></dd></div>)}
+    </dl>
+  </div>
+</div>
+<script>
+  import { trackTool } from '../../lib/tool-events';
+  const root = document.querySelector<HTMLElement>('#count-text')!;
+  const input = root.querySelector('textarea')!;
+  const results = root.querySelector('dl')!;
+  const status = root.querySelector('p')!;
+  const reset = () => { results.hidden = true; status.textContent = ''; };
+  input.addEventListener('input', reset);
+  root.querySelector('#count-clear')!.addEventListener('click', () => {
+    input.value = '';
+    reset();
+    input.focus();
+  });
+  root.querySelector('#count-run')!.addEventListener('click', () => {
+    const value = input.value;
+    if (!value.trim()) {
+      status.textContent = document.documentElement.lang.startsWith('en') ? 'Enter text first.' : '请先输入文本。';
+      return;
+    }
+    let total = 0, visible = 0, han = 0;
+    for (const char of value) {
+      total++;
+      if (/\S/u.test(char)) visible++;
+      if (/\p{Script=Han}/u.test(char)) han++;
+    }
+    const words = value.match(/[a-z]+(?:['’\-][a-z]+)*/gi)?.length ?? 0;
+    const lines = value.split('\n').filter(line => line.trim()).length;
+    const counts = [total, visible, han, words, lines];
+    results.querySelectorAll('dd').forEach((el, i) => el.textContent = counts[i].toLocaleString());
+    results.hidden = false;
+    trackTool('tool_use', 'count');
+  });
+</script>

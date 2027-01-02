@@ -1,4 +1,7 @@
 {
+  "title_en": "Interior Design Inspiration Gallery",
+  "description_en": "Browse six interior styles, take a style quiz and copy color swatches for a mood board.",
+  "tags_en": ["Interior Design", "Gallery", "Color Palette"],
   "title": "栖色 MuseMood · 装修风格灵感图库",
   "slug": "musemood-interior",
   "description": "画廊 editorial 风的装修灵感工具站：暖白纸感配色，6 种风格（奶油/中古/北欧/新中式/侘寂/法式复古）tab 切换图库——每种风格含 5 色可点击复制色票、参数化 SVG 客厅场景（同一构图、家具造型随风格变化：中古黄铜弧形落地灯、法式雕花石膏线与卷臂沙发、侘寂枯枝陶罐、新中式胡桃木格栅与纸灯）、关键词标签与参考造价。换装间支持墙面漆色 6 选、地板材质 4 选（原木/浅橡/人字拼/水泥，纯 SVG 纹理）、沙发色 4 选并实时联动大场景重渲染，一键生成灵感卡；5 题风格测试加权计分给出 top1/top2 推荐并可跳转对应风格；灵感板 localStorage 持久化、色票再复制、单删与一键清空、复制全部配色。适合装修建材、软装搭配、设计工作室类灵感或获客落地页。",

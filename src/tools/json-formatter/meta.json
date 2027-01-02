@@ -1,0 +1,61 @@
+{
+  "status": "published",
+  "category": {
+    "id": "developer",
+    "zh": "开发者工具",
+    "en": "Developer"
+  },
+  "zh": {
+    "name": "JSON 格式化",
+    "title": "在线 JSON 美化、压缩与语法校验",
+    "description": "在浏览器中校验 JSON，按两空格缩进美化或压缩成单行。保留大整数、重复键和原始数字写法，可直接复制结果。",
+    "keywords": [
+      "JSON 格式化",
+      "JSON 校验",
+      "JSON 压缩"
+    ],
+    "steps": [
+      "粘贴 JSON 或载入示例。",
+      "点击美化、压缩或校验。单独校验成功时，结果区保留输入原文。",
+      "检查结果并复制。"
+    ],
+    "faq": [
+      {
+        "question": "重复的键会被合并吗？",
+        "answer": "不会。校验只检查语法，排版只调整字符串外的空白。重复键、键顺序、转义符和数字原文都会保留。其他解析器可能只读取最后一个同名键。"
+      },
+      {
+        "question": "美化结果过大怎么办？",
+        "answer": "美化输出最多支持 800 万个 UTF-16 代码单元。嵌套很深时缩进会占用大量空间，可以改用校验或压缩。"
+      }
+    ]
+  },
+  "en": {
+    "name": "JSON Formatter",
+    "title": "Beautify, minify and validate JSON online",
+    "description": "Check JSON syntax, indent with two spaces or minify to one line in your browser. Copy the result with large integers and duplicate keys intact.",
+    "keywords": [
+      "JSON validator",
+      "JSON pretty print",
+      "JSON minifier"
+    ],
+    "steps": [
+      "Paste JSON or load the example.",
+      "Choose Beautify, Minify or Validate. Validation alone returns the original text on success.",
+      "Review and copy the result."
+    ],
+    "faq": [
+      {
+        "question": "What happens to duplicate keys?",
+        "answer": "The formatter checks syntax and changes only whitespace outside strings. It preserves duplicate keys, key order, escapes and numeric literals. Other parsers may keep only the last value for a key."
+      },
+      {
+        "question": "Why is the formatted result too large?",
+        "answer": "Pretty output is limited to 8 million UTF-16 code units. Deep nesting adds substantial indentation. Try Validate or Minify instead."
+      }
+    ]
+  },
+  "related": [
+    "timestamp-converter"
+  ]
+}

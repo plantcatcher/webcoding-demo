@@ -8,6 +8,8 @@ const copy = getCopy(locale);
 const nav = [
   { href: urlFor('/', locale), label: copy.nav.home },
   { href: urlFor('/templates/', locale), label: copy.nav.templates },
+  { href: urlFor('/tools/', locale), label: copy.nav.tools },
+  { href: urlFor('/topics/', locale), label: copy.nav.topics },
   { href: urlFor('/docs/', locale), label: copy.nav.docs },
   { href: urlFor('/changelog/', locale), label: copy.nav.changelog },
   { href: urlFor('/about/', locale), label: copy.nav.about },
@@ -30,7 +32,7 @@ const switchHref = is404 ? urlFor('/', otherLocale) : alternatePath(path, otherL
       {SITE_TITLE}
     </a>
 
-    <nav class="hidden items-center gap-0.5 md:flex" aria-label={copy.nav.navLabel}>
+    <nav class="hidden items-center gap-0.5 lg:flex" aria-label={copy.nav.navLabel}>
       {
         nav.map((item) => {
           const active = item.href === urlFor('/', locale) ? path === item.href : path.startsWith(item.href);
@@ -52,7 +54,7 @@ const switchHref = is404 ? urlFor('/', otherLocale) : alternatePath(path, otherL
     </nav>
 
     <div class="flex items-center gap-2">
-      <span class="hidden items-center gap-1.5 rounded-full bg-emerald-50 px-2.5 py-1 text-xs font-medium text-emerald-700 ring-1 ring-emerald-200 lg:inline-flex">
+      <span class="hidden items-center gap-1.5 rounded-full bg-emerald-50 px-2.5 py-1 text-xs font-medium text-emerald-700 ring-1 ring-emerald-200 xl:inline-flex">
         <span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>
         {copy.nav.freeBadge}
       </span>
@@ -65,7 +67,7 @@ const switchHref = is404 ? urlFor('/', otherLocale) : alternatePath(path, otherL
       >
         {copy.nav.switchTo}
       </a>
-      <details class="relative md:hidden">
+      <details class="relative lg:hidden">
         <summary class="cursor-pointer list-none rounded-full border border-slate-200 px-3 py-1.5 text-sm text-ink-soft marker:hidden">
           {copy.nav.menu} ▾
         </summary>

@@ -1,4 +1,7 @@
 {
+  "title_en": "Online Course Store",
+  "description_en": "Search four course categories, sort by price or sales and try a cart with a simulated checkout.",
+  "tags_en": ["Education", "Ecommerce", "Cart"],
   "title": "知屿学苑 · 在线课程商城",
   "slug": "course-market",
   "description": "知屿学苑在线课程商城：设计、编程、语言与职场四类精品课，支持分类筛选、关键词搜索、销量/价格排序、课程详情、购物车满减与模拟结算，并在本地保存筛选与订单状态，适合模板市场演示。",

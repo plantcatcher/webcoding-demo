@@ -1,4 +1,7 @@
 {
+  "title_en": "Pet Adoption Match Quiz",
+  "description_en": "Answer seven lifestyle questions to see weighted pet matches and a preparation checklist.",
+  "tags_en": ["Pets", "Adoption", "Quiz"],
   "title": "缘分爪 · 宠物领养匹配问卷",
   "slug": "paw-match",
   "description": "暖奶油色公益领养工具站：7 道生活场景题（作息、空间、陪伴、预算、家人、掉毛、长期承诺）按加权评分给出 top1/top2 犬猫类型推荐、四维性格条、首月预算区间与 6 项领养准备清单（可勾选进度持久化于本页状态）；12 只待领养猫狗纯 SVG 插画卡片可按犬猫筛选，匹配成功后自动高亮最契合的毛孩子；结果可一键复制为文本。",

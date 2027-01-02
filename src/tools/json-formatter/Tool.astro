@@ -1,0 +1,96 @@
+---
+interface Props { locale: 'zh' | 'en' }
+const en = Astro.props.locale === 'en';
+---
+<div id="json-formatter" class="space-y-4" data-en={String(en)}>
+  <div class="flex flex-wrap gap-2">
+    <button id="json-pretty" class="bg-brand text-white">{en ? 'Beautify' : '美化'}</button>
+    <button id="json-minify">{en ? 'Minify' : '压缩'}</button>
+    <button id="json-validate">{en ? 'Validate' : '校验'}</button>
+    <button id="json-example" class="md:ml-auto">{en ? 'Example' : '示例'}</button>
+    <button id="json-clear">{en ? 'Clear' : '清空'}</button>
+  </div>
+  <div class="grid gap-4 md:grid-cols-2">
+    <div class="min-w-0">
+      <label for="json-input">{en ? 'JSON input' : '输入 JSON'}</label>
+      <textarea id="json-input" spellcheck="false" autocapitalize="off" aria-describedby="json-status" placeholder={en ? 'Paste JSON here' : '在此粘贴 JSON'}></textarea>
+    </div>
+    <div class="min-w-0">
+      <label for="json-output">{en ? 'Result' : '处理结果'}</label>
+      <textarea id="json-output" class="bg-slate-50" readonly spellcheck="false"></textarea>
+    </div>
+  </div>
+  <div class="flex flex-wrap items-center gap-3">
+    <button id="json-copy" disabled>{en ? 'Copy result' : '复制结果'}</button>
+    <p id="json-status" role="status" class="text-sm text-ink-soft"></p>
+  </div>
+</div>
+<style>
+  @reference "../../styles/global.css";
+  button { @apply rounded-lg border border-slate-300 px-4 py-2 text-sm font-medium disabled:opacity-50 enabled:hover:brightness-95; min-height: 44px; }
+  textarea { @apply mt-2 block w-full rounded-lg border border-slate-300 p-3 font-mono text-base focus:border-brand; height: clamp(12rem, 36vh, 28rem); overflow-wrap: anywhere; }
+  label { @apply text-sm font-semibold; }
+  [role=status][data-error=true] { @apply text-red-700; }
+</style>
+<script>
+  import { trackTool } from '../../lib/tool-events';
+  import { formatJSON } from './format';
+  const root = document.querySelector<HTMLElement>('#json-formatter')!;
+  const en = root.dataset.en === 'true';
+  const input = root.querySelector<HTMLTextAreaElement>('#json-input')!;
+  const output = root.querySelector<HTMLTextAreaElement>('#json-output')!;
+  const copy = root.querySelector<HTMLButtonElement>('#json-copy')!;
+  const status = root.querySelector<HTMLElement>('#json-status')!;
+  function notify(message: string, error = false) {
+    status.dataset.error = String(error);
+    status.textContent = message;
+  }
+  function reset() {
+    output.value = '';
+    copy.disabled = true;
+    notify('');
+  }
+  input.addEventListener('input', reset);
+  root.querySelector('#json-clear')!.addEventListener('click', () => {
+    input.value = '';
+    reset();
+    input.focus();
+  });
+  root.querySelector('#json-example')!.addEventListener('click', () => {
+    reset();
+    input.value = '{"id":9007199254740993,"tag":"a, b","tag":"c","values":[1.00,true,null]}';
+    input.focus();
+  });
+  for (const action of ['pretty', 'minify', 'validate'] as const) {
+    root.querySelector(`#json-${action}`)!.addEventListener('click', () => {
+      reset();
+      if (!input.value.trim()) return notify(en ? 'Enter JSON first.' : '请先输入 JSON。', true);
+      try {
+        output.value = formatJSON(input.value, action);
+      } catch (error) {
+        if (error instanceof RangeError) return notify(en ? 'Result too large. Try a smaller input.' : '结果过大，请减少输入内容。', true);
+        const position = error instanceof Error && /position (\d+)/.exec(error.message);
+        let message = en ? 'Invalid JSON.' : 'JSON 格式错误。';
+        if (position) {
+          const lines = input.value.slice(0, Number(position[1])).split('\n');
+          const column = lines[lines.length - 1].length + 1;
+          message += en ? ` Line ${lines.length}, column ${column}.` : `第 ${lines.length} 行，第 ${column} 列。`;
+        }
+        return notify(message, true);
+      }
+      copy.disabled = false;
+      notify(en ? 'Valid JSON' : 'JSON 校验通过');
+      trackTool('tool_use', action);
+    });
+  }
+  copy.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(output.value);
+    } catch {
+      output.select();
+      return notify(en ? 'Copy failed. Copy the selection manually.' : '复制失败，请手动复制选中内容。', true);
+    }
+    notify(en ? 'Copied' : '已复制');
+    trackTool('tool_export', 'copy');
+  });
+</script>

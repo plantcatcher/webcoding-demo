@@ -1,7 +1,7 @@
 {
   "title": "Terra Guide · Geographic Wonders Editorial Atlas",
   "slug": "terra-guide",
-  "description": "A slow-journalism editorial atlas of nine real natural wonders with accurate coordinates: a Leaflet-powered scrollytelling layout where a sticky map flies to each wonder as its article scrolls into view, dual Satellite/Map base layers (Esri World Imagery + Esri World Street Map tiles — needs internet), thin-ring custom pins with refined popups, category filter chips that filter both articles and pins, count-up stats, a random-wonder shuffle, and nine pure-CSS landscape illustrations. English copy throughout, written like a real magazine.",
+  "description": "用滚动叙事介绍九处自然奇观。阅读图文时，固定的 Leaflet 地图会跟随章节切换到对应地点，适合制作旅行图鉴和地理专题。",
   "category": "landing",
   "tags": [
     "Editorial",

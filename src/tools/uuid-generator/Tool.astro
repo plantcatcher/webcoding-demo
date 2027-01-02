@@ -1,0 +1,86 @@
+---
+interface Props { locale: 'zh' | 'en' }
+const en = Astro.props.locale === 'en';
+---
+<form id="uuid-generator" class="space-y-3" data-en={String(en)} novalidate>
+  <label>{en ? 'Quantity (1–1,000)' : '生成数量（1–1000）'}
+    <input id="uuid-count" type="number" min="1" max="1000" step="1" required value="1" inputmode="numeric" aria-describedby="uuid-status" />
+  </label>
+  <div class="flex flex-wrap gap-2">
+    <button id="uuid-generate" type="submit" class="bg-brand text-white">{en ? 'Generate' : '生成'}</button>
+    <button id="uuid-example" type="button">{en ? 'Example' : '示例'}</button>
+    <button id="uuid-clear" type="button">{en ? 'Clear' : '清空'}</button>
+  </div>
+  <div class="rounded-lg bg-slate-50 p-4">
+    <label>{en ? 'Result' : '结果'}
+      <textarea id="uuid-output" rows="6" readonly spellcheck="false"></textarea>
+    </label>
+    <div class="mt-2 flex flex-wrap items-center gap-2">
+      <button type="button" class="bg-white" id="uuid-copy" disabled>{en ? 'Copy result' : '复制结果'}</button>
+      <p id="uuid-status" role="status" class="text-sm text-ink-soft"></p>
+    </div>
+  </div>
+</form>
+<style>
+  @reference "../../styles/global.css";
+  label { @apply block min-w-0 text-sm font-semibold; }
+  textarea, input { @apply mt-2 block w-full min-w-0 rounded-lg border border-slate-300 bg-white px-3 py-2 text-base font-normal focus:border-brand; min-height: 44px; }
+  textarea { @apply resize-y font-mono; overflow-wrap: anywhere; }
+  button { @apply rounded-lg border border-slate-300 px-4 py-2 text-sm font-medium disabled:opacity-50 enabled:hover:brightness-95; min-height: 44px; }
+  [role=status][data-error=true] { @apply text-red-700; }
+</style>
+<script>
+  import { trackTool } from '../../lib/tool-events';
+  const root = document.querySelector<HTMLElement>('#uuid-generator')!;
+  const en = root.dataset.en === 'true';
+  const input = root.querySelector<HTMLInputElement>('#uuid-count')!;
+  const output = root.querySelector<HTMLTextAreaElement>('#uuid-output')!;
+  const copy = root.querySelector<HTMLButtonElement>('#uuid-copy')!;
+  const status = root.querySelector<HTMLElement>('#uuid-status')!;
+
+  function notify(text: string, error = false) {
+    status.textContent = text;
+    status.dataset.error = String(error);
+  }
+  function reset() {
+    output.value = '';
+    copy.disabled = true;
+    notify('');
+  }
+  input.addEventListener('input', reset);
+  root.querySelector('#uuid-clear')!.addEventListener('click', () => {
+    reset();
+    input.value = '';
+    input.focus();
+  });
+  root.querySelector('#uuid-example')!.addEventListener('click', () => {
+    reset();
+    input.value = '5';
+    input.focus();
+  });
+  root.addEventListener('submit', event => {
+    event.preventDefault();
+    reset();
+    if (!input.validity.valid || !Number.isInteger(input.valueAsNumber)) {
+      return notify(en ? 'Enter a whole number from 1 to 1,000.' : '请输入 1 到 1000 之间的整数。', true);
+    }
+    try {
+      output.value = Array.from({ length: input.valueAsNumber }, () => crypto.randomUUID()).join('\n');
+    } catch {
+      return notify(en ? 'Use a browser that supports crypto.randomUUID over HTTPS or localhost.' : '请使用支持 crypto.randomUUID 的浏览器，通过 HTTPS 或 localhost 访问。', true);
+    }
+    copy.disabled = false;
+    notify(en ? `Generated ${input.valueAsNumber}` : `已生成 ${input.valueAsNumber} 个`);
+    trackTool('tool_use', 'generate');
+  });
+  copy.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(output.value);
+    } catch {
+      output.select();
+      return notify(en ? 'Copy failed. Copy the selection manually.' : '复制失败，请手动复制选中内容。', true);
+    }
+    notify(en ? 'Copied' : '已复制');
+    trackTool('tool_export', 'copy');
+  });
+</script>

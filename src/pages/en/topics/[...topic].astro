@@ -1,0 +1,9 @@
+---
+import TopicsView from '../../../views/TopicsView.astro';
+import { topicPaths } from '../../../data/topics';
+
+export function getStaticPaths() {
+  return topicPaths();
+}
+---
+<TopicsView {...Astro.props} />

@@ -1,4 +1,7 @@
 {
+  "title_en": "Family Restaurant and Indoor Playground",
+  "description_en": "Explore play zones by age, filter for allergens and plan a visit with a booking form and party packages.",
+  "tags_en": ["Restaurant", "Booking", "Family"],
   "title": "摸摸乐园 · 亲子餐厅与室内乐园",
   "slug": "momo-play",
   "description": "暖杏桃 + 鼠尾草绿 + 奶油纸感的亲子餐厅与室内乐园预约落地页：首屏纯 CSS/SVG 滑梯球池餐桌场景（滑梯循环、蜡烛摇曳、气球旗帜摆动、漂浮状态胶囊），0–2/2–4/4–6/全年龄四档年龄标签实时重排并高亮乐园区域卡，儿童套餐卡带过敏原标签与「无坚果/无乳制品/素食」三键叠加筛选，三档派对套餐卡点击联动逐项对比表，含日期/时段/人数/孩子年龄/联系方式的完整预约表单（内联错误 + 进度条 + 成功票据），FAQ 手风琴与滚动收缩吸顶导航。适合亲子餐厅、室内乐园、儿童生日会与家庭聚会场地预约。",

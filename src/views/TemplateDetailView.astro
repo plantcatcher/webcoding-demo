@@ -1,4 +1,7 @@
 ---
+import ToolRecommendations from '../components/ToolRecommendations.astro';
+import { tools } from '../data/tools';
+import { topics } from '../data/topics';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PreviewFrame from '../components/PreviewFrame.astro';
 import CopyPromptButton from '../components/CopyPromptButton.astro';
@@ -20,6 +23,11 @@ const copy = getCopy(locale);
 const { template } = Astro.props;
 const d = displayOf(template, locale);
 const related = getRelated(template);
+const linkedTools = template.kind === 'web' ? tools.filter(t => t.templates.includes(template.slug)) : [];
+// Lead with the use case for branded titles; keep the original name in the page heading.
+const titleParts = d.title.split(' · ');
+const subject = titleParts.length === 2 ? `${titleParts[1]} – ${titleParts[0]}` : d.title;
+const titleSuffix = template.kind === 'slides' ? copy.detail.slidesTitleSuffix : copy.detail.titleSuffix;
 const githubSrc = `${GITHUB_REPO}/tree/main/public/preview/${template.slug}`;
 const previewHint = template.kind === 'slides' ? copy.detail.slidesHint : null;
 const catLabel = categoryLabel(template.category, locale);
@@ -38,7 +46,7 @@ const jsonLd = {
 ---
 
 <BaseLayout
-  title={`${d.title} - ${copy.detail.titleSuffix}`}
+  title={`${subject} - ${titleSuffix}`}
   description={d.description}
   ogImage={template.coverUrl}
   jsonLd={jsonLd}
@@ -71,6 +79,11 @@ const jsonLd = {
           <span class="rounded-full bg-indigo-50 px-2.5 py-1 font-medium text-brand ring-1 ring-indigo-200">
             {kindLabel(template.kind, locale)}{template.kind === 'slides' && template.slides ? ` · ${template.slides} ${copy.detail.slidesUnit}` : ''}
           </span>
+          {topics.filter(topic => topic.items.includes(template.slug)).map(topic => (
+            <a class="font-medium text-brand underline underline-offset-4" href={urlFor(`/topics/${topic.slug}/`, locale)}>
+              {topic[locale].name}
+            </a>
+          ))}
           {d.tags.map((tag) => (
             <span class="rounded-full bg-slate-50 px-2.5 py-1 text-slate-500 ring-1 ring-slate-200">
               {tag}
@@ -178,12 +191,14 @@ const jsonLd = {
       <AdSlot format="300x250" />
     </div>
 
+    {linkedTools.length > 0 && <ToolRecommendations source="template" slug={template.slug} tools={linkedTools} />}
+
     <!-- 相关推荐 -->
     {
       related.length > 0 && (
         <section class="mt-12">
           <h2 class="mb-5 text-xl font-bold text-ink">{copy.sections.related}</h2>
-          <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <div id="related-templates" class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {related.map((t) => (
               <TemplateCard template={t} />
             ))}
@@ -196,6 +211,29 @@ const jsonLd = {
 </BaseLayout>
 
 <script define:vars={{ trackingSlug: template.slug, trackingLocale: locale }}>
+  const relatedGrid = document.getElementById('related-templates');
+  if (relatedGrid) {
+    const links = Array.from(relatedGrid.querySelectorAll('article > a'));
+    const track = (event, params = {}) => {
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({ event, template_slug: trackingSlug, locale: trackingLocale, ...params });
+    };
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(([entry]) => {
+        if (!entry.isIntersecting) return;
+        track('related_view');
+        observer.disconnect();
+      });
+      observer.observe(relatedGrid);
+    }
+    links.forEach((link, index) => {
+      link.addEventListener('click', () => track('related_click', {
+        target_slug: link.pathname.split('/').filter(Boolean).pop(),
+        related_position: index + 1,
+      }), true);
+    });
+  }
+
   // 下载 / 源码按钮埋点：捕获阶段上报，避免 download 导致页面离开时事件丢失
   document.getElementById('detail-actions')?.addEventListener('click', (e) => {
     const link = e.target.closest('[data-track-download]');

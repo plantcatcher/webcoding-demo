@@ -1,4 +1,7 @@
 {
+  "title_en": "Daily Nutrition Dashboard",
+  "description_en": "Log portions by meal and visualize calories and macronutrients in an interactive ring chart.",
+  "tags_en": ["Nutrition", "Dashboard", "Food"],
   "title": "食刻 SHIKE · 每日膳食营养仪表盘",
   "slug": "mealtime-tracker",
   "description": "晨间食谱手账风的每日膳食记录台：按早/午/晚/加餐记录食物与份量，实时计算热量和三大营养素，交互式环形图与动态营养建议，7 天趋势图表、50 种食物图鉴与可调节的目标设置，全部保存在浏览器本地。",

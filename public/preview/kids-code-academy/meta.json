@@ -1,4 +1,7 @@
 {
+  "title_en": "Kids Coding School Landing Page",
+  "description_en": "Showcase Scratch, Python and competitive programming courses for ages 6–15 with trial class booking.",
+  "tags_en": ["Education", "Programming", "Booking"],
   "title": "码小芽 · 少儿编程学院",
   "slug": "kids-code-academy",
   "description": "面向 6–15 岁孩子的少儿编程招生落地页：Scratch 图形化、Python 文本、算法竞赛三级课程，试听课在线预约，自绘双月日历与时段选择，学员作品画廊，明亮活泼的编程启蒙课堂。",

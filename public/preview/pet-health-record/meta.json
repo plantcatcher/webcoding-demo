@@ -1,4 +1,7 @@
 {
+  "title_en": "Pet Health Dashboard",
+  "description_en": "Switch between two pet profiles, track weight trends and review vaccination and deworming reminders.",
+  "tags_en": ["Pets", "Health", "Dashboard"],
   "title": "毛球档案 · 宠物健康管理台",
   "slug": "pet-health-record",
   "description": "清爽薄荷绿宠物健康管理仪表盘：双宠物档案切换、健康分圆环与四项 KPI、疫苗驱虫倒计时（可切换提前 7/15/30 天提醒）、SVG 体重折线图（3–12 个月区间滑块、kg/斤切换、悬停提示）、就诊记录时间线与类型筛选、用药提醒勾选与自定义添加、新增记录弹窗。全部状态 localStorage 持久化。",

@@ -1,0 +1,42 @@
+{
+  "status": "published",
+  "category": {
+    "id": "developer",
+    "zh": "开发者工具",
+    "en": "Developer"
+  },
+  "zh": {
+    "name": "Base64 编解码",
+    "title": "在线 Base64 编码与解码 UTF-8 文本",
+    "description": "将中文、表情和多行文本转为标准 Base64，或在浏览器中解码为 UTF-8 文本。",
+    "steps": [
+      "输入文本或点击示例，选择编码。",
+      "要还原文本，将 Base64 粘贴到输入框，点击解码并复制结果。"
+    ],
+    "faq": [
+      {
+        "question": "为什么 Base64 能解码却无法显示文本？",
+        "answer": "图片等二进制内容可能不符合 UTF-8。这里只支持标准 Base64 表示的 UTF-8 文本。"
+      }
+    ]
+  },
+  "en": {
+    "name": "Base64 encoder and decoder",
+    "title": "Encode and decode UTF-8 text with Base64 online",
+    "description": "Convert multilingual text, emoji and line breaks to standard Base64 or decode Base64 to UTF-8 in your browser.",
+    "steps": [
+      "Enter text or load the example and select Encode.",
+      "To reverse the conversion, paste Base64 into the input, select Decode and copy the result."
+    ],
+    "faq": [
+      {
+        "question": "Why might valid Base64 fail to decode here?",
+        "answer": "Binary data such as an image may contain invalid UTF-8 bytes. This tool expects standard Base64 containing UTF-8 text."
+      }
+    ]
+  },
+  "related": [
+    "url-codec",
+    "json-formatter"
+  ]
+}

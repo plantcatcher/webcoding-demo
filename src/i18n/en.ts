@@ -3,6 +3,8 @@ import type zh from './zh';
 
 const en: typeof zh = {
   nav: {
+    tools: 'Online tools',
+    topics: 'Topics',
     home: 'Home',
     templates: 'Templates',
     categories: 'Categories',
@@ -107,6 +109,7 @@ const en: typeof zh = {
     tech: 'Tech stack',
     free: 'Free',
     titleSuffix: 'Free Website Template',
+    slidesTitleSuffix: 'Free Editable PowerPoint Template',
     breadcrumb: 'Breadcrumb',
     slidesUnit: 'slides',
     views: 'views',

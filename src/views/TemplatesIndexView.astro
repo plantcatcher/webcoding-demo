@@ -23,7 +23,9 @@ const usedStyles = [...styleCounts.entries()]
 const kindLabels = filterLabels(locale);
 ---
 
-<BaseLayout title={copy.nav.templates}>
+<BaseLayout title={copy.nav.templates} description={locale === 'en'
+  ? 'Search free website and PowerPoint templates by category and style. Preview the designs, then download HTML source files or editable slide decks.'
+  : '按分类、风格或关键词筛选免费网页和 PPT 模板。在线预览效果，下载 HTML 源码或可编辑演示文稿。'}>
   <section class="mx-auto max-w-6xl px-4 py-12 sm:px-6">
     <div class="flex flex-wrap items-end justify-between gap-4">
       <div>

@@ -1,0 +1,70 @@
+{
+  "status": "published",
+  "category": {
+    "id": "image",
+    "zh": "图片处理",
+    "en": "Images"
+  },
+  "zh": {
+    "name": "图片尺寸调整",
+    "title": "在线调整图片宽高，按比例缩放 PNG、JPG 和 WebP",
+    "description": "输入像素宽度或高度，按原图比例缩放图片，也可解锁比例指定宽高。在浏览器本地预览并下载 PNG、JPEG 或 WebP 图片。",
+    "keywords": [
+      "修改图片分辨率",
+      "等比缩放",
+      "调整照片大小"
+    ],
+    "steps": [
+      "选择或拖入一张图片，宽高会自动填入原图尺寸。",
+      "输入目标宽度或高度。如需分别指定宽高，取消勾选“锁定原图比例”。",
+      "选择输出格式，点击“调整尺寸”，检查预览后下载。"
+    ],
+    "faq": [
+      {
+        "question": "如何避免图片变形？",
+        "answer": "保持比例锁定，只改一边，另一边会按原图比例四舍五入到整数像素，最少为 1 像素。解锁后图片会拉伸以填满指定尺寸。"
+      },
+      {
+        "question": "可以放大图片吗？",
+        "answer": "可以，但放大不会增加原图细节。原图和输出均限 1600 万像素，每边最多 8192 像素。"
+      },
+      {
+        "question": "可以保留透明背景吗？",
+        "answer": "选择 PNG 或 WebP 可保留透明区域，JPEG 会填充白色。处理在本地完成，仅导出静态图片。"
+      }
+    ]
+  },
+  "en": {
+    "name": "Image resizer",
+    "title": "Resize PNG, JPG and WebP images online by width or height",
+    "description": "Set pixel dimensions in your browser. Keep the original aspect ratio or enter a custom width and height, then preview and download a PNG, JPEG or WebP image.",
+    "keywords": [
+      "resize photo",
+      "change image resolution",
+      "scale image"
+    ],
+    "steps": [
+      "Choose or drop an image to fill in its original width and height.",
+      "Enter a width or height. Turn off Lock aspect ratio to set both independently.",
+      "Choose an output format, select Resize image and check the preview before downloading."
+    ],
+    "faq": [
+      {
+        "question": "How do I avoid distortion?",
+        "answer": "Keep the ratio locked and edit one dimension. The other rounds to the nearest whole pixel, with a minimum of 1 px. Unlocking stretches the image to fit the requested dimensions."
+      },
+      {
+        "question": "Can I enlarge an image?",
+        "answer": "Yes, but enlarging cannot add detail. Both input and output are limited to 16 million pixels and 8,192 px per side."
+      },
+      {
+        "question": "Can I keep a transparent background?",
+        "answer": "Choose PNG or WebP to preserve transparency. JPEG fills transparent areas with white. Processing stays in your browser and produces a still image."
+      }
+    ]
+  },
+  "related": [
+    "image-converter",
+    "image-compressor"
+  ]
+}

@@ -1,4 +1,7 @@
 {
+  "title_en": "Northern Lights Forecast",
+  "description_en": "Compare six aurora destinations and explore a seven-day forecast calendar with moon phases and a Kp gauge.",
+  "tags_en": ["Travel", "Weather", "Calendar"],
   "title": "极光猎人 · 北极光观测预报站",
   "slug": "aurora-chaser",
   "description": "极地夜空主题的北极光观测预报落地页：深靛夜空底色 + 纯 CSS 三层模糊极光光带缓慢涌动、闪烁星空、雪山剪影与小木屋篝火营地插画，半圆 SVG KP 仪表盘指针扫摆 + 观测概率滚动数字，六大真实观测地对比表（点击表头排序）+ 预算×月份速选器智能推荐，七日追光日历（可点切换、SVG 月相盈亏、KP 逐时条形图、云量与出摊建议），拍摄参数速查器（KP 强度×光害×风格三联动实时算 ISO/光圈/快门）、三分类装备清单带进度条与 localStorage 记忆，FAQ 手风琴与预警订阅表单。适合旅游专题、天文科普、摄影团招募落地页。",

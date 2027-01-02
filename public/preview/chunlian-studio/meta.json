@@ -1,4 +1,7 @@
 {
+  "title_en": "2027 Chinese New Year Couplet Maker",
+  "description_en": "Browse 32 Chinese couplets, edit the text, choose a calligraphy style and export a PNG.",
+  "tags_en": ["Chinese New Year", "Calligraphy", "PNG"],
   "title": "春联工坊 · 2027 手写春联生成器",
   "slug": "chunlian-studio",
   "description": "2027 丁未羊年在线春联生成器：32 副原创春联按六大主题筛选，支持自定义上下联横批并校验字数，楷书/行书/隶书三种书体与朱红洒金等三种纸样自由组合，宅门实景与素底作品双模式实时预览，支持复制文本、localStorage 收藏夹与纯 Canvas 导出 1200×1600 PNG 作品。",

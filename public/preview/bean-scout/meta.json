@@ -1,7 +1,7 @@
 {
   "title": "Bean Scout · Portland Coffee Finder with Live Map",
   "slug": "bean-scout",
-  "description": "A fictional Portland specialty-coffee city guide: a split directory with ten annotated cafés beside a real Leaflet map (free Esri tiles), live geocoding search via Photon that drops a you-are-here pin and re-sorts cards by walking minutes, neighborhood + feature filtering synced between list and map, open-now badges computed from the visitor's real clock, custom coffee-cup pins that pulse on card hover, and a graceful offline fallback. Requires internet for the map tiles and geocoding.",
+  "description": "以波特兰为背景的精品咖啡探店指南，十家虚构咖啡馆与 Leaflet 地图并排展示，支持地点搜索，适合制作城市生活地图。",
   "category": "landing",
   "tags": [
     "咖啡",

@@ -1,4 +1,7 @@
 {
+  "title_en": "Baby Growth and Vaccination Tracker",
+  "description_en": "Switch between growth charts, feeding and sleep logs, vaccinations and milestones in a mint green dashboard.",
+  "tags_en": ["Parenting", "Dashboard", "Charts"],
   "title": "芽芽记 · 宝宝成长与疫苗记录台",
   "slug": "growbook",
   "description": "温柔薄荷绿调的新手爸妈育儿记录台：左侧图标导航在概览/成长曲线/喂养睡眠/疫苗/里程碑五个面板间无刷新切换，SVG 7 日奶量柱状图、带 WHO 百分位带的成长折线（点选数据点弹出日期/数值/百分位提示）、可新增并实时汇总的喂养睡眠日志、可标记已接种并自动排下一针的疫苗时间轴、CSS 绘制照片占位的里程碑相册，移动端侧栏收成底部标签栏。适合母婴 App、育儿记录工具、儿科诊所后台的产品展示页。",

@@ -1,0 +1,42 @@
+{
+  "status": "published",
+  "category": {
+    "id": "developer",
+    "zh": "开发者工具",
+    "en": "Developer"
+  },
+  "zh": {
+    "name": "UUID 生成器",
+    "title": "在线批量生成 UUID v4",
+    "description": "在浏览器中使用 crypto.randomUUID 一次生成 1 到 1000 个随机 UUID v4，每行一个，方便整批复制。",
+    "steps": [
+      "输入数量，或点击示例填入 5。",
+      "点击生成，再复制整批结果。再次生成会替换上一批。"
+    ],
+    "faq": [
+      {
+        "question": "为什么浏览器无法生成 UUID？",
+        "answer": "请使用支持 crypto.randomUUID 的现代浏览器，并通过 HTTPS 或 localhost 打开页面。"
+      }
+    ]
+  },
+  "en": {
+    "name": "UUID generator",
+    "title": "Generate random UUID v4 values in bulk online",
+    "description": "Create 1 to 1,000 random UUID v4 values locally with crypto.randomUUID and copy the batch, one ID per line.",
+    "steps": [
+      "Enter a quantity or select Example to fill in 5.",
+      "Select Generate and copy the batch. Generating again replaces the previous list."
+    ],
+    "faq": [
+      {
+        "question": "Why is UUID generation unavailable?",
+        "answer": "Use a modern browser with crypto.randomUUID support and open the page over HTTPS or localhost."
+      }
+    ]
+  },
+  "related": [
+    "timestamp-converter",
+    "json-formatter"
+  ]
+}

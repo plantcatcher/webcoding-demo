@@ -1,0 +1,28 @@
+{
+  "status": "published",
+  "category": {"id":"text", "zh":"文本处理", "en":"Text"},
+  "zh": {
+    "name": "在线字数统计",
+    "title": "在线字数统计：汉字、英文单词、字符与行数",
+    "description": "分别统计中英文混排文章里的汉字、英文单词和非空行，对比含空白和不含空白的字符数。",
+    "keywords": ["字数限制", "字符数", "单词计数"],
+    "steps": ["输入或粘贴文本，点击「统计字数」。", "根据投稿要求选择对应计数。编辑后请重新统计。"],
+    "faq": [
+      {"question":"为什么和其他编辑器不同？", "answer":"总字符按 Unicode 码点计数，包含空格和换行。组合表情可能包含多个码点。汉字单独统计，不含标点。"},
+      {"question":"英文单词如何划分？", "answer":"连续英文字母算一个词，内部的撇号和连字符不拆词，数字不计入。"}
+    ]
+  },
+  "en": {
+    "name": "Word and character counter",
+    "title": "Count English words, Chinese characters and non-empty lines online",
+    "description": "Check mixed-language drafts for English words, Han characters and non-empty lines. Compare total characters with and without whitespace.",
+    "keywords": ["length", "word count", "characters"],
+    "steps": ["Paste a draft and select Count text.", "Choose the count your publisher requires. Run the count again after editing."],
+    "faq": [
+      {"question":"Why might other counts differ?", "answer":"Characters are Unicode code points, including spaces and line breaks. A combined emoji can contain several code points. Han characters exclude punctuation."},
+      {"question":"How are English words counted?", "answer":"Runs of A–Z letters count as words. Internal apostrophes and hyphens stay in one word. Digits are excluded."}
+    ]
+  },
+  "templates": ["ink-blog", "dev-resume"],
+  "related": ["remove-duplicate-lines"]
+}

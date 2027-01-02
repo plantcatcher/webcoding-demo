@@ -1,4 +1,7 @@
 {
+  "title_en": "Group Travel Expense Splitter",
+  "description_en": "Track shared travel costs in multiple currencies, manage a budget and calculate who owes whom.",
+  "tags_en": ["Travel", "Budget", "Calculator"],
   "title": "拼途 · 结伴旅行 AA 分摊计算器",
   "slug": "kitty-split",
   "description": "旅行手账风的结伴 AA 记账工具页：奶油纸底 + 珊瑚橙 + 青碧撞色贴纸风，纯 CSS 行李箱/登机牌/收据/金币浮动插画，核心是完整的 AA 记账台——成员管理、多币种账单录入（均分/按比例两种分摊、外币自动折算人民币）、分类筛选账单流水、贪心债务简化算法算出最少转账方案（净额条形图 + 转账卡片 + 一键复制结算单）、人均预算护栏进度条、分类占比 SVG 甜甜圈图、可编辑汇率的快速换算面板、AA 小贴士手风琴，全部数据 localStorage 持久化。适合记账工具类小程序落地页 / 旅行社区功能页。",

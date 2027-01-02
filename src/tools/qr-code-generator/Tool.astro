@@ -1,0 +1,79 @@
+---
+const en = Astro.props.locale === 'en';
+const t = (zh: string, english: string) => en ? english : zh;
+const types = [['text', t('文本','Text')], ['url', t('网址','URL')], ['wifi','WiFi'], ['contact', t('联系人','Contact')]];
+---
+<section id="qr" data-lang={en ? 'en' : 'zh'} class="grid items-start gap-6 md:grid-cols-[1.35fr_1fr]" aria-label={t('二维码设置','QR code settings')}>
+  <div class="min-w-0 space-y-4">
+    <div class="grid grid-cols-4 rounded-lg bg-slate-100 p-1" role="group" aria-label={t('内容类型','Content type')}>
+      {types.map(([key, label]) => <button type="button" data-kind={key} aria-pressed={key === 'text'} class="rounded-md text-sm font-semibold aria-pressed:bg-white aria-pressed:text-brand aria-pressed:shadow-sm">{label}</button>)}
+    </div>
+    <div data-panel="text">
+      <label for="qr-text">{t('文本内容','Text to encode')}</label>
+      <textarea id="qr-text" rows="4" autocomplete="off" spellcheck="false" placeholder={t('输入文字，保留换行','Enter text, including line breaks')}></textarea>
+    </div>
+    <div hidden data-panel="url">
+      <label for="qr-url">{t('完整网址','Full URL')}</label>
+      <input id="qr-url" type="url" autocomplete="off" spellcheck="false" placeholder="https://example.com/" />
+    </div>
+    <div hidden data-panel="wifi" class="fields">
+      <label>{t('网络名称','Network name')} (SSID)<input id="qr-ssid" autocomplete="off" spellcheck="false" /></label>
+      <label>{t('加密方式','Security')}<select id="qr-security"><option value="WPA">WPA / WPA2</option><option>WEP</option><option value="nopass">{t('开放网络','Open network')}</option></select></label>
+      <label class="col-span-full" id="qr-pass-row">{t('WiFi 密码','WiFi password')}<input id="qr-pass" type="password" autocomplete="new-password" /></label>
+      <label class="col-span-full flex min-h-11 items-center gap-2"><input type="checkbox" id="qr-hidden" class="size-5 accent-brand" />{t('隐藏网络','Hidden network')}</label>
+      <p class="col-span-full text-sm text-amber-800">{t('任何拿到二维码的人都能读取其中的密码。请谨慎分享。','Anyone with the code can read the password. Share it carefully.')}</p>
+    </div>
+    <div hidden data-panel="contact" class="fields">
+      <label>{t('姓名（必填）','Name (required)')}<input id="qr-name" autocomplete="off" required /></label>
+      <label>{t('电话','Phone')}<input id="qr-phone" type="tel" autocomplete="off" /></label>
+      <label>{t('电子邮箱','Email')}<input id="qr-email" type="email" autocomplete="off" /></label>
+      <label>{t('公司','Organization')}<input id="qr-org" autocomplete="off" /></label>
+    </div>
+    <div class="fields border-t border-slate-200 pt-4">
+      <label>{t('前景色','Foreground')}<input id="qr-ink" type="color" value="#172033" /></label>
+      <label>{t('背景色','Background')}<input id="qr-paper" type="color" value="#ffffff" /></label>
+      <label>{t('边长','Size')}<select id="qr-size">{[256,512,1024,2048].map(size => <option selected={size === 512} value={size}>{size} px</option>)}</select></label>
+      <label>{t('纠错等级','Error correction')}<select id="qr-level">{['L','M','Q','H'].map((level,i) => <option selected={i === 1} value={level}>{level} · {[7,15,25,30][i]}%</option>)}</select></label>
+    </div>
+    <div>
+      <div class="flex items-center justify-between gap-2"><label for="qr-logo">{t('本地 Logo（可选）','Local logo (optional)')}</label><button id="qr-remove" type="button" hidden class="text-sm text-brand underline">{t('移除 Logo','Remove logo')}</button></div>
+      <input id="qr-logo" type="file" accept="image/png,image/jpeg,image/webp" class="file:mr-2 file:font-semibold file:text-brand" />
+      <p class="mt-1 text-sm text-ink-soft">{t('PNG、JPEG 或 WebP，最大 5 MB。添加后自动使用 H 级纠错。','PNG, JPEG or WebP up to 5 MB. A logo enables level H automatically.')}</p>
+      <p id="qr-logo-error" role="alert" class="text-sm text-red-700"></p>
+    </div>
+    <button type="button" id="qr-clear" class="text-sm text-brand underline">{t('清空所有内容和 Logo','Clear all content and logo')}</button>
+  </div>
+  <div class="min-w-0 rounded-xl border border-slate-200 bg-slate-50 p-4 text-center sm:p-6">
+    <h2 class="font-semibold">{t('实时预览','Live preview')}</h2>
+    <div class="mx-auto my-4 grid aspect-square w-full max-w-80 place-items-center overflow-hidden rounded-lg border border-slate-200 bg-white">
+      <canvas hidden id="qr-canvas" class="w-full" role="img" aria-label={t('生成的二维码','Generated QR code')}></canvas>
+      <p id="qr-empty" class="px-4 text-sm text-ink-soft">{t('输入内容后显示二维码','Enter content to preview your code')}</p>
+    </div>
+    <p id="qr-status" role="status" class="mb-4 min-h-6 text-sm text-ink-soft"></p>
+    <div class="grid gap-2 lg:grid-cols-2">
+      {['png','svg'].map(format => <button type="button" disabled id={`qr-${format}`} class:list={['rounded-lg px-2 text-sm font-semibold hover:brightness-95', format === 'png' ? 'bg-brand text-white' : 'border border-brand bg-white text-brand']}>{t('下载','Download')} {format.toUpperCase()}</button>)}
+    </div>
+    <p class="mt-4 text-sm leading-6 text-ink-soft">{t('在浏览器内生成。打印或分享前，请用手机试扫。','Generated in your browser. Test with your phone before printing or sharing.')}</p>
+  </div>
+</section>
+<style>
+  #qr [hidden] { display:none }
+  #qr .fields { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.75rem }
+  #qr label { font-size:.875rem; font-weight:500; min-width:0 }
+  #qr :is(input:not([type=checkbox]),select,textarea) { display:block; background:white; width:100%; min-width:0; min-height:44px; padding:.55rem .65rem; margin-top:.35rem; border:1px solid var(--color-slate-300); border-radius:.5rem; font-size:1rem; font-weight:400 }
+  #qr input[type=color] { height:48px; cursor:pointer }
+  #qr button { min-height:44px; cursor:pointer }
+  #qr :disabled { opacity:.5; cursor:default }
+  #qr :focus-visible { outline:3px solid var(--color-brand); outline-offset:2px }
+  #qr canvas { image-rendering:pixelated }
+  @media(max-width:480px) { #qr [data-panel].fields { grid-template-columns: minmax(0,1fr) } }
+</style>
+<script>
+  import { trackTool } from '../../lib/tool-events';
+  import { setup } from './client';
+  const root = document.querySelector<HTMLElement>('#qr');
+  if (root && !root.dataset.ready) {
+    root.dataset.ready = 'true';
+    setup(root, trackTool);
+  }
+</script>

@@ -1,4 +1,7 @@
 {
+  "title_en": "Home Renovation Budget Calculator",
+  "description_en": "Adjust floor area, layout, finish level and construction options to explore an itemized renovation estimate.",
+  "tags_en": ["Renovation", "Budget", "Calculator"],
   "title": "装算 ZHUANGSUAN · 装修预算计算器",
   "slug": "zhuangxiu-calc",
   "description": "面向准备装修的中国业主的硬装预算估算工具单页：建筑面积刻度滑杆、户型胶囊、装修档次、承包方式、拆改与房龄六项参数实时联动，Cormorant 超大总价数字滚动、六项费用构成堆叠条（hover 金额 tooltip）、可展开的明细手风琴（每项 3-7 行子项目与算法）、一键复制文本版预算单，外加费用构成卡点击定位、8 条真实感避坑指南、城市价差行情表。适合装修平台工具页、家装公司引流页、地产家居自媒体测算工具。",
